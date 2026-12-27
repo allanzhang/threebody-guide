@@ -41,7 +41,7 @@ export const scales = [
     id:'hydrogen', name:'氢的电波', measure:'中性氢谱线的波长', metres:.21, label:'约 21 厘米',
     link:'spectroscopy', group:'射电天文', art:'red-coast',
     body:'宇宙中常见的氢原子会发出这种电波。星际监听首先得从天空的自然声响里辨认规律。对红岸的人来说，发现有结构的信号只是开始，还要判断那里有没有一个想被听见的世界。',
-    source:['美国国家射电天文台 · 氢的 21 厘米谱线','https://www.gb.nrao.edu/GBTopsdocs/primer/spectral_line_emissions_fro.htm'],
+    source:['NASA · 氢的 21 厘米谱线','https://science.nasa.gov/image-article/apod-2001-january-13-a-sky-full-of-hydrogen/'],
   },
   {
     id:'fast', name:'中国天眼', measure:'FAST 主反射面口径', metres:500, label:'500 米',
@@ -65,7 +65,7 @@ export const scales = [
     id:'au', name:'日地之间', measure:'一个天文单位', metres:routeLength('sun'), label:'约 1.50 亿千米',
     link:'astronomical-unit', group:'太阳系', art:'lightsail', voyage:'sun',
     body:'太阳的光要走八分多钟才抵达地球。把这段路倒过来，红岸发出的电波也要先经历同样的等待。日地距离随公转改变，天文单位则是已经固定下来的长度。',
-    source:['国际天文学联合会 · 天文单位的定义','https://www.iau.org/static/publications/capjournals/capjournal-24.pdf#page=15'],
+    source:['NASA 喷气推进实验室 · 天文单位的定义','https://ssd.jpl.nasa.gov/glossary/au.html'],
   },
   {
     id:'trisolaris', name:'两个世界', measure:'地球到三体世界的航程', metres:routeLength('trisolaris'), label:'约 4 光年',
