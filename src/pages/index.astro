@@ -22,6 +22,14 @@ const people = characters.filter(c=>c.isCore).sort((a,b)=>a.portraitIndex-b.port
     }
   </script>
   <Universe/>
+  <nav class="launches wrap" aria-label="选择探索路线">
+    {[
+      ['两个世界的来信','跟随红岸信号','/cosmos/?route=1&depth=1&eye=0&event=solar-amplifier-launch'],
+      ['威慑的代价','重走罗辑的推演','/cosmos/?route=2&eye=1&event=luo-ji-ye-wenjie'],
+      ['没有地球的人类','从舰桥眺望银河','/cosmos/?route=3&eye=3&event=engine-choice'],
+      ['宇宙的边界','从魔法走向降维','/cosmos/?route=4&eye=0&event=magic-in-constantinople']
+    ].map(([name,action,path])=><a href={pageUrl(path)}><strong>{name}</strong><span>{action} ↗</span></a>)}
+  </nav>
   <section class="wrap section trilogy" id="books">
     <div class="section-head">
       <h2>地球往事三部曲</h2>
@@ -65,6 +73,6 @@ const people = characters.filter(c=>c.isCore).sort((a,b)=>a.portraitIndex-b.port
       <h2>深度解读</h2>
       <a class="more" href={pageUrl('/readings/')}>所有文章 <Icon name="arrow" size={17}/></a>
     </div>
-    <ReadingGrid items={readings.slice(0,3)}/>
+    <ReadingGrid items={readings.slice(12,15)}/>
   </section>
 </Base>

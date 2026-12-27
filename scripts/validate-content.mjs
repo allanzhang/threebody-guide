@@ -162,6 +162,7 @@ function validateEditorial({ books, readings, eras, events, concepts, characters
   const portraits = new Set();
   for (const c of characters) {
     fields(c,['choices','legacy']);
+    if (c.emblem && existsSync(join(ROOT,'public/universe',c.emblem+'.webp'))) continue;
     if (!Number.isInteger(c.portraitIndex) || c.portraitIndex<0 || c.portraitIndex>=27 || portraits.has(c.portraitIndex)) errors.push(c.id+' 肖像格重复或越界');
     portraits.add(c.portraitIndex);
   }

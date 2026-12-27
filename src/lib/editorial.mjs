@@ -2,8 +2,8 @@ import { imageUrl, readings } from './data.mjs';
 
 export { readings };
 export const artwork = (name) => imageUrl('/universe/' + name + '.webp');
-export const eraNames = ['红岸与危机', '威慑纪元', '广播纪元', '掩体纪元', '银河与归零'];
-export const romans = ['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'];
+export const eraNames = ['序幕','红岸','危机','威慑','广播','掩体','银河','时间之外'];
+export const romans = ['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ','Ⅷ'];
 export const eventArt = {
   'three-body-game':'observatory', 'solar-amplifier-launch':'red-coast', 'trisolaran-reply':'trisolaris',
   'sophon-blockade':'sophon', 'gu-zheng-operation':'canal', 'ice-lake':'ice',

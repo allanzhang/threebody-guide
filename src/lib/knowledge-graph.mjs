@@ -1,5 +1,5 @@
-// 知识图谱数据派生：从 5 套 JSON 建节点/边 + 骨架分层（纯函数，服务端与测试共用）
-import { books as dbBooks, eras as dbEras, events as dbEvents, concepts as dbConcepts, characters as dbCharacters, pageUrl } from './data.mjs';
+// 知识图谱数据派生：从内容数据 建节点/边 + 骨架分层（纯函数，服务端与测试共用）
+import { archives, links, books as dbBooks, eras as dbEras, events as dbEvents, concepts as dbConcepts, characters as dbCharacters, pageUrl } from './data.mjs';
 
 const CONCEPT_COLOR = { law: '#d8c48a', tech: '#5b8db8', org: '#3fa39c', astro: '#9a7ab8', physics: '#b8836a' };
 const CHAR_COLOR = { origin: '#d8c48a', face: '#5b8db8', eto: '#8a6a92', support: '#56616e' };
@@ -72,6 +72,13 @@ export function buildGraph(data = null) {
     for (const rid of list(c.related)) { pushDir(nodeKey('concept', c.id), nodeKey('concept', rid), 'concept-related'); pushDir(nodeKey('concept', rid), nodeKey('concept', c.id), 'concept-related'); }
   }
 
+  const records=data ? (data.archives||[]) : archives;
+  for (const item of records) {
+    const id=nodeKey(item.type,item.id);
+    add({id,type:item.type,ref:item.id,label:item.name});
+    for(const event of item.events) push(id,nodeKey('event',event),'archive-event');
+  }
+  if(!data) for(const [from,to] of links) push('event:'+from,'event:'+to,'story');
   const degree = new Map();
   for (const e of edges) {
     degree.set(e.source, (degree.get(e.source) || 0) + 1);
@@ -79,7 +86,7 @@ export function buildGraph(data = null) {
   }
   for (const n of nodes) n.degree = degree.get(n.id) || 0;
 
-  return { nodes, edges, nodeById, books, eras, events, concepts, characters };
+  return { nodes, edges, nodeById, books, eras, events, concepts, characters, records };
 }
 
 export function topConceptIds(graph, k = 10) {
@@ -93,7 +100,7 @@ export function skeletonIds(graph) {
   const top = topConceptIds(graph);
   const ids = new Set();
   for (const n of graph.nodes) {
-    if (n.type === 'book' || n.type === 'era') ids.add(n.id);
+    if (n.type === 'book' || n.type === 'era' || n.type === 'civilization') ids.add(n.id);
     else if (n.type === 'character' && n.isCore) ids.add(n.id);
     else if (n.type === 'event' && n.isMajorEvent) ids.add(n.id);
     else if (n.type === 'concept' && top.has(n.id)) ids.add(n.id);
@@ -111,7 +118,7 @@ const CHAR_GROUP_TITLE = { origin: '红岸与地球往事', face: '面壁与执�
 
 /**
  * 分区化布局（方案 A）：
- * 顶部 = 书锚点；中部 = 时间线（5 纪元分区 + 各纪元事件网格）；
+ * 顶部 = 书锚点；中部 = 时间线（纪元分区 + 各纪元事件网格）；
  * 下部 = 概念体系（5 group 分区）+ 人物（4 group 分区）。
  * 每个实体「位置维度 = 颜色维度 = 自身分类」：事件按纪元、概念按 group、人物按 group，
  * 组内多列网格 + 垂直居中，消除单列撑高与大片空白。
@@ -140,7 +147,7 @@ export function layout(graph) {
   };
   const bandRowsOf = (counts, maxRows = MAX_ROWS) => Math.max(1, ...[...counts].map((n) => Math.min(maxRows, Math.max(1, n))));
 
-  // ---- 时间线 band：5 纪元分区 + 事件网格 ----
+  // ---- 时间线 band：纪元分区 + 事件网格 ----
   const erasSorted = [...graph.eras].sort((a, b) => a.order - b.order);
   const eraIdx = new Map(erasSorted.map((e, i) => [e.id, i]));
   const eventsByEra = new Map();
@@ -155,7 +162,7 @@ export function layout(graph) {
     pos.set(node('era', e.id), { x: xi(eraIdx.get(e.id)), y: ERA_Y });
   }
   const eventBottom = EVENT_Y + eraRows * ROW_H;
-  zones.push({ kind: 'band', x: xi(0) - COL_W / 2, y: EVENT_Y - 12, w: 5 * COL_W, label: '时间线' });
+  zones.push({ kind: 'band', x: xi(0) - COL_W / 2, y: EVENT_Y - 12, w: erasSorted.length * COL_W, label: '时间线' });
 
   // ---- 概念体系 band：5 group 分区 ----
   const conByGroup = new Map(CONCEPT_ORDER.map((g) => [g, []]));
@@ -186,10 +193,18 @@ export function layout(graph) {
   zones.push({ kind: 'band', x: xi(0) - COL_W / 2, y: charTop - 10, w: 5 * COL_W, label: '人物' });
 
   // ---- 顶部：书锚点（横向贯穿，作为作品维度背景）----
-  const W = PAD * 2 + 5 * COL_W;
+  const W = PAD * 2 + Math.max(5,erasSorted.length) * COL_W;
   const H = charBottom + PAD;
+  if (graph.records?.length) {
+    for (const [i,type] of ['civilization','place','ship'].entries()){
+      const list=graph.records.filter(a=>a.type===type).map(a=>node(type,a.id));
+      const x=xi(5+i);
+      placeGrid(list,x,conTop+LABEL_H,conRows,{rowH:ROW_H_CON});
+      zones.push({kind:'group',x,y:conTop,label:['文明与群体','地点','舰船'][i],color:'#99bbcc'});
+    }
+  }
   const nBooks = Math.max(1, graph.books.length);
-  const xFirst = xi(0), xLast = xi(Math.max(0, CONCEPT_ORDER.length - 1));
+  const xFirst = xi(0), xLast = xi(Math.max(5,erasSorted.length) - 1);
   for (const b of [...graph.books].sort((a, b) => a.order - b.order)) {
     const bx = xFirst + ((b.order - 0.5) / nBooks) * (xLast - xFirst);
     pos.set(node('book', b.id), { x: bx, y: BOOK_Y });
@@ -220,6 +235,7 @@ export function graphPayload(graph = buildGraph()) {
   const size = nodeSize(graph);
   const main = skeletonIds(graph);
   const refs = {
+    ...Object.fromEntries(['civilization','place','ship'].map(t=>[t,[graph.records.filter(a=>a.type===t), id=>'/archives/'+id+'/']])),
     book: [graph.books, id => '/books/' + id + '/'],
     era: [graph.eras, id => '/timeline/#era-' + id],
     event: [graph.events, id => '/timeline/#' + id],

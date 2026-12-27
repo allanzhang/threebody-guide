@@ -10,7 +10,6 @@
     "validate": "node scripts/validate-content.mjs",
     "check:dist": "node scripts/check-built.mjs",
     "check": "npm run validate && node scripts/validate-content.mjs --self-test && npm test && npm run build && npm run check:dist",
-    "placeholders": "node scripts/gen-placeholders.mjs",
     "test": "node --test",
     "prepare": "node scripts/install-git-hooks.mjs"
   },

@@ -10,6 +10,10 @@ export const eras = load('eras');
 export const events = load('events');
 export const concepts = load('concepts');
 export const characters = load('characters');
+export const archives = load('archives');
+export const chapters = load('chapters');
+export const links = load('links');
+export const categories={civilization:'文明',place:'地点',ship:'舰船'};
 export const readings = load('readings');
 
 const index = (list) => new Map(list.map((x) => [x.id, x]));
@@ -29,26 +33,6 @@ export function pageUrl(path) {
 /** 静态资源路径加 base 前缀 */
 export function imageUrl(path) {
   return `${BASE()}${path}`;
-}
-
-/** 事件图：有覆写用覆写，否则用占位图 */
-export function eventImage(ev) {
-  return ev.image || `/images/event-${ev.id}.svg`;
-}
-
-/** 人物肖像：有覆写（腾讯剧照）用覆写，否则用占位图 */
-export function charPortrait(ch) {
-  return ch.portrait || `/images/portrait-${ch.id}.svg`;
-}
-
-/** 纪元头图 */
-export function eraHero(era) {
-  return era.hero || `/images/era-hero-${era.id}.svg`;
-}
-
-/** 书封 */
-export function bookCover(b) {
-  return b.cover || `/images/book-${b.id}.svg`;
 }
 
 /** 纪元按 startYear 排序 */

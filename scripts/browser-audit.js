@@ -24,7 +24,7 @@ async page=>{
       if(document.documentElement.scrollWidth>innerWidth+1)list.push('body '+document.documentElement.scrollWidth);
       if(!document.querySelector('h1')?.textContent.trim())list.push("h1 missing");
       const visible=n=>n.offsetWidth&&n.offsetHeight&&getComputedStyle(n).visibility!=='hidden';
-      const groups=['#mast .mast-inner','#primary','.steps','.viewport-bar','.intro-actions','.depart','.kg-tools','.kg-title','.section-head','.clocks','.tools-line','.throttle label','.timeline-tools','.mission-head p','.expedition .flight-info','.measure-heading','.stage-line','.compare-controls','.read-filters'];
+      const groups=['#mast .mast-inner','#primary','.steps','.viewport-bar','.intro-actions','.depart','.kg-tools','.kg-title','.section-head','.clocks','.tools-line','.throttle label','.timeline-tools','.mission-head p','.expedition .flight-info','.measure-heading','.stage-line','.compare-controls','.read-filters','.timebar','.depth','.flight-top','.tabs','.dates','.launches','.turn'];
       for(const name of groups)for(const container of document.querySelectorAll(name)){
         if(!visible(container))continue;
         const children=Array.from(container.children).filter(visible);

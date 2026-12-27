@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Masthead from '../components/Masthead.astro';
 import EventBody from '../components/EventBody.astro';
 import Icon from '../components/Icon.astro';
-import { sortedEras, eraEvents, events, bookById } from '../lib/data.mjs';
+import { sortedEras, eraEvents, events, pageUrl, bookById } from '../lib/data.mjs';
 import { romans, artwork, eraNames } from '../lib/editorial.mjs';
 import '../styles/timeline.css';
 const eras = sortedEras();
@@ -13,7 +13,7 @@ const majorCount = events.filter(e=>e.isMajorEvent).length;
   <Masthead heading="纪元时间线" art="lightsail" position="center 53%" lead="把三卷交错的故事，放回从红岸到时间之外的同一条时间线。"/>
   <div class="chronicle wrap">
     <aside class="epoch-index">
-      <div class="index-legend">纪元目录</div>
+      <div class="index-legend"><a class="text-link" href={pageUrl("/reader/")}>切换到原著顺序</a></div>
       <nav aria-label="纪元目录">
         {eras.map((era,i)=>
           <a href={'#era-'+era.id} aria-current={i===0?'location':undefined}>
@@ -21,7 +21,7 @@ const majorCount = events.filter(e=>e.isMajorEvent).length;
           </a>
         )}
       </nav>
-      <p>含全三卷剧透。按故事年代分为五段，交错发生的事件按主要情节所在的时间排列。</p>
+      <p>含全三卷剧透。按故事年代分为八段，交错发生的事件按主要情节所在的时间排列。</p>
     </aside>
     <div class="chronicle-stream">
       <div class="timeline-tools js-only">

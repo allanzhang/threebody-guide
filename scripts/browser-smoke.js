@@ -44,9 +44,54 @@ async page => {
     await show('[data-go="4"][aria-pressed="true"]');
     await page.keyboard.press('ArrowRight');
     await show('[data-go="0"][aria-pressed="true"]');
-    await click('.intro a[href="#books"]');
-    check(page.url()===base+'#books','探索入口');
-    await click('[data-chapter="3"]');
+    await click('.intro a[href$="/cosmos/"]');
+    await show('#moment');
+    check(page.url().startsWith(base+'cosmos/'),'探索入口');
+    await at('#eye').selectOption({index:2});
+    await at('#route').selectOption({index:1});
+    await click('#next');
+    check((await text('#moment')).includes('监听员')&&(await text('#dispatch')).includes('警告'),'换观察者与航线');
+    await click('[data-level="3"]');
+    await move('#optic',45,19);
+    await click('#reset');
+    await click('[data-level="1"]');
+    await click('[data-era="era-galaxy"]');
+    check((await text('#markers')).includes('三体遗迹')&&(await text('#markers')).includes('蓝星'),'星际遗迹和蓝星');
+    await click('[data-era="era-beyond"]');
+    await at('#time').press('End');
+    check((await text('#moment')).includes('生态球'),'时间轴跳转');
+    await page.reload();
+    check((await text('#moment')).includes('生态球'),'星图恢复');
+    await click('#sound');await show('#sound[aria-pressed="true"]');await click('#sound');
+    await click('#replay');
+    for(let i=0;i<6;i++){
+      await click('[data-film="'+i+'"]');
+      await click('#angle');
+      await at('#scrub').press('End');
+      check(await text('#phase')==='100%','场景 '+i);
+    }
+    await click('#again');await click('#run');
+    await visit('reader/');
+    await click('#forward');
+    check(await text('#part-title')==='丁仪的球桌','按段解锁');
+    await click('[data-novel="deaths-end"]');
+    await show('#permit');await click('#cancel');
+    check(await text('#part-title')==='丁仪的球桌','取消剧透');
+    await click('#part-links a:first-child');await show('#permit');await click('#cancel');
+    await visit('lab/');
+    for(const id of ['signal','choice','domain','slice']){
+      await click('#'+id);
+      const loc=at('[data-test="'+id+'"] input').first();
+      const val=await loc.inputValue();await loc.press('End');
+      await click('[data-test="'+id+'"] .reset');
+      check(await loc.inputValue()===val,'实验复位 '+id);
+    }
+    await visit('archives/space/');
+    await click('.toc .more');
+    await show('.kg-star.sun');
+    check(await text('#kg-panel h2')==='蓝色空间号','舰船图谱');
+    await visit('#books');
+    await click('[data-chapter="5"]');
     check((await text('.passage:not([hidden]) h3')).includes('背面'),'纪元预览');
     await click('.book-art:nth-child(2)');
     check(page.url()===base+'books/dark-forest/','分卷导读');
@@ -103,12 +148,12 @@ async page => {
     await show('details#ice-lake[open]');
     check(page.url()===base+'timeline/#ice-lake','打开时间线锚点');
     await click('[data-major="true"]');
-    check(await at('.event:visible').count()===20,'关键事件筛选');
+    check(await at('.event:visible').count()===35,'关键事件筛选');
     await click('#expand-timeline');
-    check(await at('.event[open]:visible').count()===20,'一键展开');
+    check(await at('.event[open]:visible').count()===35,'一键展开');
     await click('#expand-timeline');
     await click('[data-major="false"]');
-    check(await at('.event:visible').count()===60,'恢复所有事件');
+    check(await at('.event:visible').count()===105,'恢复所有事件');
     await visit('concepts/#physics');
     check(await active('[data-filter="physics"]'),'百科分类定位');
     await click('[data-filter="all"]');
@@ -120,7 +165,7 @@ async page => {
 
     await visit('readings/');
     await click('[data-book="threebody"]');
-    check(await at('.reading-grid a:visible').count()===3,'按卷筛选解读');
+    check(await at('.reading-grid a:visible').count()===4,'按卷筛选解读');
     await click('a[href$="/readings/the-calendar/"]');
     await show('.measurements');
     check(await text('.measurements a:last-child strong')==='1.867','文章读取实验结果');

@@ -8,10 +8,12 @@
     "science": "三个质点在彼此引力作用下怎样运动，是经典三体问题。给定初始位置和速度，可以逐步计算轨道。某些初值能产生漂亮的周期解，另一些会让极小的观测误差迅速放大，长期预报因此困难。",
     "events": [
       "trisolaran-fleet-launch",
-      "three-body-game"
+      "three-body-game",
+      "wei-calculation"
     ],
     "characters": [
-      "ye-wenjie"
+      "ye-wenjie",
+      "wei-cheng"
     ],
     "related": [
       "chaotic-era",
@@ -46,7 +48,8 @@
     "inBook": "当一颗太阳在相当长时间内主宰天空，三体人可以恢复生产。进入乱纪元后，酷热与严寒都可能突然降临，文明不得不把大部分人口收存起来，留下少数人观察天象。",
     "science": "恒纪元和乱纪元是书中按生存条件划分的时期。多星系统也可以有长期稳定的行星轨道。要估算某地的温度，还须知道各颗恒星的光度、距离、行星大气和自转。",
     "events": [
-      "three-body-game"
+      "three-body-game",
+      "calendar-fire"
     ],
     "characters": [
       "wang-miao"
@@ -112,11 +115,16 @@
       "solar-amplifier-launch",
       "trisolaran-reply",
       "red-coast-cliff",
-      "second-red-coast"
+      "second-red-coast",
+      "silent-spring",
+      "red-coast-secret",
+      "no-remorse",
+      "ruins"
     ],
     "characters": [
       "ye-wenjie",
-      "yang-weining"
+      "yang-weining",
+      "bai-mulin"
     ],
     "related": [
       "solar-amplifier",
@@ -140,7 +148,8 @@
       "trisolaran-reply",
       "curse-broadcast",
       "droplet-massacre",
-      "snow-engineering"
+      "snow-engineering",
+      "solar-jam"
     ],
     "characters": [
       "ye-wenjie",
@@ -174,7 +183,9 @@
       "face-wall-plan-launch",
       "luo-ji-facewall",
       "deterrence-failure",
-      "fairy-tales"
+      "fairy-tales",
+      "transparent-mind",
+      "lost-world"
     ],
     "characters": [
       "ye-wenjie",
@@ -223,7 +234,8 @@
     "science": "游戏把陌生世界翻译成地球人看得懂的历史舞台。秦始皇和牛顿可以同场出现，这已经说明它经过叙事加工。游戏中的年代、形象和技术演示不能直接当作三体人的历史档案。",
     "events": [
       "three-body-game",
-      "eto-gathering"
+      "eto-gathering",
+      "triple-sun"
     ],
     "characters": [
       "wang-miao",
@@ -244,7 +256,8 @@
     "inBook": "在游戏中的秦帝国，士兵以旗帜表示不同信号，分组承担基本逻辑运算，再连接成一台能够计算星体运动的庞大机器。统帅的日常口令被换成了一份程序。",
     "science": "只要能可靠地区分状态、存储结果并依规则传递，就可以用许多介质实现逻辑运算。换成人来执行，传递延迟、同步和错误积累会迅速成为限制。",
     "events": [
-      "three-body-game"
+      "three-body-game",
+      "human-computer"
     ],
     "characters": [
       "wang-miao"
@@ -299,7 +312,8 @@
     "inBook": "乱纪元将至时，游戏里的居民排出体内水分，折叠成可以储藏的形态。等观测者宣布恒纪元来临，成批的人又能浸入水中苏醒。",
     "science": "现实中有些生命能以极低代谢状态耐受干燥。小说将这类生存想象扩展到拥有复杂社会的智慧物种，其身体结构、恢复能力和集体脱水制度都是世界观的一部分。",
     "events": [
-      "three-body-game"
+      "three-body-game",
+      "calendar-fire"
     ],
     "characters": [
       "wang-miao"
@@ -321,7 +335,8 @@
       "second-red-coast",
       "eto-gathering",
       "eto-fall",
-      "gu-zheng-operation"
+      "gu-zheng-operation",
+      "evans-forest"
     ],
     "characters": [
       "ye-wenjie",
@@ -364,14 +379,16 @@
       "ladder-plan",
       "luo-ji-deterrence",
       "australia",
-      "trisolaris-destroyed"
+      "trisolaris-destroyed",
+      "listener-warning"
     ],
     "characters": [
       "ye-wenjie",
       "shen-yufei",
       "evans",
       "yun-tianming",
-      "zhi-zi"
+      "zhi-zi",
+      "listener"
     ],
     "related": [
       "three-body-problem",
@@ -522,7 +539,8 @@
       "droplet-massacre",
       "dark-battle",
       "deterrence-failure",
-      "four-d-fragment"
+      "four-d-fragment",
+      "solar-jam"
     ],
     "characters": [
       "ding-yi"
@@ -555,7 +573,8 @@
     "science": "小说把信念写成一个能够被外力永久固定的命题。现实中的记忆、情绪、判断与行为相互影响，不能由这段虚构技术推断存在能随意写入绝对信念的装置。",
     "events": [
       "wall-breakers",
-      "thought-stamp"
+      "thought-stamp",
+      "hines-sign"
     ],
     "characters": [
       "zhang-beihai",
@@ -579,7 +598,8 @@
       "deterrence-era-peace",
       "deterrence-failure",
       "broadcast-of-coordinates",
-      "australia"
+      "australia",
+      "message-arrives"
     ],
     "characters": [
       "luo-ji",
@@ -616,7 +636,8 @@
       "luo-ji-deterrence",
       "deterrence-era-peace",
       "cheng-xin-awake",
-      "deterrence-failure"
+      "deterrence-failure",
+      "old-listener"
     ],
     "characters": [
       "luo-ji",
@@ -647,7 +668,8 @@
       "deterrence-era-peace",
       "cheng-xin-awake",
       "deterrence-failure",
-      "roji-final-stand"
+      "roji-final-stand",
+      "handover-clock"
     ],
     "characters": [
       "luo-ji",
@@ -677,7 +699,8 @@
       "crisis-era-begins",
       "face-wall-plan-launch",
       "luo-ji-facewall",
-      "wall-breakers"
+      "wall-breakers",
+      "transparent-mind"
     ],
     "characters": [
       "luo-ji",
@@ -730,7 +753,8 @@
       "fairy-tales",
       "three-paths",
       "star-ring-city",
-      "cheng-xin-escape"
+      "cheng-xin-escape",
+      "lagrange-farewell"
     ],
     "characters": [
       "cheng-xin",
@@ -763,7 +787,8 @@
       "fairy-tales",
       "three-paths",
       "star-ring-city",
-      "cheng-xin-escape"
+      "cheng-xin-escape",
+      "hidden-engine"
     ],
     "characters": [
       "cheng-xin",
@@ -828,7 +853,8 @@
     "events": [
       "shelter-era-begins",
       "singer-two-dimensional",
-      "cheng-xin-escape"
+      "cheng-xin-escape",
+      "outer-paper"
     ],
     "characters": [
       "luo-ji",
@@ -859,7 +885,8 @@
     "science": "数学上可以讨论任意维数的空间，物理理论也会使用额外维度的模型。把空间维度当作能在战场上永久改变的资源，目前只存在于这类科幻想象中。",
     "events": [
       "ring-graveyard",
-      "singer-two-dimensional"
+      "singer-two-dimensional",
+      "cosmic-wars"
     ],
     "characters": [],
     "related": [
@@ -883,7 +910,8 @@
     "events": [
       "mini-universe",
       "returner-return",
-      "universe-restart"
+      "universe-restart",
+      "languages"
     ],
     "characters": [
       "cheng-xin"
@@ -917,7 +945,9 @@
     "science": "光帆可以利用辐射携带的动量获得推力。小说把远距离推进、极端加速和人的保存与重建组合到一次任务里。云天明后来重获身体依靠三体技术，超出现实能力。",
     "events": [
       "yun-tianming-chengxin",
-      "ladder-plan"
+      "ladder-plan",
+      "life-option",
+      "brain-cargo"
     ],
     "characters": [
       "cheng-xin",
@@ -968,7 +998,8 @@
     "inBook": "歌者在一艘航行中的种子上整理来自各处的信息。他从地球和三体之间早年的往来辨认出一组值得处理的坐标。发现巨行星可能留下死角后，他向长老提出动用二向箔。",
     "science": "读者对歌者文明的了解来自一名工作人员的视角。母世界、边缘世界、战争和迁入低维的计划只露出很小一角。没有证据说明他的文明就代表所有高技术文明。",
     "events": [
-      "singer-two-dimensional"
+      "singer-two-dimensional",
+      "cleaner"
     ],
     "characters": [
       "ge-zhe"
@@ -990,7 +1021,8 @@
     "science": "这是遥远文明的一种主张，读者听到的是转述。小说没有交付一套已被验证的宇宙复原理论，也没有让人看见归零成功后的景象。",
     "events": [
       "returner-return",
-      "universe-restart"
+      "universe-restart",
+      "languages"
     ],
     "characters": [],
     "related": [
@@ -1010,7 +1042,8 @@
       "death-lines",
       "mini-universe",
       "returner-return",
-      "universe-restart"
+      "universe-restart",
+      "two-clocks"
     ],
     "characters": [
       "cheng-xin",
@@ -1065,7 +1098,10 @@
     "science": "这是面壁制度带来的逆向推理问题。行动可以有多种解释，能同时解释许多反常投入并预测下一步的猜想更值得重视。宣布一种解释也可能直接破坏计划的政治基础。",
     "events": [
       "wall-breakers",
-      "thought-stamp"
+      "thought-stamp",
+      "tyler-secret",
+      "mercury",
+      "hines-sign"
     ],
     "characters": [
       "luo-ji",
@@ -1091,7 +1127,8 @@
       "dark-forest-confirmed",
       "broadcast-of-coordinates",
       "trisolaris-destroyed",
-      "singer-two-dimensional"
+      "singer-two-dimensional",
+      "cleaner"
     ],
     "characters": [],
     "related": [
@@ -1115,7 +1152,8 @@
     "events": [
       "crisis-era-begins",
       "zhang-beihai-future",
-      "zhang-beihai-escape"
+      "zhang-beihai-escape",
+      "escape-law"
     ],
     "characters": [
       "zhang-beihai",
@@ -1327,7 +1365,8 @@
     "science": "天文学中的凌日常指较小天体从观测者和太阳之间通过，在日面上留下剪影。类似的遮挡也能造成远方恒星亮度周期性下降，是搜寻系外行星的常用方法。",
     "events": [
       "three-body-game",
-      "snow-engineering"
+      "snow-engineering",
+      "triple-sun"
     ],
     "characters": [],
     "related": [
@@ -1349,7 +1388,9 @@
     "alias": null,
     "inBook": "游戏里，几颗太阳排到特殊位置，观测者眼中的星空和地面的引力环境都发生剧变。这个情节把人对罕见天象的恐惧推到了极端。",
     "science": "天体看起来靠得很近，可能只是视线投影重合。引力取决于真实质量、距离和方向，潮汐还与引力在天体两侧的差别有关。普通的行星连珠本身无法预告末日。",
-    "events": [],
+    "events": [
+      "human-computer"
+    ],
     "characters": [],
     "related": [
       "three-body-problem",
@@ -1367,7 +1408,8 @@
     "inBook": "三体母星有被近距离掠过的恒星撕裂的危险。即使整颗行星都在向对方自由下落，面向恒星和背向恒星的两侧也不必保持原来的距离。",
     "science": "引力随距离改变，近侧受到的吸引通常更强。这种差异会使物体沿连线方向拉长。对尺寸远小于距离的物体，近似潮汐效应随施力天体质量增大，随距离的三次方迅速衰减。",
     "events": [
-      "three-body-game"
+      "three-body-game",
+      "great-tear"
     ],
     "characters": [],
     "related": [
@@ -1389,7 +1431,9 @@
     "group": "astro",
     "inBook": "读到恒星近遇和行星解体，可以借洛希极限理解一种破坏途径。即使没有撞上另一颗天体，受力不均也可能让一个原本完整的世界分裂。",
     "science": "洛希极限衡量在什么距离内，主天体的潮汐作用足以破坏主要靠自身引力聚合的伴星。密度、内部强度、转动和模型假设会改变临界位置。",
-    "events": [],
+    "events": [
+      "great-tear"
+    ],
     "characters": [],
     "related": [
       "tidal-force"
@@ -1476,7 +1520,9 @@
     "events": [
       "three-body-game"
     ],
-    "characters": [],
+    "characters": [
+      "wei-cheng"
+    ],
     "related": [
       "three-body-problem"
     ],
@@ -1581,7 +1627,8 @@
     "science": "射电望远镜收集天空中的无线电波。大型天线有利于收集弱信号，多台天线组成的干涉阵列可以分辨更小的角尺度。主动向外发射还需要独立的发射系统。",
     "events": [
       "red-coast-foundation",
-      "trisolaran-reply"
+      "trisolaran-reply",
+      "red-coast-secret"
     ],
     "characters": [
       "ye-wenjie"
@@ -1692,7 +1739,9 @@
     "group": "astro",
     "inBook": "书中的黑域给人一种熟悉的印象，外界能发现那里存在一个区域，里面的居民却难以向外远征。这个设定借用了黑洞无法向外传递信号的直觉。",
     "science": "黑洞是由事件视界界定的时空区域。跨入黑洞内部后，光也无法再抵达远处的外界。现实理论用时空几何解释这个边界，局部测得的真空光速仍保持不变。",
-    "events": [],
+    "events": [
+      "light-two"
+    ],
     "characters": [],
     "related": [
       "event-horizon",
@@ -1715,7 +1764,9 @@
     "group": "astro",
     "inBook": "读黑域与低光速的段落时，可以借一道真实的因果边界厘清问题。判断某人是否还能离开，和判断他此刻身边有没有一堵墙，是两项不同的观察。",
     "science": "黑洞事件视界标志着能把信号送到遥远外部的区域与不能做到这件事的区域之间的边界。它没有固体表面。一个自由下落的观察者有可能在有限的自身时间内穿过它。",
-    "events": [],
+    "events": [
+      "light-two"
+    ],
     "characters": [],
     "related": [
       "black-hole"
@@ -1855,7 +1906,8 @@
     "inBook": "三体人选择把极小的质子变成智子的载体。对正在决定往几光年外运送什么的文明来说，载体尺寸和质量格外重要。小说让工程师先把微观结构放大到可以施工的尺度。",
     "science": "原子核由质子和中子等核子构成，最普通的氢原子核就是一颗质子。质子带正电，内部包含夸克和胶子等成分。认识这些成分，并不意味着能够把一个质子铺成电路板。",
     "events": [
-      "sophon-blockade"
+      "sophon-blockade",
+      "sophon-workshop"
     ],
     "characters": [],
     "related": [
@@ -1902,7 +1954,9 @@
     "alias": null,
     "inBook": "太阳给地球供能，也曾被叶文洁借来发送消息。人类后来又把聚变能源带到飞船上，试图在远离太阳的漫长航程中自行维持照明、推进与生活。",
     "science": "较轻的原子核结合形成更重的核时，某些反应产物的总静质量较小，差额对应释放的能量。太阳核心通过一系列反应把氢转变为氦。",
-    "events": [],
+    "events": [
+      "engine-choice"
+    ],
     "characters": [],
     "related": [
       "mass-energy",
@@ -2013,7 +2067,8 @@
     "inBook": "地球上的高能实验接连得到难以相互解释的结果。智子选择对撞机作为干预重点，因为更深层的材料与能源研究，有可能从基础物理的新发现中获得方向。",
     "science": "对撞机让高能粒子相遇，探测器记录碰撞产物留下的踪迹和能量。研究者通过统计大量事例、校准设备、比较不同实验，检验哪些理论能解释这些分布。",
     "events": [
-      "sophon-blockade"
+      "sophon-blockade",
+      "billiard"
     ],
     "characters": [
       "yang-dong",
@@ -2107,7 +2162,8 @@
     "events": [
       "cheng-xin-escape",
       "galaxy-era-meeting",
-      "death-lines"
+      "death-lines",
+      "two-clocks"
     ],
     "characters": [
       "zhang-beihai",
@@ -2298,7 +2354,8 @@
       "trisolaran-fleet-launch",
       "locusts",
       "ladder-plan",
-      "luo-ji-deterrence"
+      "luo-ji-deterrence",
+      "first-departure"
     ],
     "characters": [
       "wade",
@@ -2350,7 +2407,8 @@
     "inBook": "雷迪亚兹要求研制威力惊人的恒星型氢弹，后来又把工程引向水星。他的破壁人指出，这位面壁者的意图和人们想象中准备迎击舰队的正面战场相隔甚远。",
     "science": "这里的名称和性能属于小说中的极端武器设定。它在情节中的作用，是让人类也能成为太阳系安全的威胁。这个称呼不能用来推断一次爆炸就具有整颗恒星的能量。",
     "events": [
-      "wall-breakers"
+      "wall-breakers",
+      "mercury"
     ],
     "characters": [
       "rey-diaz"
@@ -2392,7 +2450,8 @@
     "science": "有限的观测往往允许多种解释。一个模型若能预测新情形、经受独立检验，就比仅能解释已有数据的猜测更有说服力。允许存在外部原因，并不会自动取消已测出的规律。",
     "events": [
       "sophon-blockade",
-      "scientists-deaths"
+      "scientists-deaths",
+      "billiard"
     ],
     "characters": [
       "wang-miao",
@@ -2417,7 +2476,8 @@
     "science": "这个故事讨论归纳的限度。重复出现的经验可以支撑预测，还需要问产生这些经验的条件是否稳定。观测次数增多，不一定能弥补对关键条件的遗漏。",
     "events": [
       "scientists-deaths",
-      "eto-gathering"
+      "eto-gathering",
+      "billiard"
     ],
     "characters": [
       "wang-miao",
@@ -2443,7 +2503,9 @@
       "dark-battle",
       "bronze-trial",
       "four-d-fragment",
-      "broadcast-of-coordinates"
+      "broadcast-of-coordinates",
+      "two-survivors",
+      "chase"
     ],
     "characters": [
       "zhang-beihai",
@@ -2480,7 +2542,8 @@
     "events": [
       "droplet-massacre",
       "dark-battle",
-      "bronze-trial"
+      "bronze-trial",
+      "two-survivors"
     ],
     "characters": [
       "zhang-beihai",
@@ -2507,7 +2570,8 @@
       "four-d-fragment",
       "broadcast-of-coordinates",
       "australia",
-      "trisolaris-destroyed"
+      "trisolaris-destroyed",
+      "chase"
     ],
     "characters": [
       "cheng-xin",
@@ -2644,7 +2708,8 @@
     "events": [
       "dark-battle",
       "bronze-trial",
-      "four-d-fragment"
+      "four-d-fragment",
+      "two-survivors"
     ],
     "characters": [
       "zhang-beihai",
@@ -2668,7 +2733,8 @@
     "inBook": "危机纪元里，地球把大量力量投入未来的太空防御，普通人的生活和社会运行承受重压。饥荒、动荡与人口锐减构成后人所说的大低谷。它发生在末日战役和黑暗森林威慑之前。",
     "science": "这是小说为长期动员设置的一次反噬。建设舰队所需的人口、教育、生产和日常信任，也依靠一个能正常生活的社会维持。不断抽走这些条件，会损害最初的防御目标。",
     "events": [
-      "great-ravine"
+      "great-ravine",
+      "future-city"
     ],
     "characters": [
       "luo-ji",
@@ -2692,7 +2758,8 @@
     "events": [
       "magic-in-constantinople",
       "four-d-fragment",
-      "ring-graveyard"
+      "ring-graveyard",
+      "chase"
     ],
     "characters": [
       "cheng-xin",
@@ -2763,7 +2830,8 @@
     "science": "绘画能把三维物体投影到纸上，原物仍然存在。小说把这种视觉经验推进到物体所占的空间本身。失去一个方向后，原先依赖三维结构的器官、线路和建筑都无法照旧工作。",
     "events": [
       "singer-two-dimensional",
-      "cheng-xin-escape"
+      "cheng-xin-escape",
+      "folded-home"
     ],
     "characters": [
       "cheng-xin",
@@ -2788,7 +2856,8 @@
     "science": "有些隐喻能通过实验类比继续研究，例如肥皂船让人想到曲率驱动。有些需要等到危险真正出现，读者才恍然大悟。每一件童话道具都未必只有一个技术对应物。",
     "events": [
       "yun-tianming-chengxin",
-      "fairy-tales"
+      "fairy-tales",
+      "reunion"
     ],
     "characters": [
       "cheng-xin",
@@ -2842,7 +2911,8 @@
     "science": "星环号把关于光速飞行的争论转成一个无法回避的分配结果。谁有现成的飞船，谁正好站在飞船旁边，谁知道它能做什么，都会左右最后的机会。",
     "events": [
       "roji-final-stand",
-      "cheng-xin-escape"
+      "cheng-xin-escape",
+      "hidden-engine"
     ],
     "characters": [
       "cheng-xin",
@@ -2870,7 +2940,8 @@
       "dark-battle",
       "bronze-trial",
       "four-d-fragment",
-      "galaxy-era-meeting"
+      "galaxy-era-meeting",
+      "four-worlds"
     ],
     "characters": [
       "zhang-beihai",
@@ -2919,7 +2990,8 @@
     "inBook": "程心和关一帆在灰星附近调查来访者留下的死线。原先极端狭窄的异常区域后来扩散，改变了整片空间的光速条件。返程中的两人因此与蓝星上的同伴相隔漫长岁月。",
     "science": "死线是小说把曲率航迹推到极端之后设想的现象。它涉及局部光速条件的剧变。现实中天体投下的阴影、光在介质中的减速和黑洞视界都不能直接解释它。",
     "events": [
-      "death-lines"
+      "death-lines",
+      "gray-planet"
     ],
     "characters": [
       "cheng-xin",
@@ -2945,7 +3017,9 @@
       "yun-tianming-chengxin",
       "cheng-xin-escape",
       "galaxy-era-meeting",
-      "death-lines"
+      "death-lines",
+      "gray-planet",
+      "stone"
     ],
     "characters": [
       "cheng-xin",
@@ -2974,7 +3048,8 @@
     "science": "现实粒子物理通过实验研究质子的内部结构。小说用宏观制造的语言讲述额外维度的开发，这种展开、加工和复原在现实中没有可用的物理机制。",
     "events": [
       "sophon-blockade",
-      "three-body-game"
+      "three-body-game",
+      "sophon-workshop"
     ],
     "characters": [
       "wang-miao",
@@ -3001,7 +3076,8 @@
     "science": "这项组织安排建立在小说的冬眠技术上。知识和操作技能可能过期，经历危机的记忆、判断习惯和从未接触某种技术的经历却可能变得稀缺。",
     "events": [
       "crisis-era-begins",
-      "zhang-beihai-future"
+      "zhang-beihai-future",
+      "engine-choice"
     ],
     "characters": [
       "luo-ji",
@@ -3026,10 +3102,12 @@
     "events": [
       "solar-amplifier-launch",
       "trisolaran-reply",
-      "red-coast-cliff"
+      "red-coast-cliff",
+      "listener-warning"
     ],
     "characters": [
-      "ye-wenjie"
+      "ye-wenjie",
+      "listener"
     ],
     "related": [
       "red-coast",
@@ -3057,7 +3135,8 @@
       "luo-ji-deterrence",
       "deterrence-era-peace",
       "cheng-xin-awake",
-      "deterrence-failure"
+      "deterrence-failure",
+      "handover-clock"
     ],
     "characters": [
       "luo-ji",
@@ -3140,7 +3219,8 @@
     "events": [
       "second-red-coast",
       "eto-gathering",
-      "eto-fall"
+      "eto-fall",
+      "three-branches"
     ],
     "characters": [
       "evans",
@@ -3164,7 +3244,9 @@
     "science": "对远方文明处境的认识来自经过筛选的信息和游戏体验。人可以准确理解对方遭遇的一种困境，同时仍对它的技术、社会制度和政治目标有很多误解。",
     "events": [
       "eto-gathering",
-      "eto-fall"
+      "eto-fall",
+      "wei-calculation",
+      "three-branches"
     ],
     "characters": [
       "shen-yufei"
@@ -3186,7 +3268,8 @@
     "inBook": "幸存派希望提前与未来的胜利者建立关系，让自己或后代在三体人到来时有机会活下去。它与对人类彻底绝望的降临派、同情三体文明的拯救派有不同的打算。",
     "science": "小说把星际征服放在长达数百年的时间轴上。作出选择的人很可能早已去世，真正承担后果的却是从未参与谈判的后代。谁能保证远方许下的承诺届时仍然有效？",
     "events": [
-      "eto-gathering"
+      "eto-gathering",
+      "three-branches"
     ],
     "characters": [],
     "related": [
@@ -3207,7 +3290,8 @@
     "events": [
       "deterrence-era-peace",
       "deterrence-failure",
-      "australia"
+      "australia",
+      "message-arrives"
     ],
     "characters": [
       "cheng-xin"
@@ -3250,7 +3334,8 @@
     "events": [
       "zhang-beihai-future",
       "droplet-arrival",
-      "droplet-massacre"
+      "droplet-massacre",
+      "future-city"
     ],
     "characters": [
       "zhang-beihai",
@@ -3324,7 +3409,8 @@
     "events": [
       "three-paths",
       "star-ring-city",
-      "cheng-xin-escape"
+      "cheng-xin-escape",
+      "cosmic-wars"
     ],
     "characters": [
       "cheng-xin",
@@ -3397,7 +3483,8 @@
     "science": "黑域是设想中的结果，黑域计划则包含如何制造、如何证明、是否来得及完成等工程与决策问题。能辨认低光速现象，离安全地包围整个太阳系还很远。",
     "events": [
       "three-paths",
-      "shelter-era-begins"
+      "shelter-era-begins",
+      "tea"
     ],
     "characters": [
       "cheng-xin",

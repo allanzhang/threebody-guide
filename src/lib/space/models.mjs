@@ -69,6 +69,11 @@ export function makeModel(id,count) {
       }
     }
   }
+  function debris(){
+    const a=rand()*tau,r=.16+rand()*.12+normal()*.025;
+    const x=cos(a)*r,y=sin(a)*r;
+    dot(.8+x,.34+y*.68+x*.25,-.2+y*.7,rand()<.67?amber:red,.068,1.25);
+  }
   const models={
     proton(i) {
       const phi=tau*(i%3)/3+.53;
@@ -168,6 +173,17 @@ export function makeModel(id,count) {
         const f=rand()*tau, s=sin(f), c=cos(f);
         const j=normal()*.002;
         dot(r*c,(r*s*.48+r*c*.15)+j,r*s*.87,i%4===2?hot:blue,.045+rand()*.13);
+      }
+    },
+    remnants(i) {
+      if(i%4===0)cluster(-.81,-.31,0,.064,cyan);
+      else debris();
+    },
+    relics(i) {
+      if(i%2===0)debris();
+      else {
+        const a=rand()*tau, r=rand()*.235;
+        dot(-.81+r*cos(a),-.31+r*cos(a)*.45,.3*r*sin(a),rand()>.54?amber:ice,.14,1.2);
       }
     },
     trisolaris(i) {

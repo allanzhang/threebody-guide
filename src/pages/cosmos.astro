@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { events, eras, archives, links, pageUrl } from '../lib/data.mjs';
+import { observers, journeys } from '../lib/chronology.mjs';
+import Icon from '../components/Icon.astro';
+import StarField from '../components/StarField.astro';
+import '../styles/sky.css';
+const data={base:pageUrl('/'),events:events.map(({id,title,yearLabel,summary,eraId,turning})=>({id,title,yearLabel,summary,eraId,turning})),links,archives:archives.map(({id,name,events})=>({id,name,events}))};
+---
+<Base title="宇宙星图 · 三体宇宙" art="galaxy" footer={false}>
+<section class="sky cosmos" style={{"--nebula":`url("${pageUrl("/universe/galaxy.webp")}")`}} data-sky>
+  <script id="skydata" type="application/json" set:html={JSON.stringify(data)}/>
+  <StarField density={390} speed={.08}/>
+  <div class="flight">
+    <header class="flight-top">
+      <h1>宇宙星图</h1>
+      <label>航线<select id="route" aria-label="探索路线">{journeys.map(([n])=><option>{n}</option>)}</select></label>
+      <label>观察者<select id="eye" aria-label="切换观察者">{observers.map(n=><option>{n}</option>)}</select></label>
+    </header>
+    <div class="telescope">
+      <canvas id="model" aria-hidden="true"></canvas>
+      <canvas id="optic" tabindex="0" aria-label="三维星图，拖动或使用方向键旋转，滚轮缩放"></canvas>
+      <div id="markers"></div>
+      <div class="depth">
+        {['银河系','恒星际','太阳系','地球'].map((v,i)=><button data-level={i}>{v}</button>)}
+        <button id="reset" title="复位视角" aria-label="复位视角">↺</button>
+      </div>
+    </div>
+    <article class="brief">
+      <div class="stamp" id="stamp"></div>
+      <h2 id="moment"></h2>
+      <p id="dispatch" aria-live="polite"></p>
+      <div class="enter"><a class="more" id="read">事件档案 <Icon name="diagonal" size={17}/></a><a class="more" id="replay">进入场景 <Icon name="arrow" size={18}/></a></div>
+      <div id="traces"></div>
+    </article>
+    <footer class="clock">
+      <div class="timebar">
+        <button id="prev" aria-label="前一事件"><Icon name="left" size={20}/></button>
+        <button id="auto" aria-label="自动播放" aria-pressed="false" class="go">▶</button>
+        <button id="next" aria-label="后一事件"><Icon name="right" size={20}/></button>
+        <select id="pace" aria-label="播放速度"><option value="7000">1×</option><option value="3500">2×</option><option value="1400">5×</option></select>
+        <input id="time" type="range" min="0" aria-label="按故事节点推进时间"/>
+        <output for="time" id="counter"></output>
+      </div>
+      <nav class="dates" aria-label="跳转纪元">{eras.map(e=><button data-era={e.id}>{e.name.split(' · ')[0].replace('红岸岁月','红岸').replace('威慑后与广播纪元','广播纪元')}</button>)}</nav>
+    </footer>
+    <aside class="sky-note"><span>拖动旋转，选择光点进入档案 · 位置与航线为叙事示意</span><a href={pageUrl('/voyage/')}>星际航行 ↗</a><a href={pageUrl('/voyage/scale/')}>尺度漫游 ↗</a></aside>
+  </div>
+  <noscript><a href={pageUrl('/timeline/')}>星图需要 JavaScript，按时间阅读</a></noscript>
+</section>
+</Base>
+<script>import '../lib/cosmos.js'</script>

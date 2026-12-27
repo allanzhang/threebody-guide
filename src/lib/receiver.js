@@ -1,7 +1,18 @@
 // 由当前观察场景调谐的宽带环境噪声。只有在访客主动打开时才创建音频上下文。
 export function setupReceiver(button) {
   if (!window.AudioContext) { button.hidden = true; return; }
-  let context, volume, filter, suspendTimer;
+  let context, volume, filter, suspendTimer, space, air, echo;
+  let channel=0;
+  // 两层独立滤波的气流声。只处理噪声，不加载网络音频。
+  function tune(){
+    if(!context)return;
+    const t=context.currentTime;
+    const [low,high,level,delay]=[[130,680,.012,.23],[265,1600,.026,.37],[105,870,.035,.11],[310,2100,.017,.31],[185,930,.022,.49]][channel]||[170,720,.012,.23];
+    filter.frequency.setTargetAtTime(low,t,.65);
+    air.frequency.setTargetAtTime(high,t,.3);
+    space.gain.setTargetAtTime(level,t,.28);
+    echo.delayTime.setTargetAtTime(delay,t,.38);
+  }
   let on = false;
   let frequency = 170;
   const start = () => {
@@ -22,6 +33,13 @@ export function setupReceiver(button) {
     filter.frequency.value = frequency;
     filter.Q.value = 4;
     source.connect(filter).connect(volume);
+    air=context.createBiquadFilter();
+    air.type='bandpass';
+    air.Q.value=1.4;
+    space=context.createGain();space.gain.value=.01;
+    echo=context.createDelay(.6);
+    source.connect(air).connect(echo).connect(space).connect(volume);
+    tune();
     const swell = context.createOscillator();
     swell.frequency.value = .075;
     const depth = context.createGain();
@@ -57,7 +75,6 @@ export function setupReceiver(button) {
   });
   document.addEventListener('visibilitychange', update);
   document.addEventListener('scene', e => {
-    frequency = [170,265,130,340,210][e.detail] ?? 170;
-    if (filter) filter.frequency.setTargetAtTime(frequency, context.currentTime, .65);
+    channel=e.detail;tune();
   });
 }

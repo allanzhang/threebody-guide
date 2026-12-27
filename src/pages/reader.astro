@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import {chapters,books,pageUrl} from '../lib/data.mjs';
+import {artwork} from '../lib/editorial.mjs';
+import '../styles/sky.css';
+const sources=['https://se.zhangyue.com/book/detail?appId=f480e0da&bookId=10129346&bookType=1','https://libm.nwupl.edu.cn/bookInfo_01h0155590.html','https://www.yuntaigo.com/book.action?recordid=bmtvbG9saGM5Nzg3MjI5MTY3NjE1'];
+---
+<Base title="按卷阅读 · 地球往事三部曲" art="red-coast">
+<article class="reader" data-base={pageUrl('/')}>
+<script id="parts" type="application/json" set:html={JSON.stringify(chapters)}/>
+<header>
+  <img src={artwork('red-coast')} alt="" />
+  <div class="wrap">
+    <h1>地球往事三部曲</h1>
+    <p>按原著揭示线索的顺序，重走三个故事。</p>
+    <nav>{books.map(b=><button data-novel={b.id}>{b.title}</button>)}</nav>
+  </div>
+</header>
+<div class="bookspread wrap">
+<aside>
+  <label>阅读位置<select id="part" aria-label="阅读位置"></select></label>
+  <button id="guard" aria-pressed="true">防剧透已开启</button>
+  <p id="protection">阅读页只显示已解锁的段落。离开此页前会提醒你，其他页面含全三卷剧透。</p>
+  <p>按中文本第一卷 35 章与尾声、第二卷序章和上中下部、第三卷六部的时间地点段落编排。标题与梗概由本站撰写，第二卷细分为 25 个阅读段落。</p>
+  <div class="references">{sources.map((s,i)=><a href={s} target="_blank" rel="noopener">卷{['一','二','三'][i]}目录 ↗</a>)}</div>
+</aside>
+<section>
+  <small id="place"></small>
+  <h2 id="part-title"></h2>
+  <p class="prose" id="part-text" aria-live="polite"></p>
+  <div class="turn"><button id="back">← 上一段</button><button id="forward" class="cta"></button></div>
+  <div id="part-links"></div>
+  <div class="contents" id="contents"></div>
+</section>
+</div>
+<dialog id="permit"><h2>要继续吗？</h2><p id="question"></p><div class="turn"><button id="cancel">取消</button><button class="cta" id="ok">继续</button></div></dialog>
+<noscript>按段落解锁需要 JavaScript。<a href={pageUrl('/#books')}>三卷完整导读（含剧透）</a></noscript>
+</article>
+</Base>
+<script>import '../lib/reader.js'</script>
+<style>
+header{position:relative;isolation:isolate;padding:calc(var(--mast) + 8vh) 0 20px}
+header::before,header img{content:"";position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 53%;z-index:-2}
+header::before{background:linear-gradient(0deg,var(--night),transparent 65%),linear-gradient(90deg,#02050ff7,transparent);z-index:-1}
+h1{font:600 clamp(33px,4vw,70px) var(--serif);letter-spacing:.1em}
+header p{margin:16px 0 50px;color:var(--copy)}
+nav,.references,.turn{display:flex;gap:20px;align-items:center}
+nav{gap:clamp(24px,5vw,70px);border-bottom:1px solid var(--rule)}
+nav button{padding:10px 0;font-size:18px;color:var(--copy);letter-spacing:.06em}
+nav [aria-current]{border-bottom:2px solid var(--gold);color:var(--gold)}
+.bookspread{display:grid;grid-template-columns:26% minmax(0,1fr);gap:8vw;max-width:1100px;padding:36px 0 var(--space)}
+aside{font-size:14px;color:var(--dim)}
+aside p{margin:14px 0}
+aside label{display:grid;gap:6px;grid-template-columns:100%}
+#guard{margin-top:20px;color:var(--ice)}
+.references{font-size:12px;gap:13px}
+.turn{justify-content:space-between;margin-top:24px}
+.turn .cta{min-height:42px;font-size:14px;padding-inline:18px}
+.prose{font:400 clamp(19px,1.6vw,24px)/2.1 var(--serif);letter-spacing:.05em;color:#d8e0e9}
+#place{color:var(--gold);letter-spacing:.1em}
+h2{font:600 clamp(25px,2.5vw,42px) var(--serif);margin:14px 0 22px}
+#part-links{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;color:var(--ice);margin:24px 0 40px}
+.contents{display:grid;gap:6px}
+.contents :global(button){text-align:left;line-height:1.8;padding:11px 0;border-top:1px solid var(--rule);color:var(--copy)}
+.contents :global([aria-current]){color:var(--gold)}
+dialog{margin:auto;padding:28px;width:min(88vw,450px);background:#0a1522;border:1px solid var(--rule);color:white}
+dialog::backdrop{background:#030713c9;backdrop-filter:blur(18px)}
+@media(max-width:760px){.bookspread{grid-template-columns:100%;gap:22px;padding-top:8px}aside{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}aside label{width:57%}aside p{margin:5px 0;font-size:12px}aside p:not(#protection),.references{display:none}nav button{font-size:16px}header{padding-top:calc(var(--mast) + 36px)}header p{margin:12px 0 23px;font-size:14px}}
+</style>

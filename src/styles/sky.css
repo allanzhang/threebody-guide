@@ -1,0 +1,71 @@
+.sky>.starfield{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+.sky{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 68% 48%,#0c2138 0,transparent 53%),#02050c}
+.sky:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#02060e 0%,#02060ee6 15%,#04091635 80%),var(--nebula) 55% 50% /cover;opacity:.25;z-index:-2}
+.flight{width:calc(100% - 2 * var(--gutter));margin:auto;min-height:max(100svh,740px);padding:calc(var(--mast) + 16px) 0 26px;display:grid;grid-template-columns:34% 66%;grid-template-rows:auto 1fr auto auto;align-items:center;position:relative}
+.flight-top{grid-column:1/-1;display:flex;align-items:center;gap:28px;z-index:3}
+.flight h1{font:500 22px var(--serif);letter-spacing:.14em;margin-right:auto}
+.flight-top label,.sky-note{font-size:13px;color:var(--dim);display:flex;align-items:center;gap:12px}
+.sky select,.reader select{color:var(--text);border-bottom:1px solid #a1c8f251;cursor:pointer;padding:8px 20px 8px 0;font-size:14px;background:linear-gradient(45deg,transparent 50%,#abc 50%) right 5px center/5px 5px no-repeat,linear-gradient(-45deg,transparent 50%,#abc 50%) right center/5px 5px no-repeat}
+select option{background:var(--night)}
+.telescope{position:relative;align-self:stretch;grid-area:2/2;min-height:390px;margin:-12px -3vw 0 -3vw}
+.telescope canvas,#markers{position:absolute;inset:0;width:100%;height:100%}
+#optic{cursor:grab;touch-action:none}
+#optic:active{cursor:grabbing}
+#markers{pointer-events:none}
+#markers a{position:absolute;font-size:13px;color:white;white-space:nowrap;text-shadow:0 1px 5px black,0 0 7px #000;letter-spacing:.09em;padding:8px;transform:translate(-50%,-100%);pointer-events:auto}
+#markers a:hover{color:var(--gold)}
+.depth{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap;background:#020a1499;backdrop-filter:blur(10px);border:1px solid var(--rule);border-radius:30px;padding:3px}
+.depth button{padding:7px 16px;color:var(--copy);font-size:13px;border-radius:20px}
+.depth button[aria-pressed=true]{background:#d3e9ff20;color:var(--gold)}
+.brief{z-index:1;grid-area:2/1;padding:30px 0;pointer-events:none;text-shadow:0 2px 12px #020713}
+.brief a,.brief button,.brief select{pointer-events:auto}
+.stamp{color:var(--gold);font:400 clamp(16px,1.28vw,22px) var(--editor);letter-spacing:.1em}
+.stamp:before{content:'';display:inline-block;background:var(--gold);width:32px;height:1px;vertical-align:middle;margin-right:13px}
+.brief h2{font:600 clamp(32px,3.05vw,64px)/1.35 var(--serif);margin:16px 0 22px;letter-spacing:.045em}
+.brief p{font-size:clamp(15px,1.12vw,19px);color:#c6d7e8;line-height:2;max-width:27em}
+.enter{display:flex;gap:24px;margin:24px 0;flex-wrap:wrap}
+.enter .more{color:var(--gold)}
+.enter .more:hover{color:white}
+#traces{display:flex;flex-wrap:wrap;gap:8px 16px}
+#traces button,#traces a{font-size:13px;line-height:1.6;text-align:left;color:var(--ice)}
+#traces button:hover,#traces a:hover{color:white}
+.clock,.sky-note{grid-column:1/-1;z-index:2}
+.timebar,.dates{display:flex;align-items:center;gap:14px}
+#prev,#next{min-height:40px;min-width:26px;display:grid;place-items:center}
+.go{border-radius:50%;width:42px;height:42px;border:1px solid #ffdfaf80;color:var(--gold);flex-shrink:0;font:14px var(--sans);background:#ffdfaf08}
+.timebar select{border:0;padding-right:14px}
+.timebar output{font:14px var(--latin);letter-spacing:.11em;color:var(--gold);white-space:nowrap;min-width:72px;text-align:right}
+input[type=range].sky-range,.sky input[type=range]{cursor:pointer;flex:1;min-width:0;height:34px;appearance:none;background:linear-gradient(to right,var(--gold) var(--fraction,0%),#c6dfff54 0) center/100% 2px no-repeat;accent-color:var(--gold)}
+.sky input[type=range]::-webkit-slider-thumb,.sky-range::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border:2px solid #ffedc8;background:#e1aa54;border-radius:100%;box-shadow:0 0 15px #ffac43}
+.dates{justify-content:space-between;padding:12px 0 22px;border-bottom:1px solid var(--rule)}
+.dates button{font-size:14px;letter-spacing:.08em;color:#b9c9da}
+.dates button[aria-current]{color:var(--gold)}
+.sky-note{padding-top:16px;gap:22px;flex-wrap:wrap}
+.sky-note span{margin-right:auto}
+.sky-note a:hover{color:var(--gold)}
+@media(max-width:840px){
+.flight{grid-template-columns:100%;grid-template-rows:auto auto auto auto auto;min-height:100svh;padding-top:calc(var(--mast) + 4px)}
+.flight-top{gap:14px;flex-wrap:wrap}
+.flight-top h1{font-size:17px}
+.flight-top label{font-size:0;gap:0}
+.flight-top select{max-width:37vw;font-size:13px;text-overflow:ellipsis}
+.telescope{grid-area:2/1;min-height:0;height:clamp(300px,41svh,460px);margin:0 -4vw}
+.depth{bottom:2%}
+.depth button{font-size:12px;padding:5px 12px}
+.brief{grid-area:3/1;padding:14px 0 18px}
+.brief h2{font-size:26px;margin:8px 0}
+.stamp{font-size:14px}
+.brief p{font-size:14px;line-height:1.8;max-width:none}
+.enter{margin:10px 0;gap:14px}
+.enter .more,#markers a{font-size:12px}
+#traces{gap:6px 12px}
+#traces button,#traces a{font-size:12px}
+.timebar{gap:7px}
+.timebar output{font-size:12px;min-width:50px}
+.go{width:34px;height:34px}
+.dates{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px 0 10px}
+.dates button{font-size:12px;padding:3px 0}
+.sky-note{gap:6px 20px;font-size:12px}
+.sky-note span{width:100%}
+}
+@media(max-width:365px){.flight-top{gap:7px}.depth button{padding-inline:10px}}

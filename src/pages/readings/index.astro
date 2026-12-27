@@ -2,12 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import Masthead from '../../components/Masthead.astro';
 import ReadingGrid from '../../components/ReadingGrid.astro';
-import { readings, books } from '../../lib/data.mjs';
+import { readings, books, pageUrl } from '../../lib/data.mjs';
 const lead = '把故事放慢，回到人物作出选择的那一刻。沿着原著留下的线索，重读三部曲里的猜疑、爱与生存。';
 ---
 <Base title="深度解读 · 三体宇宙" description={lead} art="blue">
   <Masthead heading="深度解读" lead={lead} art="blue" position="62% 54%"/>
   <section class="wrap" aria-label="全部解读">
+    <nav class="themes">{[['four-plans','面壁计划'],['the-cipher','三个童话'],['history-of-space','宇宙演化'],['promise','技术与伦理']].map(([id,name])=><a href={pageUrl('/readings/'+id+'/')}>{name} ↗</a>)}</nav>
     <div class="read-filters js-only" role="group" aria-label="按卷筛选解读">
       <button type="button" data-book="all" aria-pressed="true">全部 <span>{readings.length}</span></button>
       {books.map(b=><button type="button" data-book={b.id} aria-pressed="false">{b.title} <span>{readings.filter(r=>r.bookId===b.id).length}</span></button>)}
@@ -34,6 +35,7 @@ const lead = '把故事放慢，回到人物作出选择的那一刻。沿着原
   restore();
 </script>
 <style>
+ .themes{display:flex;flex-wrap:wrap;gap:12px 28px;color:var(--ice);margin-bottom:24px;font-size:15px}.themes a:hover{color:var(--gold)}
   section { margin-block:12px var(--space); }
   .read-filters { display:flex; gap:clamp(18px,3vw,55px); border-bottom:1px solid var(--rule); margin-bottom:36px; }
   button { color:var(--dim); padding:14px 0; line-height:1.3; letter-spacing:.055em; border-bottom:2px solid transparent; }

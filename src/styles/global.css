@@ -175,3 +175,6 @@ dialog::backdrop { background:rgba(1,5,11,.74); backdrop-filter:blur(7px); }
   body,html { background:white; color:#222; }
   :root { --text:#000; --copy:#222; --dim:#444; --ice:#222; --gold:#222; --rule:#ccc; --wrap:100%; }
 }
+.read-mode:hover{color:var(--gold)}
+@media(min-width:921px) and (max-width:1060px){.mast nav{gap:15px}.mast .tools{gap:0}.mast nav a{letter-spacing:.015em}.mast-inner{width:95%}}
+@media(max-width:355px){.read-mode{display:none}}

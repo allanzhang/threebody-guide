@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import {pageUrl, eventById} from '../lib/data.mjs';
+import {scenes} from '../lib/chronology.mjs';
+import {artwork} from '../lib/editorial.mjs';
+import StarField from '../components/StarField.astro';
+import '../styles/sky.css';
+---
+<Base title="史诗场景 · 三体宇宙" art="droplet">
+<section class="sky theater" style={{"--nebula":'none'}}>
+  <StarField density={460} speed={.22}/>
+  <div class="flight">
+    <header class="flight-top">
+      <h1>史诗场景</h1>
+      <nav>{scenes.map(([id,title,key,art],n)=><button data-film={n} data-art={artwork(art)}>{title}</button>)}</nav>
+    </header>
+    <div class="telescope">
+      <canvas id="optic" tabindex="0" aria-label="动态场景，可拖动或用方向键改变视角"></canvas>
+      <div class="depth"><button id="angle">切换视角</button><button id="again">重新播放</button></div>
+    </div>
+    {scenes.map(([id,title,key,art,lead],n)=>
+      <article class="brief" hidden={n!==0}>
+        <div class="stamp">{eventById.get(key).yearLabel}</div>
+        <h2>{title}</h2><p>{lead}</p><p class="aside">{eventById.get(key).turning}</p>
+        <div class="enter"><a class="more" href={pageUrl('/cosmos/?event='+key)}>星图定位 ↗</a><a class="more" href={pageUrl('/timeline/#'+key)}>阅读事件 ↗</a></div>
+      </article>
+    )}
+    <footer class="clock">
+      <div class="timebar">
+        <button id="run" class="go" aria-label="播放场景">▶</button>
+        <input id="scrub" type="range" aria-label="场景进度" min="0" max="1000" value="0"/>
+        <output id="phase"></output>
+      </div>
+      <div class="dates" id="marks"></div>
+    </footer>
+    <aside class="sky-note"><span>拖动旋转，滑动时间轴观察关键瞬间。布局、航迹与时长为艺术示意。</span><a href={pageUrl('/lab/')}>进入实验室 ↗</a></aside>
+  </div>
+</section>
+</Base>
+<script>import '../lib/theater.js'</script>
+<style>
+.theater:before{opacity:.43;background:linear-gradient(90deg,#03060cc9,#03102177 48%,#01040bd9),linear-gradient(0deg,#03080f,transparent 35% 70%,#03080f),var(--nebula) 62% 53%/cover}
+.aside{color:var(--dim);margin-top:15px;font-size:14px}
+nav{display:flex;gap:clamp(14px,2.6vw,48px);font-size:15px}
+nav button{padding:8px 0;border-bottom:1px solid transparent}
+nav [aria-pressed=true]{color:var(--gold);border-color:currentColor}
+#marks{display:flex}
+#phase{min-width:48px}
+@media(max-width:840px){.theater nav{display:grid;grid-template-columns:repeat(3,auto);width:100%;gap:0 14px;font-size:13px}.theater .flight-top{gap:6px}.theater .telescope{height:clamp(300px,40svh,430px)}.theater .brief{padding-bottom:5px}.aside{margin-top:8px}}
+</style>

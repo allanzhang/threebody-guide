@@ -3,11 +3,13 @@ import Chips from './Chips.astro';
 import Linkify from './Linkify.astro';
 import Save from './Save.astro';
 import Icon from './Icon.astro';
-import { bookById, pageUrl } from '../lib/data.mjs';
+import { bookById, pageUrl, archives, links, eventById, chapters, eraById } from '../lib/data.mjs';
 import { artwork, eventArt, relatedReadings } from '../lib/editorial.mjs';
 const { ev } = Astro.props;
 const book = bookById.get(ev.bookId);
-const art = eventArt[ev.id];
+const records=archives.filter(a=>a.events.includes(ev.id));
+const art = eventArt[ev.id] || records.find(a=>a.type!=='civilization')?.art || eraById.get(ev.eraId).art;
+const chapter = chapters.findIndex(c=>c.events.includes(ev.id));
 const related = relatedReadings('events', ev.id);
 ---
 <div class="event-content">
@@ -22,6 +24,15 @@ const related = relatedReadings('events', ev.id);
     {ev.details.split('\n').map(line=><p><Linkify text={line} exclude={[ev.title]}/></p>)}
   </div>}
   {ev.note && <small>{ev.note}</small>}
+  <nav class="thread">
+    <a href={pageUrl('/cosmos/?event='+ev.id)}>定位宇宙星图</a>
+    <a href={pageUrl('/reader/?part='+(chapter+1))}>原著段落</a>
+    {records.map(r=><a href={pageUrl('/archives/'+r.id+'/')}>{r.name}</a>)}
+    {links.filter(pair=>pair.includes(ev.id)).map(([a,b])=>{
+      const other=eventById.get(a===ev.id?b:a);
+      return <a href={'#'+other.id}>{a===ev.id?'后续':'前情'} · {other.title}</a>
+    })}
+  </nav>
   <Chips item={ev}/>
   {related.map(r=><a class="more" href={pageUrl('/readings/'+r.id+'/')}>{r.title} <Icon name="arrow" size={18}/></a>)}
   <footer>
@@ -39,6 +50,7 @@ const related = relatedReadings('events', ev.id);
   .echo { margin-bottom:4px; }
   small { color:var(--dim); }
   .more { color:var(--ice); justify-self:start; }
+  .thread{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--gold)} .thread a:hover{text-decoration:underline}
   footer { display:flex; align-items:center; flex-wrap:wrap; gap:16px 20px; font-size:13px; color:var(--dim); }
   footer a { display:flex; align-items:center; gap:5px; }
   footer a:hover { color:var(--gold); }

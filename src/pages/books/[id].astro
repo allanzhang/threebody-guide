@@ -19,7 +19,7 @@ const coverPath = pageUrl('/books/'+next.id+'/');
 <Feature title={item.title} lead={item.intro} label={'第'+['一','二','三'][i]+'卷'} art={item.art} crumb={['三部曲导读','/#books']}
    meta={timeline.length+' 个事件'} saveId={'book:'+item.id} toc={toc}>
   <a slot="more" class="more" href={pageUrl('/graph/#book:'+item.id)}><Icon name="graph" size={17}/> 本卷图谱</a>
-  <section class="passage" id="start"><h2>阅读线索</h2><p>{item.opener}</p></section>
+  <a class="jump" href={pageUrl("/reader/?book="+item.id)}><Icon name="book"/>按原著顺序阅读 · 可设置剧透进度</a><section class="passage" id="start"><h2>阅读线索</h2><p>{item.opener}</p></section>
   {item.guide.map(([h,p,event],n)=>
     <section class="passage">
       <h2><em>{romans[n]}</em>{h}</h2>

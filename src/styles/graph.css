@@ -125,3 +125,5 @@ body:has(.atlas.maximized) { overflow:hidden; }
   .atlas.is-full .kg-stage { min-height:310px; }
   .atlas.is-full .kg-app { min-height:430px; }
 }
+.kg-legend{flex-wrap:wrap;row-gap:0}
+@media(max-width:600px){.kg-legend{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-around}}

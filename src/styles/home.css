@@ -49,3 +49,9 @@
   .observatory p { font-size:15px; margin:12px 0 21px; }
   .entry-points .cta { padding-inline:16px; }
 }
+.launches{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:36px}
+.launches a{border-bottom:1px solid var(--rule);padding:20px 0;display:grid;gap:8px}
+.launches strong{font:500 clamp(17px,1.55vw,24px) var(--serif);letter-spacing:.05em}
+.launches span{color:var(--dim);font-size:13px}
+.launches a:hover,.launches a:hover span{border-color:var(--gold);color:var(--gold)}
+@media(max-width:780px){.launches{grid-template-columns:1fr 1fr;gap:0 16px}.launches strong{font-size:16px}.launches span{font-size:12px}}
