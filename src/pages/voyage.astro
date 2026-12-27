@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { pageUrl, conceptById } from '../lib/data.mjs';
+import { destinations, speeds, percentage, clocks, elapsed } from '../lib/voyage.mjs';
+import { artwork } from '../lib/editorial.mjs';
+import '../styles/voyage.css';
+const first=destinations.find(d=>d.id==='trisolaris');
+const start=clocks(first.distance,speeds[0]);
+---
+<Base title="星际航行 · 三体宇宙" description="从地球启程，在七个目的地之间切换，比较不同航速下地球和船上的时间。" art="galaxy">
+  <section class="expedition" aria-label="星际航行模拟">
+    <div class="viewport">
+      <img class="space-fallback js-only" data-file={artwork('voyage-'+first.id)} alt="" width="2240" height="800"/>
+      <noscript><img class="space-fallback" src={artwork('voyage-'+first.id)} alt="三体星系的艺术示意" width="2240" height="800"/></noscript>
+      <canvas id="cosmos" role="img" aria-label="三体星系的艺术示意，可以拖动旋转视角"></canvas>
+    </div>
+    <div class="mission">
+      <div class="mission-head">
+        <div class="waypoint"><Icon name="track" size={19}/> 星际航行 <span>／</span><span id="flight-type">{first.type}</span></div>
+        <h1>{first.name}</h1>
+        <p>从地球出发 <span>·</span> <b id="route-length">{first.label}</b></p>
+      </div>
+      <div class="instruments">
+        <dl class="clocks">
+          {[[start.earth,'地球时间'],[start.ship,'船上时间']].map(([s,title],i)=>
+            <div><dt>{title}</dt>
+              <dd id={i===0?'earth-clock':'vessel-clock'}><span>{elapsed(s)[0]}</span><small>{elapsed(s)[1]}</small></dd>
+            </div>)}
+        </dl>
+        <div class="gap-readout">船上少经过约 <span id="clock-gap">{elapsed(start.earth-start.ship).join(' ')}</span><span id="rounding" hidden>（显示值已四舍五入）</span></div>
+        <div class="throttle js-only">
+          <label for="velocity">巡航速度 <output id="velocity-value">光速的 1%</output></label>
+          <input type="range" name="speed" id="velocity" min="0" max={speeds.length-1} value="0" step="1" aria-valuetext="光速的 1%"/>
+          <div class="steps">{speeds.map((beta,i)=><button data-velocity={i} aria-pressed={i===0?'true':'false'}>{percentage(beta)}</button>)}</div>
+        </div>
+        <div class="depart">
+          <button type="button" id="depart" class="cta js-only">
+            <Icon name="play" size={17} fill="currentColor"/><Icon name="pause" size={18} stroke-width="3"/><span>开始航行</span>
+          </button>
+          <button type="button" id="reset-flight" class="circle js-only" title="重置航程" aria-label="重置航程"><Icon name="reset" size={18}/></button>
+          <a class="more" href="#flight-notes">航行手记 <Icon name="down" size={15}/></a>
+        </div>
+        <noscript>开启 JavaScript 后即可切换航线、调整航速。</noscript>
+      </div>
+    </div>
+    <div class="flight-info js-only">
+      <div id="voyage-progress" hidden><span>航程</span><progress max="1" value="0" aria-label="当前航程"></progress><b>0%</b></div>
+      <div id="flight-state" role="status"></div>
+      <div class="camera">
+        <span>拖动旋转</span>
+        <button type="button" aria-label="拉远视角" data-camera="far"><Icon name="minus" size={17}/></button>
+        <button type="button" aria-label="恢复视角" data-camera="home"><Icon name="track" size={18}/></button>
+        <button type="button" aria-label="拉近视角" data-camera="near"><Icon name="plus" size={17}/></button>
+      </div>
+    </div>
+    <nav class="destinations js-only" aria-label="选择航行目的地">
+      {destinations.map(d=>
+        <a href={'#'+d.id} data-destination={d.id} data-art={artwork('voyage-'+d.id)} aria-current={d===first?'location':undefined}>
+          <i></i>{d.name}
+        </a>
+      )}
+    </nav>
+  </section>
+  <div class="wrap flight-notes" id="flight-notes">
+    <article>
+      <h2>航行手记</h2>
+      {destinations.map(d=>
+        <section data-log={d.id} hidden={d!==first}>
+          <h3>地球 <Icon name="arrow" size={17}/> {d.name}</h3>
+          <p>{d.story}</p>
+          <div class="signal">
+            {['单程光行时间','最快收到回信'].map((label,i)=>
+              <div><span>{label}</span><strong>{elapsed(d.distance*(1+i)).join(' ')}</strong></div>)}
+          </div>
+          <a class="more" href={pageUrl('/concepts/'+d.concept+'/')}>阅读「{conceptById.get(d.concept).name}」<Icon name="arrow" size={17}/></a>
+          {d.source&&<a class="more" href={d.source}>NASA 距离资料 <Icon name="diagonal" size={16}/></a>}
+        </section>
+      )}
+    </article>
+    <aside>
+      <h3>为什么两只钟走得不一样？</h3>
+      <p>把地球与终点视作相对静止。以恒定速度 v 直线飞行，地球计时为距离除以速度。船上经过的时间更短，两者之比为 <span class="formula">√(1 − v²/c²)</span>，其中 c 为真空光速。</p>
+      <p>每段动画压缩为 12 秒，天体与航迹为艺术示意。计算忽略加减速、引力、天体移动和宇宙膨胀。回信按光速往返、收到即答估算。切换航速或目的地会重新计算全程。</p>
+      <a class="more" href="https://www.einstein-online.info/en/spotlight/light-clocks-time-dilation/">用光钟理解时间膨胀 <Icon name="diagonal" size={16}/></a>
+    </aside>
+  </div>
+  <a class="scale-route" href={pageUrl('/voyage/scale/')}>
+    <img src={artwork('galaxy')} alt="" loading="lazy" width="1672" height="941"/>
+    <div class="wrap">
+      <span>宇宙尺度</span>
+      <h2 class="display">如果把视线再拉远一点</h2>
+      <p>从一颗质子，到可观测宇宙。</p>
+      <span class="cta glass">开始尺度漫游 <Icon name="arrow" size={18}/></span>
+    </div>
+  </a>
+</Base>
+<script>import '../lib/expedition.js';</script>

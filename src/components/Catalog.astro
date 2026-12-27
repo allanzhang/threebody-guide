@@ -1,0 +1,137 @@
+---
+import PersonCard from './PersonCard.astro';
+import Icon from './Icon.astro';
+import { pageUrl } from '../lib/data.mjs';
+import { artwork, conceptArt } from '../lib/editorial.mjs';
+const { groups, people=false } = Astro.props;
+const total = groups.reduce((n,g)=>n+g.items.length,0);
+const type = people ? '人物' : '概念';
+const featured = ['three-body-problem','dark-forest','sophon','droplet','two-dimensional-foil','mini-universe'];
+---
+<div class="catalog wrap">
+  <div class="catalog-tools js-only">
+    <div class="filters" role="group" aria-label={type+'分类'}>
+      <button type="button" data-filter="all" aria-pressed="true">全部 <small>{total}</small></button>
+      {groups.map(group=><button type="button" data-filter={group.key} aria-pressed="false">{group.title} <small>{group.items.length}</small></button>)}
+    </div>
+    <label><Icon name="search" size={18}/><input id="lookup" aria-label={'筛选'+type} type="search" placeholder={people?'姓名或身份':'概念或关键词'}/></label>
+  </div>
+  <p id="catalog-results" class="sr-only" role="status"></p>
+  {groups.map(group=>(
+    <section class="catalog-group" id={group.key} data-group={group.key}>
+      <h2>{group.title}</h2>
+      <div class={people?'persons':'dictionary'}>
+        {group.items.map(c=>
+          <div class="record" data-record={c.name+' '+c.tagline+' '+(c.alias||'')}>
+            {people ? <PersonCard person={c}/> :
+              <a class:list={['word',{featured:featured.includes(c.id)}]} href={pageUrl('/concepts/'+c.id+'/')}>
+                {featured.includes(c.id) && <img src={artwork(conceptArt(c))} loading="lazy" alt="" width="1672" height="941" />}
+                <div><h3>{c.name}</h3><p>{c.tagline}</p></div>
+                <Icon name="diagonal" size={16}/>
+              </a>
+            }
+          </div>
+        )}
+      </div>
+    </section>
+  ))}
+  <div class="empty" hidden id="no-records">
+    <p>当前分类里没有匹配的{type}。</p>
+    <button type="button" class="save" id="clear-lookup">查看全部{type}</button>
+  </div>
+</div>
+
+<script>
+  import { normalize } from '../lib/search.mjs';
+  const buttons = [...document.querySelectorAll('[data-filter]')];
+  const groups = [...document.querySelectorAll('[data-group]')];
+  const records = groups.map(group=>[...group.querySelectorAll('[data-record]')]);
+  const field = document.querySelector('#lookup');
+  let key = 'all';
+  function filter() {
+    const q = normalize(field.value);
+    let found = 0;
+    buttons.forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
+    groups.forEach((group,i)=>{
+      const visible = group.dataset.group === key || key === 'all';
+      let n = 0;
+      records[i].forEach(record=>{
+        const hit = !q || normalize(record.dataset.record).includes(q);
+        record.hidden = !hit;
+        if (hit) n++;
+      });
+      group.hidden = !visible || !n;
+      if (visible) found += n;
+    });
+    document.querySelector('#no-records').hidden = found > 0;
+    document.querySelector('#catalog-results').textContent = '找到' + found + '条';
+  }
+  function select(value, remember = true) {
+    key = buttons.some(b=>b.dataset.filter===value) ? value : 'all';
+    if (remember) history.replaceState(null, '', location.pathname + location.search + (key === 'all' ? '' : '#' + key));
+    filter();
+    const top = document.querySelector('.catalog').getBoundingClientRect().top;
+    if (remember && top<0) document.querySelector('.catalog').scrollIntoView({block:'start',behavior:'instant'});
+  }
+  buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.filter)));
+  field.addEventListener('input',filter);
+  document.querySelector('#clear-lookup').addEventListener('click',()=>{field.value='';select('all');field.focus();});
+  window.addEventListener('hashchange',()=>select(location.hash.slice(1),false));
+  window.addEventListener('pageshow',()=>select(location.hash.slice(1),false));
+  select(location.hash.slice(1),false);
+</script>
+
+<style>
+  .catalog { margin:15px auto var(--space); }
+  .catalog-tools { display:flex; align-items:center; justify-content:space-between; gap:24px; min-height:64px; padding:13px 0; border-bottom:1px solid var(--rule); position:sticky; top:var(--mast); background:var(--night); z-index:3; }
+  .filters { display:flex; align-items:center; gap:clamp(16px,2.15vw,40px); overflow-x:auto; scrollbar-width:none; }
+  .filters button { display:flex; align-items:baseline; gap:7px; color:var(--dim); letter-spacing:.05em; font-size:clamp(14px,1.02vw,17px); white-space:nowrap; min-height:36px; padding-block:4px; }
+  .filters button[aria-pressed=true],.filters button:hover { color:var(--gold); }
+  .filters button:focus-visible { outline-offset:-2px; }
+  small { font:400 12px var(--latin); }
+  label { display:flex; align-items:center; width:clamp(165px,16vw,245px); flex-shrink:0; gap:10px; color:var(--dim); font-size:14px; letter-spacing:.06em; background:#121d29a1; padding:6px 14px; border-radius:4px; border:1px solid var(--rule); }
+  label:focus-within { border-color:var(--gold); }
+  input { min-width:0; width:100%; outline:none; }
+  input::placeholder { color:var(--dim); }
+  .catalog-group { margin:56px 0; scroll-margin-top:84px; }
+  .catalog-group h2 { font:600 clamp(24px,1.88vw,34px)/1.5 var(--serif); letter-spacing:.065em; margin-bottom:23px; }
+  .persons,.dictionary { display:grid; gap:22px; grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .dictionary { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .record { min-width:0; }
+  .word { min-height:126px; height:100%; display:flex; align-items:center; justify-content:space-between; padding:24px; gap:14px; border:1px solid var(--rule); background:#0a121ce6; position:relative; overflow:hidden; isolation:isolate; border-radius:4px; }
+  .word :global(.icon) { color:#8293a7; align-self:flex-start; }
+  .word:hover { background-color:#101e2c; border-color:#adcce865; }
+  .word:hover h3,.word:hover :global(.icon) { color:var(--gold); }
+  .word h3 { font-size:clamp(18px,1.36vw,23px); letter-spacing:.05em; font-weight:500; overflow-wrap:anywhere; }
+  .word p { font-size:14px; margin-top:7px; color:var(--dim); line-height:1.67; }
+  .word img,.featured::after { position:absolute; width:100%; height:100%; object-fit:cover; object-position:70% center; inset:0; z-index:-2; }
+  .featured::after { content:""; z-index:-1; background:linear-gradient(90deg,#07111b 4%,#07111bd4 40%,#0410201a); }
+  .featured p { color:var(--copy); }
+  .featured :global(.icon) { color:white; }
+  .save { margin-top:22px; }
+  @media(max-width:1150px) {
+    .persons { grid-template-columns:repeat(4,minmax(0,1fr)); gap:17px; }
+    .filters { gap:19px; }
+    .filters small { display:none; }
+    .word { padding:19px; }
+  }
+  @media(max-width:920px) {
+    .catalog-tools { display:grid; grid-template-columns:100%; padding:10px 0 5px; gap:12px; }
+    .catalog-group { margin-top:35px; scroll-margin-top:98px; }
+    .filters { gap:24px; }
+    label { grid-row:1; width:100%; }
+    input { font-size:16px; }
+    .persons { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .dictionary { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  @media(max-width:560px) {
+    .catalog { margin-top:0; }
+    .catalog-tools { box-shadow:0 0 0 9px var(--night); }
+    .catalog-group { margin-bottom:41px; }
+    .catalog-group h2 { font-size:22px; margin-bottom:17px; }
+    .persons { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .dictionary { grid-template-columns:1fr; gap:9px; }
+    .word { min-height:99px; padding:17px 19px; }
+    .word p { font-size:13px; }
+  }
+</style>

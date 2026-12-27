@@ -42,12 +42,16 @@ export function createStarfield(canvas, opts = {}) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
   const ctx = canvas.getContext('2d');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!ctx) return;
   let stars = [];
   let raf = 0;
   let running = false;
   let W = 0;
   let H = 0;
   let scrollY = 0;
+  let last = 0;
+  let visible = false;
 
   function resize() {
     const rect = canvas.parentElement.getBoundingClientRect();
@@ -60,9 +64,10 @@ export function createStarfield(canvas, opts = {}) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const count = pickDensity(o.density, isMobile());
     stars = makeStars(W, H, count);
+    if (!running) paint(0);
   }
 
-  function frame() {
+  function paint(t) {
     ctx.clearRect(0, 0, W, H);
     const dy = -scrollY * o.parallax; // 视差：滚动时整体上移
     for (const s of stars) {
@@ -70,19 +75,22 @@ export function createStarfield(canvas, opts = {}) {
       s.x += o.speed * 0.02;
       if (s.y > H + 2) s.y = -2;
       if (s.x > W + 2) s.x = -2;
-      const twinkle = 0.55 + 0.45 * Math.sin(Date.now() * 0.0018 + s.tw);
+      const twinkle = 0.55 + 0.45 * Math.sin(t * 0.0018 + s.tw);
       ctx.beginPath();
-      ctx.arc(s.x, s.y + dy, s.r, 0, Math.PI * 2);
+      ctx.arc(s.x, s.y + dy, s.r * .53, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(215,228,245,${(s.a * twinkle * o.brightness).toFixed(3)})`;
       ctx.fill();
     }
+  }
+  function frame(t) {
+    if (t - last >= 1000 / 30) { paint(t); last = t; }
     raf = requestAnimationFrame(frame);
   }
 
   function start() {
-    if (running) return;
+    if (running || motion.matches || document.hidden || !visible) return;
     running = true;
-    frame();
+    raf = requestAnimationFrame(frame);
   }
   function stop() {
     if (!running) return;
@@ -92,20 +100,25 @@ export function createStarfield(canvas, opts = {}) {
 
   const io = 'IntersectionObserver' in window
     ? new IntersectionObserver((entries) => {
-        entries.forEach((en) => (en.isIntersecting ? start() : stop()));
+        entries.forEach((en) => { visible = en.isIntersecting; visible ? start() : stop(); });
       }, { rootMargin: '120px' })
     : null;
 
-  const onScroll = () => { scrollY = window.scrollY; };
+  const onScroll = () => { scrollY = motion.matches ? 0 : window.scrollY; };
+  const refresh = () => { if (motion.matches || document.hidden) stop(); else start(); };
   function mount() {
     resize();
+    motion.addEventListener('change', refresh);
+    document.addEventListener('visibilitychange', refresh);
     window.addEventListener('resize', resize);
     window.addEventListener('scroll', onScroll, { passive: true });
     if (io) io.observe(canvas);
-    else start();
+    else { visible = true; start(); }
   }
   function destroy() {
     stop();
+    motion.removeEventListener('change', refresh);
+    document.removeEventListener('visibilitychange', refresh);
     window.removeEventListener('resize', resize);
     window.removeEventListener('scroll', onScroll);
     if (io) io.disconnect();

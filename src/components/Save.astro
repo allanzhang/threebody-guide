@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+const { id } = Astro.props;
+---
+<button type="button" class="save js-only" data-save={id} aria-pressed="false">
+  <Icon name="bookmark" size={17}/><span>收藏</span>
+</button>

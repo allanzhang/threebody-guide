@@ -1,62 +1,63 @@
 ---
 import Base from '../layouts/Base.astro';
+import Masthead from '../components/Masthead.astro';
 import EventBody from '../components/EventBody.astro';
-import Linkify from '../components/Linkify.astro';
-import {
-  sortedEras, eraEvents,
-  pageUrl, imageUrl, eventImage, eraHero,
-} from '../lib/data.mjs';
+import Icon from '../components/Icon.astro';
+import { sortedEras, eraEvents, events, bookById } from '../lib/data.mjs';
+import { romans, artwork, eraNames } from '../lib/editorial.mjs';
+import '../styles/timeline.css';
+const eras = sortedEras();
+const majorCount = events.filter(e=>e.isMajorEvent).length;
 ---
-<Base title="时间线 · 三体世界图鉴" description="按纪元年表顺着读完三体三部曲：红岸与危机 → 威慑 → 广播 → 掩体 → 银河与归零。">
-  <h1 class="page-title">时间线</h1>
-  <p class="page-lead">按纪元年表顺着读：红岸与危机 → 威慑纪元 → 广播纪元 → 掩体纪元 → 银河纪元与归零。每条标注所属书。</p>
-
-  <div class="tl-wrap">
-    <aside class="era-nav">
-      <p class="era-nav-title">纪元目录</p>
-      {sortedEras().map((era) => (
-        <a class="era-nav-item" href={`#era-${era.id}`}>
-          <span class="era-nav-name">{era.name}</span>
-          <span class="era-nav-years">{era.years}</span>
-        </a>
-      ))}
+<Base title="纪元时间线 · 三体宇宙" art="lightsail" description="按故事发生的顺序读完三部曲，追踪红岸发射、智子封锁、黑暗森林威慑，直到时间之外的回归运动。">
+  <Masthead heading="纪元时间线" art="lightsail" position="center 53%" lead="把三卷交错的故事，放回从红岸到时间之外的同一条时间线。"/>
+  <div class="chronicle wrap">
+    <aside class="epoch-index">
+      <div class="index-legend">纪元目录</div>
+      <nav aria-label="纪元目录">
+        {eras.map((era,i)=>
+          <a href={'#era-'+era.id} aria-current={i===0?'location':undefined}>
+            <span>{romans[i]}</span>{eraNames[i]}
+          </a>
+        )}
+      </nav>
+      <p>含全三卷剧透。按故事年代分为五段，交错发生的事件按主要情节所在的时间排列。</p>
     </aside>
-
-    <div class="tl-main">
-  {sortedEras().map((era) => {
-    const list = eraEvents(era.id);
-    return (
-      <section class="era" id={`era-${era.id}`} style={`--era:${era.color};--era-soft:${era.colorSoft}`}>
-        <span class="era-big-year" aria-hidden="true">{era.startYear}</span>
-        <div class="era-hero" style={`background-image:url('${imageUrl(eraHero(era))}')`}>
-          <div class="era-hero-inner">
-            <p class="era-years">{era.years}</p>
-            <h2>{era.name}</h2>
-            <p class="era-intro"><Linkify text={era.intro} /></p>
-          </div>
+    <div class="chronicle-stream">
+      <div class="timeline-tools js-only">
+        <div>
+          <button type="button" aria-pressed="true" data-major="false">全部事件 <span>{events.length}</span></button>
+          <button type="button" aria-pressed="false" data-major="true">关键事件 <span>{majorCount}</span></button>
         </div>
-        <div class="timeline">
-          {list.map((ev) =>
-            ev.isMajorEvent ? (
-              <article class="entry major" id={ev.id}>
-                <div class="event-media">
-                  <img class="event-img" src={imageUrl(eventImage(ev))} alt={ev.title} loading="lazy" decoding="async" />
-                </div>
-                <EventBody ev={ev} />
-              </article>
-            ) : (
-              <article class="entry" id={ev.id}>
-                <div class="entry-grid-row">
-                  <img class="event-img" src={imageUrl(eventImage(ev))} alt={ev.title} loading="lazy" decoding="async" />
-                  <EventBody ev={ev} />
-                </div>
-              </article>
-            )
+        <button type="button" id="expand-timeline" aria-expanded="false"><Icon name="list" size={17}/> <span>全部展开</span></button>
+      </div>
+      {eras.map((era,i)=>
+        <section id={'era-'+era.id} class="epoch">
+          <header>
+            <img src={artwork(era.art)} width="1672" height="941" alt="" loading={i === 0 ? 'eager':'lazy'}/>
+            <div>
+              <span>{era.years}</span>
+              <h2>{era.name}</h2>
+              <p>{era.intro}</p>
+            </div>
+          </header>
+          {eraEvents(era.id).map(ev=>
+            <details class:list={['event',{major:ev.isMajorEvent}]} id={ev.id}>
+              <summary>
+                <span class="event-date">{ev.yearLabel}</span>
+                <h3>{ev.title}</h3>
+                <span class="volume">《{bookById.get(ev.bookId).title}》</span>
+                <Icon name="down" size={19}/>
+              </summary>
+              <EventBody ev={ev} />
+            </details>
           )}
-        </div>
-      </section>
-    );
-  })}
+        </section>
+      )}
+      <p class="source-note">纪年与章节参考刘慈欣《三体》《黑暗森林》《死神永生》（重庆出版社）。事件标题、分段和解读由本站整理。 <a href="https://lib.nuist.edu.cn/info/1373/8180.htm">对照三卷情节梗概</a></p>
     </div>
   </div>
 </Base>
+<script>
+  import '../lib/timeline.js';
+</script>

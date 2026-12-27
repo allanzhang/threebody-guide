@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import OrbitLesson from '../components/OrbitLesson.astro';
+import Icon from '../components/Icon.astro';
+import { pageUrl } from '../lib/data.mjs';
+import { artwork } from '../lib/editorial.mjs';
+---
+<Base title="三体模拟器 · 三体宇宙" description="让三颗等质量天体在引力下运行，试着轻推其中一颗，比较八字轨道、等边三角与双星结构的变化。">
+  <section class="lab wrap" style={`--stars:url("${artwork('trisolaris')}")`}>
+    <a class="more" href={pageUrl('/concepts/three-body-problem/')}><Icon name="back" size={17}/> 三体问题</a>
+    <h1>三体模拟器</h1>
+    <p>三颗等质量的恒星，一条引力定律。拖动任意一颗，改变它们的下一次相遇。</p>
+    <noscript><p>请开启 JavaScript 运行实时计算，也可以直接阅读下方的轨道说明。</p></noscript>
+    <div class="lab-grid js-only">
+      <div class="model">
+        <canvas id="orbit" role="img" aria-label="三颗恒星在平面内互相吸引的实时轨道图。可用初始偏移滑块比较两组轨道。"></canvas>
+        <div class="readouts">
+          <div>模型时间 <output id="clock">0.00</output></div>
+          <div class="legend"><i></i>原轨道 <span id="compare" hidden><i></i>偏移后</span></div>
+        </div>
+        <div class="lab-status" hidden role="status"></div>
+        <div class="transport">
+          <button type="button" class="circle" id="play" aria-label="暂停"><Icon name="pause" size={18} stroke-width="3"/><Icon name="play" size={18} fill="currentColor"/></button>
+          <button type="button" class="tool" id="reset" aria-label="从头重放" title="从头重放"><Icon name="reset" size={19}/></button>
+          <div class="rate" aria-label="播放速度" role="group">
+            {[.5,1,2,4].map(speed=><button type="button" data-speed={speed} aria-pressed={String(speed===1)}>{speed}×</button>)}
+          </div>
+        </div>
+      </div>
+      <section class="settings">
+        <h2>初始轨道</h2>
+        <div class="choices">
+          {[['eight','八字轨道','M24 16C0 -16 0 48 24 16S48 48 24 16Z'],['triangle','等边三角','M24 3 39 29H9ZM37 16a13 13 0 1 1-26 0 13 13 0 1 1 26 0Z'],['binary','双星与远星','M45 16a21 11 0 1 1-42 0 21 11 0 1 1 42 0ZM24 16a7 7 0 1 1-14 0 7 7 0 1 1 14 0Z']].map(([id,label,d],i)=>
+            <button type="button" data-preset={id} aria-pressed={String(!i)}>
+              <svg viewBox="0 0 48 32" width="35" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d={d}/></svg>
+              {label}<Icon name="check" size={18}/>
+            </button>
+          )}
+        </div>
+        <div class="offset">
+          <label for="offset">第一颗星的初始偏移 <output id="offset-value" for="offset">0.000</output></label>
+          <input id="offset" type="range" min="0" max="100" step="1" value="0"/>
+          <p>向右轻推橙色恒星。虚线显示另一组轨道，两组计算从同一时刻重新开始。</p>
+          <div class="distance">最大位置差 <output id="separation">0.000</output></div>
+        </div>
+        <button type="button" id="defaults" class="more"><Icon name="reset" size={16}/> 还原当前预设</button>
+      </section>
+    </div>
+    <div class="notes">
+      <div><h2>从一条完美的曲线开始</h2>
+        <p>选择八字轨道，观察三颗星轮流经过中心。它们沿着同一条曲线追逐，经过约 6.33 个时间单位后，各自回到起点。这是三体问题的一种特殊周期解。</p>
+        <p>切到等边三角，把偏移调到 0.010，再把速度调到 2×。留意两组三角形在第 5 和第 10 个时间单位的差别。原来互相抵消的一部分引力发生变化，速度改变了下一刻的位置，新的位置又决定了下一刻的力。</p>
+        <OrbitLesson/>
+        <p>双星与远星则是另一种情形。两颗近邻围绕彼此转动，第三颗离它们更远。真实的半人马座 α 也有这样的层次。小说借用了三星这一背景，又赋予它极端的气候与文明史。</p>
+      </div>
+      <section class="legend-notes">
+        <h3>如何读图</h3>
+        <p>这是二维牛顿引力模型，三颗星的质量与引力常数都取 1，长度和时间使用模型单位。实线保留最近一段轨迹，初始尾迹由反向积分得到。位置差取同一时刻三对对应天体中距离最大的值。</p>
+        <p>拖动后保留当时的速度，并把新布局设为起点。接近碰撞时模拟会暂停。久算会积累误差，屏幕中的恒星大小与距离不成比例。</p>
+        <a href={pageUrl('/readings/the-calendar/')}>一条轨道能换来一张日历吗？ <Icon name="arrow" size={16}/></a>
+        <h3>参考资料</h3>
+        <a href="https://assets.cambridge.org/97810092/00585/excerpt/9781009200585_excerpt.pdf#page=7">Richard Montgomery 的八字轨道初值 <Icon name="diagonal" size={15}/></a>
+        <a href="https://science.nasa.gov/exoplanets/other-stars-other-worlds/our-nearest-celestial-neighbor-an-exotic-3-star-system/">NASA 介绍半人马座三星系统 <Icon name="diagonal" size={15}/></a>
+      </section>
+    </div>
+  </section>
+</Base>
+<script>import '../lib/simulation.js';</script>
+<style>
+  .lab { padding-top:calc(var(--mast) + 12px); margin-bottom:var(--space); }
+  .lab>.more { color:var(--dim); }
+  h1 { font:600 clamp(36px,3.45vw,62px)/1.4 var(--serif); margin:15px 0 9px; letter-spacing:.08em; }
+  p { color:var(--copy); line-height:1.92; }
+  .lab-grid { display:grid; grid-template-columns:minmax(0,1fr) clamp(284px,24vw,374px); margin:24px 0 74px; border:1px solid var(--rule); border-radius:5px; overflow:hidden; }
+  .model { position:relative; isolation:isolate; min-height:clamp(535px,61vh,780px); overflow:hidden; background:#010710; }
+  .model::before { content:""; z-index:-1; position:absolute; inset:0; background:radial-gradient(ellipse at center,#1c629b30,#010710bd 87%),var(--stars) left top / 239% auto no-repeat; opacity:.7; }
+  #orbit { position:absolute; inset:0; width:100%; height:100%; touch-action:none; }
+  .readouts,.transport { position:absolute; display:flex; justify-content:space-between; align-items:center; left:28px; right:28px; }
+  .readouts { top:25px; font-size:13px; color:var(--copy); pointer-events:none; }
+  output { font:500 15px var(--latin); font-variant-numeric:tabular-nums; color:var(--gold); margin-left:8px; }
+  .legend,.legend span { display:inline-flex; align-items:center; gap:8px; }
+  .legend span { margin-left:8px; }
+  .legend i { width:23px; border-bottom:2px solid var(--ice); }
+  #compare i { border-bottom:2px dashed var(--gold); }
+  .transport { bottom:25px; gap:12px; }
+  .lab-status { position:absolute; bottom:83px; left:5%; width:90%; font-size:14px; color:var(--gold); text-align:center; pointer-events:none; }
+  #play:not(.paused) :global(svg:last-child),#play.paused :global(svg:first-child) { display:none; }
+  .rate { display:flex; margin-left:auto; align-items:center; border:1px solid var(--rule); border-radius:4px; background:#07101cbb; }
+  .rate button { min-width:44px; padding:10px; color:var(--dim); font:500 14px var(--latin); }
+  .lab-grid button[aria-pressed=true] { color:var(--gold); background:#eec28e13; border-color:#d3a37399; }
+  .settings { padding:clamp(22px,2.3vw,40px); background:#0a131ecc; border-left:1px solid var(--rule); }
+  .settings h2,.offset label,.distance { display:flex; align-items:center; justify-content:space-between; font-size:15px; letter-spacing:.05em; }
+  .choices { display:grid; gap:10px; margin-top:22px; }
+  .choices button { display:flex; align-items:center; gap:16px; border:1px solid var(--rule); padding:13px 16px; font-size:14px; letter-spacing:.06em; border-radius:4px; color:var(--copy); }
+  .choices button[aria-pressed=true] { color:var(--gold); border-color:#d3a37399; }
+  .choices button :global(.icon) { visibility:hidden; margin-left:auto; }
+  .choices button[aria-pressed=true] :global(.icon) { visibility:visible; }
+  .offset { padding-block:26px; margin:24px 0; border-block:1px solid var(--rule); }
+  .offset p { color:var(--dim); font-size:13px; margin-bottom:20px; }
+  input { width:100%; height:30px; margin:11px 0 4px; appearance:auto; accent-color:var(--gold); cursor:pointer; }
+  .notes { margin:auto; max-width:1160px; display:grid; grid-template-columns:1.65fr 1fr; gap:8%; align-items:start; }
+  .notes h2 { font:600 clamp(24px,2vw,36px) var(--serif); letter-spacing:.05em; }
+  .notes p { margin:18px 0; }
+  .notes .legend-notes { font-size:14px; border-left:1px solid var(--rule); padding-left:30px; }
+  .notes .legend-notes p { color:var(--dim); }
+  .notes a { display:flex; align-items:center; gap:6px; color:var(--ice); margin-top:12px; }
+  @media(min-width:921px) and (max-height:830px) {
+    .lab { padding-top:var(--mast); }
+    .lab h1 { margin:2px 0; font-size:36px; }
+    .lab-grid { margin-top:15px; }
+    .model { min-height:475px; }
+    .settings { padding:20px 26px; }
+    .choices { margin-top:15px; gap:7px; }
+    .offset { margin:17px 0; padding-block:15px; }
+    .choices button { padding:10px 16px; }
+  }
+  @media(max-width:920px) {
+    .lab { padding-top:calc(var(--mast) + 20px); }
+    .lab-grid { grid-template-columns:1fr; }
+    .model { min-height:0; height:min(53vh,510px); }
+    .choices { grid-template-columns:repeat(3, 1fr); }
+    .choices button { justify-content:center; padding:12px 7px; gap:10px; }
+    .choices button :global(.icon) { display:none; }
+    .settings { border:0; border-top:1px solid var(--rule); }
+    .notes { display:block; }
+    .notes .legend-notes { margin-top:32px; }
+  }
+  @media(max-width:620px) {
+    h1 { font-size:33px; margin:8px 0; }
+    .lab>p { font-size:14px; }
+    .lab-grid { margin:23px 0 45px; }
+    .model { height:clamp(330px,45svh,465px); }
+    .readouts,.transport { left:15px; right:15px; gap:5px; }
+    .readouts { top:16px; font-size:11px; }
+    .legend,.legend span { gap:5px; }
+    .legend i { width:14px; }
+    .readouts output { margin-left:4px; font-size:12px; }
+    .transport { bottom:15px; }
+    .rate button { min-width:34px; padding:9px 5px; font-size:12px; }
+    .settings { padding:16px; }
+    .choices { margin-top:10px; gap:7px; }
+    .choices button { flex-direction:column; font-size:12px; letter-spacing:0; padding:10px 3px; }
+    .offset { padding-block:14px; margin:16px 0; }
+    .offset label,.distance { font-size:14px; }
+    .offset p { margin-bottom:10px; }
+  }
+</style>

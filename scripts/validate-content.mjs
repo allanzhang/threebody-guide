@@ -118,9 +118,64 @@ function validate(data) {
   return errors;
 }
 
+// 新版导读、专题、场景与肖像的完整性校验独立于基础数据，便于用小型样本自检。
+function validateEditorial({ books, readings, eras, events, concepts, characters }) {
+  const errors = [];
+  const known = Object.fromEntries(Object.entries({ books, events, concepts, characters })
+    .map(([key,list])=>[key,new Set(list.map(x=>x.id))]));
+  const fields = (row, keys) => {
+    for (const field of keys) {
+      if (typeof row[field] !== 'string' || !row[field].trim()) errors.push(row.id+' 缺少正文 '+field);
+    }
+  };
+  const refs = (row, names) => {
+    for (const name of names) {
+      const ids = row[name];
+      if (!Array.isArray(ids) || !ids.length) { errors.push(row.id+' 缺少关联 '+name); continue; }
+      for (const id of ids) if (!known[name].has(id)) errors.push(row.id+' 引用了不存在的 '+name+' '+id);
+      if (new Set(ids).size !== ids.length) errors.push(row.id+' 重复关联 '+name);
+    }
+  };
+  for (const row of [...books,...eras,...readings]) {
+    if (!row.art || !existsSync(join(ROOT,'public/universe',row.art+'.webp'))) errors.push(row.id+' 场景图缺失');
+  }
+  for (const b of books) {
+    fields(b,['opener','intro']);
+    refs(b,['characters','concepts']);
+    if (!b.guide?.length) errors.push(b.id+' 缺少导读');
+    for (const [title,body,id] of b.guide||[]) {
+      if (!title || !body || !events.some(event=>event.id===id && event.bookId===b.id)) errors.push(b.id+' 导读引用与卷次不符 '+id);
+    }
+  }
+  const seen = new Set();
+  for (const r of readings) {
+    fields(r,['id','title','lead','theme']);
+    if (seen.has(r.id)) errors.push('重复专题 '+r.id);
+    seen.add(r.id);
+    if (!known.books.has(r.bookId)) errors.push(r.id+' 卷次不存在');
+    refs(r,['characters','concepts','events']);
+    if (!r.sections?.length) errors.push(r.id+' 缺少正文');
+    for (const part of r.sections||[]) {
+      if (!part.heading || !part.paragraphs?.length || part.paragraphs.some(p=>typeof p!=='string'||!p.trim())) errors.push(r.id+' 正文段落为空');
+    }
+  }
+  const portraits = new Set();
+  for (const c of characters) {
+    fields(c,['choices','legacy']);
+    if (!Number.isInteger(c.portraitIndex) || c.portraitIndex<0 || c.portraitIndex>=27 || portraits.has(c.portraitIndex)) errors.push(c.id+' 肖像格重复或越界');
+    portraits.add(c.portraitIndex);
+  }
+  for (const c of concepts) {
+    fields(c,['details','chilling']);
+    if (c.source && (!c.source[0] || !URL.canParse(c.source[1]) || !c.source[1].startsWith('https://'))) errors.push(c.id+' 资料地址无效');
+  }
+  for (const e of events) fields(e,['details','turning','yearLabel']);
+  return errors;
+}
+
 const data = {
   books: load('books'), eras: load('eras'), events: load('events'),
-  concepts: load('concepts'), characters: load('characters'),
+  concepts: load('concepts'), characters: load('characters'), readings:load('readings'),
 };
 
 if (process.argv.includes('--self-test')) {
@@ -165,14 +220,19 @@ if (process.argv.includes('--self-test')) {
     { id: 'cp2', name: 'N2', tagline: 'T', group: 'law', inBook: 'B', science: 'S', events: [], characters: [], related: [], alias: ['N1'] },
   ];
   if (validate(broken8).length === 0) { console.error('✗ self-test 失败：alias 冲突未被捕获'); process.exit(1); }
-  console.log('✓ self-test 通过：非法引用/不对称/图片文件缺失均能被捕获');
+  const sample = {books:[],eras:[],characters:[],concepts:[],events:[],readings:[{id:'orphan',art:'not-a-picture',characters:['ghost']}]};
+  const issues = validateEditorial(sample);
+  if (!issues.some(e=>e.includes('场景图缺失')) || !issues.some(e=>e.includes('ghost')) || !issues.some(e=>e.includes('卷次不存在'))) {
+    console.error('✗ self-test 失败：专题资料缺失未被捕获'); process.exit(1);
+  }
+  console.log('✓ self-test 通过，已覆盖引用、双向关联、图像和专题资料');
   process.exit(0);
 }
 
-const errors = validate(data);
+const errors = [...validate(data),...validateEditorial(data)];
 if (errors.length > 0) {
   console.error('✗ 校验失败:');
   for (const e of errors) console.error('  - ' + e);
   process.exit(1);
 }
-console.log(`✓ 校验通过: ${data.books.length} 书 / ${data.eras.length} 章 / ${data.events.length} 事件 / ${data.concepts.length} 概念 / ${data.characters.length} 人物`);
+console.log(`✓ 校验通过，${data.books.length} 卷 / ${data.eras.length} 段纪元 / ${data.events.length} 事件 / ${data.concepts.length} 概念 / ${data.characters.length} 人物 / ${data.readings.length} 专题`);

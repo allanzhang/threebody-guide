@@ -10,6 +10,7 @@ export const eras = load('eras');
 export const events = load('events');
 export const concepts = load('concepts');
 export const characters = load('characters');
+export const readings = load('readings');
 
 const index = (list) => new Map(list.map((x) => [x.id, x]));
 export const bookById = index(books);
@@ -81,12 +82,10 @@ export function conceptGroups() {
   }));
 }
 
-/** 全局时间键：纪元 order → 书 order → 事件书内 order。
- *  注意：事件 order 仅在「同一纪元内」才是时间顺序（如 dark-forest 的威慑纪元 order=1,2
- *  反而早于危机纪元 order=18+），跨纪元必须先以纪元 order 定锚，否则时间线会倒挂。 */
+/** 事件在每个纪元内按故事时间统一编号。三卷叙事有交叉，卷序只作兜底。 */
 const eraOrderOf = new Map(eras.map((e) => [e.id, e.order]));
 const bookOrderOf = new Map(books.map((b) => [b.id, b.order]));
-const eventTimeKey = new Map(events.map((e) => [e.id, [eraOrderOf.get(e.eraId) ?? 9, bookOrderOf.get(e.bookId) ?? 9, e.order]]));
+const eventTimeKey = new Map(events.map((e) => [e.id, [eraOrderOf.get(e.eraId) ?? 9, e.order, bookOrderOf.get(e.bookId) ?? 9]]));
 const cmpKey = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
 
 /** 实体「首次提及/最早出场」= 关联事件中全局时间键最小者；无事件引用 → null（排组尾保持原序） */
@@ -99,17 +98,17 @@ function firstTimeKey(ids) {
   return best;
 }
 
-/** 概念/人物共用排序键：最早出场时间键(纪元→书→书内 order) → 原 JSON 索引(兜底，保持作者手排顺序) */
+/** 概念/人物共用最早关联事件时间键，原 JSON 索引兜底。 */
 export function storyOrderKey(ids, idx) {
   const k = firstTimeKey(ids);
   return k ? [...k, idx] : [9, 9, Infinity, idx];
 }
 
 const CHAR_GROUPS = [
-  { key: 'origin', title: '红岸与源头' },
+  { key: 'origin', title: '红岸与地球往事' },
   { key: 'face', title: '面壁与执剑' },
-  { key: 'eto', title: 'ETO 与三体侧' },
-  { key: 'support', title: '重要配角' },
+  { key: 'eto', title: '地球三体组织与异星文明' },
+  { key: 'support', title: '星舰与远航' },
 ];
 export function characterGroups() {
   return CHAR_GROUPS.map((g) => ({

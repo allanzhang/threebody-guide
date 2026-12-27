@@ -1,0 +1,79 @@
+---
+import { sortedEras, eraEvents, pageUrl } from '../lib/data.mjs';
+import { artwork, eraNames, romans } from '../lib/editorial.mjs';
+import Icon from './Icon.astro';
+const eras = sortedEras();
+---
+<section class="era-explorer section" aria-labelledby="era-heading">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="era-heading">纪元时间线</h2>
+      <a class="more" href={pageUrl('/timeline/')}>完整时间线 <Icon name="arrow" size={17}/></a>
+    </div>
+    <div class="chapters">
+      {eras.map((era,i)=>
+        <a href={pageUrl('/timeline/#era-'+era.id)} aria-current={i===0?'step':undefined} data-chapter={i}>
+          <i></i><span>{romans[i]}</span>{eraNames[i]}
+        </a>
+      )}
+    </div>
+  </div>
+  <div class="passages" aria-live="polite" aria-atomic="true">
+    {eras.map((era,i)=>
+      <article class="passage" hidden={i!==0}>
+        <img src={artwork(era.art)} width="1672" height="941" alt="" loading="lazy"/>
+        <div class="wrap">
+          <span>{era.years}</span>
+          <h3>{era.heroTitle}</h3>
+          <p>{era.intro}</p>
+          <a class="cta glass" href={pageUrl('/timeline/#era-'+era.id)}>查看 {eraEvents(era.id).length} 个事件 <Icon name="arrow" size={18}/></a>
+        </div>
+      </article>
+    )}
+  </div>
+</section>
+<script>
+  const chapters = document.querySelectorAll('[data-chapter]');
+  const passages = document.querySelectorAll('.passage');
+  chapters.forEach((link, i) => {
+    link.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      chapters.forEach(el => el.removeAttribute('aria-current'));
+      link.setAttribute('aria-current','step');
+      passages.forEach((el,n) => el.toggleAttribute('hidden', n!==i));
+    });
+  });
+</script>
+<style>
+  .era-explorer { margin-bottom:0; }
+  .chapters { display:flex; position:relative; overflow-x:auto; scrollbar-width:none; gap:30px; justify-content:space-between; }
+  .chapters a { color:var(--dim); white-space:nowrap; padding:12px 0 27px; font-size:clamp(14px,1.1vw,18px); letter-spacing:.06em; display:flex; align-items:center; gap:12px; }
+  .chapters span { font:italic 17px var(--editor); }
+  .chapters a[aria-current],.chapters a:hover { color:var(--gold); }
+  .chapters a::before { content:""; position:absolute; bottom:8px; width:calc(var(--wrap) / 3.35); height:1px; background:var(--rule); }
+  .chapters a:last-child::before { width:126px; }
+  .chapters i { position:absolute; width:8px; height:8px; transform:rotate(45deg); margin-left:3px; bottom:5px; background:#596370; z-index:1; }
+  .chapters a[aria-current] i { background:var(--gold); box-shadow:0 0 15px #ffbe7aab; }
+  .passages { margin-top:20px; }
+  .passage { position:relative; min-height:clamp(454px,37vw,660px); display:flex; align-items:center; isolation:isolate; }
+  .passage img,.passage::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:64% 55%; z-index:-2; }
+  .passage::after { content:""; z-index:-1; background:linear-gradient(0deg,var(--night),transparent 24% 74%,var(--night)),linear-gradient(90deg,var(--night) 0%,#040910b0 36%,transparent 73%); }
+  .passage .wrap { animation:unfold .62s var(--ease); }
+  @keyframes unfold { from {opacity:.45;transform:translateY(10px)} }
+  .passage span { font-size:14px; color:var(--gold); letter-spacing:.12em; }
+  .passage h3 { margin:18px 0; font:500 clamp(31px,3.2vw,56px)/1.35 var(--serif); letter-spacing:.07em; }
+  p { max-width:min(31em,42vw); color:var(--copy); line-height:2; font-size:clamp(15px,1.15vw,18px); }
+  .cta { margin-top:32px; }
+  @media(max-width:720px){
+    .passage { min-height:515px; align-items:flex-end; padding:220px 0 45px; }
+    .passage img { object-position:76% 50%; height:71%; }
+    .passage::after { background:linear-gradient(0deg,var(--night) 29%,#040910a3 54%,transparent 72%,var(--night)); }
+    p { max-width:none; }
+    .passage h3 { font-size:28px; margin:12px 0; }
+    .chapters { gap:30px; }
+    .chapters a::before { width:145px; }
+    .chapters a { gap:7px; }
+    .cta { margin-top:22px; }
+  }
+</style>

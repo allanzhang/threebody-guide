@@ -1,20 +1,31 @@
 ---
-import { characterById, conceptById, pageUrl } from '../lib/data.mjs';
-const { ev } = Astro.props;
+import { characterById, conceptById, eventById, pageUrl } from '../lib/data.mjs';
+const { item } = Astro.props;
+const sets = [
+  { label:'相关人物', ids:item.characters, map:characterById, url:id=>'/characters/'+id+'/' },
+  { label:'相关概念', ids:item.concepts, map:conceptById, url:id=>'/concepts/'+id+'/' },
+  { label:'延伸概念', ids:item.related, map:conceptById, url:id=>'/concepts/'+id+'/' },
+  { label:'相关事件', ids:item.events, map:eventById, url:id=>'/timeline/#'+id },
+].filter(s => s.ids?.length);
 ---
-{ev.characters.length > 0 && (
-  <div class="chip-row">
-    <span class="chip-label">人物</span>
-    {ev.characters.map((cid) => (
-      <a class="chip" href={pageUrl(`/characters/${cid}/`)}>{characterById.get(cid).name}</a>
-    ))}
-  </div>
-)}
-{ev.concepts.length > 0 && (
-  <div class="chip-row">
-    <span class="chip-label">概念</span>
-    {ev.concepts.map((cid) => (
-      <a class="chip" href={pageUrl(`/concepts/${cid}/`)}>{conceptById.get(cid).name}</a>
-    ))}
-  </div>
-)}
+<div class="references">
+  {sets.map(set=> (
+    <div class="ref-set">
+      <h3>{set.label}</h3>
+      <div>
+        {set.ids.map(id=>{const ref=set.map.get(id);return <a class="chip" href={pageUrl(set.url(id))}>{ref.name || ref.title}</a>})}
+      </div>
+    </div>
+  ))}
+</div>
+<style>
+  .references { display:grid; gap:20px; }
+  .ref-set { display:flex; align-items:baseline; gap:18px; }
+  .ref-set h3 { color:var(--dim); white-space:nowrap; font:400 13px var(--sans); letter-spacing:.09em; }
+  .ref-set div { display:flex; gap:8px; flex-wrap:wrap; }
+  @media(max-width:620px){
+    .ref-set { display:block; }
+    h3 { margin-bottom:11px; }
+    .chip { font-size:13px; padding:5px 10px; }
+  }
+</style>

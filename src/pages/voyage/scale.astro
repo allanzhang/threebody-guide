@@ -1,0 +1,141 @@
+---
+import Base from '../../layouts/Base.astro';
+import StarField from '../../components/StarField.astro';
+import Icon from '../../components/Icon.astro';
+import { conceptById, pageUrl } from '../../lib/data.mjs';
+import { lightYear, limits, logAt, logPercent, ratio, scales, scientific } from '../../lib/scale.mjs';
+import '../../styles/scale.css';
+const start=scales.findIndex(d=>d.id==='galaxy');
+const powers=Array.from({length:limits.max-limits.min+1},(_,i)=>limits.min+i);
+const code=i=>String(i+1).padStart(2,'0');
+const lyLabel=(lightYear/1e12).toLocaleString('zh-CN',{maximumSignificantDigits:4});
+---
+<Base title="宇宙尺度 · 三体宇宙" art="galaxy" description="在十四个参照之间拉远视角，比较质子、氢原子、地球、星系和可观测宇宙的尺度，沿途重读《三体》。">
+  <section class="zoom-atlas" aria-label="宇宙尺度" data-start={start}>
+    <div class="scale-targets" aria-hidden="true">{scales.map(s=><i id={s.id}></i>)}</div>
+    <div class="zoom-stars"><StarField density={295} speed={.14}/></div>
+    <div class="zoom-observe">
+      <div class="zoom-info">
+        <div class="zoom-title">
+          <a href={pageUrl('/voyage/')}><Icon name="back" size={17}/> 星际航行</a>
+          <span>／</span>
+          <h1>宇宙尺度</h1>
+        </div>
+        <div class="zoom-stories" aria-live="polite" aria-atomic="true">
+          {scales.map((s,i)=>{
+            const value=scientific(s.metres);
+            return (
+              <article data-world={s.id} data-log={logAt(i)} hidden={i!==start}>
+                <div class="measure-heading">
+                  <small>{code(i)} <span>/ {scales.length}</span>　{s.group}</small>
+                  <h2>{s.name}</h2>
+                  <strong>{s.label}</strong>
+                  <div class="quantity">{s.measure} <span>·</span> <span class="sci">{value.significand} × 10<sup>{value.exponent}</sup> m</span></div>
+                </div>
+                <div class="zoom-story">
+                  <p>{s.body}</p>
+                  <div class="story-links">
+                    <a class="more" href={pageUrl('/concepts/'+s.link+'/')}>读懂「{conceptById.get(s.link).name}」 <Icon name="arrow" size={17}/></a>
+                    {s.voyage&&<a class="more" href={pageUrl('/voyage/#'+s.voyage)}>计算航程 <Icon name="arrow" size={17}/></a>}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+      <div class="zoom-model js-only">
+        <div class="scope">
+          <svg viewBox="0 0 600 600" aria-hidden="true">
+            <circle cx="300" cy="300" r="266"/>
+            <circle cx="300" cy="300" r="284" stroke-dasharray="1 10.15"/>
+            {Array.from({length:48},(_,i)=>
+              <path d={i%6===0?'M300 10V28':'M300 13V19'} transform={'rotate('+i*7.5+' 300 300)'}/>
+            )}
+          </svg>
+        </div>
+        <canvas id="point-model" role="img" aria-label="银河系的三维示意"></canvas>
+        <div class="view-commands">
+          <span>拖动旋转</span>
+          <button type="button" class="circle" id="zoom-origin" title="复位视角" aria-label="复位视角"><Icon name="track" size={17}/></button>
+        </div>
+      </div>
+    </div>
+    <div class="scale-strip js-only">
+      <div class="stage-line">
+        <div class="stage-controls">
+          <button class="circle" id="smaller" type="button" aria-label="上一个尺度"><Icon name="left" size={18}/></button>
+          <button id="start-tour" type="button" aria-pressed="false"><Icon name="play" size={16}/><Icon name="pause" size={16}/><span>自动漫游</span></button>
+          <button class="circle" id="larger" type="button" aria-label="下一个尺度"><Icon name="right" size={18}/></button>
+        </div>
+        <span class="scale-tip">拖动标尺，每小格代表 10 倍</span>
+        <a href="#scale-index" class="more">尺度表 <Icon name="down" size={16}/></a>
+      </div>
+      <div class="log-scale" style={'--index:'+logPercent(logAt(start))+'%'}>
+        <div class="ruler" aria-hidden="true">
+          {powers.map((v,i)=><i class:list={{long:i%6===0}} style={'left:'+logPercent(v)+'%'}>
+            {i%6===0 && <span>10<sup>{v}</sup> m</span>}
+          </i>)}
+          {scales.map((_,i)=><b style={'left:'+logPercent(logAt(i))+'%'}></b>)}
+          <em></em>
+        </div>
+        <input type="range" min={limits.min} max={limits.max} step=".001" value={logAt(start)} aria-label="从微观到宇宙的对数标尺"/>
+      </div>
+    </div>
+    <noscript>下方尺度表可查阅全部数据。开启 JavaScript 后可以旋转模型，拖动标尺。</noscript>
+  </section>
+  <section class="scale-index wrap" id="scale-index">
+    <header>
+      <div><h2 class="display">一把跨越宇宙的尺</h2>
+        <p>第一站到最后一站相差约 42 个数量级。把标尺向右挪一小格，参照长度就乘以 10。表中倍数按本行长度除以上一行长度计算，取近似值。</p>
+      </div>
+      <p>图形为独立构图的艺术示意，方便观察结构。请按标尺和表格比较大小。微观粒子和星系都没有清晰的外沿，选取哪一种半径或直径会影响结果。</p>
+    </header>
+    <div class="compare-scale js-only" role="group" aria-label="等比例换算">
+      <div class="compare-controls">
+        {['earth','galaxy'].map((picked,k)=>
+          <Fragment>
+            {k===1&&<button type="button" id="swap-size" class="circle" aria-label="对调两个参照物" title="对调两个参照物">
+              <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true">
+                <path d="M3 8H21l-4 -4M21 16H3l4 4"/>
+              </svg>
+            </button>}
+            <label>
+              <span>{k===0?'假设以下长度是 1 厘米':'按相同比例换算'}</span>
+              <div class="choose-size">
+                <select id={k===0?'length-from':'length-to'}>
+                  {scales.map((s,i)=><option value={i} selected={s.id===picked}>{s.name}</option>)}
+                </select>
+                <Icon name="down" size={15}/>
+              </div>
+              <small data-measure={k}></small>
+            </label>
+          </Fragment>
+        )}
+      </div>
+      <output id="converted" for="length-from length-to">
+        <span>换算后约为</span>
+        <strong></strong>
+      </output>
+    </div>
+    <div class="scale-table-frame" tabindex="0" role="region" aria-label="参照长度与来源，可横向滚动">
+      <table>
+        <thead><tr><th>参照物</th><th>测量对象</th><th>长度</th><th>相对上一站</th><th>数据来源</th></tr></thead>
+        <tbody>
+          {scales.map((s,i)=>
+            <tr data-row={s.id} class:list={{here:i===start}}>
+              <th scope="row"><a class="zoom-jump" href={'#'+s.id}><span>{code(i)}</span>{s.name}<Icon name="diagonal" size={14}/></a></th>
+              <td>{s.measure}</td>
+              <td>{s.label}</td>
+              <td>{i?'约 '+ratio(s.metres,scales[i-1].metres):'—'}</td>
+              <td><a class="reference" href={s.source[1].startsWith('/')?pageUrl(s.source[1]):s.source[1]}>{s.source[0]} <Icon name="diagonal" size={14}/></a></td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </div>
+    <p class="scale-data">一光年按真空光速与儒略年换算，约为 {lyLabel} 万亿米。
+      地球轮廓取自 <a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/">Natural Earth</a>，经 <a href={pageUrl('/universe/land-license.txt')}>world-atlas</a> 整理。微观结构和星系分布为程序生成的示意图。</p>
+  </section>
+</Base>
+<script>import '../../lib/scale-view.js';</script>

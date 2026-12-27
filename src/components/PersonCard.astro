@@ -1,0 +1,20 @@
+---
+import { pageUrl } from '../lib/data.mjs';
+import Portrait from './Portrait.astro';
+const { person } = Astro.props;
+---
+<a class="person" href={pageUrl('/characters/'+person.id+'/')}>
+  <Portrait person={person}/>
+  <div><h3>{person.name}</h3><span>{person.tagline.split(' / ')[0]}</span></div>
+</a>
+<style>
+  .person { position:relative; isolation:isolate; display:block; border-radius:4px; overflow:hidden; }
+  .person::after { position:absolute; inset:0; content:""; background:linear-gradient(0deg,#03080ffb 1%,#040912a8 20%,transparent 52%); pointer-events:none; }
+  .person :global(.portrait) { transition:transform .8s var(--ease); }
+  .person:hover :global(.portrait) { transform:scale(1.045); }
+  .person:hover h3 { color:var(--gold); }
+  .person div { position:absolute; left:9%; bottom:7%; right:6%; z-index:1; }
+  h3 { font:600 clamp(19px,1.5vw,26px)/1.4 var(--serif); letter-spacing:.04em; transition:color .25s; }
+  span { display:block; color:#d4dde7; font-size:clamp(12px,.92vw,15px); letter-spacing:.04em; margin-top:5px; line-height:1.6; }
+  @media(max-width:480px){ h3{font-size:18px;} span{font-size:11px;} }
+</style>

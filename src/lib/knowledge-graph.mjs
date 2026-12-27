@@ -1,5 +1,5 @@
 // 知识图谱数据派生：从 5 套 JSON 建节点/边 + 骨架分层（纯函数，服务端与测试共用）
-import { books as dbBooks, eras as dbEras, events as dbEvents, concepts as dbConcepts, characters as dbCharacters } from './data.mjs';
+import { books as dbBooks, eras as dbEras, events as dbEvents, concepts as dbConcepts, characters as dbCharacters, pageUrl } from './data.mjs';
 
 const CONCEPT_COLOR = { law: '#d8c48a', tech: '#5b8db8', org: '#3fa39c', astro: '#9a7ab8', physics: '#b8836a' };
 const CHAR_COLOR = { origin: '#d8c48a', face: '#5b8db8', eto: '#8a6a92', support: '#56616e' };
@@ -101,13 +101,13 @@ export function skeletonIds(graph) {
   return ids;
 }
 
-export const LAYOUT = { PAD: 110, COL_W: 400, ROW_H: 38, COL_OFF: 76, MAX_ROWS: 9, ROW_H_CON: 52, COL_OFF_CON: 100, MAX_ROWS_CON: 10, BOOK_Y: 88, ERA_Y: 192, EVENT_Y: 268, BAND_GAP: 48, LABEL_H: 44 };
+export const LAYOUT = { PAD: 65, COL_W: 550, ROW_H: 67, COL_OFF: 136, MAX_ROWS: 11, ROW_H_CON: 63, COL_OFF_CON: 132, MAX_ROWS_CON: 11, BOOK_Y: 48, ERA_Y: 140, EVENT_Y: 217, BAND_GAP: 42, LABEL_H: 70 };
 
 // 概念/人物分区顺序与标题（与 buildGraph 的 group 颜色表一致）
 const CONCEPT_ORDER = ['law', 'tech', 'org', 'astro', 'physics'];
 const CONCEPT_GROUP_TITLE = { law: '法则与理论', tech: '科技与器物', org: '组织与文明', astro: '天文与宇宙', physics: '物理与时空' };
 const CHAR_ORDER = ['origin', 'face', 'eto', 'support'];
-const CHAR_GROUP_TITLE = { origin: '红岸与源头', face: '面壁与执剑', eto: 'ETO 与三体侧', support: '重要配角' };
+const CHAR_GROUP_TITLE = { origin: '红岸与地球往事', face: '面壁与执剑', eto: '地球三体组织与异星文明', support: '星舰与远航' };
 
 /**
  * 分区化布局（方案 A）：
@@ -212,4 +212,29 @@ export function nodeSize(graph) {
     r.set(n.id, v);
   }
   return r;
+}
+
+// 浏览器只接收节点摘要和无向关系。正文、肖像及长文链接在各条目的详情页。
+export function graphPayload(graph = buildGraph()) {
+  const { pos, W, H, zones } = layout(graph);
+  const size = nodeSize(graph);
+  const main = skeletonIds(graph);
+  const refs = {
+    book: [graph.books, id => '/books/' + id + '/'],
+    era: [graph.eras, id => '/timeline/#era-' + id],
+    event: [graph.events, id => '/timeline/#' + id],
+    character: [graph.characters, id => '/characters/' + id + '/'],
+    concept: [graph.concepts, id => '/concepts/' + id + '/'],
+  };
+  const nodes = graph.nodes.map(({id,type,label,ref}) => {
+    const [collection, route] = refs[type];
+    const item = collection.find(d=>d.id===ref);
+    const detail = type === 'event' ? item.summary : item.who || item.intro || item.inBook;
+    return {id, type, name:label, main:main.has(id), detail, note:item.yearLabel || item.tagline || item.years || '',
+      url:pageUrl(route(ref)), r:size.get(id), ...pos.get(id)};
+  });
+  const edges = graph.edges
+    .filter(e => e.kind !== 'concept-related' || e.source < e.target)
+    .map(e => [e.source,e.target]);
+  return {nodes, edges, W, H, zones:zones.filter(z=>z.kind==='group')};
 }

@@ -1,0 +1,166 @@
+---
+import TitleArt from './TitleArt.astro';
+import Icon from './Icon.astro';
+import StarField from './StarField.astro';
+import { imageUrl, pageUrl } from '../lib/data.mjs';
+
+const views = [
+  ['trisolaris','三体星系','距地球约 4 光年','/concepts/trisolaran-civilization/','三轮恒星在群峰中升起，一名观测者立于巨行星的阴影下。'],
+  ['red-coast','红岸基地','地球 · 大兴安岭','/concepts/red-coast/','暮色中的雪岭上，红岸基地的天线指向星空。'],
+  ['droplet','水滴','太阳系 · 联合舰队','/concepts/droplet/','一枚镜面探测器与列阵的太空舰队。'],
+  ['foil','二向箔','太阳系 · 掩体纪元','/concepts/two-dimensional-foil/','太阳系的行星在扩张的二维平面上铺开。'],
+  ['ecosphere','小宇宙','647 号宇宙','/concepts/mini-universe/','最后一颗生态球，保留着一小片生命。'],
+];
+---
+<section class="universe" aria-label="宇宙巡游" aria-roledescription="幻灯片" style={`--sky:url("${imageUrl('/universe/trisolaris-portrait.webp')}")`}>
+  <div class="scenery">
+    {views.map(([id,name,place,url,alt],i) => (
+      <div class:list={['scene',{current:!i}]} aria-hidden={i!==0?'true':'false'} data-scene={id} data-place={place} data-label={name} data-detail={pageUrl(url)}>
+        <picture>
+          {i===0 && <source media="(max-aspect-ratio: 2/3)" srcset={imageUrl('/universe/trisolaris-portrait.webp')}/>}
+          <img src={i===0 ? imageUrl('/universe/'+id+'.webp') : undefined} data-file={imageUrl('/universe/'+id+'.webp')} alt={alt} fetchpriority={i===0?'high':'low'} decoding="async" width="1672" height="941" />
+        </picture>
+      </div>
+    ))}
+    <div class="star-haze"><StarField density={165} speed={0.18}/></div>
+  </div>
+  <div class="intro">
+    <TitleArt />
+    <p>从红岸基地到宇宙尽头，探索刘慈欣笔下的三体世界。</p>
+    <div class="intro-actions">
+      <a class="cta" href="#books">开始探索 <Icon name="arrow" size={21}/></a>
+      <a class="cta glass" href={pageUrl('/simulation/')}><Icon name="orbit" size={22}/>三体模拟器</a>
+    </div>
+  </div>
+  <div class="viewport-bar">
+    <div class="scene-select row js-only">
+      <button type="button" class="circle" data-turn="-1" aria-label="上一个场景"><Icon name="left" size={17}/></button>
+      <button type="button" class="circle" data-turn="1" aria-label="下一个场景"><Icon name="right" size={17}/></button>
+      <span class="frame" aria-hidden="true">01</span>
+      <div class="segments">
+        {views.map(([,name],i) => <button type="button" aria-pressed={i===0?'true':'false'} aria-label={'切换至'+name} data-go={i}></button>)}
+      </div>
+      <span class="total" aria-hidden="true">{String(views.length).padStart(2,'0')}</span>
+    </div>
+    <a class="scroll-guide" href="#books" aria-label="向下浏览三部曲">
+      <svg viewBox="0 0 24 36" width="20" height="30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+        <rect x="3" y="2" width="18" height="29" rx="9"/><path d="M12 9v5" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <Icon name="down" size={15}/>
+    </a>
+    <a class="view-info" href={pageUrl(views[0][3])} aria-live="polite" aria-atomic="true">
+      <Icon name="track" size={25} stroke-width="1.15" />
+      <span><strong>{views[0][1]}</strong><small>{views[0][2]}</small></span>
+      <Icon name="diagonal" size={16}/>
+    </a>
+  </div>
+</section>
+<script>
+  import '../lib/universe.js';
+</script>
+
+<style>
+  .universe { height:100vh; height:100svh; min-height:620px; max-height:max(1200px,64vw); position:relative; isolation:isolate; display:flex; align-items:center; overflow:hidden; background:#030a12; }
+  .scenery,.scenery::after,.scene,.scene img,.star-haze { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .scenery { z-index:-1; }
+  .scenery::after { content:""; background:linear-gradient(180deg,rgba(1,6,12,.57),transparent 19%,transparent 69%,rgba(2,8,14,.17) 81%,#030810d9 100%),linear-gradient(90deg,rgba(1,7,14,.38) 0%,rgba(1,7,14,.16) 35%,transparent 62%); }
+  .scene { opacity:0; transition:opacity .75s ease-in-out; }
+  .scene.current { opacity:1; }
+  .scene img:not([src]) { visibility:hidden; }
+  .scene img { object-fit:cover; object-position:64% 53%; }
+  .star-haze { opacity:.63; mask-image:linear-gradient(180deg,#000 0% 46%,transparent 72%); }
+  .intro { width:var(--wrap); margin:0 auto; padding:1.1vh 0 0 1.2vw; }
+  .intro :global(.title-art) { width:clamp(315px,min(29vw,52vh),570px); filter:drop-shadow(0 5px 20px #07112252); }
+  .intro :global(.title-art svg) { width:100%; height:auto; overflow:visible; }
+  .intro :global(.title-en) { display:block; width:100%; margin-top:clamp(18px,1.58vw,32px); margin-right:-.4em; font:400 clamp(13px,min(1.2vw,2.15vh),23.5px)/1.4 var(--latin); letter-spacing:.48em; white-space:nowrap; color:#eef2f6; text-align:center; }
+  .intro p { margin-top:clamp(28px,4.5vh,53px); font-size:clamp(15px,1.14vw,20px); letter-spacing:.1em; color:#e1e7ee; text-shadow:0 1px 6px #030810; }
+  .intro-actions { display:flex; align-items:center; gap:18px; margin-top:clamp(30px,4.7vh,61px); }
+  .intro .cta { min-width:clamp(165px,11.8vw,215px); min-height:clamp(52px,3.65vw,68px); font-size:clamp(15px,1.04vw,18px); }
+  .viewport-bar { position:absolute; inset:auto var(--gutter) clamp(32px,5.2vh,72px); display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
+  .scene-select { gap:12px; font:400 13px var(--latin); font-variant-numeric:tabular-nums; letter-spacing:.09em; }
+  .scene-select .circle { width:41px; height:41px; }
+  .frame { margin-left:14px; }
+  .total { color:#a1abb6; }
+  .segments { display:flex; align-items:center; width:clamp(125px,8.7vw,170px); }
+  .segments button { position:relative; height:40px; flex:1; }
+  .segments button::before { content:""; position:absolute; left:0; right:0; top:50%; height:1px; margin-top:-.5px; background:rgba(219,227,235,.33); transition:background-color .35s; }
+  .segments button[aria-pressed=true]::before,.segments button:hover::before { background:var(--gold); height:2px; margin-top:-1px; }
+  .view-info { display:flex; align-items:center; gap:15px; justify-self:end; line-height:1.55; }
+  .view-info :global(svg:first-child) { color:var(--gold); }
+  .view-info :global(svg:last-child) { opacity:.65; }
+  .view-info strong { font-size:15px; font-weight:500; letter-spacing:.13em; }
+  .view-info small { display:block; margin-top:2px; font-size:12px; color:var(--copy); letter-spacing:.075em; }
+  .view-info:hover,.scroll-guide:hover { color:var(--gold); }
+  .scroll-guide { grid-column:2; display:grid; justify-items:center; gap:4px; color:#ecf0f4c2; padding-inline:24px; }
+  .scroll-guide path { animation:scroll 2.6s ease-in-out infinite; }
+  @keyframes scroll { 0%,100%{opacity:.35; transform:translateY(0);} 48%{opacity:1; transform:translateY(5px);} }
+  @media(min-aspect-ratio:2/1) {
+    .scene img { object-position:65% 67%; }
+    .universe { min-height:max(585px,39vw); }
+    .intro { padding-top:3vh; }
+  }
+  @media(max-width:1120px) {
+    .intro { padding-left:1vw; }
+    .intro p { font-size:15px; letter-spacing:.06em; }
+    .intro-actions { gap:14px; }
+    .intro .cta { min-width:150px; padding-inline:20px; }
+    .scene img { object-position:61% 50%; }
+  }
+  @media(max-aspect-ratio:6/5) {
+    .scene img { object-position:66% center; }
+    .scenery::after { background:linear-gradient(180deg,#03081299,transparent 30%,transparent 75%,#02070efc),linear-gradient(90deg,#03081295,transparent 76%); }
+    .intro p { max-width:24em; }
+  }
+  @media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:4/5) {
+    .universe { min-height:680px; }
+    .scenery { background:#020b15; }
+    .scene img { object-position:75% 50%; height:73%; inset:auto 0 5%; mask-image:linear-gradient(180deg,transparent,#000 25%,#000 87%,transparent 100%); }
+    .scenery::before { content:""; position:absolute; inset:0 0 56%; background:var(--sky) center top / 100% auto; opacity:.75; }
+    .scenery::after { background:linear-gradient(180deg,#01060c73,transparent 25%,#040a1430 39%,transparent 60%,transparent 80%,#02070f 98%); }
+    .intro { padding:0; position:absolute; top:calc(10svh + 32px); left:50%; transform:translateX(-50%); text-align:center; display:flex; flex-direction:column; align-items:center; }
+    .intro :global(.title-art) { width:clamp(220px,min(58vw,31svh),345px); }
+    .intro :global(.title-en) { margin-top:16px; font-size:clamp(9.1px,min(2.4vw,1.28svh),14px); }
+    .intro p { margin-top:22px; line-height:1.85; max-width:28em; letter-spacing:.035em; font-size:clamp(12px,3.25vw,16px); text-shadow:0 1px 8px #000,0 1px 3px #000; }
+    .intro-actions { margin-top:25px; gap:12px; }
+    .intro .cta { font-size:14px; min-width:135px; min-height:45px; padding-inline:14px; gap:8px; }
+    .intro .glass { background:#08152661; }
+    .viewport-bar { bottom:max(22px, env(safe-area-inset-bottom)); display:flex; justify-content:space-between; }
+    .scroll-guide { display:none; }
+    .scene-select { gap:9px; font-size:12px; }
+    .scene-select .circle { width:36px; height:36px; }
+    .segments { width:125px; }
+    .frame { margin-left:5px; }
+    .view-info { gap:10px; }
+    .view-info strong { font-size:14px; }
+    .view-info small { font-size:11px; }
+    .view-info :global(svg:first-child) { width:19px; }
+    .view-info :global(svg:last-child) { display:none; }
+  }
+  @media(max-aspect-ratio:2/3) {
+    .scene[data-scene=trisolaris] img { inset:0; height:100%; mask-image:none; object-position:50% 60%; }
+    .scene:not([data-scene=trisolaris]) img { height:64%; object-position:79% 50%; }
+    .intro { top:calc(10svh + 38px); }
+    .intro :global(.title-art) { width:clamp(220px,min(61vw,31svh),345px); }
+    .intro :global(.title-en) { font-size:clamp(9.1px,min(2.54vw,1.28svh),14px); }
+  }
+  @media(max-width:380px) {
+    .segments,.frame,.total { display:none; }
+    .intro p { max-width:21em; }
+    .intro-actions { gap:9px; }
+    .intro .cta { min-width:129px; }
+  }
+  @media(max-height:650px) and (orientation:landscape) {
+    .universe { min-height:500px; }
+    .intro :global(.title-art) { width:236px; }
+    .intro :global(.title-en) { font-size:9.75px; margin-top:12px; }
+    .intro p { margin-top:18px; font-size:13px; }
+    .intro-actions { margin-top:20px; }
+    .intro .cta { min-height:43px; min-width:133px; font-size:13px; }
+    .viewport-bar { bottom:20px; }
+    .scroll-guide { visibility:hidden; }
+  }
+  @media(max-width:560px) {
+    .segments { width:45px; height:2px; background:linear-gradient(to right,var(--gold),var(--gold)) var(--mark,0%) center / 20% 100% no-repeat,rgba(219,227,235,.33); }
+    .segments button { display:none; }
+  }
+</style>

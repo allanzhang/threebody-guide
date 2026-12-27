@@ -1,0 +1,32 @@
+---
+import { pageUrl } from '../lib/data.mjs';
+import { artwork } from '../lib/editorial.mjs';
+import Icon from './Icon.astro';
+const { items } = Astro.props;
+---
+{items.length>0 && <section class="reading-links">
+  <h2>延伸阅读</h2>
+  {items.map(r=>
+    <a href={pageUrl('/readings/'+r.id+'/')}>
+      <img src={artwork(r.art)} width="140" height="84" alt="" loading="lazy"/>
+      <div><small>{r.theme}</small><h3>{r.title}</h3></div>
+      <Icon name="diagonal" size={18}/>
+    </a>
+  )}
+</section>}
+<style>
+  .reading-links { margin-top:52px; }
+  h2 { margin-bottom:18px; font:600 24px var(--serif); }
+  small { font-size:13px; color:var(--gold); }
+  h3 { margin-top:5px; font-size:18px; }
+  a { display:flex; align-items:center; padding:16px 0; gap:22px; border-top:1px solid var(--rule); }
+  a:hover { color:var(--gold); }
+  a :global(svg) { margin-left:auto; color:var(--dim); }
+  img { object-fit:cover; border-radius:3px; }
+  @media(max-width:600px) {
+    a { gap:13px; }
+    img { width:90px; height:70px; object-position:70%; }
+    h3 { font-size:16px; }
+    small { font-size:12px; }
+  }
+</style>

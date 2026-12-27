@@ -1,50 +1,60 @@
 ---
 import Base from '../layouts/Base.astro';
-import StarField from '../components/StarField.astro';
-import Linkify from '../components/Linkify.astro';
-import { pageUrl, imageUrl, bookCover, books } from '../lib/data.mjs';
-
-const doors = [
-  { href: '/timeline/', title: '时间线', desc: '从红岸到归零，顺着纪年重走整个故事', mark: '01' },
-  { href: '/graph/', title: '全景图谱', desc: '三卷脉络、人物交会、概念相连——一张图看全貌', mark: '02' },
-  { href: '/concepts/', title: '概念册', desc: '黑暗森林、智子、二向箔——每条设定讲透设定与底子', mark: '03' },
-  { href: '/characters/', title: '人物墙', desc: '叶文洁、罗辑、章北海、程心——来路与抉择', mark: '04' },
-];
+import Universe from '../components/Universe.astro';
+import EraExplorer from '../components/EraExplorer.astro';
+import PersonCard from '../components/PersonCard.astro';
+import Icon from '../components/Icon.astro';
+import ReadingGrid from '../components/ReadingGrid.astro';
+import { books, characters, concepts, pageUrl } from '../lib/data.mjs';
+import { artwork, readings, romans } from '../lib/editorial.mjs';
+import '../styles/home.css';
+const people = characters.filter(c=>c.isCore).sort((a,b)=>a.portraitIndex-b.portraitIndex);
 ---
-<Base title="三体世界图鉴 · 顺时间线读懂整个三体故事">
-  <section class="hero-full">
-    <div class="hero-canvas"><StarField density={180} speed={0.8} /></div>
-    <div class="hero-shade" aria-hidden="true"></div>
-    <div class="hero-inner">
-      <p class="hero-kicker">刘慈欣《三体》三部曲 · 全站剧透</p>
-      <h1 class="hero-title">三体<span>世界图鉴</span></h1>
-      <p class="hero-lead">从「不要回答」到宇宙归零——顺着时间线，经历整个三体故事。</p>
+<Base home>
+  <Universe/>
+  <section class="wrap section trilogy" id="books">
+    <div class="section-head">
+      <h2>地球往事三部曲</h2>
+      <span class="spoiler"><Icon name="book" size={17}/> 含全三卷剧透</span>
     </div>
-  </section>
-
-  <section class="doors">
-    {doors.map((d) => (
-      <a class="door" href={pageUrl(d.href)}>
-        <span class="door-mark">{d.mark}</span>
-        <h2>{d.title}</h2>
-        <p>{d.desc}</p>
-      </a>
-    ))}
-  </section>
-
-  <section class="book-strip">
-    <h2>三部曲</h2>
-    <div class="book-cards">
-      {books.sort((a, b) => a.order - b.order).map((b) => (
-        <div class="book-card">
-          <img src={imageUrl(bookCover(b))} alt={b.title} loading="lazy" decoding="async" />
+    <div class="volumes">
+      {books.map((book,i)=>(
+        <a class="book-art" href={pageUrl('/books/'+book.id+'/')}>
+          <img src={artwork(book.art)} alt="" width="1672" height="941" loading="lazy"/>
+          <span class="roman" aria-label={`第${book.order}卷`}>{romans[i]}</span>
           <div>
-            <h3>{b.title}</h3>
-            {b.subtitle && <p>{b.subtitle}</p>}
-            <p><Linkify text={b.intro} /></p>
+            <h3>{book.title}</h3>
+            <p>{book.intro}</p>
+            <span class="more">本卷导读 <Icon name="arrow" size={17}/></span>
           </div>
-        </div>
+        </a>
       ))}
     </div>
+  </section>
+  <EraExplorer/>
+  <section class="wrap section cast">
+    <div class="section-head">
+      <h2>人物档案</h2>
+      <a class="more" href={pageUrl('/characters/')}>全部 {characters.length} 位人物 <Icon name="arrow" size={17}/></a>
+    </div>
+    <div class="cast-line">{people.map(person => <PersonCard person={person}/>)}</div>
+  </section>
+  <section class="observatory">
+    <img src={artwork('galaxy')} alt="" loading="lazy" width="1672" height="941"/>
+    <div class="wrap">
+      <h2 class="display">宇宙百科</h2>
+      <p>一个质子如何锁住人类的未来？<br />从微观粒子到宇宙尺度，读懂 {concepts.length} 个概念。</p>
+      <div class="entry-points">
+        <a class="cta" href={pageUrl('/concepts/')}>进入百科 <Icon name="arrow" size={19}/></a>
+        <a class="cta glass" href={pageUrl('/voyage/scale/')}><Icon name="track" size={18}/>宇宙尺度</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section">
+    <div class="section-head">
+      <h2>深度解读</h2>
+      <a class="more" href={pageUrl('/readings/')}>所有文章 <Icon name="arrow" size={17}/></a>
+    </div>
+    <ReadingGrid items={readings.slice(0,3)}/>
   </section>
 </Base>

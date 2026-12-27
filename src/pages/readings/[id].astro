@@ -1,0 +1,34 @@
+---
+import { readings, bookById, pageUrl } from '../../lib/data.mjs';
+import OrbitLesson from '../../components/OrbitLesson.astro';
+import Feature from '../../components/Feature.astro';
+import Chips from '../../components/Chips.astro';
+import Icon from '../../components/Icon.astro';
+import ReadingLinks from '../../components/ReadingLinks.astro';
+export function getStaticPaths() {
+  return readings.map((item,i)=>({params:{id:item.id},props:{item,i}}));
+}
+const { item, i } = Astro.props;
+const book = bookById.get(item.bookId);
+const toc = item.sections.map((s,i)=>['chapter-'+i,s.heading]);
+toc.push(['related','回到原著']);
+const length = item.sections.flatMap(s=>s.paragraphs).join('').length;
+const more = [1,2].map(n=>readings[(i+n)%readings.length]);
+---
+<Feature title={item.title} lead={item.lead} label={item.theme} art={item.art}
+  crumb={['深度解读','/readings/']} meta={'约 '+Math.ceil(length/300)+' 分钟阅读'} saveId={'reading:'+item.id} toc={toc}>
+  <a class="more" slot="more" href={pageUrl('/books/'+book.id+'/')}>《{book.title}》导读 <Icon name="arrow" size={17}/></a>
+  {item.sections.map((s,i)=>
+    <section id={'chapter-'+i} class="passage">
+      <h2>{s.heading}</h2>
+      {s.paragraphs.map(p=><p>{p}</p>)}
+      {item.id==='the-calendar' && i===2 && <OrbitLesson/>}
+    </section>
+  )}
+  <section id="related">
+    <h2>回到原著</h2>
+    <Chips item={item}/>
+    <a class="jump" href={pageUrl('/books/'+book.id+'/')}><Icon name="book" size={17}/>《{book.title}》导读 <Icon name="arrow" size={17}/></a>
+  </section>
+  <ReadingLinks items={more}/>
+</Feature>

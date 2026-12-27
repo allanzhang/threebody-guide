@@ -1,14 +1,55 @@
 [
   {
-    "id": "red-coast-foundation",
-    "title": "红岸基地建立",
-    "subtitle": "一切从哪里开始",
-    "bookId": "threebody",
+    "id": "magic-in-constantinople",
+    "title": "君士坦丁堡的魔法师",
+    "subtitle": "",
+    "bookId": "deaths-end",
     "eraId": "era-crisis",
-    "yearLabel": "1969 – 1970s",
+    "yearLabel": "公元 1453 年",
     "order": 1,
     "isMajorEvent": false,
-    "summary": "上世纪六十年代末，国家在深山建造绝密工程红岸基地——对外是国防科研基地，真实使命是向宇宙发出人类的问候。选址在群山环抱的密林里，规模宏大却与世隔绝，人员严格保密。叶文洁在父亲叶哲泰被批斗致死后，因天体物理背景被招入红岸，负责频谱测算与天文观测，逐渐发现基地深处隐藏着太阳放大器的完整设想——红岸的建立，把一个人的绝望放到了深渊的开关上。",
+    "summary": "奥斯曼军队兵临城下。狄奥伦娜能从密室里取出东西，甚至能在不留下伤口的情况下拿走人的大脑。皇帝把希望押在她身上。等她真正接近目标，奇迹却消失了。",
+    "characters": [],
+    "concepts": [
+      "dimensions",
+      "four-d-fragment"
+    ],
+    "image": "",
+    "note": "",
+    "details": "门锁完好，屋里的东西却不见了。先记住这对矛盾，等读到太空中的水滴失效，再回来看它。",
+    "turning": "如果空间本身会变，昨天有效的本领，今天还能用吗？这段与主线相隔五个世纪的插曲，直到两艘星舰进入四维碎块才有了另一种读法。"
+  },
+  {
+    "id": "ye-zhetai",
+    "title": "叶文洁目睹父亲之死",
+    "subtitle": "",
+    "bookId": "threebody",
+    "eraId": "era-crisis",
+    "yearLabel": "20 世纪 60 年代末",
+    "order": 2,
+    "isMajorEvent": false,
+    "summary": "物理学家叶哲泰在批斗会上拒绝用政治立场裁决科学问题，死在女儿叶文洁眼前。后来在大兴安岭的伐木队，她又亲眼看见森林成片倒下，因一封信陷入困境。",
+    "characters": [
+      "ye-wenjie"
+    ],
+    "concepts": [
+      "red-coast"
+    ],
+    "image": "",
+    "note": "",
+    "details": "家人的表态、陌生人的善意和随之而来的背叛，让她开始把具体的人与整个人类放在同一杆秤上。",
+    "turning": "一次次背叛让叶文洁不再相信人类能靠自己纠正错误。她对外星文明的期待，先于任何来自天外的证据。"
+  },
+  {
+    "id": "red-coast-foundation",
+    "title": "红岸基地建立",
+    "subtitle": "",
+    "bookId": "threebody",
+    "eraId": "era-crisis",
+    "yearLabel": "1969 年前后",
+    "order": 3,
+    "isMajorEvent": false,
+    "summary": "大兴安岭雷达峰上建起庞大的天线。绝大多数工作人员只知道各自的一段任务，连对外掩护的军事用途也有一套完整说法。藏在分工背后的目标，是寻找地外文明并尝试建立联系。",
     "characters": [
       "ye-wenjie"
     ],
@@ -19,8 +60,8 @@
     ],
     "image": "",
     "note": "",
-    "details": "① 红岸的一切研究本质上是冷战思维的延伸——人类第一次尝试主动呼叫宇宙，却没有准备好面对回答。\n② 细节：基地的与世隔绝，恰好放大了叶文洁与人类隔绝的精神状态——制度与个人命运的巧合。\n③ 伏笔：基地只监听不发射的铁律，为叶文洁后来的违命埋下冲突。",
-    "turning": "人类历史上最强大的对外广播设施建成的同一天，一条通往深渊的单行道也铺完了——红岸的每一瓦特功率，都是写给黑暗森林的自我介绍。"
+    "details": "站在山脚，附近的人只知道这座山会让鸟群坠落。读者与叶文洁一样，要走进基地才能一点点拼出红岸的全貌。",
+    "turning": "同一副天线既能倾听，也能发声。两个方向需要的审慎程度，很快显出差别。"
   },
   {
     "id": "ye-wenjie-redcoast",
@@ -28,10 +69,10 @@
     "subtitle": "",
     "bookId": "threebody",
     "eraId": "era-crisis",
-    "yearLabel": "1971",
-    "order": 2,
+    "yearLabel": "红岸时期",
+    "order": 4,
     "isMajorEvent": false,
-    "summary": "叶文洁在红岸基地任职，负责频谱测算与天文观测，结识工程师杨卫宁并结为夫妻。工作枯燥而规律，宇宙的寂静近乎永恒，这反而放大她内心的暗流：父亲的死、时代的背叛，让她对人类文明彻底失望。她开始质疑红岸的意义——即便监听到地外文明的信息，人类这样自私的物种配拥有吗？这份对人类失望的信念，最终成为她按下发射键的真正动机。",
+    "summary": "在一次难以脱身的审查之后，杨卫宁和雷志成带叶文洁进入红岸。这里容许她继续做研究，代价可能是一辈子留在山上。她从维护设备做起，逐步接触到监听与发射的核心工作。",
     "characters": [
       "ye-wenjie",
       "yang-weining"
@@ -42,45 +83,45 @@
     ],
     "image": "",
     "note": "",
-    "details": "① 杨卫宁的爱没能化解她的黑暗，红岸的技术理性也无法——她需要的不是救赎，而是一扇离开人类的门。\n② 细节：无数次监听的寂静，让宇宙没有回应成为她世界里最可怖的事实。\n③ 伏笔：她对人类的失望，与 ETO 降临派的思想同源——需要外部力量改变人类的执念贯穿她一生。",
-    "turning": "叶文洁走进红岸，只是为了活下来——没人想到历史的转向，会从一个人的绝望开始。"
+    "details": "杨卫宁曾是叶哲泰的学生。他给予叶文洁的信任，使后来雷达峰上的悲剧无法用简单的阵营划分来解释。",
+    "turning": "在外部世界失去选择的人，意外地获得了替整个世界发言的机会。"
   },
   {
     "id": "solar-amplifier-launch",
-    "title": "第一次向宇宙发射",
-    "subtitle": "人类的坐标由此暴露",
+    "title": "太阳替地球发声",
+    "subtitle": "",
     "bookId": "threebody",
     "eraId": "era-crisis",
-    "yearLabel": "1971 · 深夜的一次试验广播",
-    "order": 3,
+    "yearLabel": "1971 年",
+    "order": 5,
     "isMajorEvent": true,
-    "summary": "叶文洁在红岸基地深处发现了太阳放大器的秘密：以特定频率和功率射中太阳，电波会被日冕层放大上千万倍，从监听变成向全宇宙的广播。她随即决定利用它——不是出于对三体的了解，而是出于对人类的绝望：父亲叶哲泰在批斗中死去，她在深山与世隔绝的岁月里目睹了比星空更冷的人心。于是在一次深夜的例行试验伪装下，她按下发射键，人类文明的坐标第一次被交付给未知的宇宙。这一束电波，后来在宇宙中走了四年抵达四光年外的三体世界，又过了四年带回回信——也带回了不要回答的警告与人类命运的转折点。",
+    "summary": "叶文洁从异常的无线电信号中推测，特定频段的电波射向太阳后，可能被大幅放大。正式试验没能获准，她利用一次操作机会转动天线，把红岸的信息射向太阳。山下的人对这一切毫无察觉。",
     "characters": [
       "ye-wenjie"
     ],
     "concepts": [
+      "red-coast",
       "solar-amplifier",
-      "gravity-broadcast",
       "light-speed",
       "light-year",
-      "red-coast",
-      "do-not-answer"
+      "do-not-answer",
+      "electromagnetic-spectrum"
     ],
     "image": "",
     "note": "",
-    "details": "① 红岸的发射是一场个人悲剧的星标放大：叶文洁针对的不是三体，而是人类的恶——她对三体一无所知，却把整个人类绑上了自己的选择。\n② 伏笔：太阳放大器原理与第三部的引力波广播形成对称——人类两次把星际广播权握在手里，第一次引来三体，第二次逼退三体又招来歌者的清理。\n③ 细节：回信单程四年、往返八年——以光速为尺，宇宙的沉默自有其尺度。",
-    "turning": "这一束电波把人类的坐标第一次交付给未知。四光年外的文明因此而来——而它的全部重量要到第三部才显影：人类两次握住星际广播权，第一次引来三体，第二次引来歌者的清理。"
+    "details": "太阳放大器属于小说设定。第一封信让对方知道来波方向，后来可以估出距离，关键在于第二次通信。",
+    "turning": "发射时没有壮观的征兆。那束信号走出去的每一年，都在拉长人类无法收回这次决定的距离。"
   },
   {
     "id": "trisolaran-reply",
-    "title": "三体人的警告与回应",
-    "subtitle": "四光年外的回信",
+    "title": "来自四光年外的警告",
+    "subtitle": "",
     "bookId": "threebody",
     "eraId": "era-crisis",
-    "yearLabel": "1979 – 1983",
-    "order": 4,
-    "isMajorEvent": false,
-    "summary": "红岸的信号经四年抵达四光年外的三体世界，又过四年，回信到站：三体监听员的警告——不要回答！不要回答！不要回答！。监听员深知：人类一旦回答，地球坐标暴露，三体舰队将倾巢而出，人类将在四百年倒计时后迎来灭亡。叶文洁在巨大的沉默里做出了一生最重要的选择——她向宇宙回复：到这里来吧，我将帮助你们获得这个世界。三体的舰队，由此确认了地球的方向。",
+    "yearLabel": "1979 年",
+    "order": 6,
+    "isMajorEvent": true,
+    "summary": "八年之后，监听系统收到了一份能够解读的信息。三体世界的一名监听员抢先发出警告，希望地球保持沉默。叶文洁读懂了保护她的意图，仍向对方发出邀请。",
     "characters": [
       "ye-wenjie",
       "yang-weining"
@@ -91,139 +132,97 @@
       "solar-amplifier",
       "light-year",
       "trisolaran-fleet",
+      "do-not-answer",
+      "radio-telescope"
+    ],
+    "image": "",
+    "note": "",
+    "details": "来波只能给出天球上的方向。若地球很快回应，信号往返所用的时间又给出了估算距离的依据。",
+    "turning": "两个孤独的值班人各自违背了所属文明的利益。一个想给陌生人留下活路，一个想让陌生人接管自己的世界。"
+  },
+  {
+    "id": "red-coast-cliff",
+    "title": "雷达峰下的两条生命",
+    "subtitle": "",
+    "bookId": "threebody",
+    "eraId": "era-crisis",
+    "yearLabel": "红岸时期",
+    "order": 7,
+    "isMajorEvent": false,
+    "summary": "雷志成发现了外星回信，打算把这次发现置于自己的安排之下。为保守秘密，叶文洁在悬崖边做了手脚。下到崖壁作业的人中，还有她的丈夫杨卫宁。两个人都没有回来。",
+    "characters": [
+      "ye-wenjie",
+      "yang-weining"
+    ],
+    "concepts": [
+      "red-coast",
       "do-not-answer"
     ],
     "image": "",
     "note": "",
-    "details": "① 那条警告是文明内部的背叛：监听员以个人良知对抗本族利益——在三体思维透明的世界里，这份反抗格外沉重。\n② 细节：叶文洁是明知故犯——她不是不懂警告，而是对人类失望让她宁愿交付给未知。\n③ 伏笔：她的回答让三体确认地球值得入侵，也让自己背负了全书最大的原罪。",
-    "turning": "三体监听员冒死警告不要回答，叶文洁看完警告，按下了回答——两个文明的命运，被八光年外的一次违抗改写。"
+    "details": "她后来向审讯者交代的这段往事，解释了红岸基地内为何没有另一个人把完整记录送出去。",
+    "turning": "叶文洁曾把杨卫宁视为这个世界里少有的善意。此刻，她对抽象人类的判决落在了最信任她的具体的人身上。"
   },
   {
-    "id": "wang-miao-countdown",
-    "title": "汪淼与倒计时",
-    "subtitle": "科学家手上的一串数字",
+    "id": "trisolaran-fleet-launch",
+    "title": "三体舰队启航",
+    "subtitle": "",
     "bookId": "threebody",
     "eraId": "era-crisis",
-    "yearLabel": "2007",
-    "order": 5,
+    "yearLabel": "三体收到第一封来信后",
+    "order": 8,
     "isMajorEvent": false,
-    "summary": "纳米科学家汪淼被卷入多起科学家自杀案：顶级物理学家留下物理学不存在了的遗言相继自杀，其中包括杨冬——汪淼的妻子、叶文洁的女儿。紧接着，汪淼眼前凭空出现精确到秒的倒计时，仿佛在威胁他停止纳米项目。常伟思请刑警史强协助，汪淼开始接触神秘组织科学边界。倒计时背后的力量，第一次让科学家相信：人类面对的不只是自然规律，还有一只看不见的手。",
-    "characters": [
-      "wang-miao",
-      "shi-qiang",
-      "chang-weisi",
-      "yang-dong"
-    ],
+    "summary": "三颗恒星的运动反复摧毁三体世界的生存环境。仅凭地球最早那封信给出的大致方向，三体第一舰队就踏上远征。叶文洁的回信后来抵达，三体世界才确认，目标在约四光年外。",
+    "characters": [],
     "concepts": [
-      "scientific-boundary",
-      "nanofiber",
-      "nanomaterials",
-      "sophon",
-      "ghost-countdown"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 倒计时是智子对汪淼的定向威慑——让他相信有东西在看着他。\n② 细节：汪淼的纳米材料飞刃正是三体最忌惮的技术方向之一——倒计时的目标从来不是个人。\n③ 伏笔：从物理学不存在了到倒计时，读者与汪淼一起完成对科学乌托邦的祛魅。",
-    "turning": "倒计时出现在汪淼的视野里时，他还是科学家；数到零之前，他已经是亲眼见证宇宙闪烁的信徒——科学的自信从一个人身上开始瓦解。"
-  },
-  {
-    "id": "three-body-game",
-    "title": "三体游戏",
-    "subtitle": "在乱纪元中寻找答案",
-    "bookId": "threebody",
-    "eraId": "era-crisis",
-    "yearLabel": "2007",
-    "order": 6,
-    "isMajorEvent": false,
-    "summary": "汪淼进入神秘在线游戏三体：游戏模拟拥有三颗太阳的世界，恒纪元与乱纪元随机交替，文明在一次次毁灭中反复重建。周文王、秦始皇、爱因斯坦等历史人物登场，都在为同一件事努力——破解三体问题，让文明在乱纪元中活下去。汪淼在一次次轮回中逐渐明白：这不是普通游戏，而是一个真实文明长达千年的苦难史——游戏本身，就是三体文明向人类展示自己的病历。",
-    "characters": [
-      "wang-miao"
-    ],
-    "concepts": [
-      "three-body-game",
-      "three-body-problem",
-      "chaotic-era",
-      "human-column-computer",
-      "dehydration",
       "trisolaran-civilization",
-      "sophon-project"
+      "trisolaran-fleet",
+      "three-body-problem",
+      "tech-explosion",
+      "light-speed",
+      "alpha-centauri",
+      "light-year"
     ],
     "image": "",
     "note": "",
-    "details": "① 游戏的规则即文明的真相：脱水、人列计算机、恒乱纪元——每一样都是三体人真实活下去的挣扎。\n② 细节：游戏让玩家亲历而非被告知，招募到的才是真正理解三体的同路人。\n③ 伏笔：游戏背后是 ETO 的筛选网络，汪淼的通关让他被组织盯上。",
-    "turning": "汪淼在几个小时里经历了三体文明两百次毁灭与重生——游戏结束的那一刻，他理解了敌人为什么绝望。"
+    "details": "地球人得知远征的消息时，三体舰队已经在路上。按百分之一光速估算，航程约四百年。",
+    "turning": "在确认距离前，三体统帅就得承担找不到目的地、又无法返航的风险。地球的回信让这场赌博有了可以计算的航程。"
   },
   {
-    "id": "eto-gathering",
-    "title": "ETO 的凝聚",
-    "subtitle": "降临派、拯救派、幸存派",
+    "id": "second-red-coast",
+    "title": "海上的第二红岸",
+    "subtitle": "",
     "bookId": "threebody",
     "eraId": "era-crisis",
-    "yearLabel": "2007",
-    "order": 7,
+    "yearLabel": "20 世纪 80 年代",
+    "order": 9,
     "isMajorEvent": false,
-    "summary": "地球三体组织由伊文斯创立、叶文洁任统帅，网罗全球精英。内部分三派：降临派（希望三体降临清洗人类）、拯救派（视三体为科学救世主）、幸存派（提前为三体服务保命）。ETO 借三体游戏招募成员，为三体提供地球侧技术支援。它的存在是对人类命运共同体最刺眼的反讽：面对共同敌人，人类内部先分化成三体的协助者。",
+    "summary": "回到大学任教的叶文洁结识了保护鸟类栖息地的伊文斯，并向他讲述红岸的秘密。继承巨额财产后，伊文斯把一艘巨轮改造成通信基地。两人再次相见时，船上已经有一群志同道合的人。",
     "characters": [
       "ye-wenjie",
-      "evans",
-      "pan-han",
-      "shen-yufei"
+      "evans"
     ],
     "concepts": [
       "eto",
-      "trisolaran-civilization",
-      "farmer-hypothesis",
-      "three-body-game",
-      "arrival-faction",
-      "salvation-faction",
-      "survivor-faction"
+      "judgment-day",
+      "red-coast",
+      "arrival-faction"
     ],
     "image": "",
     "note": "",
-    "details": "① 三派本质是三种心理姿势：恐惧（降临派）、崇拜（拯救派）、妥协（幸存派）。\n② 细节：成员多是精英——越看透人类文明问题的人，越容易背叛它。\n③ 伏笔：组织虽被古筝行动摧毁，三种心态却以更隐蔽的形式延续到全书。",
-    "turning": "对人类最失望的，是人类中最优秀的自己——ETO的成员几乎全是精英，这是这场背叛最刺骨的地方。"
-  },
-  {
-    "id": "scientists-deaths",
-    "title": "科学家自杀疑云",
-    "subtitle": "物理学不存在了",
-    "bookId": "threebody",
-    "eraId": "era-crisis",
-    "yearLabel": "2007",
-    "order": 8,
-    "isMajorEvent": false,
-    "summary": "多名顶级物理学家相继自杀，遗言惊人一致：物理学不存在了。他们对撞实验的结果出现无法解释的异常——仿佛被设计成不存在。科学边界的学者暗示有人在锁死人类的科学。汪淼与史强展开调查，逼近真相：物理学不是不存在，而是被更高维度的手禁止了——智子已抵达地球，人类对宇宙规律的探索第一次撞上天花板。",
-    "characters": [
-      "wang-miao",
-      "yang-dong",
-      "shen-yufei",
-      "luo-ji",
-      "shi-qiang",
-      "ye-wenjie"
-    ],
-    "concepts": [
-      "scientific-boundary",
-      "sophon",
-      "shooter-hypothesis",
-      "farmer-hypothesis",
-      "dimensions",
-      "universe-flicker"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 杨冬是首批遇难者之一——她的死把叶文洁、汪淼、罗辑三条线拧在一起。\n② 细节：遗言摧毁的是信仰而非技术——基础科学崩塌，比武器失效更令人绝望。\n③ 伏笔：智子锁死基础科学，为第三部说明人类科技为何始终无法突破。",
-    "turning": "自杀潮的本质是一句物理学不存在——敌人先杀的不是人，是人类赖以站立的信心。"
+    "details": "谁能收到三体的原始消息，谁就掌握解释对方意图的权力。审判日号后来成了组织内部争斗的焦点。",
+    "turning": "一次私人决定有了组织、经费和通信设备。地球三体组织由此获得了跨越国界的行动能力。"
   },
   {
     "id": "sophon-blockade",
-    "title": "智子抵达与基础科学封锁",
-    "subtitle": "人类科学被锁死的开始",
+    "title": "智子抵达地球",
+    "subtitle": "",
     "bookId": "threebody",
     "eraId": "era-crisis",
-    "yearLabel": "2007",
-    "order": 9,
+    "yearLabel": "危机公开前",
+    "order": 10,
     "isMajorEvent": true,
-    "summary": "三体人将质子二维展开（九维展开失败后改为二维），在平面上蚀刻集成电路再恢复三维，制成两个智能微观探测器智子。智子经量子纠缠与三体即时通信，抵达地球后执行两项任务：监视人类全境、干扰高能对撞实验锁死基础科学。人类从此失去科学进步这条出路，只能以现有技术应对四百年后抵达的舰队。",
+    "summary": "三体科学家在展开的质子上制造电路，再把它恢复到微观尺度。在小说的设定中，奔赴地球的智子既能传回观测结果，又能在关键时刻干扰粒子对撞。实验室开始给出相互矛盾的数据。",
     "characters": [
       "ye-wenjie",
       "wang-miao"
@@ -240,19 +239,137 @@
     ],
     "image": "",
     "note": "",
-    "details": "① 智子的隐喻：让人类的一切战略都摊在阳光下——没有秘密，就没有反击余地。\n② 细节：锁死是对撞实验的结果失真——规律仍在，但实验永远不出正确结果。\n③ 伏笔：面壁计划正是为对抗无秘密的监视而生——智子是锁，人心是最后的钥匙。",
-    "turning": "两颗粒子抵达地球，等于宣判书送达：人类被判处科学永久停滞，刑期四百年，当庭生效。"
+    "details": "智子的监视能力有边界。它能跟踪会议、文件和行动，却无法直接知道一个人没说出口的计划。",
+    "turning": "要拖慢一个文明，不必关掉它的每一间工厂。让最前沿的一小批实验失去可重复性，就可能切断下一代技术的来源。"
+  },
+  {
+    "id": "scientists-deaths",
+    "title": "科学家自杀疑云",
+    "subtitle": "",
+    "bookId": "threebody",
+    "eraId": "era-crisis",
+    "yearLabel": "危机公开前",
+    "order": 11,
+    "isMajorEvent": false,
+    "summary": "不同加速器的实验结果无法统一。理论物理学家杨冬在死前留下了对物理学根基的质疑。多名科学家相继离世，作战中心开始调查他们与学术组织科学边界的关系。",
+    "characters": [
+      "wang-miao",
+      "yang-dong",
+      "ding-yi",
+      "shen-yufei",
+      "shi-qiang",
+      "ye-wenjie"
+    ],
+    "concepts": [
+      "scientific-boundary",
+      "sophon",
+      "shooter-hypothesis",
+      "farmer-hypothesis",
+      "dimensions",
+      "universe-flicker"
+    ],
+    "image": "",
+    "note": "",
+    "details": "杨冬是叶文洁的女儿，也是丁仪的恋人。到了第三卷，读者还能从她对生命与宇宙关系的思考中重新理解她的绝望。",
+    "turning": "这个谜案有两种完全不同的可能。自然规律出了问题，或者有人在操纵人类认识自然的过程。"
+  },
+  {
+    "id": "luo-ji-ye-wenjie",
+    "title": "墓地里的宇宙社会学",
+    "subtitle": "",
+    "bookId": "dark-forest",
+    "eraId": "era-crisis",
+    "yearLabel": "杨冬去世后",
+    "order": 12,
+    "isMajorEvent": false,
+    "summary": "罗辑在杨冬墓前遇见叶文洁。她建议这位有天文学背景的社会学者，把宇宙里的文明看作研究对象，给出关于生存、扩张与物质总量的两条公理，又留下猜疑链和技术爆炸两个概念。",
+    "characters": [
+      "luo-ji",
+      "ye-wenjie",
+      "yang-dong"
+    ],
+    "concepts": [
+      "cosmic-sociology",
+      "fermi-paradox",
+      "suspect-chain",
+      "tech-explosion"
+    ],
+    "image": "",
+    "note": "",
+    "details": "这场谈话出现在《黑暗森林》的序章，按故事发生的先后，却与第一卷的调查交叠。",
+    "turning": "叶文洁没有替罗辑说出结论。后来三体世界对他的特殊关注，反倒让他意识到这场闲谈可能有多危险。"
+  },
+  {
+    "id": "wang-miao-countdown",
+    "title": "汪淼与倒计时",
+    "subtitle": "",
+    "bookId": "threebody",
+    "eraId": "era-crisis",
+    "yearLabel": "危机公开前",
+    "order": 13,
+    "isMajorEvent": false,
+    "summary": "纳米材料研究者汪淼受邀协助调查。起初，倒计时只出现在他拍的底片上。更换相机、让别人拍摄、重新冲洗，一连串对照让他发现，异常似乎只跟自己有关。后来，数字直接出现在他的视野里。",
+    "characters": [
+      "wang-miao",
+      "shi-qiang",
+      "chang-weisi",
+      "yang-dong",
+      "shen-yufei"
+    ],
+    "concepts": [
+      "scientific-boundary",
+      "nanofiber",
+      "nanomaterials",
+      "sophon",
+      "ghost-countdown"
+    ],
+    "image": "",
+    "note": "",
+    "details": "拍照、排除暗房故障、交换拍摄者，这一段让读者跟着科学家逐步缩小可能性。史强则追问谁会从中受益。",
+    "turning": "当倒计时可以随研究停工而消失，恐吓便有了具体的目的。汪淼手上的材料也因此值得重新审视。"
+  },
+  {
+    "id": "three-body-game",
+    "title": "三体游戏里的文明轮回",
+    "subtitle": "",
+    "bookId": "threebody",
+    "eraId": "era-crisis",
+    "yearLabel": "危机公开前",
+    "order": 14,
+    "isMajorEvent": false,
+    "summary": "汪淼戴上设备，进入一个借用人类历史人物讲述异星经历的世界。每次日出都像一道生死题。有人靠历法，有人造计算机，有人提出三颗太阳的模型。即使认出了问题，文明仍会迎来下一次毁灭。",
+    "characters": [
+      "wang-miao",
+      "shen-yufei",
+      "pan-han"
+    ],
+    "concepts": [
+      "three-body-game",
+      "three-body-problem",
+      "chaotic-era",
+      "human-column-computer",
+      "dehydration",
+      "trisolaran-civilization",
+      "sophon-project",
+      "chaos",
+      "tidal-force",
+      "transit"
+    ],
+    "image": "",
+    "note": "",
+    "details": "周文王和秦始皇是方便地球玩家理解的文化外壳。把游戏画面当作三体社会的实景，会错过这层翻译。",
+    "turning": "游戏先让玩家投入时间挽救一个世界，再问他们是否愿意帮助这个世界的居民。这也是筛选地球同情者的过程。"
   },
   {
     "id": "universe-flicker",
-    "title": "宇宙闪烁",
-    "subtitle": "整个宇宙都亮了起来",
+    "title": "宇宙为一个人闪烁",
+    "subtitle": "",
     "bookId": "threebody",
     "eraId": "era-crisis",
-    "yearLabel": "2007",
-    "order": 10,
+    "yearLabel": "危机公开前",
+    "order": 15,
     "isMajorEvent": false,
-    "summary": "为向汪淼证明三体文明的存在，智子让整个宇宙在他眼前闪烁：宇宙背景辐射规律性明灭，仿佛整个星空在回应一个人的注视。科学家汪淼的理性彻底崩塌——如果宇宙可以被操控，人类对宇宙的理解就毫无意义。他终于确信：一个远强于人类的文明正注视着地球。宇宙闪烁是全书第一次以宇宙尺度展示三体的力量。",
+    "summary": "按照申玉菲给出的时间，汪淼来到观测站。仪器记录到微波背景辐射的起伏，借助转换设备，他竟能亲眼看见整片天空在明灭。闪烁的节奏中，又出现了那串倒计时。",
     "characters": [
       "wang-miao"
     ],
@@ -265,19 +382,82 @@
     ],
     "image": "",
     "note": "",
-    "details": "① 闪烁的本体是智子二维展开时对背景辐射的干扰——一次技术动作，却被汪淼看成宇宙的回应。\n② 细节：汪淼的崩溃是科学信仰的崩溃——比恐惧更深的打击是对理性的怀疑。\n③ 伏笔：宇宙闪烁与第三部的降维同属空间被操作的例证——人类对宇宙的理解被一再降维。",
-    "turning": "整个宇宙背景为一个人闪烁——神迹是伪造的，但人类感到的渺小是真的。"
+    "details": "异常发生在地球附近的观测环节。汪淼看到的是被调制过的天空，宇宙本身并没有真的为他改变。",
+    "turning": "对方知道汪淼会找独立的仪器验证。于是连他赖以确认现实的那条通道，也被纳入了表演。"
+  },
+  {
+    "id": "eto-gathering",
+    "title": "玩家聚会与组织分裂",
+    "subtitle": "",
+    "bookId": "threebody",
+    "eraId": "era-crisis",
+    "yearLabel": "危机公开前",
+    "order": 16,
+    "isMajorEvent": false,
+    "summary": "通过三体游戏的考验后，汪淼接到线下聚会邀请。现实中的参与者各怀目的。有人把入侵当成对人类的惩罚，有人盼着拯救三体世界，还有人希望为后代留下生路。申玉菲和潘寒的冲突使分歧变成了流血事件。",
+    "characters": [
+      "wang-miao",
+      "ye-wenjie",
+      "evans",
+      "pan-han",
+      "shen-yufei"
+    ],
+    "concepts": [
+      "eto",
+      "trisolaran-civilization",
+      "farmer-hypothesis",
+      "three-body-game",
+      "arrival-faction",
+      "salvation-faction",
+      "survivor-faction"
+    ],
+    "image": "",
+    "note": "",
+    "details": "游戏里穷尽一切办法计算太阳运行的人，可能真心希望三体人永远不必搬家。这与热盼舰队到来的人恰好相反。",
+    "turning": "地球三体组织内部甚至无法就“拯救谁”达成一致。共享一个信仰，并没有带来共同的政治目标。"
+  },
+  {
+    "id": "eto-fall",
+    "title": "统帅现身，叶文洁被捕",
+    "subtitle": "",
+    "bookId": "threebody",
+    "eraId": "era-crisis",
+    "yearLabel": "危机公开前",
+    "order": 17,
+    "isMajorEvent": false,
+    "summary": "在更大规模的集会上，汪淼认出组织统帅正是那位和蔼的物理学教授。史强等人突入会场，化解了现场危机。被捕后的叶文洁开始讲述红岸的往事，也透露了伊文斯掌握的通信记录。",
+    "characters": [
+      "ye-wenjie",
+      "evans",
+      "pan-han",
+      "wang-miao",
+      "shi-qiang"
+    ],
+    "concepts": [
+      "eto",
+      "trisolaran-civilization",
+      "cosmic-sociology",
+      "light-year",
+      "sophon",
+      "gu-zheng-operation",
+      "arrival-faction",
+      "salvation-faction"
+    ],
+    "image": "",
+    "note": "",
+    "details": "这次抓捕没有消灭全部成员。后来参与破壁的人，正来自仍在活动的组织力量。",
+    "turning": "组织首脑落网，最重要的档案却仍在海上。对伊文斯的行动必须抢在他销毁数据之前。"
   },
   {
     "id": "gu-zheng-operation",
-    "title": "古筝行动",
-    "subtitle": "飞刃切船",
+    "title": "巴拿马运河上的古筝行动",
+    "subtitle": "",
     "bookId": "threebody",
     "eraId": "era-crisis",
-    "yearLabel": "2007",
-    "order": 11,
+    "yearLabel": "危机公开前",
+    "order": 18,
     "isMajorEvent": true,
-    "summary": "人类截获的关键情报全部装载在审判日号邮轮上，随伊文斯驶向巴拿马运河。人类不能强攻：一旦暴露意图，伊文斯可能销毁数据或自杀，三体世界的情报将永远沉没。军方与联合国最终采用了最疯狂的方案：用汪淼提供的纳米材料飞刃——细如发丝却强韧超常的丝线——在运河两岸拉起五十余道琴弦，间距五十厘米，组成一张肉眼不可见的罗网。邮轮以正常航速滑入弦阵，船体被整齐切割成数十片，像被无形巨手剖开；船舱里的人无一幸存，伊文斯也在其中。但切割点经过精密计算，装载数据的舱段毫发无损——人类第一次完整拿到三体世界的情报：智子的真相、舰队的远征、文明的图景。",
+    "summary": "作战中心必须拿到审判日号上的通信记录。史强提出借助汪淼研发的纳米材料，在运河两岸架设几乎看不见的线阵。巨轮驶过，船体在前进中被切开。行动人员随后从残骸里找到了资料。",
     "characters": [
       "evans",
       "shi-qiang",
@@ -293,125 +473,118 @@
     ],
     "image": "",
     "note": "",
-    "details": "① 飞刃不是刀片，而是分子级纤维——被切开处平滑如镜，船像被热刀切过的黄油。\n② 细节：行动代号古筝，船是琴身、弦是琴弦——最冷静的技术美学配合最血腥的屠戮，全书的冷酷质感在此定格。\n③ 主题：古筝行动证明人类技术能赢一次——而这次赢的方式（沉默的屠杀），与三体后来清理人类的方式互为镜像。",
-    "turning": "人类第一次赢了：用纳米丝把审判日号连同同胞切成薄片——胜利与残酷在同一个动作里完成。"
+    "details": "行动者无法预知存储介质的精确位置。他们押注于切口足够整齐，即便设备被切中，数据仍有恢复的可能。",
+    "turning": "科学家被迫看见发明的另一种用途。救下这批信息的手段，也把船上所有人置于同一种危险中。"
   },
   {
-    "id": "eto-fall",
-    "title": "ETO 覆灭与叶文洁被捕",
-    "subtitle": "统帅的平静交代",
+    "id": "locusts",
+    "title": "史强带他们去看蝗虫",
+    "subtitle": "",
     "bookId": "threebody",
     "eraId": "era-crisis",
-    "yearLabel": "2007",
-    "order": 12,
+    "yearLabel": "危机公开之际",
+    "order": 19,
     "isMajorEvent": false,
-    "summary": "古筝行动后 ETO 核心情报全部落入人类之手，组织迅速覆灭。统帅叶文洁被捕，平静交代了自己向三体世界发出回应的往事，坦承人类的坐标已经暴露。她既是 ETO 的统帅，也是一个等待了四十年审判的女人——说出口的瞬间反而如释重负。三体世界的图景第一次完整呈现：困境中的文明、倾巢而出的舰队、无孔不入的智子。人类与三体的战争从怀疑进入确定。",
+    "summary": "三体的通信记录证实了舰队与智子的存在。面对差距，汪淼和丁仪陷入绝望。史强开车把两人带到田野，那里正闹蝗灾。人与昆虫的技术差距如此之大，蝗虫却依旧铺天盖地。",
     "characters": [
-      "ye-wenjie",
-      "evans",
-      "pan-han",
-      "luo-ji"
+      "shi-qiang",
+      "wang-miao",
+      "ding-yi"
     ],
     "concepts": [
-      "eto",
-      "trisolaran-civilization",
-      "cosmic-sociology",
-      "light-year",
       "sophon",
-      "gu-zheng-operation",
-      "arrival-faction",
-      "salvation-faction"
+      "trisolaran-fleet"
     ],
     "image": "",
     "note": "",
-    "details": "① 叶文洁被捕后的平静：她的罪已被自己承认过无数次——被捕只是形式。\n② 细节：审问者才意识到，这个看似纤弱的女人改变了一个文明的命运。\n③ 伏笔：她交出宇宙社会学两公理，成为罗辑后来全部思考的起点。",
-    "turning": "叶文洁被捕时平静得像在等这一天——组织的覆灭没有解开任何谜团，反而把最大的谜推给了四光年外。"
+    "details": "第一卷结束时，人类既没有新武器，也没有可靠的作战计划。改变的是他们想象幸存的能力。",
+    "turning": "史强把“会输一场仗”和“必然灭绝”分开。这个区别后来在章北海、褚岩和银河人类身上有了回声。"
   },
   {
-    "id": "trisolaran-fleet-launch",
-    "title": "三体舰队启航",
-    "subtitle": "你们是虫子",
-    "bookId": "threebody",
+    "id": "crisis-era-begins",
+    "title": "地球进入危机纪元",
+    "subtitle": "",
+    "bookId": "dark-forest",
     "eraId": "era-crisis",
-    "yearLabel": "2007",
-    "order": 13,
+    "yearLabel": "危机纪元初期",
+    "order": 20,
     "isMajorEvent": false,
-    "summary": "从截获情报中，人类得知三体舰队已以十分之一光速航向地球，四百年后抵达；三体人借智子宣告：你们是虫子。全球陷入恐慌与分化：有人沉迷末日狂欢，有人投身备战，军人开始酝酿逃亡主义。人类第一次面对来自宇宙的文明级威胁，地球进入危机纪元——四百年，既是倒计时，也是人类唯一的准备期。",
+    "summary": "四百多年后才会抵达的舰队，开始改变今天的预算、课堂与军队。行星防御理事会协调各国，太空军从零起步。有人主张备战，也有人提出，何不直接离开太阳系？",
     "characters": [
       "chang-weisi",
+      "luo-ji",
       "zhang-beihai"
     ],
     "concepts": [
-      "trisolaran-civilization",
-      "sophon",
-      "three-body-problem",
-      "trisolaran-fleet",
+      "face-wall-plan",
       "exodus-thought",
-      "light-speed"
+      "hibernation",
+      "reinforcement-future"
     ],
     "image": "",
     "note": "",
-    "details": "① 你们是虫子不是侮辱而是陈述——它定义了人类与三体之间的位差感。\n② 细节：四百年的倒计时给了人类时间的奢侈品——前所未有的漫长备战期。\n③ 伏笔：逃亡主义的种子在此埋下，章北海的增援未来就是它的执行版。",
-    "turning": "舰队启航的那一刻，人类终于知道自己还剩多少时间——四百年的沙漏，当众翻转。"
-  },
-  {
-    "id": "luo-ji-ye-wenjie",
-    "title": "罗辑与叶文洁：宇宙社会学",
-    "subtitle": "两条公理",
-    "bookId": "threebody",
-    "eraId": "era-crisis",
-    "yearLabel": "2007",
-    "order": 14,
-    "isMajorEvent": false,
-    "summary": "在杨冬墓前，叶文洁与罗辑进行了一场改变历史的对话。她向罗辑提出宇宙社会学两条公理：生存是文明的第一需要；文明不断增长和扩张，但宇宙物质总量不变。她还留下悬念——宇宙就是一座黑暗森林。罗辑当时不知道这场对话的分量，多年后才明白：叶文洁把人类命运的两把钥匙交给了他——绝望的真相，与利用真相的威慑。",
-    "characters": [
-      "luo-ji",
-      "ye-wenjie",
-      "yang-dong"
-    ],
-    "concepts": [
-      "cosmic-sociology",
-      "fermi-paradox"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 对话发生在杨冬墓前——一个死去并牵扯着三条命运的女人，静静听着两个活人决定宇宙的方向。\n② 细节：叶文洁说完就走，没给答案——黑暗森林三个字成了罗辑一生咀嚼的种子。\n③ 伏笔：两条公理看似简单，却是第二部全部理论的公理系统。",
-    "turning": "叶文洁在墓前把两条公理交给罗辑——当时没有任何人明白，宇宙社会学的种子已经埋进了最不靠谱的人心里。"
+    "details": "危机把几代人放在同一张决策桌上。付钱和牺牲的是当代人，将来真正要打仗的人还没有出生。",
+    "turning": "如果飞船只能装下少数人，谁能上船？无法公平分配的逃生机会很快成为政治禁区。"
   },
   {
     "id": "luo-ji-car-crash",
-    "title": "罗辑遇袭与死里逃生",
-    "subtitle": "被刻意安排的暗杀",
-    "bookId": "threebody",
+    "title": "一次针对罗辑的暗杀",
+    "subtitle": "",
+    "bookId": "dark-forest",
     "eraId": "era-crisis",
-    "yearLabel": "2007",
-    "order": 15,
+    "yearLabel": "危机纪元初期",
+    "order": 21,
     "isMajorEvent": false,
-    "summary": "罗辑与叶文洁对话后不久，一场近乎谋杀的车祸让他身受重伤——一辆车毫无征兆地撞向他，史强在最后一刻将他救下。幕后黑手不难猜：罗辑可能触碰到了宇宙社会学的核心秘密，三体与 ETO 残余绝不允许人类掌握它。醒来时的罗辑已不是普通学者——他成了被死神点名的目标，也成了人类命运棋盘上最重要的棋子。",
+    "summary": "一场车祸夺去罗辑身边女子的生命。史强接手保护，带他穿过层层警戒。罗辑始终想不明白，自己既没有重要科研成果，也没有军事职务，为什么会成为目标？",
     "characters": [
       "luo-ji",
       "shi-qiang",
       "ye-wenjie"
     ],
     "concepts": [
-      "cosmic-sociology",
-      "gene-missile"
+      "cosmic-sociology"
     ],
     "image": "",
     "note": "",
-    "details": "① 袭击本身暴露了三体的恐惧：他们不怕一个罗辑，怕的是有人读懂黑暗森林。\n② 细节：史强的直觉再次立功——他无法解释，但总能嗅到危险。\n③ 伏笔：这场车祸让罗辑被联合国保护，为面壁者身份埋下伏笔。",
-    "turning": "一场车祸换来贴身保镖——敌人比人类自己更早知道罗辑的重要性，保护他的理由成了最高机密。"
+    "details": "把这场车祸与墓地里的谈话连起来看，线索不在罗辑公开发表的成果里，而在他可能推导出的结论里。",
+    "turning": "三体世界的行动泄露了它的判断。最想除掉罗辑的对手，无意间替他做了最有说服力的推荐。"
+  },
+  {
+    "id": "face-wall-plan-launch",
+    "title": "面壁计划启动",
+    "subtitle": "",
+    "bookId": "dark-forest",
+    "eraId": "era-crisis",
+    "yearLabel": "危机纪元 3 年",
+    "order": 22,
+    "isMajorEvent": false,
+    "summary": "智子能够监视会议、实验和文件，人的内心却仍是密室。联合国选出四名面壁者，允许他们隐瞒真正的战略目标并调动资源。泰勒、雷迪亚兹和希恩斯都有清晰的专业背景，第四个名字让会场陷入困惑。",
+    "characters": [
+      "luo-ji",
+      "hines",
+      "rey-diaz",
+      "tyler"
+    ],
+    "concepts": [
+      "face-wall-plan",
+      "sophon",
+      "space-elevator"
+    ],
+    "image": "",
+    "note": "",
+    "details": "智子能看到一场排练的每个动作，却未必知道它为哪出戏做准备。面壁者利用的正是观察和理解之间的距离。",
+    "turning": "一项依靠秘密运作的公共计划，天然削弱了监督。外界很难分辨哪一笔开支属于战略欺骗，哪一笔只是浪费。"
   },
   {
     "id": "luo-ji-facewall",
-    "title": "罗辑成为面壁者",
-    "subtitle": "面壁者罗辑",
-    "bookId": "threebody",
+    "title": "第四位面壁者",
+    "subtitle": "",
+    "bookId": "dark-forest",
     "eraId": "era-crisis",
-    "yearLabel": "2007",
-    "order": 16,
+    "yearLabel": "危机纪元 3 年",
+    "order": 23,
     "isMajorEvent": true,
-    "summary": "罗辑在医院醒来，被联合国秘书长萨伊告知：人类组建面壁计划，四位面壁者以战略欺骗对抗智子监视，罗辑是其中之一。这个决定荒谬又合理——智子能监视一切，却读不了心；人类让四个人说谎，只把真实意图藏在心里。罗辑第一反应是抗拒——他只想活下去，却被推上改变人类命运的位子，随即被安排冬眠进入未来。面壁者罗辑的第一页就此翻开。",
+    "summary": "罗辑在联合国会场听见自己的名字。他拒绝接受任命，别人却把拒绝理解成计划的一部分。他尝试离开保护范围，紧接着又遭遇枪击。连“我没有计划”这句话都失去了字面意义。",
     "characters": [
       "luo-ji",
       "shi-qiang",
@@ -425,72 +598,19 @@
     ],
     "image": "",
     "note": "",
-    "details": "① 荒诞性：罗辑既无战略构想也不愿承担——人类命运诡异地压到了最不情愿的人身上。\n② 细节：萨伊选罗辑，是因为他与叶文洁的对话被 ETO 记录——组织知道这个人的价值。\n③ 伏笔：从抗拒到承担，罗辑的整条人物弧线从这一刻开始。",
-    "turning": "面壁计划启动，罗辑拿到以山计的资源——他做的第一件事，是找一座世外桃源度假。"
-  },
-  {
-    "id": "crisis-era-begins",
-    "title": "危机纪元与全球备战",
-    "subtitle": "四百年的倒计时",
-    "bookId": "threebody",
-    "eraId": "era-crisis",
-    "yearLabel": "2007 – 2208",
-    "order": 17,
-    "isMajorEvent": false,
-    "summary": "地球进入危机纪元元年。联合国成立行星防御理事会，人类全面转向战时：研发恒星级战舰、争论逃亡主义、建立面壁计划。常伟思等军人一代代老去更替，把青春献给一场要四百年后才见分晓的战争。国家让位给联合体的效率，个人让位给人类这个共同体——人类第一次有共同敌人，却未必有共同意志。危机纪元第一年，从罗辑的冬眠开始倒数。",
-    "characters": [
-      "chang-weisi",
-      "luo-ji"
-    ],
-    "concepts": [
-      "face-wall-plan",
-      "exodus-thought",
-      "hibernation",
-      "reinforcement-future"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 悖论：人类第一次有共同敌人，各国内部却不乏迎接三体的声音。\n② 细节：常伟思说这是一场我们这代人看不见结局的战争——军人的悲剧感贯穿全书。\n③ 伏笔：危机纪元的社会改造，为第二部的人类舰队形态埋下伏笔。",
-    "turning": "人类第一次为四百年后的敌人进入战时体制——危机从新闻变成了空气，从一代人传给下一代人。"
-  },
-  {
-    "id": "face-wall-plan-launch",
-    "title": "面壁计划详解",
-    "subtitle": "四位面壁者",
-    "bookId": "dark-forest",
-    "eraId": "era-crisis",
-    "yearLabel": "危机纪元 1 年",
-    "order": 18,
-    "isMajorEvent": false,
-    "summary": "危机纪元元年，面壁计划正式运转：泰勒、雷迪亚兹、希恩斯、罗辑四位面壁者各自秘密制定反击方案。面壁计划的核心是利用智子无法读心的弱点——面对无孔不入的监视，人类唯一能藏住的是内心。于是四个骗子被赋予调动全人类资源的权力，真实意图却只对自己开放。面壁者是孤独的：他们甚至不能对同胞说真话，因为人类阵营里潜伏着三体的耳目。",
-    "characters": [
-      "luo-ji",
-      "hines",
-      "rey-diaz",
-      "tyler",
-      "yamamoto-keiko",
-      "bai-rong"
-    ],
-    "concepts": [
-      "face-wall-plan",
-      "sophon",
-      "space-elevator"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 四位面壁者凑齐了人类的四种战略想象：军国（泰勒）、威慑（雷迪亚兹）、科技（希恩斯）、神秘（罗辑）。\n② 细节：面壁者的权力大到可以改变国际格局——欺骗因此拥有了制度底座。\n③ 伏笔：罗辑的无计划正是最深的计划，为全书最大反转埋线。",
-    "turning": "四个面壁者四条路线，全部以假乱真——人类把欺骗上升为国家级战略制度，因为敌人读得懂一切公开的东西。"
+    "details": "三体世界并没有像对待另外三人那样，替罗辑指定一名普通的破壁人。这个例外指向了墓地里的那场谈话。",
+    "turning": "只要所有人都把他说的话当作计谋，他就再也无法向别人证明自己的真诚。面壁首先改变的是面壁者本人。"
   },
   {
     "id": "wall-breakers",
-    "title": "破壁人降临",
-    "subtitle": "被看穿的计划",
+    "title": "三名破壁人的长局",
+    "subtitle": "",
     "bookId": "dark-forest",
     "eraId": "era-crisis",
-    "yearLabel": "危机纪元 1 年",
-    "order": 19,
+    "yearLabel": "危机纪元早期至末期",
+    "order": 24,
     "isMajorEvent": false,
-    "summary": "三体为泰勒、雷迪亚兹、希恩斯三位面壁者分别指定了破壁人——最了解他们的人。破壁人揭示出三位面壁者计划的核心漏洞：泰勒的量子幽灵舰队（用敢死队同归于尽）被一眼看穿；雷迪亚兹的水星核弹计划（引爆水星让太阳系同归于尽）被以毒攻毒破解；希恩斯的思想钢印被妻子山杉惠子揭底。只有罗辑没有破壁人——三体读不懂他，也找不到能读懂他的人。破壁人的存在证明：在绝对理性的对手面前，欺骗只是延缓而非胜利。",
+    "summary": "地球三体组织安排破壁人追索面壁者的真实意图。泰勒寄望于一支极端特殊的舰队，雷迪亚兹想让入侵者连太阳系也得不到，希恩斯则把赌注押在人的信念上。三个秘密在不同时代被揭开。",
     "characters": [
       "hines",
       "rey-diaz",
@@ -501,277 +621,73 @@
     "concepts": [
       "face-wall-plan",
       "wall-breaker",
-      "thought-stamp"
+      "thought-stamp",
+      "stellar-hydrogen-bomb"
     ],
     "image": "",
     "note": "",
-    "details": "① 破壁人比面壁者更了解面壁者本人：泰勒的副手、雷迪亚兹的同胞、希恩斯的妻子。\n② 细节：三位面壁者的计划本质上都是人类失败主义情绪的投射。\n③ 伏笔：罗辑没有被破壁，因为他还没有计划——空白是最难破解的密码。",
-    "turning": "破壁人现身的那一刻，面壁者毕生的伪装失效——他们剩下的唯一武器，是一颗已被看穿的心。"
+    "details": "罗辑没有一名专职对手。后来他靠一项人人看得见的工程藏住目的，恰好解开了其他人没能解开的难题。",
+    "turning": "破壁人的优势是时间。一个人可以在谈话中撒谎，却很难让多年采购、试验和人事安排全都毫无痕迹。"
   },
   {
     "id": "luo-ji-idyll",
-    "title": "罗辑的世外桃源",
-    "subtitle": "梦中的爱人",
+    "title": "罗辑的避世生活",
+    "subtitle": "",
     "bookId": "dark-forest",
     "eraId": "era-crisis",
-    "yearLabel": "危机纪元 1 年",
-    "order": 20,
+    "yearLabel": "危机纪元早期",
+    "order": 25,
     "isMajorEvent": false,
-    "summary": "罗辑冬眠醒来，向联合国索要了一处世外桃源式的居所，以及一个符合他梦中想象的爱人庄颜。他过起田园生活，被所有人视为最不称职的面壁者——但这正是他的伪装：不作为足以让三体无法判断他的意图。庄颜与安稳生活成为罗辑的软肋，也成了他在黑暗森林里唯一想守护的东西——这份软肋后来成为威慑的支点。",
+    "summary": "罗辑用面壁者的权限找到与想象相符的住处。史强又帮他找到庄颜，两人相爱，组成家庭。几年过去，庄颜和女儿被安排冬眠，等待他去守护的那个未来。",
     "characters": [
       "luo-ji",
-      "zhuang-yan"
+      "zhuang-yan",
+      "shi-qiang",
+      "bai-rong"
     ],
     "concepts": [
       "hibernation"
     ],
     "image": "",
     "note": "",
-    "details": "① 罗辑的要求本身就是权力测试：联合国真的能满足他——面壁者的分量由此显形。\n② 细节：梦中的爱人庄颜是罗辑人性的锚点——他愿意为守护这份平凡幸福付出一切。\n③ 伏笔：软肋即动力——罗辑后来以死相搏的威慑，正是为了守护这种平凡。",
-    "turning": "罗辑在世外桃源有了爱人与女儿——后来的一切证明，这份幸福是敌人精准投放的软肋。"
+    "details": "他早年的小说写作经历解释了庄颜的来历。对虚构人物的强烈想象，后来变成一项真实委托。",
+    "turning": "罗辑原本只想过好自己的一生。家人去了未来，遥远的战争才成了他眼前的事。"
   },
   {
-    "id": "thought-stamp",
-    "title": "思想钢印",
-    "subtitle": "信念的蚀刻",
-    "bookId": "dark-forest",
-    "eraId": "era-crisis",
-    "yearLabel": "危机纪元 3 年",
-    "order": 21,
-    "isMajorEvent": false,
-    "summary": "希恩斯向联合国提出思想钢印计划：用机器把信念直接写入大脑，给太空军打上必胜钢印。罗辑质疑后计划被否决，但希恩斯暗中保留机器，并把命题改成了人类必败——约五万太空军被打上钢印，组成潜伏的失败主义组织钢印族。当人类坚信必胜时，这些人已在为失败押注；当人类兵败如山倒时，正是这群人保存了最后的火种。",
-    "characters": [
-      "hines",
-      "yamamoto-keiko",
-      "luo-ji"
-    ],
-    "concepts": [
-      "thought-stamp",
-      "wall-breaker"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 思想钢印的可怕在于信念可以被制造——自由意志第一次成为可被写的文件。\n② 细节：希恩斯的妻子山杉惠子既是破壁人，也是钢印计划的参与者——夫妻间的欺骗成为全书最冷的家庭戏。\n③ 伏笔：钢印族成员日后成为星舰地球与逃亡派的组织基础。",
-    "turning": "思想钢印让信念可以量产——人类第一次拥有了在精神层面批量制造士兵的能力，也第一次批量制造了执念。"
-  },
-  {
-    "id": "zhang-beihai-future",
-    "title": "章北海：增援未来",
-    "subtitle": "必胜派与逃亡者",
-    "bookId": "dark-forest",
-    "eraId": "era-crisis",
-    "yearLabel": "危机纪元 3 年",
-    "order": 22,
-    "isMajorEvent": false,
-    "summary": "海军军官章北海以必胜派姿态在军界崛起：力主建造恒星级战舰、坚信人类必胜。实际上他心中早有铁一般的判断——人类必败。他是野生钢印族：没有机器钢印，信念却比钢印更硬。他选择增援未来，把自己冬眠到决战时刻——表面上是增援人类舰队，实际上是要在关键时刻，把人类文明的种子带出太阳系。",
-    "characters": [
-      "zhang-beihai"
-    ],
-    "concepts": [
-      "exodus-thought",
-      "hibernation",
-      "reinforcement-future",
-      "human-fleet"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 章北海的信念来自家世与判断：父辈的老军人传统给了他向着必败之地前进的勇气。\n② 细节：他以最坚定的必胜派身份行动——因为只有掌握舰队的人，才有资格执行逃亡。\n③ 伏笔：他随后杀害妨碍造舰的老航天，为「自然选择号」叛逃扫清道路。",
-    "turning": "章北海用冬眠增援未来——他把一生切成几段，每一段只冷静地做对一件事，包括骗过所有人。"
-  },
-  {
-    "id": "curse-broadcast",
-    "title": "罗辑的诅咒广播",
-    "subtitle": "向一颗恒星下咒",
-    "bookId": "dark-forest",
-    "eraId": "era-crisis",
-    "yearLabel": "危机纪元 205 年",
-    "order": 25,
-    "isMajorEvent": false,
-    "summary": "罗辑中止田园生活，向宇宙发出第一次广播——一条包含 187J3X1 恒星坐标的信息，并宣称如果恒星被摧毁，就证明了他的理论。全世界都以为他疯了：面壁者委员会甚至讨论剥夺他的身份。罗辑却以生命为赌注——理论错误他是一无所有的疯子；理论正确，他握住了威慑宇宙的钥匙。赌局开始的那一刻，黑暗森林的法则已在他心里成型。",
-    "characters": [
-      "luo-ji"
-    ],
-    "concepts": [
-      "dark-forest"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 罗辑没有解释咒语的动机——让三体无法判断这是虚张声势还是真实威胁。\n② 细节：他向联合国索要向恒星发信的权限，本身就是对权力边界的一次试探。\n③ 伏笔：这条坐标后来成为验证黑暗森林的实证——也是罗辑威慑三体的第一块基石。",
-    "turning": "罗辑对着一颗恒星发出诅咒，全世界都当成笑话——只有他自己知道，这是一场以五十年为周期的实验。"
-  },
-  {
-    "id": "dark-forest-confirmed",
-    "title": "黑暗森林得到验证",
-    "subtitle": "187J3X1 的毁灭",
-    "bookId": "dark-forest",
-    "eraId": "era-crisis",
-    "yearLabel": "危机纪元 205 年",
-    "order": 27,
-    "isMajorEvent": true,
-    "summary": "罗辑以面壁者身份向 187J3X1 恒星发出了一条咒语：一个坐标。全人类都以为他疯了——面壁者委员会甚至考虑剥夺他的身份。他既不解释，也不争辩，只是等待。数年后，天文观测带来结果：187J3X1 恒星被摧毁了——被某个不知名的高等文明瞬间清理。罗辑的诅咒应验了：暴露坐标的恒星，真的会被猎杀。这一刻，黑暗森林法则从叶文洁留下的悬念变成可验证的事实：宇宙中确实存在着一种秩序，让所有暴露的文明被清除。罗辑也由此成为人类唯一握有星际威慑钥匙的人——他证明了黑暗森林的存在，就证明了威胁同归于尽的可行性。",
-    "characters": [
-      "luo-ji",
-      "ye-wenjie"
-    ],
-    "concepts": [
-      "dark-forest",
-      "suspect-chain",
-      "dark-forest-strike"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 罗辑没有公布理论：他故意让咒语看起来是疯子的行为，避免三体提前解读——欺骗连同胞也包含在内，正是面壁者的孤独。\n② 细节：这是一场以生命为筹码的实验——理论错误，他是千古笑柄；理论正确，人类获得生存的钥匙。\n③ 主题：187J3X1 的毁灭与后来太阳系的命运同构——猎手清理恒星，从来不问这颗星上有谁。",
-    "turning": "被诅咒的恒星如期毁灭——黑暗森林从假说变成事实，罗辑一夜之间从骗子变成全人类的救世主。"
-  },
-  {
-    "id": "droplet-arrival",
-    "title": "水滴抵达太阳系",
-    "subtitle": "来自三体的礼物",
-    "bookId": "dark-forest",
-    "eraId": "era-crisis",
-    "yearLabel": "危机纪元 208 年",
-    "order": 28,
-    "isMajorEvent": false,
-    "summary": "三体的第一艘探测器水滴抵达太阳系。它光滑、完美，被人类视为和平的象征——舰队国际以最高规格迎接，甚至讨论如何研究它。丁仪近距离检查后神色大变：水滴表面绝对光滑意味着其强度超出人类全部认知——它不可能是在示好，更像是在展示。大史则直接在迎接现场嗅到危险，把罗辑等人拉离现场，随后灾难如期而至。",
-    "characters": [
-      "ding-yi",
-      "shi-qiang",
-      "luo-ji"
-    ],
-    "concepts": [
-      "droplet",
-      "dimensions",
-      "two-dimensional-foil",
-      "droplet-massacre",
-      "human-fleet"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 人类迎接水滴的热烈与末日战役的惨烈形成全书最刺眼的对比——热情是最贵的误判。\n② 细节：丁仪被称为又一个死于自己好奇心的人——科学家的直觉在宇宙尺度上找到了死亡的答案。\n③ 伏笔：水滴的绝对光滑与二向箔的维度跌落一样，都是技术碾压的符号。",
-    "turning": "人类列队欢迎三体使者——水滴光洁的表面里，照出的是人类自己的傲慢。"
-  },
-  {
-    "id": "droplet-massacre",
-    "title": "末日战役：水滴屠灭舰队",
-    "subtitle": "两千艘舰队的覆灭",
-    "bookId": "dark-forest",
-    "eraId": "era-crisis",
-    "yearLabel": "危机纪元 208 年",
-    "order": 29,
-    "isMajorEvent": true,
-    "summary": "水滴以和平使者的姿态抵达太阳系，人类舰队国际倾巢而出迎接：两千艘恒星级战舰列成密集队形，用最盛大的仪式展示力量，甚至开始讨论如何俘获这艘探测器来研究。丁仪在近距离观察后神色大变——他意识到水滴表面的绝对光滑意味着它的强度超出人类的全部认知；大史更是嗅到危险，催促罗辑等人立刻撤离。随后水滴骤然启动：以接近光速、完全无视惯性的方式穿梭，像串糖葫芦一样贯穿一艘又一艘战舰——每艘被击中的战舰都在几秒内爆炸解体。两千艘战舰在数分钟内几乎全灭，人类的太空力量从宇宙最强瞬间变成一片废墟。",
-    "characters": [
-      "ding-yi",
-      "luo-ji"
-    ],
-    "concepts": [
-      "droplet",
-      "dimensions",
-      "light-speed",
-      "two-dimensional-foil",
-      "droplet-massacre",
-      "human-fleet"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 水滴的机动违反人类对引力与惯性的全部认知——它转向没有丝毫减速，暗示其内部驱动超出了人类的物理图景。\n② 细节：人类的密集队形恰好方便了水滴的屠杀——战略自信本身成了最致命的错误。\n③ 伏笔：丁仪临死前的名言毁灭你，与你有何相干，成为整套书对高等文明态度的注脚；水滴的绝对光滑与二向箔的维度跌落一样，都是技术碾压的符号。",
-    "turning": "末日战役一个多小时，人类两个世纪的积累灰飞烟灭——技术代差不是差距，是物种之间的差别。"
-  },
-  {
-    "id": "zhang-beihai-escape",
-    "title": "自然选择号叛逃",
-    "subtitle": "把种子带出太阳系",
-    "bookId": "dark-forest",
-    "eraId": "era-crisis",
-    "yearLabel": "危机纪元 208 年",
-    "order": 30,
-    "isMajorEvent": true,
-    "summary": "末日战役前，章北海以舰长身份劫持恒星级战舰「自然选择号」叛逃，率舰向深空驶去。行星防御理事会视他为叛徒，仅有少数人理解他的远见：人类注定无法在太阳系赢得这场战争，逃亡是文明延续的唯一出路。章北海在小船上独自航行，却把星舰地球的火种带出了太阳系——他成了旧人类文明真正的增援未来。",
-    "characters": [
-      "zhang-beihai",
-      "chu-yan",
-      "dongfang-yanxu"
-    ],
-    "concepts": [
-      "exodus-thought",
-      "deep-sea-state",
-      "blue-space",
-      "bronze-age",
-      "gravity-broadcast",
-      "dark-battle",
-      "natural-selection",
-      "star-fleet-civilization"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 叛逃前夜的章北海是全书最孤独的人：他明知自己是叛徒，仍然做了唯一正确的事。\n② 细节：他以舰队需要实弹训练为掩护完成劫舰——用一个看似合理的理由执行最疯狂的计划。\n③ 伏笔：自然选择号及其追击舰队，构成第三部星舰地球与引力波广播的母体。",
-    "turning": "叛逃不是临时起意，而是章北海两百年的布局——他早就断定人类必输，唯一的问题是：输之前，得有人把种子带出去。"
-  },
-  {
-    "id": "luo-ji-deterrence",
-    "title": "执剑人：威慑建立",
-    "subtitle": "同归于尽的赌局",
-    "bookId": "dark-forest",
-    "eraId": "era-deterrence",
-    "yearLabel": "威慑纪元元年",
-    "order": 1,
-    "isMajorEvent": true,
-    "summary": "末日战役后，人类几乎没有抵抗力量，三体舰队则步步逼近太阳系。人类唯一的筹码，攥在罗辑手里：向宇宙广播三体坐标，让两个文明一起被黑暗森林清理。罗辑与人形智子正面对峙——他握着引力波天线的开关，平静地宣布：三体舰队若继续前进，他就按下开关。三体不相信他舍得同归于尽。罗辑随即把枪口对准自己：如果三体不转向，他就当场自尽，心跳停止将触发摇篮系统自动广播——同归于尽从威胁变成必然。三体舰队在距太阳系仅两光年处转向了。威慑建立：人类用疯狂而可信换来了六十二年的和平，罗辑成为唯一的执剑人，一个人扛起两个文明的平衡。",
-    "characters": [
-      "luo-ji",
-      "zhi-zi"
-    ],
-    "concepts": [
-      "deterrence",
-      "sword-holder",
-      "gravity-broadcast",
-      "snow-project",
-      "gravitational-wave",
-      "light-year",
-      "trisolaran-civilization",
-      "trisolaran-fleet",
-      "deterrence-game"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 威慑的成立条件不是武器，而是可信的疯狂：罗辑必须让三体相信他真的会按下开关——于是他连自己的命都押了上去（摇篮系统监测心跳）。\n② 细节：雪地工程（尘埃云遮蔽太阳、垄断广播权）在此刻完成闭环——威慑的物理基础早在他清醒时就已布局。\n③ 伏笔：威慑建立在单个人的意志之上——这为第三部程心接替执剑人时的崩溃埋下注定失败的引信。",
-    "turning": "罗辑以自己的命做赌注，让整个三体文明停步——和平第一次由一个疯子担保，而且真的管用了。"
-  },
-  {
-    "id": "deterrence-era-peace",
-    "title": "六十二年和平",
-    "subtitle": "悬崖上的平衡",
-    "bookId": "dark-forest",
-    "eraId": "era-deterrence",
-    "yearLabel": "威慑纪元 1 – 62 年",
-    "order": 2,
-    "isMajorEvent": false,
-    "summary": "威慑纪元开启，三体与人类进入六十余年相互威慑下的和平。罗辑成为唯一的执剑人，孤身维持着脆弱的平衡——这种和平的根基，是一个随时准备按下毁灭开关的人。人类在和平中渐渐忘记恐惧：建造太空城、发展文化、争权夺利，甚至开始质疑执剑人存在的必要性。和平腐蚀的不只是警惕，还有人类对宇宙法则的记忆——为后来的威慑崩溃埋下伏笔。",
-    "characters": [
-      "luo-ji"
-    ],
-    "concepts": [
-      "deterrence",
-      "sword-holder",
-      "deterrence-game",
-      "second-fleet",
-      "space-elevator"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 和平是被威慑出来的——它没有真正改变人类与三体的位差，只是踩了急刹车。\n② 细节：人类开始恐惧罗辑胜过三体——被保护者憎恨保护者的戏码，是威慑制度最大的讽刺。\n③ 伏笔：挑战执剑人、更换执剑人的呼声，正是第三部威慑失败的起点。",
-    "turning": "六十二年和平的转折藏在平静里：人类开始把威慑当成空气，把执剑人当成虚职——赌桌上的筹码，被岁月悄悄搬空。"
-  },
-  {
-    "id": "ladder-plan",
-    "title": "阶梯计划：把大脑送向三体",
-    "subtitle": "最疯狂的赌注",
+    "id": "yun-tianming-chengxin",
+    "title": "一颗送不出去的星星",
+    "subtitle": "",
     "bookId": "deaths-end",
     "eraId": "era-crisis",
     "yearLabel": "危机纪元 4 年",
-    "order": 23,
+    "order": 26,
     "isMajorEvent": false,
-    "summary": "行星防御理事会战略情报局提出疯狂设想：与其用探测器追赶三体舰队，不如直接把人送到三体内部——用核弹阶梯加速，向三体方向发射一颗冷冻人脑，赌三体先进的科技能在途中复活并读取它，从而从内部获取情报。绝症末期的云天明成为执行者：他的大脑成为这枚星际赌桌上的筹码，也成了三体文明与人类之间的第一条秘密通道。",
+    "summary": "身患绝症的云天明得到一笔意外之财。他参加群星计划，把恒星 DX3906 匿名送给大学时代的同学程心。程心为另一件事赶来找他，两人终于重逢，谈的却是一次几乎没有归途的任务。",
+    "characters": [
+      "yun-tianming",
+      "cheng-xin"
+    ],
+    "concepts": [
+      "ladder-plan",
+      "fairy-tales",
+      "blue-planet",
+      "light-year"
+    ],
+    "image": "",
+    "note": "",
+    "details": "云天明把名字从礼物上拿掉了。后来程心必须在无法直接说出秘密的条件下，再读一次他送来的东西。",
+    "turning": "在这时，恒星所有权像一件昂贵的纪念品。几个世纪后，天文学家在它周围找到行星，礼物的含义随之改变。"
+  },
+  {
+    "id": "ladder-plan",
+    "title": "阶梯计划发射",
+    "subtitle": "",
+    "bookId": "deaths-end",
+    "eraId": "era-crisis",
+    "yearLabel": "危机纪元 5 至 7 年",
+    "order": 27,
+    "isMajorEvent": true,
+    "summary": "程心提出让探测器沿途接受多次加速的方案。载荷预算一再缩减，维德把任务压缩到只送一颗大脑。云天明接受手术。发射后，帆的一处连接失效，探测器偏离预定航线。",
     "characters": [
       "yun-tianming",
       "cheng-xin",
@@ -784,69 +700,409 @@
     ],
     "image": "",
     "note": "",
-    "details": "① 阶梯计划的疯狂在于它把情报战推到了身体层面——用一个人的大脑做信使。\n② 细节：发射途中充满了不可控——它更像一场赌博，而不是计划。\n③ 伏笔：云天明的大脑被三体截获并复活，成为第三部隐藏最深的传信者。",
-    "turning": "阶梯计划的转折是只送大脑——当星际尺度逼着人类做减法，第一个被减掉的，是完整的人。"
+    "details": "这段故事在第三卷才揭开，时间却与面壁计划交错。一个计划要把思维藏起来，另一个要把思维送出去。",
+    "turning": "地球失去了跟踪它的能力，读者却不能由此断定任务彻底失败。决定这颗大脑能否醒来的技术，掌握在接收者手里。"
   },
   {
-    "id": "yun-tianming-chengxin",
-    "title": "云天明与程心：一颗星星的告别",
-    "subtitle": "爱以最残酷的方式纠缠",
-    "bookId": "deaths-end",
+    "id": "ice-lake",
+    "title": "冰湖上的推演",
+    "subtitle": "",
+    "bookId": "dark-forest",
     "eraId": "era-crisis",
-    "yearLabel": "危机纪元 4 年",
-    "order": 24,
-    "isMajorEvent": false,
-    "summary": "程心的大学同学云天明身患绝症，用一笔意外之财买下恒星 DX3906 的产权，匿名送给暗恋多年的程心。程心在不知情中，把他推荐进阶梯计划——手术取出云天明大脑的那一刻，她才知道那颗星是云天明送的。爱与牺牲以最残酷的方式纠缠：一个将死之人的告白被科技的傲慢覆盖，而收到星星的程心，只能抱着一个空荡荡的告别。",
+    "yearLabel": "危机纪元早期",
+    "order": 28,
+    "isMajorEvent": true,
+    "summary": "独处的罗辑重新思考墓地里留下的两条公理。文明之间的距离使沟通漫长，技术进步又让今天弱小的邻居可能在明天反超。一次跌入冰湖的经历，让他把这些线索连成了一幅危险的宇宙图景。",
     "characters": [
-      "yun-tianming",
-      "cheng-xin"
+      "luo-ji",
+      "ye-wenjie"
     ],
     "concepts": [
-      "ladder-plan",
-      "fairy-tales"
+      "dark-forest",
+      "suspect-chain",
+      "tech-explosion",
+      "cosmic-sociology"
     ],
     "image": "",
     "note": "",
-    "details": "① DX3906 是全书最浪漫也最悲凉的意象：一颗恒星，送给了不知道谁在送的人。\n② 细节：程心签署阶梯计划的文件时，并不知道人选就是云天明——制度的冷漠放大了个人的悲剧。\n③ 伏笔：这颗星成为第三部蓝色星球的坐标，也是云天明与程心重逢之地。",
-    "turning": "云天明送出DX3906的产权——一个将死之人给活人买下一颗恒星；多年后，这颗星成了人类在宇宙里的坐标。"
+    "details": "黑暗森林依赖一系列假设。把公理、猜疑链和技术爆炸拆开看，才知道结论从哪些地方生长出来。",
+    "turning": "如果暴露位置本身就有风险，弱者手里的坐标便可能成为筹码。罗辑决定做一次代价极高的试验。"
+  },
+  {
+    "id": "curse-broadcast",
+    "title": "罗辑向星空发出咒语",
+    "subtitle": "",
+    "bookId": "dark-forest",
+    "eraId": "era-crisis",
+    "yearLabel": "危机纪元早期",
+    "order": 29,
+    "isMajorEvent": false,
+    "summary": "罗辑借太阳的放大作用，向宇宙广播了一颗遥远恒星的相对位置。旁人听不懂这个动作的军事意义。随后他遭到针对性的袭击，带着疾病进入冬眠，等待未来的治疗和观测结果。",
+    "characters": [
+      "luo-ji"
+    ],
+    "concepts": [
+      "dark-forest",
+      "solar-amplifier",
+      "gene-missile",
+      "light-year"
+    ],
+    "image": "",
+    "note": "",
+    "details": "信号飞向监听者、潜在打击抵达目标、目标的光再传回地球，三段路都需要时间。两百年后醒来，才有机会看到答案。",
+    "turning": "这是一场无法撤销、也没有征得目标同意的实验。即使结果支持理论，发出坐标的决定仍然值得质疑。"
+  },
+  {
+    "id": "zhang-beihai-future",
+    "title": "章北海与增援未来",
+    "subtitle": "",
+    "bookId": "dark-forest",
+    "eraId": "era-crisis",
+    "yearLabel": "危机纪元早期",
+    "order": 30,
+    "isMajorEvent": false,
+    "summary": "章北海在军中以坚定的胜利信念著称。他坚持推动面向星际航行的技术路线，为此不惜杀害持不同意见的航天专家。随后他进入冬眠，作为增援未来的军官前往决战时代。",
+    "characters": [
+      "zhang-beihai",
+      "chang-weisi"
+    ],
+    "concepts": [
+      "exodus-thought",
+      "hibernation",
+      "reinforcement-future",
+      "human-fleet"
+    ],
+    "image": "",
+    "note": "",
+    "details": "他所付出的代价还包括无辜者的生命。把后来的幸存写回这一刻，并不能替他免去当时的道德责任。",
+    "turning": "同一条航线既能带舰队迎敌，也能带人类离开。章北海把两种目的之间的差别藏了很久。"
+  },
+  {
+    "id": "thought-stamp",
+    "title": "希恩斯的思想钢印",
+    "subtitle": "",
+    "bookId": "dark-forest",
+    "eraId": "era-crisis",
+    "yearLabel": "危机纪元前期",
+    "order": 31,
+    "isMajorEvent": false,
+    "summary": "希恩斯找到一种让人无法怀疑某个命题的技术。志愿者以为自己接受的是人类必胜的信念。多年后，妻子山杉惠子揭示，那个写进机器的判断方向被换过了。",
+    "characters": [
+      "hines",
+      "yamamoto-keiko",
+      "luo-ji"
+    ],
+    "concepts": [
+      "thought-stamp",
+      "wall-breaker"
+    ],
+    "image": "",
+    "note": "",
+    "details": "章北海早在这项技术诞生之前就作出了自己的判断。这段时间差，成了他日后获得指挥权限的条件。",
+    "turning": "当信念可以被制造，军队就失去了鉴别信念来源的办法。谁最坚决地宣称必胜，谁反而最难被信任。"
+  },
+  {
+    "id": "great-ravine",
+    "title": "大低谷与复苏",
+    "subtitle": "",
+    "bookId": "dark-forest",
+    "eraId": "era-crisis",
+    "yearLabel": "危机纪元中期",
+    "order": 32,
+    "isMajorEvent": false,
+    "summary": "长期向备战倾斜的资源分配耗尽了社会的耐力。饥荒、动荡与生态危机带来巨大人口损失。走出低谷后，人们重新重视当下的生活，经济复苏，技术进步，新的城市向地下延伸。",
+    "characters": [
+      "zhang-beihai"
+    ],
+    "concepts": [
+      "hibernation",
+      "great-ravine"
+    ],
+    "image": "",
+    "note": "",
+    "details": "罗辑和章北海通过冬眠跳过了这段苦难。醒来时，他们面对的人相信繁荣会持续，双方看待敌人的方式相差了整整一个时代。",
+    "turning": "战舰还没抵达，地球已经为迎接它们经历了一次灾难。生存这个词第一次被拆成了当下与未来两个问题。"
+  },
+  {
+    "id": "zhang-beihai-escape",
+    "title": "自然选择号出走",
+    "subtitle": "",
+    "bookId": "dark-forest",
+    "eraId": "era-crisis",
+    "yearLabel": "危机纪元 205 年",
+    "order": 33,
+    "isMajorEvent": true,
+    "summary": "对思想钢印的担忧，让舰队把指挥权交给来自早期、没有接受过钢印的军官。章北海获得自然选择号的控制权，在主力舰队迎接水滴之前下令向深空加速。四艘战舰受命追击。",
+    "characters": [
+      "zhang-beihai",
+      "chu-yan",
+      "dongfang-yanxu"
+    ],
+    "concepts": [
+      "exodus-thought",
+      "deep-sea-state",
+      "blue-space",
+      "natural-selection",
+      "star-fleet-civilization"
+    ],
+    "image": "",
+    "note": "",
+    "details": "追击舰的任务随后被历史改写。拦截叛逃者的飞船，也成了远离地球的文明载体。",
+    "turning": "他作决定时，还没有末日战役这份证据。正因为提前离开，五艘舰船才同时避开了毁灭性的第一次接触。"
+  },
+  {
+    "id": "droplet-arrival",
+    "title": "水滴抵达太阳系",
+    "subtitle": "",
+    "bookId": "dark-forest",
+    "eraId": "era-crisis",
+    "yearLabel": "危机纪元 205 年",
+    "order": 34,
+    "isMajorEvent": false,
+    "summary": "人类联合舰队列阵迎接三体探测器。丁仪随考察队靠近这件银色物体。在越来越高的放大倍数下，镜面依然没有显出寻常物质应有的粗糙。丁仪意识到，地球人对双方实力的判断可能完全错了。",
+    "characters": [
+      "ding-yi"
+    ],
+    "concepts": [
+      "droplet",
+      "strong-force",
+      "droplet-massacre",
+      "human-fleet"
+    ],
+    "image": "",
+    "note": "",
+    "details": "最早的危险信号只是一个观察结果。无论怎样放大，都看不见研究人员期待看到的结构。",
+    "turning": "两百年里，人类把已经掌握的技术做得越来越好。水滴的表面却来自一套始终进不去的物理学。"
+  },
+  {
+    "id": "droplet-massacre",
+    "title": "末日战役",
+    "subtitle": "",
+    "bookId": "dark-forest",
+    "eraId": "era-crisis",
+    "yearLabel": "危机纪元 205 年",
+    "order": 35,
+    "isMajorEvent": true,
+    "summary": "水滴突然启动，贯穿一艘又一艘恒星级战舰。两千艘战舰组成的密集阵列几乎全灭。青铜时代号与量子号得以逃离。随后，水滴开始干扰太阳，封住了罗辑曾经用来广播的通道。",
+    "characters": [
+      "ding-yi",
+      "luo-ji"
+    ],
+    "concepts": [
+      "droplet",
+      "strong-force",
+      "solar-amplifier",
+      "droplet-massacre",
+      "human-fleet",
+      "bronze-age",
+      "deep-sea-state"
+    ],
+    "image": "",
+    "note": "",
+    "details": "自然选择号与四艘追击舰早已离开阵列。另一方向逃离的两艘战舰组成第二个孤立群体，接下来两边遇到同一道难题。",
+    "turning": "人类为大规模舰队决战准备了两百年。三体只派来一枚探测器，就让这套准备失去了意义。"
+  },
+  {
+    "id": "dark-battle",
+    "title": "黑暗战役",
+    "subtitle": "",
+    "bookId": "dark-forest",
+    "eraId": "era-crisis",
+    "yearLabel": "危机纪元 205 年",
+    "order": 36,
+    "isMajorEvent": true,
+    "summary": "地球舰队覆灭的消息传来，追击者和被追击者决定共同远航。很快，燃料、备件和漫长航程令彼此成为威胁。五舰中只有蓝色空间号幸存。另一路，青铜时代号袭击了量子号。",
+    "characters": [
+      "zhang-beihai",
+      "dongfang-yanxu",
+      "chu-yan"
+    ],
+    "concepts": [
+      "dark-forest",
+      "fleet-international",
+      "blue-space",
+      "bronze-age",
+      "deep-sea-state",
+      "droplet",
+      "suspect-chain",
+      "dark-battle",
+      "natural-selection",
+      "star-fleet-civilization",
+      "infrasound-h-bomb"
+    ],
+    "image": "",
+    "note": "",
+    "details": "褚岩的蓝色空间号提前做了防护。章北海保住了人类离开的可能，却没能亲自抵达新的世界。",
+    "turning": "人类刚刚在太空组成一个新社会，就在同类之间重演了黑暗森林。相同的语言、历史与军纪没能替代可信的共同规则。"
+  },
+  {
+    "id": "dark-forest-confirmed",
+    "title": "被诅咒的恒星消失了",
+    "subtitle": "",
+    "bookId": "dark-forest",
+    "eraId": "era-crisis",
+    "yearLabel": "危机纪元 205 年",
+    "order": 37,
+    "isMajorEvent": true,
+    "summary": "天文记录显示，罗辑早年广播过坐标的恒星已经遭到毁灭。罗辑向史强解释黑暗森林的推理。人们再次把希望寄托在他身上，这时太阳广播已经被水滴封锁。",
+    "characters": [
+      "luo-ji",
+      "shi-qiang",
+      "ye-wenjie"
+    ],
+    "concepts": [
+      "dark-forest",
+      "suspect-chain",
+      "dark-forest-strike",
+      "light-particle"
+    ],
+    "image": "",
+    "note": "",
+    "details": "从发现危险到真正利用它，还隔着一项工程难题。怎样在不借助无线电放大的情况下，让遥远的观察者读懂坐标？",
+    "turning": "观测让一次看似荒唐的试验具备了威慑价值，但单个案例无法证明每一个文明都会开火。罗辑需要的只是让对方相信危险足够大。"
+  },
+  {
+    "id": "snow-engineering",
+    "title": "雪地工程的第二种用途",
+    "subtitle": "",
+    "bookId": "dark-forest",
+    "eraId": "era-crisis",
+    "yearLabel": "危机纪元末期",
+    "order": 38,
+    "isMajorEvent": false,
+    "summary": "罗辑接手在太阳周围布设核装置的任务。公开理由是释放尘埃，让未来的探测器像雪地上的行人一样留下痕迹。他却为每一处位置反复计算，连同僚也逐渐失去耐心。",
+    "characters": [
+      "luo-ji"
+    ],
+    "concepts": [
+      "snow-project",
+      "deterrence",
+      "dark-forest",
+      "solar-amplifier",
+      "cosmic-dust",
+      "transit"
+    ],
+    "image": "",
+    "note": "",
+    "details": "红岸利用太阳放大电波。到了罗辑手中，太阳本身变成了可供读写的信号源。",
+    "turning": "如果把太阳看作一盏远处的灯，尘埃就能变成遮光片。外界误以为工程进展缓慢，真正的信息却已经写进空间布局。"
+  },
+  {
+    "id": "luo-ji-deterrence",
+    "title": "墓碑前的威慑",
+    "subtitle": "",
+    "bookId": "dark-forest",
+    "eraId": "era-deterrence",
+    "yearLabel": "危机纪元 208 年",
+    "order": 1,
+    "isMajorEvent": true,
+    "summary": "罗辑在墓地向三体世界摊牌。他把自己的生命体征与雪地工程相连。一旦触发，太阳周围的尘埃将改变外界观测到的日光，把三体星系的位置传出去。地球也将因此面临危险。三体方面接受谈判。",
+    "characters": [
+      "luo-ji"
+    ],
+    "concepts": [
+      "deterrence",
+      "sword-holder",
+      "snow-project",
+      "light-year",
+      "trisolaran-civilization",
+      "trisolaran-fleet",
+      "deterrence-game"
+    ],
+    "image": "",
+    "note": "",
+    "details": "此时利用的是日光变化。后来建成的引力波广播系统才让威慑有了更直接的执行方式。",
+    "turning": "罗辑把威胁变成了已经布置好的机制。对手此刻必须主动阻止他死去，猎杀的目标变成了需要保护的人。"
+  },
+  {
+    "id": "deterrence-era-peace",
+    "title": "两个世界的和平",
+    "subtitle": "",
+    "bookId": "dark-forest",
+    "eraId": "era-deterrence",
+    "yearLabel": "威慑纪元 1 至 62 年",
+    "order": 2,
+    "isMajorEvent": false,
+    "summary": "三体停止封锁，人类逐渐掌握新的科学知识，双方开始交流文化。威慑从早期的太阳信号演变成引力波广播，罗辑长期独自承担执剑人的职责。新一代人在相对安稳的世界里长大。",
+    "characters": [
+      "luo-ji"
+    ],
+    "concepts": [
+      "deterrence",
+      "sword-holder",
+      "gravity-broadcast",
+      "gravitational-wave",
+      "deterrence-game",
+      "second-fleet",
+      "space-elevator"
+    ],
+    "image": "",
+    "note": "",
+    "details": "文化交流改变了彼此。一个曾经难以理解谎言的文明，如今也能够学习人类如何塑造形象。",
+    "turning": "执剑人的工作做得越好，公众越难亲身感受到设立这份工作的理由。两个文明却都在观察谁将接班。"
+  },
+  {
+    "id": "bronze-trial",
+    "title": "青铜时代号归航受审",
+    "subtitle": "",
+    "bookId": "deaths-end",
+    "eraId": "era-deterrence",
+    "yearLabel": "威慑纪元 12 至 13 年",
+    "order": 3,
+    "isMajorEvent": false,
+    "summary": "青铜时代号应邀返回地球，迎接船员的却是对黑暗战役的审判。有人设法向仍在远航的蓝色空间号发去警告。蓝色空间号转向深空，万有引力号随后追击。",
+    "characters": [
+      "chu-yan"
+    ],
+    "concepts": [
+      "bronze-age",
+      "blue-space",
+      "dark-battle",
+      "universal-gravity",
+      "star-fleet-civilization"
+    ],
+    "image": "",
+    "note": "",
+    "details": "这条警告改变了蓝色空间号的去向，也把地球最后一套可用的广播能力带到了远方。",
+    "turning": "地球把它看作一桩发生在海外的罪案，船员却认为他们当时已经生活在另一个社会里。法庭必须决定，地球的规则究竟能延伸多远。"
   },
   {
     "id": "cheng-xin-awake",
     "title": "程心苏醒与执剑人竞选",
-    "subtitle": "第二任执剑人",
+    "subtitle": "",
     "bookId": "deaths-end",
     "eraId": "era-deterrence",
     "yearLabel": "威慑纪元 61 年",
-    "order": 3,
+    "order": 4,
     "isMajorEvent": false,
-    "summary": "威慑纪元 61 年，冬眠多年的程心被唤醒：人类决定更换执剑人，罗辑已独自执剑五十四年，人类却恐惧他、不感谢他。程心以极高得票率当选新一任执剑人——人们相信，她绝不会按下毁灭的开关。这个选择看似好人上位，实则早已预示威慑的终结：执剑人需要的不是善良，而是让三体相信你敢于毁灭一切的疯狂。",
+    "summary": "DX3906 周围发现了行星，程心因此被唤醒，并结识年轻的天文学家艾AA。与此同时，罗辑面临指控，新执剑人的选择摆在公众面前。维德企图杀死程心，未遂入狱。程心最终当选。",
     "characters": [
       "cheng-xin",
       "luo-ji",
-      "wade"
+      "wade",
+      "ai-aa"
     ],
     "concepts": [
       "sword-holder",
       "deterrence",
       "hibernation",
-      "deterrence-game",
-      "solar-accelerator"
+      "deterrence-game"
     ],
     "image": "",
     "note": "",
-    "details": "① 人类的投票本身就说明了一切：他们想要一个安全的执剑人，而不是一个有效的执剑人。\n② 细节：程心对自己被选中的意义毫无自觉——她是人类集体心理的完美投影。\n③ 伏笔：从当选到交接，威慑的崩溃已经注定，只差一个导火索。",
-    "turning": "程心被唤醒参选执剑人——人类把爱与善良当成了威慑力本身，这是一次全民投票，也是一次集体心理幻觉。"
+    "details": "星星带来的财富让程心有了支配大型工程的能力。执剑人的交接不会是她最后一次决定他人的命运。",
+    "turning": "公众要选择一个自己信得过的人，三体世界则在计算此人兑现威胁的可能性。同一个候选人，在两张选票上得分相反。"
   },
   {
     "id": "deterrence-failure",
-    "title": "威慑失败：程心放下开关",
-    "subtitle": "人类最黑暗的一天",
+    "title": "控制权交接，威慑崩溃",
+    "subtitle": "",
     "bookId": "deaths-end",
     "eraId": "era-broadcast",
     "yearLabel": "威慑纪元 62 年",
     "order": 1,
     "isMajorEvent": true,
-    "summary": "威慑纪元六十二年，人类决定更换执剑人。罗辑已独自执剑五十四年，人类却恐惧他、不信任他，最终以压倒性票数选出了程心——一个被全人类公认为善良、绝不会按下开关的人。交接的瞬间，三体发动全面进攻：智子在水星轨道展开太阳遮挡装置（日环蚀），水滴编队直扑引力波天线。新任执剑人程心，必须在三分钟内决定是否按下引力波广播的开关。她放下了。威慑在两分钟里崩溃：三体控制地球，强迫人类放弃防线、移民指定区域，并下令追杀罗辑。程心不是恶人——她只是用善良做出了全书最致命的选择，也让威慑制度的全部脆弱性暴露无遗。",
+    "summary": "罗辑交出控制器。程心接任不久，水滴便冲向地球的引力波发射设施。警报响起，她最终没有启动广播。地球失去了原有的反击能力，三体世界要求人类迁往澳大利亚。",
     "characters": [
       "cheng-xin",
       "luo-ji",
@@ -864,369 +1120,19 @@
     ],
     "image": "",
     "note": "",
-    "details": "① 威慑的存续完全依赖执剑人按下开关的决心，而人类选出的正是最不可能按下开关的人——主动交出了威慑。\n② 细节：程心面对的是三体全面进攻的明确证据，她依然让渡了选择权——她毁于自己的同理心。\n③ 主题：这是全书争议最大的一幕，也是刘慈欣最想逼问读者的问题——在宇宙的冷酷法则面前，人类的善良配得上生存吗。",
-    "turning": "程心放下开关的那几分钟，人类失去了四百年的全部筹码——善良没有错，错的是把生存押在善良上。"
-  },
-  {
-    "id": "broadcast-of-coordinates",
-    "title": "引力波广播：坐标终于暴露",
-    "subtitle": "人类最后的反击",
-    "bookId": "deaths-end",
-    "eraId": "era-broadcast",
-    "yearLabel": "广播纪元",
-    "order": 3,
-    "isMajorEvent": true,
-    "summary": "威慑失败后，人类被三体控制，深空中追击自然选择号的舰队成为最后的希望。万有引力号与蓝色空间号在得知威慑失败、地球沦陷后，舰员们做出决定：启动引力波天线，向宇宙广播三体世界的坐标——黑暗森林的猎枪第一次对准三体。广播发出的一刻，航队里每个人都知道：两个文明已经绑在同一根毁灭的引线上。",
-    "characters": [
-      "guan-yifan",
-      "chu-yan"
-    ],
-    "concepts": [
-      "gravity-broadcast",
-      "blue-space",
-      "universal-gravity",
-      "gravitational-wave",
-      "light-particle",
-      "trisolaris-destroyed"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 舰员们是看不到地球结局的人——他们的选择基于判断而非情绪，反而最接近理性。\n② 细节：广播的开关被握在飞船上而非地球——人类最后的反击来自深空，充满讽刺。\n③ 伏笔：这条广播随后引来光粒摧毁三体母星，也把太阳系推向歌者的清理清单。",
-    "turning": "按下广播开关的不是地球人，是被放逐的银河系人类——被抛弃的人，成了最后的复仇者与执行者。"
-  },
-  {
-    "id": "trisolaris-destroyed",
-    "title": "三体母星覆灭：黑暗森林的猎枪",
-    "subtitle": "暴露坐标的代价",
-    "bookId": "deaths-end",
-    "eraId": "era-broadcast",
-    "yearLabel": "广播纪元 · 数年后",
-    "order": 4,
-    "isMajorEvent": true,
-    "summary": "广播发出数年后，三体母星被一道来自宇宙深处的打击摧毁——某高级文明用一颗光粒终结了三体世界。三体文明这个在乱纪元中挣扎千年的种族，终以暴露坐标收场；黑暗森林法则以最残酷的方式应验。三体残余舰队向深空逃逸，而地球仍留在太阳系里，等待属于它的下一枪——人类在那一刻才真正意识到：宇宙里没有盟友，只有猎人与猎物。",
-    "characters": [],
-    "concepts": [
-      "dark-forest",
-      "light-particle",
-      "dark-forest-strike",
-      "universal-gravity",
-      "trisolaran-civilization",
-      "trisolaris-destroyed"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 三体母星的毁灭在书中几乎轻描淡写——一个文明的覆灭只是坐标暴露的例行后果。\n② 细节：打击来得比预想更快、更廉价——一颗光粒，成本低到近乎免费。\n③ 伏笔：地球的坐标同样暴露，歌者的清理迟早到来——三体的今天就是人类的明天。",
-    "turning": "光粒落下，挣扎了两百次都没死透的三体文明，一次就没了——黑暗森林里，没有谁真正例外。"
-  },
-  {
-    "id": "fairy-tales",
-    "title": "云天明童话：藏在故事里的情报",
-    "subtitle": "三个童话，三条生路",
-    "bookId": "deaths-end",
-    "eraId": "era-broadcast",
-    "yearLabel": "广播纪元",
-    "order": 5,
-    "isMajorEvent": false,
-    "summary": "三体截获并复活了云天明的大脑。威慑失败后，他以童话形式向人类传递三个关键情报：曲率驱动的原理、光速飞船的可能性、以及把太阳系变成黑域的安全声明方案。童话的外壳包裹着宇宙级的秘密——只有读懂它的人，才能在三体的阴影之后活下来。云天明用最温柔的语言，给出了人类文明最冷峻的生路清单。",
-    "characters": [
-      "yun-tianming",
-      "cheng-xin"
-    ],
-    "concepts": [
-      "curvature-drive",
-      "lightspeed-ship",
-      "black-domain",
-      "sophon",
-      "fairy-tales"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 童话的三层加密：既瞒过三体的智子，也瞒过人类的大众——能读懂的是个别思想家。\n② 细节：童话里公主与画师等意象，对应曲率驱动与黑域的技术原理。\n③ 伏笔：这份情报直接催生程心时代的「星环号」与光速飞船计划。",
-    "turning": "云天明用三个童话把情报递回人类——一颗被送出去的大脑，在敌人的腹地里，用一生的智慧完成了唯一的通信。"
-  },
-  {
-    "id": "shelter-era-begins",
-    "title": "掩体纪元：躲进行星的阴影",
-    "subtitle": "太阳系文明的栖息地",
-    "bookId": "deaths-end",
-    "eraId": "era-shelter",
-    "yearLabel": "掩体纪元元年",
-    "order": 1,
-    "isMajorEvent": false,
-    "summary": "人类无法逃离太阳系，只能选择掩体计划：在木星、土星等巨行星的背阳面建造太空城，用巨行星庞大的身躯挡住可能到来的黑暗森林打击。掩体纪元的两百余年里，人类把太阳系文明搬进巨行星的阴影，在夹缝中建造起最后的城邦。掩体计划赌的是概率：赌打击不会落在阴影里——但它注定躲不过降维，因为已够格成为歌者眼里待处理的坐标。",
-    "characters": [
-      "luo-ji"
-    ],
-    "concepts": [
-      "shelter-plan",
-      "red-giant",
-      "dark-forest-strike",
-      "two-dimensional-foil",
-      "black-domain-plan"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 掩体计划是把文明藏进阴影的集体行为——人类用工程学回应宇宙级的恐惧。\n② 细节：掩体时代的太空城成为最后的城市文明，罗辑在冥王星上守护着文明博物馆。\n③ 伏笔：二向箔打击时，掩体的概率论彻底失效——降维没有盲区。",
-    "turning": "掩体纪元的转折是承认：人类第一次把躲定为国家级战略——不打赢，也不投降，躲在巨行星的影子里继续活。"
-  },
-  {
-    "id": "singer-two-dimensional",
-    "title": "歌者的二向箔：太阳系二维化",
-    "subtitle": "一张展开的白纸",
-    "bookId": "deaths-end",
-    "eraId": "era-shelter",
-    "yearLabel": "掩体纪元",
-    "order": 3,
-    "isMajorEvent": true,
-    "summary": "威慑失败、三体母星被光粒清理后，太阳系成为暴露的坐标。高等文明歌者在例行清理中发现了太阳系文明，长老层决定执行清理。歌者掷出一张二向箔：一张薄如卡片、几乎无质量的箔片，展开后让三维空间向二维跌落。太阳系从太阳开始被二维化——一切物质向平面坍缩，变成没有厚度的画；掩体纪元的人类躲藏在巨行星背后的太空城，但降维无法被遮挡：二维化以接近光速扩散，地球、太空城、舰队，全部被压成永恒静止的二维图景。人类的文明在宇宙尺度上被抹除——不是杀死，而是降维：文明的存在形式被彻底改变。",
-    "characters": [
-      "ge-zhe",
-      "zhi-zi",
-      "luo-ji",
-      "yun-tianming"
-    ],
-    "concepts": [
-      "two-dimensional-foil",
-      "dimensional-reduction",
-      "singer",
-      "dark-forest-strike",
-      "red-giant",
-      "curvature-drive",
-      "light-particle",
-      "light-speed",
-      "solar-system-2d",
-      "death-line"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 二向箔的残酷在于它也是书：二维化没有毁灭信息，太阳系文明被完整地保存为一幅永恒的二维画作。\n② 细节：只有曲率驱动飞船（星环号）能逃出二维化——云天明童话中暗示的情报在此应验；罗辑留守冥王星，与太阳系一同化入画中。\n③ 主题：降维打击把毁灭升维为美学——宇宙级清理的冷漠与优雅并存，猎手甚至不需要知道猎物的名字。",
-    "turning": "歌者随手丢出二向箔——太阳系跌入二维的速度，比人类理解发生了什么的速度还快。"
-  },
-  {
-    "id": "cheng-xin-escape",
-    "title": "星环号：逃出二维化",
-    "subtitle": "人类最后的飞船",
-    "bookId": "deaths-end",
-    "eraId": "era-shelter",
-    "yearLabel": "掩体纪元",
-    "order": 4,
-    "isMajorEvent": false,
-    "summary": "二向箔展开前，程心与艾AA 登上罗辑留下的曲率驱动原型飞船「星环号」——三体锁死了人类光速物理一百余年，而云天明童话让人类偷偷造出了它。星环号以接近光速逃离太阳系，身后，太阳系正被二维化吞没成一幅绝美的画。人类文明最后的火种，此刻只剩一艘船上的几十个人，和一颗飞向 DX3906 的希望。",
-    "characters": [
-      "cheng-xin",
-      "ai-aa",
-      "luo-ji",
-      "yun-tianming"
-    ],
-    "concepts": [
-      "curvature-drive",
-      "lightspeed-ship",
-      "light-speed",
-      "two-dimensional-foil",
-      "four-d-fragment",
-      "solar-system-2d",
-      "star-ring-ship",
-      "death-line"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 星环号是人类唯一逃出二维化的船——它的存在证明了云天明情报的价值。\n② 细节：程心再次被选择——她不是自己冲出去的，而是被罗辑的安排送走。\n③ 伏笔：飞船飞向 DX3906——云天明送她的那颗星，将在银河纪元与他们重逢。",
-    "turning": "星环号以光速逃离二维化——程心终于坐上了她亲手否决过的那种船，历史的讽刺以光速结算。"
-  },
-  {
-    "id": "roji-final-stand",
-    "title": "罗辑的留守：地球文明博物馆",
-    "subtitle": "孩子们，走好，我要进到画里去",
-    "bookId": "deaths-end",
-    "eraId": "era-shelter",
-    "yearLabel": "掩体纪元",
-    "order": 5,
-    "isMajorEvent": false,
-    "summary": "威慑失败后，罗辑成为抵抗运动的精神符号，又在冥王星守护起地球文明博物馆——人类文明的记忆被一件件运到这里。二维化抵达太阳系边缘时，他把星环号留给程心，自己留在冥王星上，与太阳系一起变成二维的画。他说：孩子们，走好，我要进到画里去。这个曾经以疯狂威慑三体的人，最终以最平静的姿态，陪人类文明走到了最后一秒。",
-    "characters": [
-      "luo-ji",
-      "cheng-xin",
-      "zhi-zi"
-    ],
-    "concepts": [
-      "sword-holder",
-      "star-ring-ship",
-      "civilization-museum"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 罗辑的博物馆是人类文明的墓志铭：他保存的不是武器，而是记忆。\n② 细节：程心与罗辑的告别，是全书守护者与继承者的最终交接。\n③ 主题：从面壁者到执剑人到守墓人——罗辑用一生走完了人类英雄的完整弧线。",
-    "turning": "罗辑留守在地球文明博物馆——他替人类写下的墓志铭不是我们输了，而是我们在这里活过。"
-  },
-  {
-    "id": "galaxy-era-meeting",
-    "title": "蓝色星球：程心与云天明重逢",
-    "subtitle": "跨越千万年的约定",
-    "bookId": "deaths-end",
-    "eraId": "era-galaxy",
-    "yearLabel": "银河纪元",
-    "order": 1,
-    "isMajorEvent": false,
-    "summary": "星环号抵达云天明当年买下的恒星 DX3906——蓝色星球。云天明等候在这里，与程心重逢；此后他与艾AA 留驻蓝星，程心则与关一帆走向更深的星空。跨越千百年的约定，在恒星的光里落下句点：送星星的人等到收信人，人类文明的火种也找到了落脚点——蓝色星球成为银河纪元人类的第一块殖民地。",
-    "characters": [
-      "yun-tianming",
-      "cheng-xin",
-      "ai-aa",
-      "guan-yifan"
-    ],
-    "concepts": [
-      "light-year",
-      "blue-planet"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 蓝星是全书最温柔的坐标：一份匿名礼物，在千万年后成为文明的新家。\n② 细节：云天明与程心的重逢克制而短暂——跨越百年的爱，被宇宙的尺度过滤成了几句话。\n③ 伏笔：蓝星上的文明个体将面对银河纪元更深的危机——逃亡本身也在森林里留下脚印。",
-    "turning": "蓝色星球的重逢隔了一百八十年——云天明与程心终于站在同一颗星球上，然后又一次隔着光年告别。"
-  },
-  {
-    "id": "returner-return",
-    "title": "归零者与回归运动",
-    "subtitle": "要不要给宇宙重来的机会",
-    "bookId": "deaths-end",
-    "eraId": "era-galaxy",
-    "yearLabel": "银河纪元",
-    "order": 2,
-    "isMajorEvent": false,
-    "summary": "银河纪元，归零者发起回归运动：呼吁所有文明交还藏进小宇宙的质量，让大宇宙能够坍缩、归零、重新开始。这是比任何文明兴衰更宏大的选择——交还质量意味着放弃自己的小天地，为宇宙重启这一抽象的善而牺牲具体的文明利益。归零者不为自己说话：他们的尺度是整个宇宙的重生。",
-    "characters": [
-      "cheng-xin",
-      "guan-yifan"
-    ],
-    "concepts": [
-      "return-to-zero",
-      "returner",
-      "mini-universe",
-      "vacuum-decay"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 回归运动是全书道德命题的顶点：宇宙的存续与具体文明的自利如何取舍。\n② 细节：小宇宙藏起的物质虽小，但每个文明都这么做，宇宙便永远缺一块质量。\n③ 伏笔：程心与关一帆的抉择，决定了大宇宙能否真正归零重启。",
-    "turning": "归零者的广播传遍宇宙：重启需要每个文明交出小宇宙的质量——宇宙尺度的救赎，第一次要求所有人自觉。"
-  },
-  {
-    "id": "mini-universe",
-    "title": "小宇宙与生态球",
-    "subtitle": "一滴水里的文明",
-    "bookId": "deaths-end",
-    "eraId": "era-galaxy",
-    "yearLabel": "银河纪元",
-    "order": 3,
-    "isMajorEvent": false,
-    "summary": "程心与关一帆在星海间漂流，住进云天明留下的一个小宇宙——一个自成一体的私人空间。他们在里面保存了一个小小的生态球：一汪水、一株小草，作为人类文明存在过的证据。还回大宇宙，小宇宙就消失；不还，大宇宙就永远缺一点质量。人类最后的两位见证者，把文明的最后一滴水握在手里，等待归零的钟声。",
-    "characters": [
-      "cheng-xin",
-      "guan-yifan",
-      "yun-tianming"
-    ],
-    "concepts": [
-      "mini-universe",
-      "return-to-zero",
-      "ecosphere"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 生态球是全书最精微的意象：一滴水里的文明——人类存在的证明可以小到如此。\n② 细节：小宇宙是高级文明的后花园，也是人类文明最后的避难所。\n③ 伏笔：程心的抉择——还或不还——与当年按下或不按下开关，构成了她一生的两次终极选择。",
-    "turning": "程心住进小宇宙——门外是整个宇宙的死亡进行曲，门里是一间田舍。文明的一切宏大，最后缩成六百多公斤质量。"
-  },
-  {
-    "id": "universe-restart",
-    "title": "宇宙的最后：归零与重生",
-    "subtitle": "新的宇宙会记得我们吗",
-    "bookId": "deaths-end",
-    "eraId": "era-galaxy",
-    "yearLabel": "宇宙末日",
-    "order": 4,
-    "isMajorEvent": true,
-    "summary": "归零者宣告：大宇宙将在漫长的坍缩后归零，然后重新爆发——新的宇宙将诞生。程心与关一帆手中握着最后的选项：是否把生态球（那一汪水）归还大宇宙，为重生尽一份力；还是让人类文明以最微小的形态继续存在。归零的钟声等待每一个文明作答——三部曲的终点，回到宇宙社会学最早的公理：生存是文明的第一需要，但生存之外，还有是否值得被记得的追问。",
-    "characters": [
-      "cheng-xin",
-      "guan-yifan"
-    ],
-    "concepts": [
-      "return-to-zero",
-      "mini-universe",
-      "cosmic-sociology",
-      "returner",
-      "ecosphere",
-      "vacuum-decay"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 结局的开放式：程心如何选择并未明写——刘慈欣把最后的答案留给读者。\n② 细节：从红岸的一声问候，到小宇宙里的一滴水——人类文明以最小的形态完成了最宏大的循环。\n③ 主题：归零不是终结而是序章——新的宇宙会记得我们吗成为三部曲最后的余响。",
-    "turning": "程心交出小宇宙的全部质量——她终于做对了一次放弃：这一次，放弃人间，成全宇宙。"
-  },
-  {
-    "id": "great-ravine",
-    "title": "大低谷",
-    "subtitle": "文明的退潮与人性的复兴",
-    "bookId": "dark-forest",
-    "eraId": "era-crisis",
-    "yearLabel": "危机纪元中叶",
-    "order": 26,
-    "isMajorEvent": false,
-    "summary": "危机初期的狂热透支了世界：战时经济抽干了福利与环境，城市衰退、饥荒与暴动蔓延，全球人口骤减过半——人类第一次大规模溃败，对手却不是三体，而是自己。大低谷后期世界缓慢复苏，幸存者们立下新的共识：先做一个真正的人，好好活完这一世，再谈战胜三体——给岁月以文明，而不是给文明以岁月。",
-    "characters": [
-      "zhang-beihai"
-    ],
-    "concepts": [
-      "hibernation",
-      "great-ravine"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 世界的第一次溃败不是输给三体，而是输给自己——危机纪元的第一次战役发生在人类内部。\n② 细节：章北海在冬眠中睡过了整个大低谷，醒来时世界已经换了一套活法——冬眠者跨越的不是时间，是文明心态的一整个世代。\n③ 伏笔：大低谷后的文艺复兴让重建的舰队自信爆棚——正是这种乐观，为末日战役的溃败埋下种子。",
-    "turning": "大低谷的转折不在经济，而在价值观：人类从不惜一切去赢转向先好好活着——文明重启了它的人性。"
-  },
-  {
-    "id": "dark-battle",
-    "title": "黑暗战役",
-    "subtitle": "黑暗森林在舰队内部应验",
-    "bookId": "dark-forest",
-    "eraId": "era-crisis",
-    "yearLabel": "危机纪元 208 年",
-    "order": 31,
-    "isMajorEvent": true,
-    "summary": "水滴屠灭人类主舰队后，逃亡深空的五艘战舰——自然选择号与四艘追击舰——同时意识到：深空航行容不下五艘船的补给。不需要任何沟通，次声波氢弹几乎同时划破黑暗。蓝色空间号因舰长褚岩的先见之明幸存，收殓其余四舰的燃料与备件，成为银河系人类的第一粒种子；章北海在自然选择号上留下最后的判断：没关系的，都一样。",
-    "characters": [
-      "zhang-beihai",
-      "dongfang-yanxu",
-      "chu-yan"
-    ],
-    "concepts": [
-      "dark-forest",
-      "fleet-international",
-      "blue-space",
-      "bronze-age",
-      "deep-sea-state",
-      "droplet",
-      "gravity-broadcast",
-      "light-year",
-      "suspect-chain",
-      "dark-battle",
-      "natural-selection",
-      "star-fleet-civilization",
-      "infrasound-h-bomb"
-    ],
-    "image": "",
-    "note": "",
-    "details": "① 黑暗森林法则的第一批验证者不是宇宙学家，而是五艘人类战舰——生存需求面前，猜疑链瞬间生效。\n② 细节：褚岩提前让全舰进入深海状态，次声波氢弹杀不死泡在液体里的人——活下来靠的不是运气，是比别人早一步相信黑暗。\n③ 伏笔：这批银河系人类将在第三部亲手按下引力波广播的开关，成为对三体宣判的执行者。",
-    "turning": "黑暗森林法则在人类舰队内部应验——敌我之间隔着的不是光年，是燃料与配件。五艘船的战斗，宣告星舰地球诞生。"
+    "details": "地面设施毁灭，远在奥尔特星云外的万有引力号却还带着一套广播装置。叙事由此分成两条时间并行的线。",
+    "turning": "这场考验在程心拿到开关之前就已经开始。挑选她的社会与决定进攻的对手，共同塑造了她面对的局面。"
   },
   {
     "id": "four-d-fragment",
-    "title": "四维碎块：深空坟墓",
-    "subtitle": "三维生物看见空间内部的那一刻",
+    "title": "四维碎块中的反击",
+    "subtitle": "",
     "bookId": "deaths-end",
     "eraId": "era-broadcast",
-    "yearLabel": "威慑纪元末",
+    "yearLabel": "威慑结束前后",
     "order": 2,
     "isMajorEvent": false,
-    "summary": "追击蓝色空间号的万有引力号与目标一同误入四维碎块——三维人类第一次看见空间的内部：无死角的无限细节，一览无余的深处。两个世界的舰队在四维遗迹坟墓的边缘从猎杀走向联合，为随后的深空广播埋下伏笔。",
+    "summary": "在追击蓝色空间号的航程中，万有引力号上不断出现难以解释的现象。水滴企图消灭两艘飞船时，已经掌握进入四维碎块方法的舰员，从三维世界无法防守的方向破坏了探测器。",
     "characters": [
       "chu-yan",
       "guan-yifan"
@@ -1243,19 +1149,205 @@
     ],
     "image": "",
     "note": "",
-    "details": "① 坟墓是更高维度战争留下的遗迹——碎块名字本身就是一条宇宙考古记录：维度打击自古有之。\n② 细节：在四维视角下，三维的一切封闭都形同虚设——这个优势直接决定了随后对水滴的猎杀方式。\n③ 伏笔：三维向二维的跌落、四维向三维的坍缩——维度是宇宙战争的兵器谱，也是全书的终局武器。",
-    "turning": "四维碎块让猎杀者与猎物同处一层空间——维度落差第一次成为人类手里的武器，而不是只有挨打的份。"
+    "details": "回想公元 1453 年的密室。一个二维世界中的闭合圆圈，在能把手伸到纸面上方的人看来，根本没有封住内部。",
+    "turning": "水滴的外壳依然坚不可摧。改变的是抵达内部所需要经过的路径。更高的维度让最坚固的防线失去作用。"
+  },
+  {
+    "id": "broadcast-of-coordinates",
+    "title": "两艘星舰的表决",
+    "subtitle": "",
+    "bookId": "deaths-end",
+    "eraId": "era-broadcast",
+    "yearLabel": "威慑后 · 深空",
+    "order": 3,
+    "isMajorEvent": true,
+    "summary": "两艘飞船的舰员面对一个迟早失效的选择。趁万有引力号的广播能力仍在，他们通过表决，把三体星系的位置发往宇宙。来自深空的消息还要走很久，才能抵达地球。",
+    "characters": [
+      "guan-yifan",
+      "chu-yan"
+    ],
+    "concepts": [
+      "gravity-broadcast",
+      "blue-space",
+      "universal-gravity",
+      "gravitational-wave",
+      "light-particle",
+      "trisolaris-destroyed",
+      "light-cone"
+    ],
+    "image": "",
+    "note": "",
+    "details": "地球和深空不共享一个“现在”。广播在远处已经发生，近处的人却仍然按最坏的剧本生活。",
+    "turning": "被地球追捕的人重新掌握了地球的命运。发出坐标让入侵失去原本的意义，也让太阳系被发现的危险陡增。"
+  },
+  {
+    "id": "ring-graveyard",
+    "title": "一座自称坟墓的魔戒",
+    "subtitle": "",
+    "bookId": "deaths-end",
+    "eraId": "era-broadcast",
+    "yearLabel": "威慑后 · 深空探索",
+    "order": 4,
+    "isMajorEvent": false,
+    "summary": "考察队在四维碎块中接触到一个巨大的环状遗迹。它把正在消退的高维空间比作干涸的水洼，称自己为墓地。碎块的边缘持续萎缩，眼前这个世界正在失去容纳自身的维度。",
+    "characters": [
+      "guan-yifan",
+      "chu-yan"
+    ],
+    "concepts": [
+      "dark-ring",
+      "four-d-fragment",
+      "dimensions",
+      "dimensional-reduction"
+    ],
+    "image": "",
+    "note": "",
+    "details": "遗迹只回答了有限的问题。它的比喻为关一帆后来关于宇宙战争的猜想提供了线索，却不能当作全知旁白。",
+    "turning": "若空间也有自己的历史，那么三维或许只是变迁中的一个阶段。后来出现的二向箔，把这一猜想变成了太阳系的切身处境。"
+  },
+  {
+    "id": "australia",
+    "title": "澳大利亚大移民",
+    "subtitle": "",
+    "bookId": "deaths-end",
+    "eraId": "era-broadcast",
+    "yearLabel": "威慑后 · 地球",
+    "order": 5,
+    "isMajorEvent": false,
+    "summary": "三体方面命令人类集中到澳大利亚。迁徙摧毁了原有的生活秩序，物资供应难以支撑突然增加的人口。就在局势走向绝境时，深空广播的消息抵达，三体方面改变了部署。",
+    "characters": [
+      "cheng-xin",
+      "ai-aa",
+      "zhi-zi",
+      "luo-ji"
+    ],
+    "concepts": [
+      "gravity-broadcast",
+      "trisolaran-civilization",
+      "universal-gravity",
+      "light-speed",
+      "second-fleet"
+    ],
+    "image": "",
+    "note": "",
+    "details": "把这段与两艘星舰的表决对读，便能看见光速怎样进入小说的叙事结构。",
+    "turning": "同一场广播在舰上意味着暴露，在地面意味着解围。两种判断都成立，只是计算后果的时间尺度不同。"
+  },
+  {
+    "id": "trisolaris-destroyed",
+    "title": "三体母星覆灭",
+    "subtitle": "",
+    "bookId": "deaths-end",
+    "eraId": "era-broadcast",
+    "yearLabel": "广播纪元初期",
+    "order": 6,
+    "isMajorEvent": true,
+    "summary": "天文观测带来确证。一个高速物体击中三体星系的一颗恒星，剧烈的能量释放摧毁了母星的生存环境。离开故乡的舰队仍在宇宙中航行，地球上的人则开始估计自己还剩多少时间。",
+    "characters": [],
+    "concepts": [
+      "dark-forest",
+      "light-particle",
+      "dark-forest-strike",
+      "universal-gravity",
+      "trisolaran-civilization",
+      "trisolaris-destroyed"
+    ],
+    "image": "",
+    "note": "",
+    "details": "这个案例让太阳系的工程师把防御重点放在太阳遭到光粒打击的情形上。成功的观测也可能缩窄想象。",
+    "turning": "从前人类希望三体的威胁消失。真的看到这一天，才发现对方的命运可能是一份提前送达的预报。"
+  },
+  {
+    "id": "fairy-tales",
+    "title": "云天明的三个童话",
+    "subtitle": "",
+    "bookId": "deaths-end",
+    "eraId": "era-broadcast",
+    "yearLabel": "广播纪元 7 年",
+    "order": 7,
+    "isMajorEvent": true,
+    "summary": "当年偏航的探测器终于有了回音。重新拥有身体的云天明在严密监视下与程心交谈。他借旧日约定讲起三个故事，画师、旋转的伞、能推动小船的肥皂，成为人类反复研究的谜面。",
+    "characters": [
+      "yun-tianming",
+      "cheng-xin"
+    ],
+    "concepts": [
+      "curvature-drive",
+      "lightspeed-ship",
+      "black-domain",
+      "sophon",
+      "fairy-tales"
+    ],
+    "image": "",
+    "note": "",
+    "details": "人类逐渐理解了曲率驱动和安全声明，却没有及时看懂被画进画里的命运。回头看懂隐喻比事先识别危险容易得多。",
+    "turning": "受监视的发信人必须让信息同时满足两个条件。听起来像一个完整的童话，又能让另一个时代的科学家读出可检验的线索。"
+  },
+  {
+    "id": "three-paths",
+    "title": "掩体、黑域与光速飞船",
+    "subtitle": "",
+    "bookId": "deaths-end",
+    "eraId": "era-broadcast",
+    "yearLabel": "广播纪元 8 年",
+    "order": 8,
+    "isMajorEvent": false,
+    "summary": "人类面前出现三条路线。建太空城，躲开太阳爆发的冲击。降低区域光速，向外界证明人类无法扩张。或者造出能逃往其他恒星的飞船。每条路线要求人们放弃不同的东西。",
+    "characters": [
+      "cheng-xin",
+      "wade",
+      "ai-aa"
+    ],
+    "concepts": [
+      "black-domain-plan",
+      "shelter-plan",
+      "lightspeed-ship",
+      "curvature-drive",
+      "black-domain",
+      "slow-mist",
+      "curvature"
+    ],
+    "image": "",
+    "note": "",
+    "details": "曲率飞船留下的低光速航迹让后两条路线存在联系。等到这种联系被充分理解时，太阳系剩下的选择已经很少。",
+    "turning": "掩体能给大多数人安排住处，黑域意味着永久封闭，光速飞船又把谁能离开的问题带了回来。工程决策由此成了社会选择。"
+  },
+  {
+    "id": "shelter-era-begins",
+    "title": "巨行星背后的城市",
+    "subtitle": "",
+    "bookId": "deaths-end",
+    "eraId": "era-shelter",
+    "yearLabel": "掩体纪元初期",
+    "order": 1,
+    "isMajorEvent": false,
+    "summary": "人类把居住空间搬到外太阳系。太空城利用木星、土星等巨行星的遮蔽，希望在太阳被光粒击中时避开主要冲击。孩子们开始在旋转的城市里长大，地球逐渐成了遥远的故乡。",
+    "characters": [
+      "luo-ji"
+    ],
+    "concepts": [
+      "shelter-plan",
+      "dark-forest-strike",
+      "two-dimensional-foil",
+      "black-domain-plan",
+      "astronomical-unit",
+      "lagrange-point"
+    ],
+    "image": "",
+    "note": "",
+    "details": "从人类的角度看，巨行星是掩体。从清理者的角度看，巨行星是选择另一种工具的理由。",
+    "turning": "一套足以容纳庞大人口的生存工程，把整个文明绑定在一个前提上。来袭者会像打击三体世界那样打击太阳。"
   },
   {
     "id": "star-ring-city",
-    "title": "星环城事件",
-    "subtitle": "前进，不择手段地前进",
+    "title": "星环城的最后通牒",
+    "subtitle": "",
     "bookId": "deaths-end",
     "eraId": "era-shelter",
-    "yearLabel": "掩体纪元中期",
+    "yearLabel": "掩体纪元 11 年",
     "order": 2,
     "isMajorEvent": true,
-    "summary": "维德率星环公司秘密研发光速飞船，与联邦政府武装对峙。程心被唤醒裁决，星环城以反物质子弹逼出四年的研究窗口；窗口将尽，维德再次唤醒程心——她只说了两个字：放弃。维德平静服从，星环城陷落。人类最后一次亲手掐灭自己的逃生之路。",
+    "summary": "维德带领团队秘密研究曲率驱动。事情败露后，星环城以反物质武器同联邦政府对峙。按照多年前的约定，维德唤醒程心。她要求停止抵抗，维德履约投降，随后被处死。",
     "characters": [
       "wade",
       "cheng-xin",
@@ -1272,7 +1364,228 @@
     ],
     "image": "",
     "note": "",
-    "details": "① 失去人性，失去很多；失去兽性，失去一切。——维德对程心说出的，是全书最锋利的一句话。\n② 细节：程心两次面临同一道题——开关与飞船——两次都选了善：第一次葬送威慑，这一次差点葬送全部。\n③ 伏笔：星环公司留下的星环号，成了二维化打击中程心与艾AA唯一的逃生船。",
-    "turning": "星环城事件让人类第二次面对人性还是生存——程心又选了人性，宇宙连答案都懒得改。"
+    "details": "维德的公开项目终止，研究成果却没有完全消失。到冥王星重逢时，罗辑会告诉程心星环号真正的能力。",
+    "turning": "程心能够预见眼前太空城的伤亡，却无法知道几十年后到来的打击究竟是什么。评价这项决定时，两份信息不能混在一起。"
+  },
+  {
+    "id": "singer-two-dimensional",
+    "title": "二向箔与太阳系的坠落",
+    "subtitle": "",
+    "bookId": "deaths-end",
+    "eraId": "era-shelter",
+    "yearLabel": "掩体纪元 66 至 67 年",
+    "order": 3,
+    "isMajorEvent": true,
+    "summary": "太阳系外围出现一片几乎没有厚度的东西，周围空间随后开始向二维跌落。另一段叙事里，清理员歌者发现巨行星会造成遮挡，向长老申请了二向箔。人类精心选择的避难所失去了意义。",
+    "characters": [
+      "ge-zhe",
+      "luo-ji",
+      "cheng-xin",
+      "ai-aa"
+    ],
+    "concepts": [
+      "two-dimensional-foil",
+      "dimensional-reduction",
+      "singer",
+      "dark-forest-strike",
+      "light-particle",
+      "light-speed",
+      "solar-system-2d",
+      "dimensions"
+    ],
+    "image": "",
+    "note": "",
+    "details": "原著先写掩体纪元 67 年的歌者，再回到 66 年的太阳系外围。两处时间标记使“抵达的箔是否就是歌者那一张”保留了讨论空间。",
+    "turning": "光粒摧毁恒星，降维改变的却是容纳恒星和避难所的空间。一个能从正面挡住冲击的世界，找不到空间本身的背面。"
+  },
+  {
+    "id": "roji-final-stand",
+    "title": "冥王星的地球文明博物馆",
+    "subtitle": "",
+    "bookId": "deaths-end",
+    "eraId": "era-shelter",
+    "yearLabel": "掩体纪元 67 年",
+    "order": 4,
+    "isMajorEvent": false,
+    "summary": "程心和艾AA赶往冥王星，见到了年迈的罗辑。博物馆正把地球上的艺术与知识保存到耐久的载体中。罗辑告诉她们星环号能够进行光速航行，自己选择留下。",
+    "characters": [
+      "luo-ji",
+      "cheng-xin",
+      "ai-aa"
+    ],
+    "concepts": [
+      "sword-holder",
+      "star-ring-ship",
+      "civilization-museum"
+    ],
+    "image": "",
+    "note": "",
+    "details": "石刻能越过存储设备淘汰的年代。在另一颗星球上，程心还会依靠相似的办法读到故人的留言。",
+    "turning": "一个曾经准备以两个世界为代价保护人类的人，最后守着的却是石头、文字和画。生存的含义在他的一生中发生了变化。"
+  },
+  {
+    "id": "cheng-xin-escape",
+    "title": "星环号逃离太阳系",
+    "subtitle": "",
+    "bookId": "deaths-end",
+    "eraId": "era-shelter",
+    "yearLabel": "掩体纪元 67 年",
+    "order": 5,
+    "isMajorEvent": false,
+    "summary": "程心与艾AA乘星环号驶离冥王星。身后，行星的内部结构逐一在平面上铺开。飞船启动曲率驱动，目的地设为 DX3906，那颗多年前由云天明匿名送出的恒星。",
+    "characters": [
+      "cheng-xin",
+      "ai-aa",
+      "luo-ji",
+      "yun-tianming"
+    ],
+    "concepts": [
+      "curvature-drive",
+      "lightspeed-ship",
+      "light-speed",
+      "two-dimensional-foil",
+      "solar-system-2d",
+      "star-ring-ship",
+      "slow-mist",
+      "blue-planet",
+      "time-dilation"
+    ],
+    "image": "",
+    "note": "",
+    "details": "危机纪元时出走的星舰已经创造出另一条历史。下一次相遇将证明，太阳系的结局不等于人类的结局。",
+    "turning": "曾经被视为无用的礼物成为星际航行的具体地址。能离开的只有这艘船上的两人，但她们并非宇宙中仅存的人类。"
+  },
+  {
+    "id": "galaxy-era-meeting",
+    "title": "蓝星上的银河人类",
+    "subtitle": "",
+    "bookId": "deaths-end",
+    "eraId": "era-galaxy",
+    "yearLabel": "银河纪元 409 年",
+    "order": 1,
+    "isMajorEvent": false,
+    "summary": "抵达 DX3906 星系后，程心与艾AA遇见银河人类的关一帆。蓝色空间号与万有引力号的后人已经在别处建立家园。离开太阳系的两条人类支线，在这颗有生命的行星上重新相接。",
+    "characters": [
+      "yun-tianming",
+      "cheng-xin",
+      "ai-aa",
+      "guan-yifan"
+    ],
+    "concepts": [
+      "light-year",
+      "blue-planet",
+      "star-fleet-civilization",
+      "time-dilation"
+    ],
+    "image": "",
+    "note": "",
+    "details": "DX3906 是恒星的编号，蓝星是它的一颗行星。程心在这里先遇见的是关一帆，云天明还在赶来的路上。",
+    "turning": "对飞船里的两个人来说，航行只有很短的时间。对银河人类而言，发展一个新社会的漫长岁月已经过去。"
+  },
+  {
+    "id": "death-lines",
+    "title": "一千八百九十万年的错过",
+    "subtitle": "",
+    "bookId": "deaths-end",
+    "eraId": "era-galaxy",
+    "yearLabel": "银河纪元 409 年之后",
+    "order": 2,
+    "isMajorEvent": true,
+    "summary": "程心与关一帆前往灰星调查造访者留下的死线。返航时，他们得知云天明已到蓝星，死线却在此时扩散。等飞船恢复控制，外界已过去约一千八百九十万年。艾AA与云天明在蓝星共同度过一生，留下了石刻。",
+    "characters": [
+      "cheng-xin",
+      "yun-tianming",
+      "ai-aa",
+      "guan-yifan"
+    ],
+    "concepts": [
+      "death-line",
+      "black-domain",
+      "blue-planet",
+      "time-dilation",
+      "mini-universe"
+    ],
+    "image": "",
+    "note": "",
+    "details": "信息、礼物和约定都能抵达，人的一生却很难和它们同时抵达。云天明留下的另一份礼物是一扇门。",
+    "turning": "两个赶了几百年路的人终于来到同一星系，却没有再见一面。小说把星际距离缩短到最后一程，再让时间夺走这段距离。"
+  },
+  {
+    "id": "mini-universe",
+    "title": "647 号小宇宙",
+    "subtitle": "",
+    "bookId": "deaths-end",
+    "eraId": "era-galaxy",
+    "yearLabel": "时间开始后约 170 亿年",
+    "order": 3,
+    "isMajorEvent": false,
+    "summary": "一扇门通向云天明留给程心的小宇宙。里面有可以耕种的土地、房屋和熟悉的智子。程心和关一帆在里面生活，等待大宇宙漫长的演化过去。",
+    "characters": [
+      "cheng-xin",
+      "guan-yifan",
+      "yun-tianming",
+      "zhi-zi"
+    ],
+    "concepts": [
+      "mini-universe",
+      "return-to-zero",
+      "ecosphere"
+    ],
+    "image": "",
+    "note": "",
+    "details": "红岸的天线曾努力从嘈杂的背景里辨认外星消息。到了这里，最重要的消息又一次从生活边界之外传来。",
+    "turning": "经历了整部书的迁徙，人类终于能拥有与外界隔离的家。但建造这所房子的物质来自门外。"
+  },
+  {
+    "id": "returner-return",
+    "title": "回归运动的广播",
+    "subtitle": "",
+    "bookId": "deaths-end",
+    "eraId": "era-galaxy",
+    "yearLabel": "时间之外",
+    "order": 4,
+    "isMajorEvent": false,
+    "summary": "一份跨越小宇宙边界的广播，用大量文明的语言请求归还质量。按广播者的说法，若太多物质留在小宇宙中，大宇宙可能失去重新坍缩的条件。程心和关一帆听见了人类与三体的语言。",
+    "characters": [
+      "cheng-xin",
+      "guan-yifan"
+    ],
+    "concepts": [
+      "return-to-zero",
+      "returner",
+      "mini-universe",
+      "big-bang"
+    ],
+    "image": "",
+    "note": "",
+    "details": "回归运动提出的是集体行动的请求。书中还谈到试图恢复宇宙原始状态的归零者，两者的目标和行动不能简单画上等号。",
+    "turning": "从前，接收一条外来的信息意味着暴露。如今，能够被写进一份向全宇宙发出的名单，成了文明曾经存在的证据。"
+  },
+  {
+    "id": "universe-restart",
+    "title": "归还质量，留下一颗生态球",
+    "subtitle": "",
+    "bookId": "deaths-end",
+    "eraId": "era-galaxy",
+    "yearLabel": "时间之外",
+    "order": 5,
+    "isMajorEvent": true,
+    "summary": "程心和关一帆决定离开小宇宙，把绝大部分物质送回大宇宙。他们留下记录文明信息的漂流瓶，还留下一颗小小的生态球。水草和小鱼仍在其中生活。",
+    "characters": [
+      "cheng-xin",
+      "guan-yifan"
+    ],
+    "concepts": [
+      "return-to-zero",
+      "mini-universe",
+      "cosmic-sociology",
+      "returner",
+      "ecosphere",
+      "entropy-heat-death"
+    ],
+    "image": "",
+    "note": "",
+    "details": "从叶文洁按下发射键，到程心留下生态球，两个人都在替无法到场的后来者作决定。首尾两次选择，宇宙都没有立刻作答。",
+    "turning": "故事没有确认大宇宙最终重启。读者必须自己判断，一段记忆和一小块有生命的水，是否值得那一点没有归还的质量。"
   }
 ]

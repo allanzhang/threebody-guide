@@ -1,0 +1,29 @@
+---
+import { pageUrl } from '../lib/data.mjs';
+import { artwork } from '../lib/editorial.mjs';
+import Icon from './Icon.astro';
+const { items, heading: Heading = "h3" } = Astro.props;
+---
+<div class="reading-grid">
+  {items.map(r=>
+    <a href={pageUrl('/readings/'+r.id+'/')} data-volume={r.bookId}>
+      <figure><img src={artwork(r.art)} alt="" loading="lazy" width="1672" height="941"/></figure>
+      <small>{r.theme}</small>
+      <Heading class="reading-title">{r.title}<Icon name="diagonal" size={17}/></Heading>
+      <p>{r.lead}</p>
+    </a>
+  )}
+</div>
+<style>
+  .reading-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:52px clamp(20px,2.4vw,46px); }
+  figure { width:100%; overflow:hidden; border-radius:4px; margin-bottom:20px; }
+  img { width:100%; height:auto; aspect-ratio:1.74; object-fit:cover; transition:transform .7s var(--ease); }
+  small { font-size:13px; color:var(--gold); letter-spacing:.1em; }
+  .reading-title { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:9px 0 12px; font:600 clamp(21px,1.6vw,27px)/1.55 var(--serif); }
+  .reading-title :global(svg) { color:var(--dim); }
+  p { font-size:15px; color:var(--dim); line-height:1.9; }
+  a:hover img { transform:scale(1.05); }
+  a:hover .reading-title { color:var(--gold); }
+  @media(max-width:975px){ .reading-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media(max-width:710px){ .reading-grid { grid-template-columns:1fr; gap:42px; } figure{margin-bottom:13px;} .reading-title{margin:5px 0;} p{font-size:14px;} }
+</style>

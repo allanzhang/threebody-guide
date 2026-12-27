@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import Save from './Save.astro';
+import Icon from './Icon.astro';
+import { pageUrl } from '../lib/data.mjs';
+import { artwork } from '../lib/editorial.mjs';
+const { title, lead, art, label, crumb, saveId, toc, meta } = Astro.props;
+---
+<Base title={title+' · '+crumb[0]+' · 三体宇宙'} description={lead} art={art}>
+  <article>
+    <header class="opening">
+      <img src={artwork(art)} fetchpriority="high" alt="" width="1672" height="941" />
+      <div class="wrap">
+        <nav aria-label="面包屑">
+          <a href={pageUrl(crumb[1])}>{crumb[0]}</a><Icon name="right" size={14}/><span>{label}</span>
+        </nav>
+        <h1>{title}</h1>
+        <p>{lead}</p>
+        <div class="utility">
+          <Save id={saveId}/><span>{meta} · 含剧透</span>
+        </div>
+      </div>
+    </header>
+    <div class="wrap feature-content">
+      <nav class="toc" aria-label="本页目录">
+        {toc.map(([anchor,name])=><a href={'#'+anchor}>{name}</a>)}
+        <slot name="more"/>
+      </nav>
+      <div class="prose"><slot/></div>
+    </div>
+    <slot name="after"/>
+  </article>
+</Base>
+<style>
+  .opening { position:relative; isolation:isolate; display:flex; align-items:center; padding:calc(var(--mast) + 68px) 0 85px; min-height:clamp(448px,37vw,661px); }
+  .opening img,.opening::after { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:56% 55%; }
+  .opening::after { content:""; z-index:-1; background:linear-gradient(90deg,#030810f5,#040910ae 38%,transparent 81%),linear-gradient(#040910bb,transparent 37%,#04091026 66%,var(--night)); }
+  .opening nav,.utility { display:flex; align-items:center; flex-wrap:wrap; gap:14px; font-size:14px; color:var(--copy); letter-spacing:.05em; }
+  .opening span { color:var(--gold); }
+  .opening a:hover { color:var(--gold); }
+  .utility { margin-top:32px; gap:24px; }
+  .utility span { color:var(--copy); font-size:13px; }
+  .wrap { max-width:1200px; }
+  h1 { font:600 clamp(42px,3.85vw,70px)/1.35 var(--serif); letter-spacing:.05em; margin:22px 0 15px; max-width:14em; }
+  .opening p { max-width:min(48vw,33em); color:#e1e7ec; font-size:clamp(17px,1.35vw,22px); line-height:1.9; letter-spacing:.05em; }
+  .feature-content { display:grid; grid-template-columns:minmax(155px,213px) minmax(0,750px); gap:clamp(35px,6vw,85px); margin-block:48px var(--space); }
+  .toc { display:grid; align-self:start; position:sticky; top:calc(var(--mast) + 36px); gap:4px; font-size:14px; color:var(--dim); }
+  .toc a { padding:7px 0 7px 16px; border-left:1px solid var(--rule); }
+  .toc a:hover { border-color:currentColor; color:var(--gold); }
+  .toc :global(.more) { margin-top:17px; justify-content:flex-start; color:var(--gold); }
+  .prose :global(.passage) { margin-bottom:48px; }
+  .prose :global(h2) { font:600 clamp(23px,1.95vw,31px)/1.45 var(--serif); margin-bottom:20px; letter-spacing:.06em; }
+  .prose :global(p) { font-size:clamp(17px,1.23vw,19px); line-height:2.06; letter-spacing:.032em; color:#d1dae4; }
+  .prose :global(p + p) { margin-top:19px; }
+  .prose :global(.jump) { display:flex; align-items:center; gap:10px; color:var(--ice); font-size:14px; margin-top:17px; letter-spacing:.05em; }
+  .prose :global(.jump:hover) { color:var(--gold); }
+  @media(max-width:945px) {
+    .feature-content { grid-template-columns:100%; max-width:705px; margin-top:35px; }
+    .toc { display:none; }
+  }
+  @media(max-width:700px) {
+    .opening { min-height:390px; padding:calc(var(--mast) + 70px) 0 33px; }
+    .opening img { object-position:70% center; }
+    .opening::after { background:linear-gradient(90deg,#04091080,transparent),linear-gradient(#040910b3,#0409102e 20%,#040910b7 58%,var(--night)); }
+    h1 { font-size:clamp(32px,7vw,39px); margin-block:15px 10px; }
+    .opening p { max-width:100%; font-size:16px; letter-spacing:.035em; }
+    .opening nav { font-size:13px; gap:8px; }
+    .utility { margin-top:21px; gap:14px; }
+    .utility span { font-size:12px; letter-spacing:0; }
+    .prose :global(.passage) { margin-bottom:36px; }
+    .prose :global(h2) { margin-bottom:13px; }
+    .prose :global(p) { font-size:16px; }
+    .prose :global(p + p) { margin-top:14px; }
+  }
+</style>

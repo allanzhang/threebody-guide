@@ -1,0 +1,21 @@
+---
+import { pageUrl } from '../lib/data.mjs';
+import Icon from './Icon.astro';
+---
+<dialog id="finder" class="finder" aria-label="全站搜索与收藏" data-url={pageUrl('/search.json')}>
+  <div class="finder-head">
+    <Icon name="search" size={23} />
+    <input id="query" aria-label="搜索全站" type="search" placeholder="搜索人物、事件、概念或解读" autocomplete="off" autofocus />
+    <button type="button" class="tool" aria-label="关闭搜索" data-close><Icon name="close"/></button>
+  </div>
+  <div class="finder-tabs">
+    <button type="button" data-mode="all" aria-pressed="true">全部内容</button>
+    <button type="button" data-mode="saved" aria-pressed="false"><Icon name="bookmark" size={15}/> 我的收藏</button>
+    <span role="status" id="found-count"></span>
+  </div>
+  <div id="found"></div>
+  <div class="finder-foot">
+    <span>↑ ↓ 选择　回车打开　Esc 关闭</span>
+    <small>搜索结果含剧透</small>
+  </div>
+</dialog>

@@ -1,26 +1,52 @@
 ---
 import Chips from './Chips.astro';
 import Linkify from './Linkify.astro';
-import { bookById } from '../lib/data.mjs';
+import Save from './Save.astro';
+import Icon from './Icon.astro';
+import { bookById, pageUrl } from '../lib/data.mjs';
+import { artwork, eventArt, relatedReadings } from '../lib/editorial.mjs';
 const { ev } = Astro.props;
 const book = bookById.get(ev.bookId);
+const art = eventArt[ev.id];
+const related = relatedReadings('events', ev.id);
 ---
-<p class="entry-year">{ev.yearLabel}</p>
-<span class={`book-badge b${book.order}`}>{book.title}</span>
-<h3>{ev.title}</h3>
-{ev.subtitle && <p class="entry-sub">{ev.subtitle}</p>}
-<p class="entry-summary"><Linkify text={ev.summary} /></p>
-<Chips ev={ev} />
-{ev.turning && (
-  <div class="insight turning">
+<div class="event-content">
+  {art && <img src={artwork(art)} alt="" width="1672" height="941" loading="lazy"/>}
+  <p><Linkify text={ev.summary} exclude={[ev.title]}/></p>
+  <div class="turning">
     <h4>关键转折</h4>
-    <p><Linkify text={ev.turning} /></p>
+    <p><Linkify text={ev.turning} exclude={[ev.title]}/></p>
   </div>
-)}
-{ev.details && (
-  <div class="entry-details">
+  {ev.details && <div class="echo">
     <h4>细节与伏笔</h4>
-    {ev.details.split('\n').map((line) => <p><Linkify text={line} /></p>)}
-  </div>
-)}
-{ev.note && <p class="entry-note">{ev.note}</p>}
+    {ev.details.split('\n').map(line=><p><Linkify text={line} exclude={[ev.title]}/></p>)}
+  </div>}
+  {ev.note && <small>{ev.note}</small>}
+  <Chips item={ev}/>
+  {related.map(r=><a class="more" href={pageUrl('/readings/'+r.id+'/')}>{r.title} <Icon name="arrow" size={18}/></a>)}
+  <footer>
+    <a href={pageUrl('/books/'+book.id+'/')}><Icon name="book" size={16}/> 《{book.title}》导读</a>
+    <a href={pageUrl('/graph/#event:'+ev.id)}><Icon name="graph" size={16}/> 查看关系</a>
+    <Save id={'event:'+ev.id}/>
+  </footer>
+</div>
+<style>
+  .event-content { display:grid; gap:24px; color:var(--copy); font-size:16px; letter-spacing:.025em; line-height:2; padding:0 24px 38px 0; }
+  img { width:100%; height:clamp(190px,23vw,378px); object-fit:cover; object-position:64% 58%; border-radius:3px; }
+  h4 { font-size:15px; color:var(--text); margin-bottom:8px; letter-spacing:.12em; }
+  .turning { border-left:2px solid var(--gold); padding:3px 0 3px 22px; }
+  .turning h4 { color:var(--gold); }
+  .echo { margin-bottom:4px; }
+  small { color:var(--dim); }
+  .more { color:var(--ice); justify-self:start; }
+  footer { display:flex; align-items:center; flex-wrap:wrap; gap:16px 20px; font-size:13px; color:var(--dim); }
+  footer a { display:flex; align-items:center; gap:5px; }
+  footer a:hover { color:var(--gold); }
+  footer :global(.save) { margin-left:auto; }
+  @media(max-width:700px){
+    .event-content { font-size:15px; padding-right:0; gap:20px; }
+    footer { gap:13px; font-size:12px; }
+    footer :global(.save) { font-size:12px; padding:6px; border:0; }
+    .turning { padding-left:16px; }
+  }
+</style>

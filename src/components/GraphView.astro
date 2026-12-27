@@ -1,180 +1,85 @@
 ---
-import { buildGraph, skeletonIds, layout, nodeSize } from '../lib/knowledge-graph.mjs';
-import { pageUrl } from '../lib/data.mjs';
-import Linkify from './Linkify.astro';
-
-const graph = buildGraph();
-const skeleton = skeletonIds(graph);
-const { pos, W, H, zones } = layout(graph);
-const size = nodeSize(graph);
-
-const payload = {
-  W, H,
-  zones,
-  skeleton: [...skeleton],
-  nodeById: Object.fromEntries(graph.nodes.map((n) => {
-    const p = pos.get(n.id);
-    return [n.id, { id: n.id, type: n.type, label: n.label, color: n.color, x: p.x, y: p.y, r: size.get(n.id) }];
-  })),
-  edges: graph.edges,
-};
-
-const TYPE_LABEL = { book: '书', era: '纪元', event: '事件', concept: '概念', character: '人物' };
-const FIELD_LABEL = { role: '他的角色', storyline: '故事线', legacy: '他的遗产', details: '深读', turning: '关键转折', chilling: '细思极恐', moment: '那一刻', shock: '为什么震撼', science: '科学底子', echo: '伏笔与呼应', note: '备注', who: '他是谁', summary: '概要', intro: '来龙去脉', tagline: '一句话' };
-
-// 每类实体：科普段 + 考据段（有字段才渲染）
-const desc = (type) => {
-  switch (type) {
-    case 'concept': return ['tagline', 'details', 'chilling'];
-    case 'character': return ['who', 'role', 'storyline', 'legacy'];
-    case 'event': return ['summary', 'details', 'turning', 'note'];
-    default: return ['intro'];
-  }
-};
-const detailHref = (n) => {
-  if (n.type === 'concept') return pageUrl(`/concepts/${n.ref}/`);
-  if (n.type === 'character') return pageUrl(`/characters/${n.ref}/`);
-  if (n.type === 'event') return pageUrl('/timeline/');
-  return '';
-};
-const byId = (kind, id) => {
-  if (kind === 'book') return graph.books.find((x) => x.id === id);
-  if (kind === 'era') return graph.eras.find((x) => x.id === id);
-  if (kind === 'event') return graph.events.find((x) => x.id === id);
-  if (kind === 'concept') return graph.concepts.find((x) => x.id === id);
-  if (kind === 'character') return graph.characters.find((x) => x.id === id);
-  return null;
-};
-// 悬浮卡单行简介：事件用 summary，书/纪元用 intro，其余用 tagline；无字段则空
-const cardLine = (n) => {
-  const src = byId(n.type, n.ref);
-  const f = n.type === 'event' ? 'summary' : n.type === 'book' || n.type === 'era' ? 'intro' : 'tagline';
-  return (src && typeof src[f] === 'string' && src[f] !== '') ? src[f] : '';
-};
+import { graphPayload } from '../lib/knowledge-graph.mjs';
+import { artwork } from '../lib/editorial.mjs';
+import { graphKinds } from '../lib/constellation.mjs';
+import StarField from './StarField.astro';
+import Icon from './Icon.astro';
+import '../styles/graph.css';
+const data = graphPayload();
 ---
-<div class="kg-app">
-  <div class="kg-controls">
-    <div class="kg-toggle">
-      <button type="button" data-layer="skeleton" class="active">骨架</button>
-      <button type="button" data-layer="full">全部</button>
+<section class="atlas" id="kg-app">
+  <img src={artwork('galaxy')} alt="" class="sky" width="1672" height="941" />
+  <div class="kg-title">
+    <h1>关系图谱</h1>
+    <span>{data.nodes.length} 个节点 · {data.edges.length} 条关联</span>
+    <div class="kg-find js-only">
+      <Icon name="search" size={18}/>
+      <input type="search" id="kg-find" placeholder="定位人物、事件、概念…" aria-label="定位图谱节点" autocomplete="off"/>
+      <div id="kg-matches" hidden></div>
     </div>
-    <div class="kg-types">
-      {['character', 'concept', 'event'].map((t) => (
-        <label><input type="checkbox" data-type={t} checked /> <Linkify text={TYPE_LABEL[t]} /></label>
-      ))}
-    </div>
   </div>
-
-  <div class="kg-legend">
-    <span class="kg-legend-title">图例</span>
-    <span class="kg-legend-item" style="--sw:#d8c48a"><i></i>法则</span>
-    <span class="kg-legend-item" style="--sw:#5b8db8"><i></i>科技</span>
-    <span class="kg-legend-item" style="--sw:#3fa39c"><i></i>组织</span>
-    <span class="kg-legend-item" style="--sw:#9a7ab8"><i></i>天文</span>
-    <span class="kg-legend-item" style="--sw:#b8836a"><i></i>物理</span>
-    <span class="kg-legend-sep"></span>
-    <span class="kg-legend-item" style="--sw:#d8c48a"><i></i>红岸</span>
-    <span class="kg-legend-item" style="--sw:#5b8db8"><i></i>面壁</span>
-    <span class="kg-legend-item" style="--sw:#8a6a92"><i></i>ETO</span>
-    <span class="kg-legend-item" style="--sw:#56616e"><i></i>配角</span>
-  </div>
-
-  <div class="kg-stage" id="kg-graph">
-    <div class="kg-hovercard" id="kg-hovercard" hidden></div>
-    <button type="button" class="kg-fullscreen" id="kg-fullscreen" aria-label="全屏" title="全屏 / 退出全屏">⛶</button>
-  </div>
-</div>
-
-<aside class="kg-panel" id="kg-panel" aria-label="实体详情">
-  <button type="button" class="kg-panel-close" id="kg-close" aria-label="关闭">×</button>
-  <div class="kg-panel-body" id="kg-panel-body"></div>
-</aside>
-<div class="kg-backdrop" id="kg-backdrop"></div>
-
-<!-- 每实体详情模板：服务端预渲染（复用 Linkify 内联链接），客户端仅克隆 -->
-{graph.nodes.map((n) => {
-  const src = byId(n.type, n.ref);
-  const href = detailHref(n);
-  const rows = desc(n.type).filter((f) => src && typeof src[f] === 'string' && src[f] !== '').slice(0, 4);
-  return (
-    <template id={`kg-panel-${n.id}`}>
-      <p class="kg-panel-type">{TYPE_LABEL[n.type]}</p>
-      <h3 class="kg-panel-title">{n.label}</h3>
-      {rows.map((f) => (
-        <div class="kg-panel-sec">
-          <h4>{FIELD_LABEL[f]}</h4>
-          <Linkify text={src[f]} />
+  <noscript>启用 JavaScript 后可拖动星图，所有条目也可以从顶部导航直接访问。</noscript>
+  <div class="kg-app js-only">
+    <div class="kg-map">
+      <div class="kg-controls">
+        <div class="kg-views" role="group" aria-label="图谱范围">
+          <button data-layer="focus" aria-pressed="true">聚焦</button>
+          <button data-layer="skeleton" aria-pressed="false">主线</button>
+          <button data-layer="full" aria-pressed="false">全景</button>
         </div>
-      ))}
-      {href && <a class="kg-panel-link" href={href}>进入详情页 →</a>}
-    </template>
-  );
-})}
-
-<!-- 悬停悬浮卡模板：单行简介 + 进入详情链接（书/纪元无详情页 → 仅简介） -->
-{graph.nodes.map((n) => {
-  const href = detailHref(n);
-  const line = cardLine(n);
-  return href ? (
-    <template id={`kg-card-${n.id}`}>
-      <a class="kg-card" href={href}>
-        <span class="kg-card-type">{TYPE_LABEL[n.type]}</span>
-        <strong class="kg-card-name">{n.label}</strong>
-        <span class="kg-card-line">{line}</span>
-        <span class="kg-card-go">进入详情页 →</span>
-      </a>
-    </template>
-  ) : (
-    <template id={`kg-card-${n.id}`}>
-      <div class="kg-card">
-        <span class="kg-card-type">{TYPE_LABEL[n.type]}</span>
-        <strong class="kg-card-name">{n.label}</strong>
-        <span class="kg-card-line">{line}</span>
+        <div class="kg-legend" role="group" aria-label="节点类型">
+          {Object.entries(graphKinds).map(([kind,[name,color]])=>
+            <button data-type={kind} aria-pressed="true" style={{'--kind':color}}><i></i>{name}</button>)}
+        </div>
       </div>
-    </template>
-  );
-})}
-
-<script type="application/json" id="kg-data" set:html={JSON.stringify(payload).replace(/&lt;/g, '\\u003c')}></script>
+      <div class="kg-stage" id="kg-graph">
+        <StarField density={135} speed={.3}/>
+        <svg class="kg-svg" role="group" aria-label="星图，可选择节点、拖动平移或滚轮缩放">
+          <defs>
+            {Object.entries(graphKinds).map(([kind,[,color]])=>
+              <radialGradient id={'glow-'+kind}>
+                <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+                <stop offset=".2" stop-color={color} stop-opacity=".62"/>
+                <stop offset=".5" stop-color={color} stop-opacity=".18"/>
+                <stop offset="1" stop-color={color} stop-opacity="0"/>
+              </radialGradient>)}
+          </defs>
+          <g class="kg-world"></g>
+        </svg>
+        <a class="kg-pop" id="kg-pop" hidden><small></small><b></b><span></span><em>进入详情 ↗</em></a>
+        <p id="kg-no-results" hidden>没有匹配的相邻节点，请开启其他类型。</p>
+      </div>
+      <div class="kg-tools">
+        <div id="kg-pager" hidden>
+          <button data-page="-1" aria-label="上一组关联"><Icon name="left" size={16}/></button>
+          <span></span>
+          <button data-page="1" aria-label="下一组关联"><Icon name="right" size={16}/></button>
+        </div>
+        <span id="kg-help">点击节点切换焦点，拖动平移，滚轮缩放</span>
+        <div class="kg-zoom">
+          <button id="kg-out" aria-label="缩小"><Icon name="minus" size={17}/></button>
+          <button id="kg-reset" aria-label="复位星图" title="复位星图">100%</button>
+          <button id="kg-in" aria-label="放大"><Icon name="plus" size={17}/></button>
+          <button id="kg-fullscreen" aria-label="全屏" title="全屏"><Icon name="expand" size={17}/><Icon name="shrink" size={17}/></button>
+        </div>
+      </div>
+    </div>
+    <aside class="kg-panel" id="kg-panel" aria-label="节点档案">
+      <div aria-live="polite" aria-atomic="true">
+        <div class="kg-origin"><small></small><span></span></div>
+        <h2></h2>
+        <p class="kg-detail"></p>
+        <div class="kg-links">
+          <a class="more"><span></span><Icon name="arrow" size={16}/></a>
+          <button id="kg-center" hidden><Icon name="track" size={16}/> 聚焦</button>
+        </div>
+      </div>
+      <div class="kg-near"><h3></h3><div class="kg-list"></div></div>
+    </aside>
+  </div>
+</section>
+<script type="application/json" id="kg-data" set:html={JSON.stringify(data).replace(/</g, '\\u003c')}></script>
 <script>
   import { createGraph } from '../lib/graph-view.js';
-  const stage = document.getElementById('kg-graph');
-  const data = JSON.parse(document.getElementById('kg-data').textContent);
-  const api = createGraph(stage, data);
-  document.querySelectorAll('[data-layer]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('[data-layer]').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      api.setLayer(btn.dataset.layer);
-    });
-  });
-  document.querySelectorAll('[data-type]').forEach((cb) => {
-    cb.addEventListener('change', () => api.setType(cb.dataset.type, cb.checked));
-  });
-
-  // 全屏：对图谱容器 requestFullscreen；进出全屏都回到全景视图
-  const appEl = document.querySelector('.kg-app');
-  const fsBtn = document.getElementById('kg-fullscreen');
-  const resetView = () => api.setView({ x: 0, y: 0, k: 1 });
-  fsBtn.addEventListener('click', async () => {
-    try {
-      if (document.fullscreenElement) { await document.exitFullscreen(); }
-      else if (appEl.requestFullscreen) { await appEl.requestFullscreen(); }
-      else { appEl.classList.add('kg-fake-fullscreen'); resetView(); } // 兜底：不支持 API 时用 fixed 全屏
-    } catch (e) { /* ignore */ }
-  });
-  const onFs = () => {
-    const isFs = !!document.fullscreenElement;
-    fsBtn.classList.toggle('kg-fullscreen-on', isFs);
-    fsBtn.setAttribute('aria-label', isFs ? '退出全屏' : '全屏');
-    if (!isFs) appEl.classList.remove('kg-fake-fullscreen');
-    resetView();
-  };
-  document.addEventListener('fullscreenchange', onFs);
-  // 兜底 fixed 全屏的关闭
-  appEl.addEventListener('click', (e) => {
-    if (appEl.classList.contains('kg-fake-fullscreen') && e.target === appEl) {
-      appEl.classList.remove('kg-fake-fullscreen');
-    }
-  });
+  createGraph(document.querySelector('#kg-app'),JSON.parse(document.querySelector('#kg-data').textContent));
 </script>

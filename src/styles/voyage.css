@@ -1,0 +1,130 @@
+.expedition { position:relative; isolation:isolate; height:100vh; height:100svh; min-height:740px; padding:var(--mast) 0 clamp(20px,4vh,75px); display:flex; flex-direction:column; background:#020509; }
+.expedition .viewport,.viewport canvas,.space-fallback,.expedition::after { position:absolute; inset:0; width:100%; height:100%; }
+.expedition .viewport { z-index:-2; }
+.expedition::after { content:""; z-index:-1; background:linear-gradient(90deg,#030913f0,#040914ae 27%,transparent 59%),linear-gradient(#030814cf,transparent 15%,transparent 67%,#040910 99%); pointer-events:none; }
+.space-fallback { object-fit:cover; object-position:69.5% center; }
+.space-fallback:not([src]) { display:none; }
+.expedition:not(.gpu) canvas,.expedition:not(.gpu) .camera,.gpu .space-fallback { visibility:hidden; }
+#cosmos { touch-action:pan-y; cursor:grab; }
+#cosmos:active { cursor:grabbing; }
+.mission { flex:1; width:min(39vw,555px); display:flex; flex-direction:column; justify-content:center; margin-left:max(8vw,(100vw - 1520px)/2); }
+.waypoint,.mission-head p,.flight-info,.camera,.depart,.steps,#voyage-progress { display:flex; align-items:center; gap:13px; }
+.waypoint { color:var(--gold); letter-spacing:.12em; font-size:14px; }
+.waypoint span:first-of-type { color:var(--dim); }
+.mission h1 { margin:15px 0 6px; font:600 clamp(42px,4.35vw,82px)/1.35 var(--serif); letter-spacing:.08em; }
+.mission-head p { color:#d4dde7; font-size:17px; letter-spacing:.09em; }
+.mission-head b { font-weight:400; }
+.instruments { max-width:416px; margin-top:clamp(32px,5.4vh,69px); }
+.clocks { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding:19px 0; border-block:1px solid var(--rule); }
+.clocks>div+div { padding-left:16%; border-left:1px solid var(--rule); }
+.clocks dt,.throttle label { font-size:14px; color:var(--copy); letter-spacing:.08em; }
+.clocks dd { display:flex; align-items:baseline; gap:8px; font:400 clamp(28px,2.35vw,37px)/1.2 var(--latin); font-variant-numeric:tabular-nums; margin-top:8px; }
+.clocks dd small { color:var(--copy); font:400 14px var(--sans); }
+#vessel-clock span { color:var(--gold); }
+.gap-readout { color:var(--dim); font-size:13px; margin-top:9px; letter-spacing:.045em; font-variant-numeric:tabular-nums; }
+.gap-readout span { color:var(--copy); }
+.throttle { margin:clamp(18px,2.7vh,32px) auto 25px; }
+.throttle label,.steps { display:flex; align-items:center; justify-content:space-between; }
+.throttle output { color:var(--gold); font-size:15px; letter-spacing:.035em; }
+.throttle input { width:100%; height:32px; margin:6px 0 0; display:block; cursor:pointer; background:linear-gradient(90deg,var(--gold) var(--filled),#627185 var(--filled)) no-repeat center / 100% 2px; }
+.throttle input::-webkit-slider-thumb { appearance:none; width:13px; height:13px; border-radius:50%; background:var(--gold); box-shadow:0 0 12px #ffbc6366; }
+.throttle input::-moz-range-thumb { width:13px; height:13px; border-radius:50%; background:var(--gold); border:none; }
+.steps { display:grid; grid-template-columns:repeat(6,1fr) 1px; margin-inline:6px; gap:0; }
+.steps button { width:max-content; transform:translateX(-50%); padding:7px 0; font:12px var(--latin); color:var(--dim); }
+.steps button[aria-pressed=true] { color:var(--gold); }
+.depart { gap:18px; }
+#depart { min-width:158px; }
+#depart:not(.running) .icon:nth-child(2),#depart.running .icon:first-child { display:none; }
+.depart .more { margin-left:auto; }
+.flight-info { position:absolute; bottom:calc(135px + 4vh); right:max(8vw,(100vw - 1520px)/2); color:var(--dim); font-size:13px; letter-spacing:.07em; }
+#voyage-progress { padding:7px 12px; background:#050b14a6; border-radius:4px; font-size:13px; color:var(--copy); gap:10px; }
+#voyage-progress b { min-width:32px; font:13px var(--latin); color:var(--gold); }
+progress { width:min(9vw,130px); height:3px; accent-color:var(--gold); }
+#flight-state { color:var(--gold); }
+.camera { gap:5px; padding:5px 7px; border-radius:26px; color:#d9e2ef; background:#02081270; }
+.camera span { margin-right:11px; }
+.camera button { width:36px; height:36px; display:grid; place-items:center; background:#0b111933; border:1px solid var(--rule); border-radius:50%; }
+.camera button:hover { border-color:var(--gold); }
+.destinations { display:flex; position:relative; align-items:flex-end; justify-content:space-between; width:min(85vw,1550px); margin:30px auto 0; }
+.destinations a { position:relative; display:flex; flex-direction:column; align-items:center; gap:15px; color:var(--dim); font-size:15px; letter-spacing:.11em; padding:22px 0 9px; min-width:82px; white-space:nowrap; }
+.destinations::before { content:""; height:1px; position:absolute; left:41px; right:41px; top:26px; background:linear-gradient(90deg,#60718b,#b6c6e777,#60718b); }
+.destinations i { width:9px; height:9px; border:1px solid #98aac0; background:#0c1927; border-radius:50%; }
+.destinations [aria-current],.destinations a:hover { color:var(--gold); }
+.destinations [aria-current] i,.destinations a:hover i { background:var(--gold); border-color:white; box-shadow:0 0 0 6px #040910,0 0 0 7px #efc5859c,0 0 23px #ffe09aba; }
+.scale-route { position:relative; display:flex; align-items:center; isolation:isolate; min-height:clamp(335px,29vw,570px); margin-bottom:58px; }
+.scale-route img,.scale-route::after { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-position:69% center; object-fit:cover; }
+.scale-route::after { content:""; z-index:-1; background:linear-gradient(0deg,var(--night),transparent 24% 73%,var(--night)),linear-gradient(90deg,var(--night) 0%,#040910a8 40%,transparent 80%); }
+.scale-route span:first-child { color:var(--gold); font-size:14px; letter-spacing:.12em; }
+.scale-route h2 { margin:12px 0; }
+.scale-route p { color:var(--copy); }
+.scale-route .cta { margin-top:28px; }
+.scale-route:hover .cta { border-color:var(--gold); }
+@media(max-width:700px) {
+  .scale-route::after { background:linear-gradient(0deg,var(--night),#04091066 60%,var(--night)),linear-gradient(90deg,var(--night),transparent); }
+  .scale-route h2 { max-width:10em; font-size:25px; }
+}
+.flight-notes { display:grid; grid-template-columns:1.35fr 1fr; gap:8vw; margin-block:calc(var(--space) * .74) var(--space); }
+.flight-notes h2 { font:600 33px var(--serif); letter-spacing:.11em; margin-bottom:21px; }
+.flight-notes h3 { display:flex; align-items:center; gap:12px; font-size:18px; letter-spacing:.06em; }
+.flight-notes p { margin-top:15px; font-size:16px; line-height:2; color:var(--copy); }
+.flight-notes aside { border-left:1px solid var(--rule); padding-left:3.6vw; }
+.flight-notes .more { color:var(--ice); margin:20px 23px 0 0; }
+.flight-notes .more:hover { color:var(--gold); }
+.formula { color:var(--gold); white-space:nowrap; }
+.signal { display:flex; border-block:1px solid var(--rule); margin-top:32px; padding:19px 0; gap:12%; }
+.signal span { font-size:14px; color:var(--dim); }
+.signal strong { display:block; font-size:19px; font-weight:400; color:var(--gold); }
+@media(min-width:761px) and (max-width:1050px) {
+  .mission { width:43vw; margin-left:5.5vw; }
+  .expedition::after { background:linear-gradient(90deg,#030913e0,transparent 69%),linear-gradient(transparent 67%,var(--night)); }
+  .flight-info { right:4vw; bottom:17%; }
+  .steps button { font-size:11px; }
+  .camera span { display:none; }
+  .depart { gap:12px; }
+}
+@media(max-width:760px) {
+  .expedition { --window:clamp(220px,calc(100svh - 589px),390px); min-height:0; height:auto; padding-bottom:max(5px,env(safe-area-inset-bottom)); }
+  .expedition::after { display:none; }
+  /* 此静帧的主体在全景宽度 69.5% 处。把主体移到竖屏的正中。 */
+  .space-fallback { object-position:calc(69.5% - 19.5vw) center; }
+  .expedition:not(.gpu) .camera { display:none; }
+  .mission { width:var(--wrap); max-width:485px; margin:15px auto 0; }
+  .mission h1 { font-size:36px; margin:7px 0; }
+  .mission-head p { font-size:14px; gap:8px; }
+  .waypoint { gap:8px; font-size:13px; }
+  .expedition .viewport { top:calc(var(--mast) + 110px); bottom:auto; height:var(--window); mask-image:linear-gradient(transparent,#000 14% 83%,transparent); }
+  .flight-info { bottom:auto; top:calc(var(--mast) + 110px + var(--window) - 30px); width:var(--wrap); max-width:485px; margin:auto; left:0; right:0; font-size:11px; gap:6px; }
+  .camera { margin-left:auto; padding:0; }
+  .camera span { display:none; }
+  .camera button { width:32px; height:32px; }
+  #voyage-progress { padding:5px; gap:6px; }
+  .instruments { width:100%; max-width:none; margin-top:var(--window); }
+  .clocks { padding:13px 0; }
+  .clocks dt,.throttle label { font-size:12px; }
+  .clocks dd { font-size:26px; margin-top:5px; }
+  .clocks>div+div { padding-left:10%; }
+  .throttle { margin:12px 0; }
+  .gap-readout { font-size:12px; margin-top:6px; }
+  .throttle input { margin-top:1px; }
+  .steps button { font-size:11px; }
+  .steps { display:flex; margin-inline:0; }
+  .steps button { transform:none; min-height:32px; min-width:24px; }
+  .depart { gap:14px; }
+  #depart { min-width:135px; }
+  .destinations { width:100%; padding-inline:5vw; overflow-x:auto; scrollbar-width:none; margin-top:9px; }
+  .destinations::before { display:none; }
+  .destinations a { min-width:91px; gap:12px; font-size:14px; }
+  .destinations i { z-index:1; }
+  .destinations a::before { content:""; position:absolute; inset:26px 0 auto; height:1px; background:#94acce55; }
+  .flight-notes { display:block; }
+  .flight-notes aside { border-left:none; border-top:1px solid var(--rule); margin-top:32px; padding:31px 0 0; }
+  .flight-notes h2 { font-size:27px; }
+  .flight-notes p { font-size:15px; }
+}
+@media(max-width:375px) {
+  .steps button { font-size:10px; }
+  .clocks dd { font-size:23px; gap:4px; }
+  .clocks dd small { font-size:12px; }
+  .flight-info { letter-spacing:0; }
+  #voyage-progress span { display:none; }
+}

@@ -1,0 +1,36 @@
+---
+import { lessonMeasurements, LESSON } from '../lib/gravity.mjs';
+import { pageUrl } from '../lib/data.mjs';
+import Icon from './Icon.astro';
+const samples = lessonMeasurements();
+---
+<figure class="comparison" aria-label="等边三角轨道的初值扰动实验">
+  <figcaption>等边三角 · 第一颗星向右偏移 {LESSON.delta.toFixed(3)}</figcaption>
+  <div class="measurements">
+    {samples.map(({time,distance})=>(
+      <a href={pageUrl('/simulation/?sample='+time)} aria-label={'打开模拟器，查看模型时间 '+time+' 时的最大位置差 '+distance.toFixed(3)}>
+        <span>时间 {time} <Icon name="diagonal" size={15}/></span>
+        <strong>{distance.toFixed(3)}</strong>
+      </a>
+    ))}
+  </div>
+  <small>数字为两组轨道的最大位置差，采用模型单位。选一个时刻，在模拟器里接着看。</small>
+</figure>
+<style>
+  .comparison { margin:27px 0; border-left:2px solid var(--gold); padding:6px 0 6px clamp(15px,1.8vw,30px); }
+  figcaption { color:var(--gold); font-size:15px; letter-spacing:.045em; }
+  .measurements { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-block:15px 11px; }
+  a { border:1px solid var(--rule); border-radius:4px; padding:13px clamp(10px,1.4vw,24px); background:#0a131d; color:var(--dim); }
+  a:hover { border-color:var(--gold); color:var(--gold); }
+  span { display:flex; align-items:center; justify-content:space-between; font-size:14px; }
+  strong { display:block; margin-top:6px; font:500 24px/1.3 var(--latin); color:var(--text); font-variant-numeric:tabular-nums; }
+  small { display:block; color:var(--dim); font-size:13px; }
+  @media(max-width:560px) {
+    .measurements { gap:6px; }
+    figcaption { font-size:13px; }
+    a { padding:10px 8px; }
+    span,small { font-size:12px; }
+    strong { font-size:19px; }
+  }
+  @media(max-width:360px) { span :global(.icon) { display:none; } }
+</style>

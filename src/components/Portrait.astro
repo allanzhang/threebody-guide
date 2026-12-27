@@ -1,0 +1,14 @@
+---
+import { artwork } from '../lib/editorial.mjs';
+const { person, eager = false } = Astro.props;
+const index = person.portraitIndex;
+const atlas = ['cast-a','cast-b','cast-c'][Math.floor(index / 9)];
+const x = -(index%3)*100/3, y = -(Math.floor(index / 3)%3)*100/3;
+---
+<span class="portrait" aria-hidden="true">
+  <img src={artwork(atlas)} width="1086" height="1448" alt="" loading={eager?'eager':'lazy'} decoding="async" style={`transform:translate(${x}%,${y}%)`}/>
+</span>
+<style>
+  .portrait { display:block; position:relative; overflow:hidden; width:100%; aspect-ratio:3/4; background:#0e1822; }
+  img { position:absolute; left:-.7%; top:-.7%; width:304.2%; height:304.2%; max-width:none; }
+</style>

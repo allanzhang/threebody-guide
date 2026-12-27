@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import Masthead from '../../components/Masthead.astro';
+import ReadingGrid from '../../components/ReadingGrid.astro';
+import { readings, books } from '../../lib/data.mjs';
+const lead = '把故事放慢，回到人物作出选择的那一刻。沿着原著留下的线索，重读三部曲里的猜疑、爱与生存。';
+---
+<Base title="深度解读 · 三体宇宙" description={lead} art="blue">
+  <Masthead heading="深度解读" lead={lead} art="blue" position="62% 54%"/>
+  <section class="wrap" aria-label="全部解读">
+    <div class="read-filters js-only" role="group" aria-label="按卷筛选解读">
+      <button type="button" data-book="all" aria-pressed="true">全部 <span>{readings.length}</span></button>
+      {books.map(b=><button type="button" data-book={b.id} aria-pressed="false">{b.title} <span>{readings.filter(r=>r.bookId===b.id).length}</span></button>)}
+    </div>
+    <ReadingGrid items={readings} heading="h2"/>
+  </section>
+</Base>
+<script>
+  const choices = [...document.querySelectorAll('[data-book]')];
+  const articles = [...document.querySelectorAll('[data-volume]')];
+  function showBook(id) {
+    const selected = choices.find(button => button.dataset.book === id) || choices[0];
+    choices.forEach(button=>button.setAttribute('aria-pressed',String(button===selected)));
+    articles.forEach(card=>card.toggleAttribute('hidden',selected.dataset.book!=='all' && card.dataset.volume!==selected.dataset.book));
+  }
+  choices.forEach(button=>button.addEventListener('click',()=>{
+    const id=button.dataset.book;
+    showBook(id);
+    history.replaceState(null,'',location.pathname+(id==='all'?'':'#'+id));
+  }));
+  const restore=()=>showBook(location.hash.slice(1));
+  window.addEventListener('hashchange',restore);
+  window.addEventListener('pageshow',restore);
+  restore();
+</script>
+<style>
+  section { margin-block:12px var(--space); }
+  .read-filters { display:flex; gap:clamp(18px,3vw,55px); border-bottom:1px solid var(--rule); margin-bottom:36px; }
+  button { color:var(--dim); padding:14px 0; line-height:1.3; letter-spacing:.055em; border-bottom:2px solid transparent; }
+  button[aria-pressed=true] { color:var(--gold); border-color:currentColor; }
+  button span { display:inline-block; font:13px var(--latin); margin-left:4px; }
+  @media(max-width:560px) {
+    .read-filters { justify-content:space-between; gap:0; margin-bottom:24px; }
+    button { font-size:14px; }
+    button span { font-size:11px; margin-left:2px; }
+  }
+  @media(max-width:375px) { button span { display:none; } }
+</style>
