@@ -26,10 +26,19 @@ async page => {
     await page.setViewportSize({width:1440,height:900});
     await page.emulateMedia({reducedMotion:'reduce'});
     await visit('');
+    check(await page.evaluate(()=>{
+      const go=i=>document.querySelector('[data-go="'+i+'"]').click();
+      go(1);
+      const next=document.querySelector('.scene.current');
+      const preview=getComputedStyle(next.querySelector('picture'),'::before').backgroundImage;
+      go(3);go(0);
+      return next.dataset.scene==='red-coast' && preview!=='none' &&
+        document.querySelector('.scene.current').dataset.scene==='trisolaris';
+    }),'切换不等待高清图，连续点击以最后一次为准');
     for(const step of [1,2,3,4,0]) {
       await click('[data-turn="1"]');
       await show('[data-go="'+step+'"][aria-pressed="true"]');
-      check(await at('.scene.current img').evaluate(n=>n.naturalWidth>0),'场景 '+step);
+      check(await at('.scene.current img').evaluate(async n=>{await n.decode();return n.naturalWidth>0}),'场景 '+step);
     }
     await page.keyboard.press('ArrowLeft');
     await show('[data-go="4"][aria-pressed="true"]');

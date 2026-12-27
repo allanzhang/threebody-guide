@@ -3,15 +3,27 @@ const scenes = [...hero.querySelectorAll('.scene')];
 const links = [...hero.querySelectorAll('[data-go]')];
 const info = hero.querySelector('.view-info');
 let current = 0;
-let requested = 0;
-async function display(index) {
-  const i = requested = (index + scenes.length) % scenes.length;
-  if (i === current) return;
+// 图片慢或断网时保留内嵌预览。重新选择同一场景会再次请求原图。
+for (const scene of scenes) {
+  const image = scene.querySelector('img');
+  const fallback = () => {
+    if (image.hasAttribute('src')) image.removeAttribute('src');
+  };
+  // 部分浏览器会从上往下分段显示原图，等整幅到齐再淡入。
+  if (!image.complete) image.dataset.pending = '';
+  image.addEventListener('load', () => delete image.dataset.pending);
+  image.addEventListener('error', fallback);
+  if (image.hasAttribute('src') && image.complete && !image.naturalWidth) fallback();
+}
+function display(index) {
+  const i = (index + scenes.length) % scenes.length;
   const scene = scenes[i];
   const image = scene.querySelector('img');
-  if (!image.hasAttribute('src')) image.src = image.dataset.file;
-  try { await image.decode(); } catch { if (!image.naturalWidth) return; }
-  if (i !== requested) return;
+  if (!image.hasAttribute('src')) {
+    image.dataset.pending = '';
+    image.src = image.dataset.file;
+  }
+  if (i === current) return;
   scenes[current].classList.remove('current');
   scenes[current].setAttribute('aria-hidden', 'true');
   links[current].setAttribute('aria-pressed','false');
@@ -27,13 +39,13 @@ async function display(index) {
   document.dispatchEvent(new CustomEvent('scene',{detail:i}));
 }
 links.forEach((el,i) => el.addEventListener('click', () => display(i)));
-hero.querySelectorAll('[data-turn]').forEach(btn => btn.addEventListener('click', () => display(requested+Number(btn.dataset.turn))));
+hero.querySelectorAll('[data-turn]').forEach(btn => btn.addEventListener('click', () => display(current+Number(btn.dataset.turn))));
 document.addEventListener('keydown', e => {
   if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open],.mast.open') ||
       hero.getBoundingClientRect().bottom < window.innerHeight * .55) return;
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
     e.preventDefault();
-    display(requested + (e.key === 'ArrowRight' ? 1 : -1));
+    display(current + (e.key === 'ArrowRight' ? 1 : -1));
   }
 });
 let touch;
@@ -44,6 +56,6 @@ hero.addEventListener('touchend', e => {
   if (!touch) return;
   const dx = e.changedTouches[0].clientX - touch.clientX;
   const dy = e.changedTouches[0].clientY - touch.clientY;
-  if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.8) display(requested + (dx<0 ? 1 : -1));
+  if (Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.8) display(current + (dx<0 ? 1 : -1));
   touch = null;
 },{passive:true});

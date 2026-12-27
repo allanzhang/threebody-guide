@@ -29,6 +29,12 @@
 | 人物图集二 | [cast-b.webp](public/universe/cast-b.webp) | `exec-825484e3-cba6-4ebe-a9e4-0180283ba113.png` |
 | 人物图集三 | [cast-c.webp](public/universe/cast-c.webp) | `exec-f70e8a71-d418-4440-8294-0a2785a7373d.png` |
 
+## 首页轻量预览
+
+[src/assets/previews](src/assets/previews/) 内有 6 张与原图同名的 WebP 缩略图。构建时嵌入首页样式，原图下载期间和请求失败时可看到当前场景。切换场景时使用同一套裁切位置，原图载入后覆盖预览。替换主图时请同步更新预览。
+
+缩略图从上表对应的原始 PNG 等比缩小。使用 `cwebp -m 6 -q 50 -resize 宽度 0 原图.png -o 缩略图.webp`，首页横版宽 328，竖版宽 182，红岸、水滴、二向箔和小宇宙各宽 240 像素。
+
 ## 航行页的静态画面
 
 另有 7 个 `voyage-*.webp` 文件，使用本项目 WebGL 着色器导出，供浏览器没有 WebGL 2 支持或丢失图形上下文时显示。桌面端与移动端都以天体中心为裁剪基准。动画运行时不依赖静帧。修改着色器后，在网站根目录启动开发服务器并用支持 WebGL 2 的 Chrome 执行以下命令即可更新这组文件。

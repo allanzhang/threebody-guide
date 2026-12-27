@@ -11,6 +11,16 @@ import '../styles/home.css';
 const people = characters.filter(c=>c.isCore).sort((a,b)=>a.portraitIndex-b.portraitIndex);
 ---
 <Base home>
+  <script is:inline slot="head">
+    // 避免浏览器提前下载下一屏的多张宽幅插图，读者开始向下浏览时立即放行。
+    {
+      const root = document.documentElement;
+      const reveal = () => root.classList.remove('loading-sky');
+      root.classList.add('loading-sky');
+      window.addEventListener('load', reveal, { once: true });
+      window.addEventListener('scroll', reveal, { once: true, passive: true });
+    }
+  </script>
   <Universe/>
   <section class="wrap section trilogy" id="books">
     <div class="section-head">

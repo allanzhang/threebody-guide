@@ -12,13 +12,13 @@ const views = [
   ['ecosphere','小宇宙','647 号宇宙','/concepts/mini-universe/','最后一颗生态球，保留着一小片生命。'],
 ];
 ---
-<section class="universe" aria-label="宇宙巡游" aria-roledescription="幻灯片" style={`--sky:url("${imageUrl('/universe/trisolaris-portrait.webp')}")`}>
+<section class="universe" aria-label="宇宙巡游" aria-roledescription="幻灯片">
   <div class="scenery">
     {views.map(([id,name,place,url,alt],i) => (
       <div class:list={['scene',{current:!i}]} aria-hidden={i!==0?'true':'false'} data-scene={id} data-place={place} data-label={name} data-detail={pageUrl(url)}>
         <picture>
           {i===0 && <source media="(max-aspect-ratio: 2/3)" srcset={imageUrl('/universe/trisolaris-portrait.webp')}/>}
-          <img src={i===0 ? imageUrl('/universe/'+id+'.webp') : undefined} data-file={imageUrl('/universe/'+id+'.webp')} alt={alt} fetchpriority={i===0?'high':'low'} decoding="async" width="1672" height="941" />
+          <img src={i===0 ? imageUrl('/universe/'+id+'.webp') : undefined} data-file={imageUrl('/universe/'+id+'.webp')} alt={alt} fetchpriority="high" decoding="async" width="1672" height="941" />
         </picture>
       </div>
     ))}
@@ -61,13 +61,21 @@ const views = [
 
 <style>
   .universe { height:100vh; height:100svh; min-height:620px; max-height:max(1200px,64vw); position:relative; isolation:isolate; display:flex; align-items:center; overflow:hidden; background:#030a12; }
-  .scenery,.scenery::after,.scene,.scene img,.star-haze { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-  .scenery { z-index:-1; }
+  .scenery,.scenery::after,.scene,.scene picture,.star-haze { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .scenery { z-index:-1; --sky:url('../assets/previews/trisolaris-portrait.webp?inline'); }
   .scenery::after { content:""; background:linear-gradient(180deg,rgba(1,6,12,.57),transparent 19%,transparent 69%,rgba(2,8,14,.17) 81%,#030810d9 100%),linear-gradient(90deg,rgba(1,7,14,.38) 0%,rgba(1,7,14,.16) 35%,transparent 62%); }
-  .scene { opacity:0; transition:opacity .75s ease-in-out; }
+  /* 预览随首页样式到达。它与原图共用裁切焦点，慢网下也能立即切换。 */
+  .scene { opacity:0; transition:opacity .75s ease-in-out; --focus:64% 53%; }
+  .scene[data-scene=trisolaris] { --preview:url('../assets/previews/trisolaris.webp?inline'); }
+  .scene[data-scene=red-coast] { --preview:url('../assets/previews/red-coast.webp?inline'); }
+  .scene[data-scene=droplet] { --preview:url('../assets/previews/droplet.webp?inline'); }
+  .scene[data-scene=foil] { --preview:url('../assets/previews/foil.webp?inline'); }
+  .scene[data-scene=ecosphere] { --preview:url('../assets/previews/ecosphere.webp?inline'); }
+  .scene picture::before { content:""; position:absolute; inset:0; background:var(--preview) var(--focus) / cover no-repeat; filter:blur(clamp(1px,.17vw,4px)); }
   .scene.current { opacity:1; }
   .scene img:not([src]) { visibility:hidden; }
-  .scene img { object-fit:cover; object-position:64% 53%; }
+  .scene img { position:relative; width:100%; height:100%; object-fit:cover; object-position:var(--focus); transition:opacity .45s ease-out; }
+  .scene img[data-pending] { opacity:0; }
   .star-haze { opacity:.63; mask-image:linear-gradient(180deg,#000 0% 46%,transparent 72%); }
   .intro { width:var(--wrap); margin:0 auto; padding:1.1vh 0 0 1.2vw; }
   .intro :global(.title-art) { width:clamp(315px,min(29vw,52vh),570px); filter:drop-shadow(0 5px 20px #07112252); }
@@ -95,7 +103,7 @@ const views = [
   .scroll-guide path { animation:scroll 2.6s ease-in-out infinite; }
   @keyframes scroll { 0%,100%{opacity:.35; transform:translateY(0);} 48%{opacity:1; transform:translateY(5px);} }
   @media(min-aspect-ratio:2/1) {
-    .scene img { object-position:65% 67%; }
+    .scene { --focus:65% 67%; }
     .universe { min-height:max(585px,39vw); }
     .intro { padding-top:3vh; }
   }
@@ -104,17 +112,18 @@ const views = [
     .intro p { font-size:15px; letter-spacing:.06em; }
     .intro-actions { gap:14px; }
     .intro .cta { min-width:150px; padding-inline:20px; }
-    .scene img { object-position:61% 50%; }
+    .scene { --focus:61% 50%; }
   }
   @media(max-aspect-ratio:6/5) {
-    .scene img { object-position:66% center; }
+    .scene { --focus:66% center; }
     .scenery::after { background:linear-gradient(180deg,#03081299,transparent 30%,transparent 75%,#02070efc),linear-gradient(90deg,#03081295,transparent 76%); }
     .intro p { max-width:24em; }
   }
   @media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:4/5) {
     .universe { min-height:680px; }
     .scenery { background:#020b15; }
-    .scene img { object-position:75% 50%; height:73%; inset:auto 0 5%; mask-image:linear-gradient(180deg,transparent,#000 25%,#000 87%,transparent 100%); }
+    .scene { --focus:75% 50%; }
+    .scene picture { height:73%; inset:auto 0 5%; mask-image:linear-gradient(180deg,transparent,#000 25%,#000 87%,transparent 100%); }
     .scenery::before { content:""; position:absolute; inset:0 0 56%; background:var(--sky) center top / 100% auto; opacity:.75; }
     .scenery::after { background:linear-gradient(180deg,#01060c73,transparent 25%,#040a1430 39%,transparent 60%,transparent 80%,#02070f 98%); }
     .intro { padding:0; position:absolute; top:calc(10svh + 32px); left:50%; transform:translateX(-50%); text-align:center; display:flex; flex-direction:column; align-items:center; }
@@ -137,8 +146,10 @@ const views = [
     .view-info :global(svg:last-child) { display:none; }
   }
   @media(max-aspect-ratio:2/3) {
-    .scene[data-scene=trisolaris] img { inset:0; height:100%; mask-image:none; object-position:50% 60%; }
-    .scene:not([data-scene=trisolaris]) img { height:64%; object-position:79% 50%; }
+    .scene[data-scene=trisolaris] { --preview:var(--sky); --focus:50% 60%; }
+    .scene[data-scene=trisolaris] picture { inset:0; height:100%; mask-image:none; }
+    .scene:not([data-scene=trisolaris]) { --focus:79% 50%; }
+    .scene:not([data-scene=trisolaris]) picture { height:64%; }
     .intro { top:calc(10svh + 38px); }
     .intro :global(.title-art) { width:clamp(220px,min(61vw,31svh),345px); }
     .intro :global(.title-en) { font-size:clamp(9.1px,min(2.54vw,1.28svh),14px); }
