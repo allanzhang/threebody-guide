@@ -75,7 +75,7 @@ const data={base:pageUrl('/'),events:events.map(({id,title,yearLabel,summary,era
         </div>
         <output for="time" id="counter"></output>
       </div>
-      <nav class="dates" aria-label="跳转纪元">{eras.map(e=><button data-era={e.id}>{e.name.split(' · ')[0].replace('红岸岁月','红岸').replace('威慑后与广播纪元','广播纪元')}</button>)}</nav>
+      <nav class="dates" aria-label="跳转纪元">{eras.map(e=><button data-era={e.id}>{e.name.split(' · ')[0].replace('红岸岁月','红岸').replace('威慑后与广播纪元','威慑后与广播')}</button>)}</nav>
     </footer>
     <aside class="sky-note">
       <span id="map-hint">拖动旋转 · 选择星标进入档案 · 方位与航迹为情节示意</span>

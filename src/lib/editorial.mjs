@@ -2,7 +2,7 @@ import { imageUrl, readings } from './data.mjs';
 
 export { readings };
 export const artwork = (name) => imageUrl('/universe/' + name + '.webp');
-export const eraNames = ['序幕','红岸','危机','威慑','广播','掩体','银河','时间之外'];
+export const eraNames = ['序幕','红岸','危机','威慑','威慑后与广播','掩体','银河','时间之外'];
 export const romans = ['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ','Ⅷ'];
 const images = {
   byzantium:'magic-in-constantinople',

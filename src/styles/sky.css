@@ -38,7 +38,7 @@ select option{background:var(--night)}
 input[type=range].sky-range,.sky input[type=range]{cursor:pointer;flex:1;min-width:0;height:34px;appearance:none;background:linear-gradient(to right,var(--gold) var(--fraction,0%),#c6dfff54 0) center/100% 2px no-repeat;accent-color:var(--gold)}
 .sky input[type=range]::-webkit-slider-thumb,.sky-range::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border:2px solid #ffedc8;background:#e1aa54;border-radius:100%;box-shadow:0 0 15px #ffac43}
 .dates{justify-content:space-between;padding:12px 0 22px;border-bottom:1px solid var(--rule)}
-.dates button{font-size:14px;letter-spacing:.08em;color:#b9c9da}
+.dates button{font-size:14px;letter-spacing:.08em;color:#b9c9da;white-space:nowrap}
 .dates button[aria-current]{color:var(--gold)}
 .sky-note{padding-top:16px;gap:22px;flex-wrap:wrap}
 .sky-note span{margin-right:auto}

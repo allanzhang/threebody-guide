@@ -35,9 +35,9 @@ export function imageUrl(path) {
   return `${BASE()}${path}`;
 }
 
-/** 纪元按 startYear 排序 */
+/** 银河纪元与广播、掩体纪元并行。站内分组按叙事顺序进入各分支。 */
 export function sortedEras() {
-  return [...eras].sort((a, b) => a.startYear - b.startYear);
+  return [...eras].sort((a, b) => a.order - b.order);
 }
 
 /** 某纪元内事件按 order 排序 */

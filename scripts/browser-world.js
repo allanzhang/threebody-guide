@@ -53,6 +53,8 @@ async page => {
         for(let i=start;i<Math.min(rows.length,start+80);i++){
           const e=rows[i];s.value=i;s.dispatchEvent(new Event('input'));
           if(by('moment').textContent!==e.title||by('read').hash!=='#'+e.id)throw Error('错位 '+e.id);
+          const epoch=document.querySelector('[data-era][aria-current="step"]')?.dataset.era;
+          if(epoch!==e.eraId)throw Error('纪元高亮不符 '+e.id);
           if(new URL(by('guide').href).searchParams.get('part')!==String(e.part))throw Error('阅读段错位 '+e.id);
           if(by('replay').hidden!==!shots.get(e.id)||!by('replay').hidden&&by('replay').search!==shots.get(e.id))throw Error('重演错位 '+e.id);
           if(!by('replay').hidden)films++;
@@ -66,6 +68,12 @@ async page => {
       verified+=results[0];links+=results[1];
     }
     check(verified===220&&links===85,'逐个核对星图标题、导读、档案、85 个重演位置');
+    await open('cosmos/?event=four-d-fragment');
+    check(await loc('[data-era="era-deterrence"]').getAttribute('aria-current')==='step','深空反击仍在威慑纪元');
+    await click('[data-era="era-broadcast"]');
+    check((await text('#stamp')).includes('威慑后一小时'),'威慑后从地球收到的解释开始');
+    await open('timeline/#deterrence-failure');
+    check(await loc('#era-era-deterrence #deterrence-failure, #era-era-deterrence #hunter, #era-era-deterrence #four-d-fragment').count()===3,'时间线保留最后十分钟两端的三个事件');
     for(const [eye,total] of [[1,86],[2,43],[3,30],[4,7],[5,24]]){
       await open('cosmos/?event=broadcast-of-coordinates&eye='+eye);
       if(eye===1||eye===2)check(!/表决|两舰广播/.test(await text('#stamp')),'本地标签保护 '+eye);

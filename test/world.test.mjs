@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {books,events,chapters,eventById,conceptById,characterById,archives,links,readings} from '../src/lib/data.mjs';
+import {books,events,chapters,eventById,conceptById,characterById,archives,links,readings,sortedEras,eraEvents,eraById} from '../src/lib/data.mjs';
+import {buildGraph} from '../src/lib/knowledge-graph.mjs';
 import {journeys,fleetRoute,observers,dossier,logFor,sceneEvents,scenes,sceneFor} from '../src/lib/chronology.mjs';
 import {cues,entry,labels,scenePath,filmLocation,reelSegments,segmentAt} from '../src/lib/cues.mjs';
 import {ruler,depths,fromRail,toRail,metric,nearestLayer,parseItinerary,routeKeys,stateAt,markersFor,storyLens} from '../src/lib/atlas.mjs';
@@ -37,6 +38,29 @@ test('按卷覆盖全部事件，主线不孤立，平行线和回声与故事�
     if(i<events.length-1)assert.ok(links.some(([a])=>a===e.id),e.title);
   }
   assert.ok(readings.length>=45);
+});
+
+test('最后十分钟的两端同属威慑纪元，地球与深空行动之后才进入威慑后',()=>{
+  const final=['handover-clock','deterrence-failure','hunter','four-d-fragment'];
+  assert.deepEqual(eraEvents('era-deterrence').slice(-4).map(x=>x.id),final);
+  assert.equal(eraEvents('era-broadcast')[0].id,'lost-world');
+  const graph=buildGraph();
+  for(const id of final){
+    assert.equal(graph.nodeById.get('event:'+id).eraId,'era-deterrence');
+    assert.ok(graph.edges.some(e=>e.source==='event:'+id&&e.target==='era:era-deterrence'));
+  }
+  for(const e of events){
+    if(e.yearLabel.startsWith('威慑纪元'))assert.equal(e.eraId,'era-deterrence',e.id);
+    if(/^(威慑后|广播纪元)/.test(e.yearLabel))assert.equal(e.eraId,'era-broadcast',e.id);
+  }
+});
+
+test('平行纪元按叙事次序显示，避免把黑域开始年当作银河纪元元年',()=>{
+  assert.equal(eraById.get('era-crisis').startYear,'201X');
+  assert.equal(eraById.get('era-galaxy').startYear,2273);
+  assert.equal(calendar.find(([id])=>id==='death-lines')[1],2687);
+  const rows=sortedEras().flatMap(era=>eraEvents(era.id));
+  assert.deepEqual(rows.map(e=>e.id),events.map(e=>e.id));
 });
 
 test('95 段均有独立细读与可定位的人物、概念、机构或地点',()=>{

@@ -3509,7 +3509,7 @@
     "title": "威慑的最后十分钟 · 地球",
     "subtitle": "",
     "bookId": "deaths-end",
-    "eraId": "era-broadcast",
+    "eraId": "era-deterrence",
     "yearLabel": "威慑纪元 62 年 11 月 28 日 16:17:34—16:27:58",
     "order": 154,
     "isMajorEvent": true,
@@ -3548,7 +3548,7 @@
     "note": "",
     "details": "地球需要装置活过敌人的第一轮袭击，又不能任由任何幸存者使用。这两条要求被交给了不同的人。",
     "turning": "和地面一样，深空里也有人必须在几分钟内判断命令还算不算数。",
-    "eraId": "era-broadcast",
+    "eraId": "era-deterrence",
     "order": 155
   },
   {
@@ -3556,7 +3556,7 @@
     "title": "四维碎块中的反击",
     "subtitle": "",
     "bookId": "deaths-end",
-    "eraId": "era-broadcast",
+    "eraId": "era-deterrence",
     "yearLabel": "威慑纪元最后十分钟 · 深空",
     "order": 156,
     "isMajorEvent": false,
