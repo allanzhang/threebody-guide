@@ -1,8 +1,11 @@
+import {replaceAddress} from './address.js';
+import {remember} from './journal.js';
 const $=id=>document.getElementById(id), rows=JSON.parse($('parts').textContent),base=document.querySelector('.reader').dataset.base;
 const books=[...document.querySelectorAll('[data-novel]')], params=new URLSearchParams(location.search), dialog=$('permit'),select=$('part');
 let state={};
 try{state=JSON.parse(localStorage.getItem('bookmarks-v2'))||{}}catch{}
 let safe=state.safe!==false,at=rows[state.at]?state.at:0,limit=rows[state.limit]?state.limit:0;
+const visited=new Set(Array.isArray(state.visited)?state.visited.filter(i=>Number.isInteger(i)&&rows[i]):[]);
 let pending;
 function ask(text,callback){
  $('question').textContent=text;pending=callback;
@@ -25,21 +28,47 @@ function go(n,scroll=true){
  const title=i=>safe&&i>limit?'第 '+(i+1)+' 段 · 尚未解锁':rows[i].section+'　'+rows[i].title;
  $('place').textContent=book.textContent+'　'+row.section+'　'+position+' / '+indices.length;
  $('part-title').textContent=row.title;$('part-text').textContent=row.text;
+ $('part-detail').textContent=row.detail;
+ $('part-reading').textContent=row.reading;$('ponder').textContent=row.question;
+ $('clue').textContent=row.clue;
+ $('reader-art').src=base+'universe/'+row.art+'.webp';
+ visited.add(n);remember("part:"+n);
+ $('read-bar').value=visited.size;
+ $('read-count').textContent='读过 '+visited.size+' / '+rows.length+' 段';
  $('guard').textContent=safe?'防剧透已开启':'防剧透已关闭';
  $('guard').setAttribute('aria-pressed',String(safe));
  $('protection').textContent=safe?'本页已解锁 '+(limit+1)+' / '+rows.length+' 段。前往含剧透的站内页面时会提醒你。':'所有段落可见。重新开启时，后续内容将从当前位置起隐藏。';
  $('contents').replaceChildren();select.replaceChildren();
  for(const i of indices){
   const b=document.createElement('button');b.type='button';b.textContent=title(i);b.onclick=()=>go(i);
+  if(visited.has(i)&&(!safe||i<=limit))b.textContent='✓  '+b.textContent;
   if(i===at)b.setAttribute('aria-current','step');
   $('contents').append(b);select.add(new Option(b.textContent,i));
  }
  select.value=n;$('back').disabled=n===0;
  $('forward').textContent=n===rows.length-1?'回到卷首':safe&&n===limit?'解锁下一段 →':'下一段 →';
  const anchor=(text,href)=>{const a=document.createElement('a');a.textContent=text;a.href=base+href;return a};
- $('part-links').replaceChildren(anchor('星图定位 ↗','cosmos/?event='+row.events[0]),anchor('展开事件 ↗','timeline/#'+row.events[0]),anchor('全卷解读 ↗','books/'+row.bookId+'/'));
- try{localStorage.setItem('bookmarks-v2',JSON.stringify({at,safe,limit}))}catch{}
- history.replaceState(null,'','?part='+(n+1));
+ const jump=anchor('本卷导读 ↗','books/'+row.bookId+'/');
+ const links=row.events.map(([id,name,scene],i)=>{
+   const item=document.createElement('div');item.className='source';
+   const label=document.createElement('strong');label.textContent=safe?'本段线索 '+(i+1):name;
+   const map=anchor('星图 ↗','cosmos/?event='+id),entry=anchor('事件 ↗','timeline/#'+id);
+   map.setAttribute('aria-label','星图 · '+label.textContent);entry.setAttribute('aria-label','事件 · '+label.textContent);
+   item.append(label,map,entry);
+   if(scene){
+     const film=anchor('场景 ↗',scene);
+     film.setAttribute('aria-label','场景 · '+label.textContent);item.classList.add('with-scene');item.append(film);
+   }
+   return item;
+ });
+ $('part-threads').replaceChildren(...row.threads.map(([kind,name,href])=>{
+   const node=anchor(name+' ↗',href),category=document.createElement('small');
+   category.textContent=kind;node.prepend(category);return node;
+ }));
+ $('part-links').replaceChildren(jump,...links);
+ $('part-notes').replaceChildren(anchor('本段关系图 ↗','graph/#part:'+at),...row.notes.map(([id,name],i)=>anchor((safe?'关联专题 '+(i+1):name)+' ↗','readings/'+id+'/')));
+ try{localStorage.setItem('bookmarks-v2',JSON.stringify({at,safe,limit,visited:[...visited]}))}catch{}
+ replaceAddress('?part='+(n+1));
  if(scroll)$('place').scrollIntoView({block:'center'});
 }
 $('back').onclick=()=>go(at-1);
@@ -64,4 +93,5 @@ document.addEventListener('keydown',e=>{
  }
 },true);
 const first=params.has('book')?rows.findIndex(r=>r.bookId===params.get('book')):Number(params.get('part'))-1;
-go(at,false);if(rows[first]&&at!==first)go(first,false);
+if(rows[first]&&(!safe||first<=limit))go(first,false);
+else { go(at,false); if(rows[first]&&at!==first)go(first,false) }

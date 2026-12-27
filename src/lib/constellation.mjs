@@ -5,6 +5,8 @@ export const graphKinds = {
   event:['事件','#f7a08f','时间线'],
   book:['分卷','#dac1ff','分卷导读'],
   era:['纪元','#79dec4','时间线'],
+  part:['导读','#aabdef','按卷阅读'], reading:['专题','#bcdb94','深度解读'], scene:['影像','#ef92bc','星际剧场'],
+  organization:['组织','#c7aee7','组织档案'],
   civilization:['文明','#f6dc98','文明档案'], place:['地点','#62e0f6','地点档案'], ship:['舰船','#b9abf6','舰船档案'],
 };
 
@@ -38,7 +40,7 @@ export function orbit(nodes, center, width, height, page = 0) {
 // 只排当前可见的主线节点，缩短筛选后相邻各行的距离。
 export function storyline(nodes) {
   const rows = [];
-  for (const type of ['book','era','event','character','concept','civilization','place','ship']) {
+  for (const type of ['book','era','event','character','concept','civilization','organization','place','ship','part','reading','scene']) {
     const list = nodes.filter(n=>n.type===type);
     const size = Math.ceil(list.length / Math.max(1,Math.ceil(list.length/10)));
     for (let i=0;i<list.length;i+=size) rows.push(list.slice(i,i+size));

@@ -1,52 +1,106 @@
 ---
 import Base from '../layouts/Base.astro';
-import { events, eras, archives, links, pageUrl } from '../lib/data.mjs';
+import { events, chapters, eras, archives, links, pageUrl } from '../lib/data.mjs';
 import { observers, journeys } from '../lib/chronology.mjs';
+import { depths, ruler, toRail } from '../lib/atlas.mjs';
+import { calendars, clockModes } from '../lib/clocks.mjs';
 import Icon from '../components/Icon.astro';
 import StarField from '../components/StarField.astro';
 import '../styles/sky.css';
-const data={base:pageUrl('/'),events:events.map(({id,title,yearLabel,summary,eraId,turning})=>({id,title,yearLabel,summary,eraId,turning})),links,archives:archives.map(({id,name,events})=>({id,name,events}))};
+import '../styles/atlas.css';
+const data={base:pageUrl('/'),events:events.map(({id,title,yearLabel,summary,eraId})=>({id,title,yearLabel,summary,eraId,part:1+chapters.findIndex(p=>p.events.includes(id))})),links,archives:archives.map(({id,name,events})=>({id,name,events}))};
 ---
-<Base title="宇宙星图 · 三体宇宙" art="galaxy" footer={false}>
-<section class="sky cosmos" style={{"--nebula":`url("${pageUrl("/universe/galaxy.webp")}")`}} data-sky>
+<Base title="宇宙星图 · 三体宇宙" art="web" footer={false} description="随 220 个时刻切换六个观察角度，沿星舰与信号的航线，追踪从质子到宇宙网的四十余个数量级。">
+<section class="sky cosmos" data-sky style={{'--deep':'url("'+pageUrl('/universe/web.webp')+'")'}}>
   <script id="skydata" type="application/json" set:html={JSON.stringify(data)}/>
-  <StarField density={390} speed={.08}/>
+  <img class="deep-field" src={pageUrl('/universe/web.webp')} alt="" width="2048" height="1024" fetchpriority="high" />
+  <StarField density={360} speed={.04}/>
   <div class="flight">
     <header class="flight-top">
       <h1>宇宙星图</h1>
-      <label>航线<select id="route" aria-label="探索路线">{journeys.map(([n])=><option>{n}</option>)}</select></label>
+      <label>航线<select id="route" aria-label="探索路线">{journeys.map(([n])=><option>{n}</option>)}<option>我的航线</option></select></label>
       <label>观察者<select id="eye" aria-label="切换观察者">{observers.map(n=><option>{n}</option>)}</select></label>
+      <button id="plan" aria-haspopup="dialog">编辑航线 <span>＋</span></button>
     </header>
     <div class="telescope">
-      <canvas id="model" aria-hidden="true"></canvas>
-      <canvas id="optic" tabindex="0" aria-label="三维星图，拖动或使用方向键旋转，滚轮缩放"></canvas>
-      <div id="markers"></div>
-      <div class="depth">
-        {['银河系','恒星际','太阳系','地球'].map((v,i)=><button data-level={i}>{v}</button>)}
-        <button id="reset" title="复位视角" aria-label="复位视角">↺</button>
+      <div class="viewbox">
+        <canvas id="model" aria-hidden="true"></canvas>
+        <canvas id="optic" tabindex="0" aria-label="三维星图，拖动或使用方向键旋转，滚轮或双指缩放"></canvas>
+        <div id="markers"></div>
+        <div class="lens-tools">
+          <button id="match-event" aria-pressed="true" aria-label="跟随事件切换尺度">跟随</button>
+          <button id="metric" aria-pressed="false">距离比例</button>
+          <button id="reset" title="复位视角" aria-label="复位视角">↺</button>
+          <button id="expand-sky" aria-label="全屏星图" aria-pressed="false" title="全屏星图">⛶</button>
+        </div>
+        <button id="veil" aria-pressed="false">净画面</button>
+        <output id="scope" aria-live="off"></output>
+        <output id="scale-note"></output>
+      </div>
+      <div class="ruler">
+        <div class="depth">
+          {depths.map(([n,label])=><button data-level={n}>{label}</button>)}
+        </div>
+        <input id="length" type="range" aria-label="连续尺度，左为宇宙，右为质子" min="0" max="5" step=".001" list="anchors"/>
+        <datalist id="anchors">{ruler.map(r=><option value={toRail(r.log)}>{r.name}</option>)}</datalist>
       </div>
     </div>
     <article class="brief">
       <div class="stamp" id="stamp"></div>
       <h2 id="moment"></h2>
       <p id="dispatch" aria-live="polite"></p>
-      <div class="enter"><a class="more" id="read">事件档案 <Icon name="diagonal" size={17}/></a><a class="more" id="replay">进入场景 <Icon name="arrow" size={18}/></a></div>
+      <div id="signal" hidden></div>
+      <div class="enter">
+        <a class="more" id="read">事件档案 <Icon name="diagonal" size={17}/></a>
+        <a class="more" id="guide">按卷阅读 <Icon name="arrow" size={17}/></a>
+        <a class="more" id="replay">场景重演 <Icon name="arrow" size={17}/></a>
+        <button class="more" id="reveal" hidden>切回全知 · 查看事件 →</button>
+      </div>
       <div id="traces"></div>
     </article>
     <footer class="clock">
+      <div class="readout">
+        <label><select id="dial" aria-label="时间标尺">{clockModes.map(name=><option>{name}</option>)}</select></label>
+        <span id="timing"></span>
+        <button id="compare" aria-haspopup="dialog">纪年对照 ↗</button>
+      </div>
       <div class="timebar">
         <button id="prev" aria-label="前一事件"><Icon name="left" size={20}/></button>
         <button id="auto" aria-label="自动播放" aria-pressed="false" class="go">▶</button>
         <button id="next" aria-label="后一事件"><Icon name="right" size={20}/></button>
-        <select id="pace" aria-label="播放速度"><option value="7000">1×</option><option value="3500">2×</option><option value="1400">5×</option></select>
-        <input id="time" type="range" min="0" aria-label="按故事节点推进时间"/>
+        <select id="pace" aria-label="播放速度"><option value="9000">1×</option><option value="4500">2×</option><option value="1800">5×</option></select>
+        <div class="track">
+          <div id="ticks" aria-hidden="true"></div>
+          <input id="time" type="range" min="0" aria-label="推进时间"/>
+        </div>
         <output for="time" id="counter"></output>
       </div>
       <nav class="dates" aria-label="跳转纪元">{eras.map(e=><button data-era={e.id}>{e.name.split(' · ')[0].replace('红岸岁月','红岸').replace('威慑后与广播纪元','广播纪元')}</button>)}</nav>
     </footer>
-    <aside class="sky-note"><span>拖动旋转，选择光点进入档案 · 位置与航线为叙事示意</span><a href={pageUrl('/voyage/')}>星际航行 ↗</a><a href={pageUrl('/voyage/scale/')}>尺度漫游 ↗</a></aside>
+    <aside class="sky-note">
+      <span id="map-hint">拖动旋转 · 选择星标进入档案 · 方位与航迹为情节示意</span>
+      <a href={pageUrl('/epochs/')}>时间深处 ↗</a><a href={pageUrl('/voyage/')}>航行推演 ↗</a><a id="scale-lab" href={pageUrl('/voyage/scale/')}>长度换算 ↗</a>
+    </aside>
   </div>
-  <noscript><a href={pageUrl('/timeline/')}>星图需要 JavaScript，按时间阅读</a></noscript>
+  <dialog id="calendar" aria-labelledby="calendar-caption">
+    <button class="exit" aria-label="关闭纪年对照" data-dismiss>×</button>
+    <h2 id="calendar-caption">交叠的纪年</h2>
+    <p>时间轴按观测地点切换。事件顺序用于导航，同一行星上的时间与舰上时间需要分别读取。</p>
+    <a class="more" href={pageUrl('/epochs/')}>时间深处 · 六段对时与五条历史 ↗</a>
+    {calendars.map(([title,year,note,id])=><button class="epoch-line" data-jump={id}><span>{title}</span><b>{year}</b><small>{note}</small></button>)}
+    <p>依据《死神永生》纪年对照表。公元标尺压缩远期时间，拖动时吸附到有年代依据的节点。早期往返信号按约四光年估算。单击任一行将切回全知视角。</p>
+  </dialog>
+  <dialog id="itinerary" aria-labelledby="plan-caption">
+    <button class="exit" aria-label="关闭航线编辑" data-dismiss>×</button>
+    <h2 id="plan-caption">我的航线</h2>
+    <p>按自己的顺序连接最多 36 个时刻。编辑器列出全三卷标题，含后续情节。链接可在其他设备重放。</p>
+    <div class="pick"><select id="stop" aria-label="选择事件">{eras.map(era=><optgroup label={era.name}>{events.filter(e=>e.eraId===era.id).map(e=><option value={e.id}>{e.title}</option>)}</optgroup>)}</select><button id="add-stop">＋ 加入</button></div>
+    <ol id="stops"></ol>
+    <div class="actions"><button id="take-route" class="cta">保存并出发</button><button id="copy-route" class="more">复制链接</button><button id="clear-route" class="more">清空草稿</button></div>
+    <output id="saved-route" aria-live="polite"></output>
+    <input id="manual-link" aria-label="航线链接" readonly hidden/>
+  </dialog>
+  <noscript><a href={pageUrl('/timeline/')}>动态星图需要 JavaScript，按时间阅读</a></noscript>
 </section>
 </Base>
 <script>import '../lib/cosmos.js'</script>

@@ -4,12 +4,16 @@ import {pageUrl} from '../lib/data.mjs';
 import {artwork} from '../lib/editorial.mjs';
 import {experiments} from '../lib/lab.mjs';
 import '../styles/sky.css';
+import '../styles/lab.css';
+import Sunlight from '../components/Sunlight.astro';
+import Forest from '../components/Forest.astro';
+import Decode from '../components/Decode.astro';
 ---
 <Base title="宇宙实验室 · 三体宇宙" art="sophon">
 <div class="wrap workshop">
 <header><h1 class="display">宇宙实验室</h1>
-<nav>{[['simulation','三体引力模拟'],['voyage','相对论航行'],['voyage/scale','宇宙尺度']].map(([id,n])=><a href={pageUrl('/'+id+'/')}>{n} ↗</a>)}</nav></header>
-<div class="tabs">{experiments.map(x=><button id={x.id}>{x.name}</button>)}</div>
+<nav>{[['network','文明网络'],['simulation','三体引力模拟'],['voyage','相对论航行'],['voyage/scale','宇宙尺度']].map(([id,n])=><a href={pageUrl('/'+id+'/')}>{n} ↗</a>)}</nav></header>
+<div class="tabs">{experiments.map(x=><button id={x.id}>{x.name}</button>)}<button id="sunlight">雪地工程</button><button id="cipher">童话解谜</button><button id="minutes">最后十分钟</button></div>
 {experiments.map(x=>
 <section hidden={x.id!=='signal'} data-test={x.id}>
  <div class="bench" style={{'--image':'url("'+artwork(x.art)+'")'}}>
@@ -24,8 +28,11 @@ import '../styles/sky.css';
   <p>{x.body}</p>
   <a href={pageUrl('/'+x.url)}>{x.link} ↗</a>
  </div>
+ {x.id==='choice'&&<Forest/>}
 </section>
 )}
+<Sunlight/>
+<Decode/>
 </div>
 </Base>
 <script>import '../lib/bench.js'</script>
@@ -34,8 +41,8 @@ import '../styles/sky.css';
 header,.tabs,nav{display:flex;align-items:center;gap:16px 30px;flex-wrap:wrap}
 header{justify-content:space-between}
 nav,.calibrate a{font-size:15px;color:var(--ice)}
-.tabs{border-bottom:1px solid var(--rule);margin:38px 0 26px}
-.tabs button{padding-bottom:12px;border-bottom:2px solid transparent;color:var(--copy)}
+.tabs{border-bottom:1px solid var(--rule);margin:38px 0 26px;gap:14px clamp(15px,2.6vw,48px)}
+.tabs button{scroll-margin-top:calc(var(--mast) + 150px);padding-bottom:12px;border-bottom:2px solid transparent;color:var(--copy)}
 .tabs button[aria-pressed=true]{color:var(--gold);border-color:currentColor}
 section{display:grid;grid-template-columns:1.35fr 1fr;gap:5vw;align-items:center}
 .bench{align-self:stretch;background:linear-gradient(0deg,#061124e8,#0209155e 65%,#030b18c9),var(--image) 70% center/cover;padding:clamp(22px,3vw,54px);min-height:480px;display:flex;flex-direction:column}
@@ -51,5 +58,5 @@ h2{font:500 clamp(24px,2.3vw,40px)/1.5 var(--serif);margin:12px 0 24px}
 .calibrate input{display:block;width:100%}
 .reset{font-size:13px;color:var(--dim)}
 .calibrate p{clear:both;padding:18px 0;font-size:14px;line-height:1.95;color:var(--copy)}
-@media(max-width:820px){section{grid-template-columns:100%}.workshop{padding-top:calc(var(--mast) + 24px)}nav,.tabs{font-size:14px;gap:10px 16px}.bench{min-height:340px}.tabs{display:grid;grid-template-columns:auto auto;margin:24px 0 18px}.tabs button{padding:6px 0}nav a{font-size:13px}.chart{font-size:14px}}
+@media(max-width:820px){section{grid-template-columns:100%}.workshop{padding-top:calc(var(--mast) + 24px)}nav,.tabs{font-size:14px;gap:10px 16px}.bench{min-height:340px}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 4px;margin:24px 0 18px}.tabs button{padding:6px 0}nav a{font-size:13px}.chart{font-size:14px}}
 </style>

@@ -8,8 +8,8 @@ const clamp=v=>min(1,max(0,v));
 const smooth=v=>clamp(v)**2*(3-2*clamp(v));
 const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
 const fleet=Array.from({length:2000},(_,i)=>{
- const j=Math.floor(i/50),k=(j%2?49-i%50:i%50);
- return [(k-24.5)*.042,(j%8-3.5)*.104,(Math.floor(j/8)-2)*.325];
+ const j=Math.floor(i/100),k=(j%2?99-i%100:i%100);
+ return [(k-49.5)*.021,(j-9.5)*.052,(j-9.5)*.04];
 });
 export function hypercube(angle){
  // 先在 xw、yz 平面旋转，然后从第四维进行透视投影。
@@ -48,10 +48,18 @@ export function tableau(kind,p,frame,alternate=false){
    c.fillText(Math.floor(1971+8*p)+' 年',origin[0],origin[1]-.54*r);
    c.fillText('约 4 光年',origin[0],origin[1]+.54*r);
  }else if(kind==='fleet'){
-   const n=p*2000,tip=fleet[min(1999,Math.floor(n))];
+   const n=p<.475?smooth((p-.404)/.064):1+1999*clamp((p-.475)/.437);
+   const tip=fleet[min(1999,Math.floor(n))];
    const camera=pt=>alternate?P(pt.map((v,j)=>v-tip[j]),2.75):P(pt);
    const trail=[];
    for(let i=0;i<fleet.length;i++){
+     if(i===1900||i===1901){
+       const f=smooth((p-.623)/.24),[x,y,z]=fleet[i];
+       const point=camera([x-.51*f,y+(.42-.12*(i-1900))*f,z-.46*f]);
+       star(point,r*.063,ice);
+       if(f>0)line([camera(fleet[i]),point],'#a5e8ffab',1.5);
+       continue;
+     }
      const pt=camera(fleet[i]),[x,y,z]=pt;
      const age=(n-i)/2000;
      if(age>0){
@@ -67,6 +75,21 @@ export function tableau(kind,p,frame,alternate=false){
      }
    }
    line(trail,'#fdfcdbbd',1.2);
+   if(p>=.248&&p<.341){
+     for(const side of [-1,1]){
+       const pt=P([side*.41,.09]);
+       world(pt,.326*r,side>0?'#dfedff':'#aec3df');
+       if(side===-1){
+         for(const [rho,u,v] of dust.slice(0,1300)){
+           dot([pt[0]+.32*r*sqrt(u)*cos(rho),pt[1]+.32*r*sqrt(u)*sin(rho)],v>.72?2:1,'#16253ae5');
+         }
+       }
+       c.fillStyle='#effaff';c.font='13px system-ui';c.textAlign='center';
+       c.fillText(side>0?'× 10,000,000':'× 1,000',pt[0],pt[1]+r*.42);
+     }
+     return;
+   }
+   if(p>=.934)return;
    const q=camera(tip);star(q,r*.23,'#cdefff');
    line([[q[0]-r*.3,q[1]],q,[q[0]+r*.3,q[1]]],'#d8faffad');
    if(alternate)world(q,r*.027,'#deedff');
@@ -84,7 +107,7 @@ export function tableau(kind,p,frame,alternate=false){
      dot(P([cos(a)*s,sin(a)*s,(v-.5)*.3]),1,u>.8?'#ffd7a860':'#7aa1f545');
    }
  }else if(kind==='foil'){
-   const squash=rad=>1-smooth((p*1.65-rad)*3.5);
+   const squash=rad=>1-smooth((p-(rad<.02?.638:rad*.69+.011))/.152);
    const project=(x,y,z)=>P([x,y*squash(Math.hypot(x,z)),z]);
    for(let j=1;j<9;j++){
      const a=j*4.1+p*.56/j,rad=j*.128;
@@ -93,7 +116,7 @@ export function tableau(kind,p,frame,alternate=false){
      const pt=project(rad*cos(a),0,rad*sin(a));
      if(squash(rad)>.8)world(pt,j===5?r*.061:r*.029,j%2?ice:gold);
    }
-   const edge=p*1.65;
+   const edge=1.65*smooth((p-.115)/.835);
    for(const [a,u,v,k] of dust){
      const j=Math.floor(k*9),size=j===0?.123:j===5?.069:.034;
      const phi=j*4.1+p*.56/max(1,j),rad=j*.128;
@@ -120,7 +143,20 @@ export function tableau(kind,p,frame,alternate=false){
      }
    }
    if(end){
-     const rad=r*(.12+.44*p);
+     if(p<.494)return;
+     if(p<.77){
+       const q=smooth((p-.49)/.2);
+       for(let i=-4;i<=4;i++){
+         line([P([i*.18,-.46,-.58]),P([i*.18,-.46,.67])],'#89dc8077',1.5);
+         line([P([-.69,-.46,i*.18]),P([.69,-.46,i*.18])],'#9fbd75a1');
+       }
+       const door=[[-.19,-.44],[.19,-.44],[.19,.38],[-.19,.38],[-.19,-.44]];
+       line(door.map(a=>P(a)),'#ffc284',2);
+       star(origin,r*.63,gold,.65*q);
+       if(p>.61)for(let k=0;k<8;k++)ring(origin,r*(p-.61)*k,'#aedcff93');
+       return;
+     }
+     const rad=r*(.12+.44*smooth((p-.77)/.18));
      star(origin,rad*1.55,'#5bd5c6',.48);
      ring(origin,rad,'#aefffaa3');
      for(const [a,u,v] of dust){

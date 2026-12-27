@@ -1,26 +1,35 @@
 import { books, eras, characters, concepts, events, pageUrl, archives, categories, chapters } from '../lib/data.mjs';
+import { days } from '../lib/trisolaris.mjs';
 import { scales } from '../lib/scale.mjs';
 import { readings } from '../lib/editorial.mjs';
 
 import { scenes } from '../lib/chronology.mjs';
 export const GET = () => {
   const rows = [
+    ['page','trisolaris','文明史','三日之下 · 三体文明史','沿十五个时刻对照三体游戏、通信记录和后世所知。','/trisolaris/','三日 历法 复苏 监听 脱水 远征'],
+    ...days.map(d=>['day',d.id,'文明史',d.title,d.stamp+' · '+d.label,'/trisolaris/?turn='+d.id,[d.voice,d.record].join(' ')]),
+    ['page','network','实验','深空来信 · 文明网络','推演光年之外的猜疑、合作、第三方与技术增长。','/network/','博弈 发展 技术爆炸 猜疑链 旁听 黑暗森林'],
+    ['page','epochs','探索','时间深处','亨特号的十六天和蓝星的千万年。沿五条文明历史回望六组时间。','/epochs/','船钟 时间延迟 年代 文明 624 18,903,729 18903729'],
+    ['page','log','探索','探索记录','最近停留、文明足迹和个人阅读进度。','/log/','历史 收藏 路径'],
+    ['page','cipher','实验','云天明的童话解谜','尝试推断七条线索，再和后来发生的事对照。','/lab/#cipher','童话 线索 解码'],
+    ['page','sunlight','实验','雪地工程 · 远方的望远镜','维持信号继续或中断，一台望远镜先看见什么？','/lab/#sunlight','遮光 日光编码 摇篮 罗辑 信号光程 3614'],
+    ['page','minutes','实验','最后十分钟 · 两地对读','对照地球与深空各自的见闻，推演两舰表决。','/lab/#minutes','624 944 票数'],
     ['page','cosmos','探索','宇宙星图','选择文明视角，跟随时间观看航线与信号。','/cosmos/','观察者 航线'],
     ['page','reader','阅读','地球往事三部曲','按原著顺序解锁阅读段落。','/reader/','防剧透 章节 阅读进度'],
     ['page','lab','实验','宇宙实验室','通信延迟、文明博弈、黑域与高维空间。','/lab/','光速 实验'],
-    ['page','archives','档案','宇宙档案','文明、地点与舰船。','/archives/','图鉴'],
+    ['page','archives','档案','宇宙档案','文明、组织、地点与舰船。','/archives/','图鉴'],
     ...archives.map(a=>[a.type,a.id,categories[a.type],a.name,a.intro,'/archives/'+a.id+'/',a.detail+' '+a.echo]),
     ...scenes.map(([id,name,,,text])=>['scene',id,'场景',name,text,'/scenes/?scene='+id]),
-    ...chapters.map((r,i)=>['part',i,'导读',r.title,r.section,'/reader/?part='+(i+1),r.text]),
+    ...chapters.map((r,i)=>['part',i,'导读',r.title,r.section+' · '+r.clue,'/reader/?part='+(i+1),[r.text,r.detail,r.reading,r.question,books.find(b=>b.id===r.bookId).title].join(' ')]),
     ...concepts.map(c => ['concept', c.id, '概念', c.name, c.tagline, '/concepts/' + c.id + '/', (c.alias || []).join(' ') + ' ' + c.inBook+' '+c.details+' '+c.science]),
-    ...characters.map(c => ['character', c.id, '人物', c.name, c.tagline, '/characters/' + c.id + '/', c.who+' '+c.storyline+' '+c.choices]),
-    ...events.map(e => ['event', e.id, '事件', e.title, e.yearLabel + ' · ' + e.summary, '/timeline/#' + e.id, e.turning+' '+e.details]),
+    ...characters.map(c => ['character', c.id, '人物', c.name, c.tagline, '/characters/' + c.id + '/', [c.alias,c.who,c.storyline,c.choices,c.legacy].join(' ')]),
+    ...events.map(e => ['event', e.id, '事件', e.title, e.yearLabel + ' · ' + e.summary, '/timeline/#' + e.id, [e.turning,e.details,e.note].join(' ')]),
     ...eras.map(e => ['era', e.id, '纪元', e.name, e.years, '/timeline/#era-' + e.id, e.intro]),
     ...books.map(b => ['book', b.id, '导读', b.title, b.intro, '/books/' + b.id + '/', b.opener]),
     ...readings.map(r => ['reading', r.id, '解读', r.title, r.lead, '/readings/' + r.id + '/', r.theme+' '+r.sections.flatMap(s=>[s.heading,...s.paragraphs]).join(' ')]),
     ['page', 'simulation', '实验', '三体模拟器', '改变初始位置，观察三颗恒星的轨道。', '/simulation/', '模拟 实验室 混沌 轨道'],
     ['page', 'voyage', '实验', '星际航行', '从月球到仙女座星系，比较地球与飞船经历的时间。', '/voyage/', '星图 距离 旅行 时钟 相对论 速度 航程'],
-    ['page', 'scale', '实验', '宇宙尺度', '从质子到可观测宇宙，比较十四种长度。', '/voyage/scale/', '量级 缩放 标尺 漫游 '+scales.map(s=>s.name).join(' ')],
+    ['page', 'scale', '实验', '宇宙尺度', '从质子到可观测宇宙，比较二十种长度。', '/voyage/scale/', '量级 缩放 标尺 漫游 '+scales.map(s=>s.name).join(' ')],
     ['page', 'graph', '图谱', '关系图谱', '找到三部曲中人物、事件与概念的联系。', '/graph/', '全景图谱'],
   ];
   return Response.json(rows.map(([type, id, kind, name, detail, route, keys]) =>

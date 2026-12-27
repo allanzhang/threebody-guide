@@ -1,546 +1,1787 @@
 [
   [
     "ye-zhetai",
-    "silent-spring"
+    "silent-spring",
+    "story"
   ],
   [
     "silent-spring",
-    "ye-wenjie-redcoast"
+    "ye-wenjie-redcoast",
+    "story"
   ],
   [
     "ye-wenjie-redcoast",
-    "solar-amplifier-launch"
+    "solar-amplifier-launch",
+    "story"
   ],
   [
     "solar-amplifier-launch",
-    "listener-warning"
+    "listener-warning",
+    "story"
   ],
   [
     "listener-warning",
-    "trisolaran-reply"
+    "trisolaran-reply",
+    "story"
   ],
   [
     "trisolaran-reply",
-    "red-coast-cliff"
+    "red-coast-cliff",
+    "story"
   ],
   [
     "solar-amplifier-launch",
-    "first-departure"
+    "first-departure",
+    "story"
   ],
   [
     "first-departure",
-    "trisolaran-fleet-launch"
+    "trisolaran-fleet-launch",
+    "story"
   ],
   [
     "trisolaran-fleet-launch",
-    "sophon-workshop"
+    "sophon-workshop",
+    "story"
   ],
   [
     "sophon-workshop",
-    "sophon-blockade"
+    "sophon-blockade",
+    "story"
   ],
   [
     "sophon-blockade",
-    "scientists-deaths"
+    "scientists-deaths",
+    "story"
   ],
   [
     "scientists-deaths",
-    "billiard"
+    "billiard",
+    "story"
   ],
   [
     "billiard",
-    "wang-miao-countdown"
+    "wang-miao-countdown",
+    "story"
   ],
   [
     "wang-miao-countdown",
-    "universe-flicker"
+    "universe-flicker",
+    "story"
   ],
   [
     "universe-flicker",
-    "eto-gathering"
+    "eto-gathering",
+    "story"
   ],
   [
     "eto-gathering",
-    "eto-fall"
+    "eto-fall",
+    "story"
   ],
   [
     "eto-fall",
-    "gu-zheng-operation"
+    "gu-zheng-operation",
+    "story"
   ],
   [
     "gu-zheng-operation",
-    "locusts"
+    "locusts",
+    "story"
   ],
   [
     "silent-spring",
-    "no-remorse"
+    "no-remorse",
+    "story"
   ],
   [
     "no-remorse",
-    "evans-forest"
+    "evans-forest",
+    "story"
   ],
   [
     "evans-forest",
-    "second-red-coast"
+    "second-red-coast",
+    "story"
   ],
   [
     "second-red-coast",
-    "three-branches"
+    "three-branches",
+    "story"
   ],
   [
     "three-branches",
-    "gu-zheng-operation"
+    "gu-zheng-operation",
+    "story"
   ],
   [
     "three-body-game",
-    "calendar-fire"
+    "calendar-fire",
+    "story"
   ],
   [
     "calendar-fire",
-    "triple-sun"
+    "triple-sun",
+    "story"
   ],
   [
     "triple-sun",
-    "human-computer"
+    "human-computer",
+    "story"
   ],
   [
     "human-computer",
-    "great-tear"
+    "great-tear",
+    "story"
   ],
   [
     "wei-calculation",
-    "three-branches"
+    "three-branches",
+    "story"
   ],
   [
     "three-branches",
-    "eto-fall"
+    "eto-fall",
+    "story"
   ],
   [
     "trisolaran-reply",
-    "trisolaran-fleet-launch"
+    "trisolaran-fleet-launch",
+    "story"
   ],
   [
     "trisolaran-fleet-launch",
-    "crisis-era-begins"
+    "crisis-era-begins",
+    "echo"
   ],
   [
     "crisis-era-begins",
-    "face-wall-plan-launch"
+    "face-wall-plan-launch",
+    "story"
   ],
   [
     "face-wall-plan-launch",
-    "luo-ji-facewall"
+    "luo-ji-facewall",
+    "story"
   ],
   [
     "luo-ji-facewall",
-    "luo-ji-idyll"
+    "luo-ji-idyll",
+    "story"
   ],
   [
     "luo-ji-idyll",
-    "ice-lake"
+    "ice-lake",
+    "story"
   ],
   [
     "ice-lake",
-    "curse-broadcast"
+    "curse-broadcast",
+    "story"
   ],
   [
     "curse-broadcast",
-    "dark-forest-confirmed"
+    "dark-forest-confirmed",
+    "story"
   ],
   [
     "dark-forest-confirmed",
-    "luo-ji-deterrence"
+    "luo-ji-deterrence",
+    "story"
   ],
   [
     "luo-ji-deterrence",
-    "deterrence-era-peace"
+    "deterrence-era-peace",
+    "story"
   ],
   [
     "deterrence-era-peace",
-    "cheng-xin-awake"
+    "cheng-xin-awake",
+    "story"
   ],
   [
     "cheng-xin-awake",
-    "handover-clock"
+    "handover-clock",
+    "story"
   ],
   [
     "handover-clock",
-    "deterrence-failure"
+    "deterrence-failure",
+    "story"
   ],
   [
     "deterrence-failure",
-    "lost-world"
+    "lost-world",
+    "story"
   ],
   [
     "lost-world",
-    "australia"
+    "australia",
+    "story"
   ],
   [
     "luo-ji-ye-wenjie",
-    "luo-ji-car-crash"
+    "luo-ji-car-crash",
+    "story"
   ],
   [
     "luo-ji-car-crash",
-    "luo-ji-facewall"
+    "luo-ji-facewall",
+    "story"
   ],
   [
     "transparent-mind",
-    "face-wall-plan-launch"
+    "face-wall-plan-launch",
+    "story"
   ],
   [
     "face-wall-plan-launch",
-    "wall-breakers"
+    "wall-breakers",
+    "story"
   ],
   [
     "wall-breakers",
-    "tyler-secret"
+    "tyler-secret",
+    "story"
   ],
   [
     "face-wall-plan-launch",
-    "mercury"
+    "mercury",
+    "story"
   ],
   [
     "face-wall-plan-launch",
-    "thought-stamp"
+    "thought-stamp",
+    "story"
   ],
   [
     "thought-stamp",
-    "hines-sign"
+    "hines-sign",
+    "story"
   ],
   [
     "hines-sign",
-    "zhang-beihai-escape"
+    "zhang-beihai-escape",
+    "story"
   ],
   [
     "zhang-beihai-escape",
-    "dark-battle"
+    "dark-battle",
+    "story"
   ],
   [
     "dark-battle",
-    "two-survivors"
+    "two-survivors",
+    "story"
   ],
   [
     "two-survivors",
-    "bronze-trial"
+    "bronze-trial",
+    "story"
   ],
   [
     "bronze-trial",
-    "chase"
+    "chase",
+    "story"
   ],
   [
     "chase",
-    "four-d-fragment"
+    "four-d-fragment",
+    "story"
   ],
   [
     "four-d-fragment",
-    "broadcast-of-coordinates"
+    "broadcast-of-coordinates",
+    "story"
   ],
   [
     "broadcast-of-coordinates",
-    "message-arrives"
+    "message-arrives",
+    "story"
   ],
   [
     "message-arrives",
-    "trisolaris-destroyed"
+    "trisolaris-destroyed",
+    "story"
   ],
   [
     "trisolaris-destroyed",
-    "tea"
+    "tea",
+    "story"
   ],
   [
     "tea",
-    "three-paths"
+    "three-paths",
+    "story"
   ],
   [
     "escape-law",
-    "zhang-beihai-future"
+    "zhang-beihai-future",
+    "story"
   ],
   [
     "zhang-beihai-future",
-    "engine-choice"
+    "engine-choice",
+    "story"
   ],
   [
     "engine-choice",
-    "zhang-beihai-escape"
+    "zhang-beihai-escape",
+    "story"
   ],
   [
     "crisis-era-begins",
-    "great-ravine"
+    "great-ravine",
+    "story"
   ],
   [
     "great-ravine",
-    "future-city"
+    "future-city",
+    "story"
   ],
   [
     "future-city",
-    "droplet-massacre"
+    "droplet-massacre",
+    "story"
   ],
   [
     "droplet-massacre",
-    "solar-jam"
+    "solar-jam",
+    "story"
   ],
   [
     "solar-jam",
-    "snow-engineering"
+    "snow-engineering",
+    "story"
   ],
   [
     "snow-engineering",
-    "luo-ji-deterrence"
+    "luo-ji-deterrence",
+    "story"
   ],
   [
     "droplet-arrival",
-    "droplet-massacre"
+    "droplet-massacre",
+    "story"
   ],
   [
     "droplet-massacre",
-    "dark-battle"
-  ],
-  [
-    "life-option",
-    "yun-tianming-chengxin"
-  ],
-  [
-    "yun-tianming-chengxin",
-    "brain-cargo"
+    "dark-battle",
+    "story"
   ],
   [
     "brain-cargo",
-    "ladder-plan"
+    "ladder-plan",
+    "story"
   ],
   [
     "ladder-plan",
-    "reunion"
+    "reunion",
+    "story"
   ],
   [
     "reunion",
-    "fairy-tales"
+    "fairy-tales",
+    "story"
   ],
   [
     "fairy-tales",
-    "three-paths"
+    "three-paths",
+    "story"
   ],
   [
     "three-paths",
-    "lagrange-farewell"
+    "lagrange-farewell",
+    "story"
   ],
   [
     "lagrange-farewell",
-    "star-ring-city"
+    "star-ring-city",
+    "story"
   ],
   [
     "star-ring-city",
-    "hidden-engine"
+    "hidden-engine",
+    "story"
   ],
   [
     "hidden-engine",
-    "cheng-xin-escape"
+    "cheng-xin-escape",
+    "story"
   ],
   [
     "cheng-xin-escape",
-    "galaxy-era-meeting"
+    "galaxy-era-meeting",
+    "story"
   ],
   [
     "galaxy-era-meeting",
-    "gray-planet"
+    "gray-planet",
+    "story"
   ],
   [
     "gray-planet",
-    "death-lines"
+    "death-lines",
+    "story"
   ],
   [
     "death-lines",
-    "stone"
+    "stone",
+    "echo"
   ],
   [
     "stone",
-    "mini-universe"
+    "mini-universe",
+    "story"
   ],
   [
     "mini-universe",
-    "two-clocks"
+    "two-clocks",
+    "story"
   ],
   [
     "two-clocks",
-    "returner-return"
+    "returner-return",
+    "story"
   ],
   [
     "returner-return",
-    "languages"
+    "languages",
+    "story"
   ],
   [
     "languages",
-    "universe-restart"
+    "universe-restart",
+    "story"
   ],
   [
     "deterrence-failure",
-    "broadcast-of-coordinates"
+    "broadcast-of-coordinates",
+    "parallel"
   ],
   [
     "magic-in-constantinople",
-    "ring-graveyard"
+    "ring-graveyard",
+    "echo"
   ],
   [
     "ring-graveyard",
-    "cosmic-wars"
+    "cosmic-wars",
+    "story"
   ],
   [
     "cosmic-wars",
-    "gray-planet"
+    "gray-planet",
+    "story"
   ],
   [
     "four-d-fragment",
-    "ring-graveyard"
+    "ring-graveyard",
+    "story"
   ],
   [
     "broadcast-of-coordinates",
-    "four-worlds"
+    "four-worlds",
+    "story"
   ],
   [
     "trisolaris-destroyed",
-    "shelter-era-begins"
+    "shelter-era-begins",
+    "story"
   ],
   [
     "shelter-era-begins",
-    "light-two"
+    "light-two",
+    "story"
   ],
   [
     "shelter-era-begins",
-    "star-ring-city"
+    "star-ring-city",
+    "story"
   ],
   [
     "outer-paper",
-    "singer-two-dimensional"
+    "singer-two-dimensional",
+    "story"
   ],
   [
     "singer-two-dimensional",
-    "roji-final-stand"
+    "roji-final-stand",
+    "story"
   ],
   [
     "roji-final-stand",
-    "cheng-xin-escape"
+    "cheng-xin-escape",
+    "story"
   ],
   [
     "cheng-xin-escape",
-    "folded-home"
+    "folded-home",
+    "story"
   ],
   [
     "trisolaris-destroyed",
-    "cleaner"
+    "cleaner",
+    "story"
   ],
   [
     "three-paths",
-    "shelter-era-begins"
+    "shelter-era-begins",
+    "story"
   ],
   [
     "yun-tianming-chengxin",
-    "galaxy-era-meeting"
+    "galaxy-era-meeting",
+    "story"
   ],
   [
     "cosmic-wars",
-    "returner-return"
+    "returner-return",
+    "echo"
   ],
   [
     "red-coast-foundation",
-    "red-coast-secret"
+    "red-coast-secret",
+    "story"
   ],
   [
     "red-coast-secret",
-    "solar-amplifier-launch"
+    "solar-amplifier-launch",
+    "story"
   ],
   [
     "listener-warning",
-    "old-listener"
+    "old-listener",
+    "echo"
   ],
   [
     "deterrence-era-peace",
-    "old-listener"
-  ],
-  [
-    "crisis-era-begins",
-    "life-option"
-  ],
-  [
-    "zhang-beihai-escape",
-    "droplet-arrival"
+    "old-listener",
+    "story"
   ],
   [
     "broadcast-of-coordinates",
-    "trisolaris-destroyed"
+    "trisolaris-destroyed",
+    "story"
   ],
   [
     "sophon-blockade",
-    "transparent-mind"
+    "transparent-mind",
+    "story"
   ],
   [
     "red-coast-cliff",
-    "no-remorse"
+    "no-remorse",
+    "story"
   ],
   [
     "billiard",
-    "three-body-game"
+    "three-body-game",
+    "story"
   ],
   [
     "luo-ji-car-crash",
-    "face-wall-plan-launch"
-  ],
-  [
-    "zhang-beihai-future",
-    "hines-sign"
-  ],
-  [
-    "droplet-massacre",
-    "dark-forest-confirmed"
+    "face-wall-plan-launch",
+    "story"
   ],
   [
     "first-departure",
-    "sophon-workshop"
+    "sophon-workshop",
+    "story"
   ],
   [
     "wang-miao-countdown",
-    "wei-calculation"
+    "wei-calculation",
+    "story"
   ],
   [
     "human-computer",
-    "eto-gathering"
+    "eto-gathering",
+    "story"
   ],
   [
     "eto-fall",
-    "ruins"
+    "ruins",
+    "story"
   ],
   [
     "escape-law",
-    "zhang-beihai-escape"
+    "zhang-beihai-escape",
+    "story"
   ],
   [
     "message-arrives",
-    "reunion"
-  ],
-  [
-    "cheng-xin-awake",
-    "deterrence-failure"
-  ],
-  [
-    "light-two",
-    "cosmic-wars"
+    "reunion",
+    "story"
   ],
   [
     "galaxy-era-meeting",
-    "cosmic-wars"
+    "cosmic-wars",
+    "story"
   ],
   [
     "two-survivors",
-    "four-worlds"
+    "four-worlds",
+    "story"
   ],
   [
     "cleaner",
-    "cosmic-wars"
-  ],
-  [
-    "roji-final-stand",
-    "stone"
+    "cosmic-wars",
+    "echo"
   ],
   [
     "folded-home",
-    "galaxy-era-meeting"
+    "galaxy-era-meeting",
+    "story"
+  ],
+  [
+    "shao-stage",
+    "ye-zhetai",
+    "story"
+  ],
+  [
+    "silent-spring",
+    "sister-file",
+    "story"
+  ],
+  [
+    "sister-file",
+    "ye-wenjie-redcoast",
+    "story"
+  ],
+  [
+    "ye-wenjie-redcoast",
+    "sun-noise",
+    "story"
+  ],
+  [
+    "sun-noise",
+    "red-coast-secret",
+    "story"
+  ],
+  [
+    "red-coast-foundation",
+    "earth-portrait",
+    "story"
+  ],
+  [
+    "earth-portrait",
+    "solar-amplifier-launch",
+    "story"
+  ],
+  [
+    "sun-noise",
+    "jovian-echo",
+    "story"
+  ],
+  [
+    "red-coast-secret",
+    "jovian-echo",
+    "story"
+  ],
+  [
+    "jovian-echo",
+    "solar-amplifier-launch",
+    "story"
+  ],
+  [
+    "listener-room",
+    "listener-warning",
+    "story"
+  ],
+  [
+    "listener-warning",
+    "listener-judgment",
+    "story"
+  ],
+  [
+    "listener-judgment",
+    "trisolaran-fleet-launch",
+    "story"
+  ],
+  [
+    "trisolaran-reply",
+    "second-log",
+    "story"
+  ],
+  [
+    "second-log",
+    "red-coast-cliff",
+    "story"
+  ],
+  [
+    "red-coast-cliff",
+    "village-blood",
+    "story"
+  ],
+  [
+    "village-blood",
+    "no-remorse",
+    "story"
+  ],
+  [
+    "village-blood",
+    "family-return",
+    "story"
+  ],
+  [
+    "family-return",
+    "no-remorse",
+    "story"
+  ],
+  [
+    "evans-forest",
+    "species-line",
+    "story"
+  ],
+  [
+    "species-line",
+    "second-red-coast",
+    "story"
+  ],
+  [
+    "trisolaran-fleet-launch",
+    "sophon-thread",
+    "story"
+  ],
+  [
+    "sophon-thread",
+    "sophon-eye",
+    "story"
+  ],
+  [
+    "sophon-eye",
+    "sophon-workshop",
+    "story"
+  ],
+  [
+    "sophon-workshop",
+    "sophon-pairs",
+    "story"
+  ],
+  [
+    "sophon-pairs",
+    "sophon-blockade",
+    "story"
+  ],
+  [
+    "scientists-deaths",
+    "war-room",
+    "story"
+  ],
+  [
+    "war-room",
+    "billiard",
+    "story"
+  ],
+  [
+    "billiard",
+    "negative-control",
+    "story"
+  ],
+  [
+    "negative-control",
+    "wang-miao-countdown",
+    "story"
+  ],
+  [
+    "wang-miao-countdown",
+    "temporary-stop",
+    "story"
+  ],
+  [
+    "temporary-stop",
+    "three-body-game",
+    "story"
+  ],
+  [
+    "three-body-game",
+    "family-visit",
+    "story"
+  ],
+  [
+    "family-visit",
+    "station-check",
+    "story"
+  ],
+  [
+    "station-check",
+    "universe-flicker",
+    "story"
+  ],
+  [
+    "universe-flicker",
+    "police-hypothesis",
+    "story"
+  ],
+  [
+    "police-hypothesis",
+    "mozi-model",
+    "story"
+  ],
+  [
+    "calendar-fire",
+    "mozi-model",
+    "story"
+  ],
+  [
+    "mozi-model",
+    "triple-sun",
+    "story"
+  ],
+  [
+    "triple-sun",
+    "temple",
+    "story"
+  ],
+  [
+    "temple",
+    "wei-calculation",
+    "story"
+  ],
+  [
+    "wei-calculation",
+    "shen-death",
+    "story"
+  ],
+  [
+    "shen-death",
+    "eto-gathering",
+    "story"
+  ],
+  [
+    "great-tear",
+    "game-expedition",
+    "story"
+  ],
+  [
+    "game-expedition",
+    "eto-judgment",
+    "story"
+  ],
+  [
+    "eto-gathering",
+    "eto-judgment",
+    "story"
+  ],
+  [
+    "three-branches",
+    "eto-judgment",
+    "story"
+  ],
+  [
+    "eto-judgment",
+    "eto-fall",
+    "story"
+  ],
+  [
+    "eto-fall",
+    "radioactive",
+    "story"
+  ],
+  [
+    "radioactive",
+    "gu-zheng-operation",
+    "story"
+  ],
+  [
+    "eto-fall",
+    "proton-news",
+    "story"
+  ],
+  [
+    "proton-news",
+    "gu-zheng-operation",
+    "story"
+  ],
+  [
+    "proton-news",
+    "canal-choice",
+    "story"
+  ],
+  [
+    "canal-choice",
+    "gu-zheng-operation",
+    "story"
+  ],
+  [
+    "gu-zheng-operation",
+    "insects-message",
+    "story"
+  ],
+  [
+    "insects-message",
+    "locusts",
+    "story"
+  ],
+  [
+    "scientists-deaths",
+    "ant",
+    "story"
+  ],
+  [
+    "ant",
+    "luo-ji-ye-wenjie",
+    "story"
+  ],
+  [
+    "crisis-era-begins",
+    "tang-yard",
+    "story"
+  ],
+  [
+    "tang-yard",
+    "space-command-born",
+    "story"
+  ],
+  [
+    "space-command-born",
+    "defeat-report",
+    "story"
+  ],
+  [
+    "tang-yard",
+    "father-hospital",
+    "story"
+  ],
+  [
+    "father-hospital",
+    "defeat-report",
+    "story"
+  ],
+  [
+    "defeat-report",
+    "zhang-beihai-future",
+    "story"
+  ],
+  [
+    "defeat-report",
+    "faith-office",
+    "story"
+  ],
+  [
+    "crisis-era-begins",
+    "fake-fund",
+    "story"
+  ],
+  [
+    "fake-fund",
+    "escape-law",
+    "story"
+  ],
+  [
+    "fake-fund",
+    "reunion-shi",
+    "story"
+  ],
+  [
+    "luo-ji-car-crash",
+    "novelist",
+    "story"
+  ],
+  [
+    "novelist",
+    "luo-ji-idyll",
+    "story"
+  ],
+  [
+    "face-wall-plan-launch",
+    "pdc-limits",
+    "story"
+  ],
+  [
+    "pdc-limits",
+    "luo-ji-facewall",
+    "story"
+  ],
+  [
+    "luo-ji-facewall",
+    "shot",
+    "story"
+  ],
+  [
+    "shot",
+    "luo-ji-idyll",
+    "story"
+  ],
+  [
+    "radioactive",
+    "shi-sleep",
+    "story"
+  ],
+  [
+    "luo-ji-idyll",
+    "shi-sleep",
+    "story"
+  ],
+  [
+    "shi-sleep",
+    "reunion-shi",
+    "story"
+  ],
+  [
+    "crisis-era-begins",
+    "wake",
+    "story"
+  ],
+  [
+    "wake",
+    "snow-engineering",
+    "story"
+  ],
+  [
+    "face-wall-plan-launch",
+    "ball-plan",
+    "story"
+  ],
+  [
+    "ball-plan",
+    "tyler-secret",
+    "story"
+  ],
+  [
+    "tyler-secret",
+    "tyler-lake",
+    "story"
+  ],
+  [
+    "tyler-lake",
+    "family-sleep",
+    "story"
+  ],
+  [
+    "luo-ji-idyll",
+    "family-sleep",
+    "story"
+  ],
+  [
+    "family-sleep",
+    "ice-lake",
+    "story"
+  ],
+  [
+    "curse-broadcast",
+    "flu",
+    "story"
+  ],
+  [
+    "flu",
+    "future-city",
+    "story"
+  ],
+  [
+    "temporary-stop",
+    "elevator",
+    "story"
+  ],
+  [
+    "zhang-beihai-future",
+    "elevator",
+    "story"
+  ],
+  [
+    "elevator",
+    "engine-choice",
+    "story"
+  ],
+  [
+    "engine-choice",
+    "reinforcements",
+    "story"
+  ],
+  [
+    "reinforcements",
+    "command-transfer",
+    "story"
+  ],
+  [
+    "face-wall-plan-launch",
+    "poison-water",
+    "story"
+  ],
+  [
+    "poison-water",
+    "thought-stamp",
+    "story"
+  ],
+  [
+    "thought-stamp",
+    "faith-office",
+    "story"
+  ],
+  [
+    "faith-office",
+    "hines-sign",
+    "story"
+  ],
+  [
+    "mercury",
+    "cradle",
+    "story"
+  ],
+  [
+    "cradle",
+    "life-switch",
+    "echo"
+  ],
+  [
+    "future-city",
+    "tree-city",
+    "story"
+  ],
+  [
+    "tree-city",
+    "abolish",
+    "story"
+  ],
+  [
+    "future-city",
+    "abolish",
+    "story"
+  ],
+  [
+    "abolish",
+    "hines-sign",
+    "story"
+  ],
+  [
+    "future-city",
+    "reunion-shi",
+    "story"
+  ],
+  [
+    "reunion-shi",
+    "killer",
+    "story"
+  ],
+  [
+    "killer",
+    "surface",
+    "story"
+  ],
+  [
+    "great-ravine",
+    "surface",
+    "story"
+  ],
+  [
+    "surface",
+    "droplet-arrival",
+    "story"
+  ],
+  [
+    "hines-sign",
+    "command-transfer",
+    "story"
+  ],
+  [
+    "command-transfer",
+    "zhang-beihai-escape",
+    "story"
+  ],
+  [
+    "zhang-beihai-escape",
+    "cygnus",
+    "story"
+  ],
+  [
+    "cygnus",
+    "stellar-vote",
+    "story"
+  ],
+  [
+    "droplet-arrival",
+    "capture",
+    "story"
+  ],
+  [
+    "capture",
+    "droplet-massacre",
+    "story"
+  ],
+  [
+    "droplet-massacre",
+    "two-flee",
+    "story"
+  ],
+  [
+    "two-flee",
+    "bronze-quantum",
+    "story"
+  ],
+  [
+    "droplet-massacre",
+    "stellar-vote",
+    "story"
+  ],
+  [
+    "stellar-vote",
+    "dark-battle",
+    "story"
+  ],
+  [
+    "dark-battle",
+    "ultimate",
+    "story"
+  ],
+  [
+    "ultimate",
+    "vacuum",
+    "story"
+  ],
+  [
+    "vacuum",
+    "two-survivors",
+    "story"
+  ],
+  [
+    "bronze-quantum",
+    "two-survivors",
+    "story"
+  ],
+  [
+    "curse-broadcast",
+    "curse-light",
+    "story"
+  ],
+  [
+    "curse-light",
+    "dark-forest-confirmed",
+    "story"
+  ],
+  [
+    "snow-engineering",
+    "oil",
+    "story"
+  ],
+  [
+    "oil",
+    "life-switch",
+    "story"
+  ],
+  [
+    "life-switch",
+    "luo-ji-deterrence",
+    "story"
+  ],
+  [
+    "life-option",
+    "yang-last",
+    "story"
+  ],
+  [
+    "yang-last",
+    "scientists-deaths",
+    "story"
+  ],
+  [
+    "yang-last",
+    "cosmic-wars",
+    "echo"
+  ],
+  [
+    "crisis-era-begins",
+    "hospital",
+    "story"
+  ],
+  [
+    "hospital",
+    "hu-gift",
+    "story"
+  ],
+  [
+    "hu-gift",
+    "yun-tianming-chengxin",
+    "story"
+  ],
+  [
+    "crisis-era-begins",
+    "star-market",
+    "story"
+  ],
+  [
+    "star-market",
+    "yun-tianming-chengxin",
+    "story"
+  ],
+  [
+    "crisis-era-begins",
+    "pia",
+    "story"
+  ],
+  [
+    "pia",
+    "sail-route",
+    "story"
+  ],
+  [
+    "sail-route",
+    "brain-cargo",
+    "story"
+  ],
+  [
+    "yun-tianming-chengxin",
+    "interruption",
+    "story"
+  ],
+  [
+    "brain-cargo",
+    "interruption",
+    "story"
+  ],
+  [
+    "interruption",
+    "oath",
+    "story"
+  ],
+  [
+    "oath",
+    "seed-bag",
+    "story"
+  ],
+  [
+    "seed-bag",
+    "ladder-plan",
+    "story"
+  ],
+  [
+    "seed-bag",
+    "reunion",
+    "story"
+  ],
+  [
+    "two-survivors",
+    "bronze-home",
+    "story"
+  ],
+  [
+    "bronze-home",
+    "bronze-trial",
+    "story"
+  ],
+  [
+    "bronze-trial",
+    "schneider-warning",
+    "story"
+  ],
+  [
+    "schneider-warning",
+    "chase",
+    "story"
+  ],
+  [
+    "deterrence-era-peace",
+    "cultural-mirror",
+    "story"
+  ],
+  [
+    "transparent-mind",
+    "cultural-mirror",
+    "story"
+  ],
+  [
+    "cultural-mirror",
+    "sword-election",
+    "story"
+  ],
+  [
+    "luo-ji-deterrence",
+    "deterrence-grid",
+    "story"
+  ],
+  [
+    "deterrence-grid",
+    "chase",
+    "story"
+  ],
+  [
+    "deterrence-grid",
+    "handover-clock",
+    "story"
+  ],
+  [
+    "cheng-xin-awake",
+    "wade-shot",
+    "story"
+  ],
+  [
+    "wade-shot",
+    "candidates",
+    "story"
+  ],
+  [
+    "candidates",
+    "sword-election",
+    "story"
+  ],
+  [
+    "sword-election",
+    "handover-clock",
+    "story"
+  ],
+  [
+    "chase",
+    "cabin",
+    "story"
+  ],
+  [
+    "cabin",
+    "four-d-fragment",
+    "story"
+  ],
+  [
+    "chase",
+    "hunter",
+    "story"
+  ],
+  [
+    "hunter",
+    "four-d-fragment",
+    "story"
+  ],
+  [
+    "lost-world",
+    "second-armada",
+    "story"
+  ],
+  [
+    "second-armada",
+    "australia",
+    "story"
+  ],
+  [
+    "australia",
+    "fraisse",
+    "story"
+  ],
+  [
+    "fraisse",
+    "blindness",
+    "story"
+  ],
+  [
+    "australia",
+    "resistance",
+    "story"
+  ],
+  [
+    "resistance",
+    "message-arrives",
+    "story"
+  ],
+  [
+    "blindness",
+    "message-arrives",
+    "story"
+  ],
+  [
+    "four-d-fragment",
+    "ballot",
+    "story"
+  ],
+  [
+    "ballot",
+    "broadcast-of-coordinates",
+    "story"
+  ],
+  [
+    "ring-graveyard",
+    "puddle",
+    "story"
+  ],
+  [
+    "puddle",
+    "universe-restart",
+    "echo"
+  ],
+  [
+    "broadcast-of-coordinates",
+    "light-hit",
+    "story"
+  ],
+  [
+    "light-hit",
+    "trisolaris-destroyed",
+    "story"
+  ],
+  [
+    "blindness",
+    "sight",
+    "story"
+  ],
+  [
+    "message-arrives",
+    "sight",
+    "story"
+  ],
+  [
+    "sight",
+    "tea",
+    "story"
+  ],
+  [
+    "tea",
+    "safe-message",
+    "story"
+  ],
+  [
+    "safe-message",
+    "three-paths",
+    "story"
+  ],
+  [
+    "reunion",
+    "lamps",
+    "story"
+  ],
+  [
+    "lamps",
+    "fairy-tales",
+    "story"
+  ],
+  [
+    "fairy-tales",
+    "painting",
+    "story"
+  ],
+  [
+    "painting",
+    "sailor",
+    "story"
+  ],
+  [
+    "sailor",
+    "deep-prince",
+    "story"
+  ],
+  [
+    "deep-prince",
+    "decode",
+    "story"
+  ],
+  [
+    "decode",
+    "three-paths",
+    "story"
+  ],
+  [
+    "three-paths",
+    "warning-post",
+    "story"
+  ],
+  [
+    "warning-post",
+    "outer-paper",
+    "story"
+  ],
+  [
+    "three-paths",
+    "wake-ban",
+    "story"
+  ],
+  [
+    "wake-ban",
+    "lagrange-farewell",
+    "story"
+  ],
+  [
+    "shelter-era-begins",
+    "asia-one",
+    "story"
+  ],
+  [
+    "asia-one",
+    "light-two",
+    "story"
+  ],
+  [
+    "three-paths",
+    "light-one",
+    "story"
+  ],
+  [
+    "light-one",
+    "light-two",
+    "story"
+  ],
+  [
+    "lagrange-farewell",
+    "collider",
+    "story"
+  ],
+  [
+    "collider",
+    "star-ring-city",
+    "story"
+  ],
+  [
+    "star-ring-city",
+    "surrender",
+    "story"
+  ],
+  [
+    "surrender",
+    "hidden-engine",
+    "story"
+  ],
+  [
+    "cleaner",
+    "home-front",
+    "story"
+  ],
+  [
+    "home-front",
+    "cosmic-wars",
+    "echo"
+  ],
+  [
+    "outer-paper",
+    "wake-ring",
+    "story"
+  ],
+  [
+    "wake-ring",
+    "roji-final-stand",
+    "story"
+  ],
+  [
+    "outer-paper",
+    "paper-test",
+    "story"
+  ],
+  [
+    "paper-test",
+    "singer-two-dimensional",
+    "story"
+  ],
+  [
+    "roji-final-stand",
+    "flat-earth",
+    "story"
+  ],
+  [
+    "flat-earth",
+    "cheng-xin-escape",
+    "story"
+  ],
+  [
+    "flat-earth",
+    "split-sky",
+    "story"
+  ],
+  [
+    "split-sky",
+    "cheng-xin-escape",
+    "story"
+  ],
+  [
+    "cheng-xin-escape",
+    "star-voyage",
+    "story"
+  ],
+  [
+    "star-voyage",
+    "galaxy-era-meeting",
+    "story"
+  ],
+  [
+    "four-worlds",
+    "third-world",
+    "story"
+  ],
+  [
+    "third-world",
+    "gray-planet",
+    "story"
+  ],
+  [
+    "cosmic-wars",
+    "zero-path",
+    "story"
+  ],
+  [
+    "zero-path",
+    "returner-return",
+    "echo"
+  ],
+  [
+    "gray-planet",
+    "coming-home",
+    "story"
+  ],
+  [
+    "coming-home",
+    "death-lines",
+    "story"
+  ],
+  [
+    "death-lines",
+    "sixteen-days",
+    "story"
+  ],
+  [
+    "sixteen-days",
+    "stone",
+    "story"
+  ],
+  [
+    "mini-universe",
+    "pocket-farm",
+    "story"
+  ],
+  [
+    "pocket-farm",
+    "two-clocks",
+    "story"
+  ],
+  [
+    "languages",
+    "bottle",
+    "story"
+  ],
+  [
+    "bottle",
+    "universe-restart",
+    "story"
+  ],
+  [
+    "sophon-blockade",
+    "life-option",
+    "story"
+  ],
+  [
+    "listener-warning",
+    "first-departure",
+    "story"
+  ],
+  [
+    "gu-zheng-operation",
+    "crisis-era-begins",
+    "story"
+  ],
+  [
+    "solar-amplifier-launch",
+    "listener-room",
+    "story"
+  ],
+  [
+    "deterrence-failure",
+    "hunter",
+    "parallel"
+  ],
+  [
+    "deterrence-failure",
+    "four-d-fragment",
+    "parallel"
+  ],
+  [
+    "singer-two-dimensional",
+    "cleaner",
+    "parallel"
+  ],
+  [
+    "hunter",
+    "ballot",
+    "story"
   ]
 ]

@@ -1,7 +1,11 @@
+import {resume} from './journal.js';
 const hero = document.querySelector('.universe');
 const scenes = [...hero.querySelectorAll('.scene')];
 const links = [...hero.querySelectorAll('[data-go]')];
 const info = hero.querySelector('.view-info');
+const reel=hero.querySelector('.enter-film');
+const filmLabels=['三日凌空','红岸回声','末日战役','太阳系二维化','宇宙尽头'];
+resume(document.getElementById('home-reader'),document.getElementById('home-map'),document.getElementById('home-film'));
 let current = 0;
 // 图片慢或断网时保留内嵌预览。重新选择同一场景会再次请求原图。
 for (const scene of scenes) {
@@ -33,6 +37,8 @@ function display(index) {
   hero.querySelector('.frame').textContent = String(i+1).padStart(2,'0');
   hero.querySelector('.segments').style.setProperty('--mark', i * 100 / (scenes.length - 1) + '%');
   info.href = scene.dataset.detail;
+  reel.href=scene.dataset.projection;
+  reel.title='观看'+filmLabels[i];reel.setAttribute('aria-label',reel.title);
   info.querySelector('strong').textContent = scene.dataset.label;
   info.querySelector('small').textContent = scene.dataset.place;
   current = i;

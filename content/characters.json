@@ -11,27 +11,40 @@
     "storyline": "在红岸，她提出以太阳放大电波的设想，八年后收到监听员的警告。她仍发出邀请，并为掩盖通信付出两条人命的代价。离开红岸后，她与伊文斯建立联系，成为地球三体组织的统帅。许多年后，汪淼在一次集会上认出了她。",
     "choices": "她把人类改正自身错误的希望，交给了一个几乎一无所知的文明。最具讽刺意味的证据其实就在眼前。对方第一个愿意保护地球的个体，恰恰在违抗自己的社会。",
     "events": [
+      "shao-stage",
       "ye-zhetai",
+      "silent-spring",
+      "sister-file",
       "red-coast-foundation",
       "ye-wenjie-redcoast",
+      "sun-noise",
+      "red-coast-secret",
+      "jovian-echo",
       "solar-amplifier-launch",
       "trisolaran-reply",
+      "second-log",
       "red-coast-cliff",
+      "village-blood",
+      "family-return",
+      "no-remorse",
+      "evans-forest",
+      "species-line",
       "second-red-coast",
       "sophon-blockade",
       "scientists-deaths",
+      "ant",
       "luo-ji-ye-wenjie",
+      "family-visit",
       "eto-gathering",
+      "eto-judgment",
       "eto-fall",
+      "radioactive",
+      "proton-news",
+      "ruins",
       "luo-ji-car-crash",
       "luo-ji-facewall",
       "ice-lake",
-      "dark-forest-confirmed",
-      "silent-spring",
-      "red-coast-secret",
-      "no-remorse",
-      "evans-forest",
-      "ruins"
+      "dark-forest-confirmed"
     ],
     "concepts": [
       "three-body-problem",
@@ -44,7 +57,10 @@
       "radio-telescope",
       "suspect-chain",
       "fermi-paradox",
-      "do-not-answer"
+      "do-not-answer",
+      "village",
+      "solar-noise",
+      "cosmic-letter"
     ],
     "legacy": "回看她和罗辑的两次“发信”，第一次她给出了结论，邀请别人替人类作主。第二次她只交给对方几个概念，把推理留给了后来的人。",
     "portraitIndex": 0
@@ -63,18 +79,30 @@
     "events": [
       "sophon-blockade",
       "scientists-deaths",
-      "wang-miao-countdown",
-      "three-body-game",
-      "universe-flicker",
-      "eto-gathering",
-      "eto-fall",
-      "gu-zheng-operation",
-      "locusts",
+      "war-room",
       "billiard",
+      "negative-control",
+      "wang-miao-countdown",
+      "temporary-stop",
+      "three-body-game",
       "calendar-fire",
+      "family-visit",
+      "station-check",
+      "universe-flicker",
+      "police-hypothesis",
+      "mozi-model",
       "triple-sun",
       "human-computer",
-      "great-tear"
+      "eto-gathering",
+      "great-tear",
+      "game-expedition",
+      "eto-judgment",
+      "eto-fall",
+      "proton-news",
+      "canal-choice",
+      "gu-zheng-operation",
+      "insects-message",
+      "locusts"
     ],
     "concepts": [
       "chaotic-era",
@@ -98,25 +126,36 @@
   {
     "id": "shi-qiang",
     "name": "史强",
-    "alias": "",
+    "alias": "大史",
     "tagline": "刑警 / 两代人的保护者",
     "group": "origin",
     "isCore": false,
     "who": "史强，人称大史。习惯从人为什么这么做、谁能因此获益入手。在一屋子对物理学产生怀疑的专家中，他最先把怪事当作有意为之的案件。",
     "role": "他连接了汪淼的调查和罗辑的面壁生涯。别人关心敌人掌握了什么技术，他还会问，敌人想让我们做出什么反应。",
-    "storyline": "史强保护汪淼，参与抓捕地球三体组织成员，并提出古筝行动的关键思路。随后他负责保护罗辑，受托寻找庄颜。跨越冬眠的年代，两人在未来重逢，史强也成了听罗辑推演黑暗森林的人。",
+    "storyline": "史强保护汪淼，在抓捕行动中近距离接触放射性物质，随后为古筝行动献策。担任罗辑的保护者时，他已患上白血病。为了等待治疗，他进入冬眠。两个世纪后，两人又在陌生的城市相见。",
     "choices": "在汪淼和丁仪最绝望的时候，他带两人去看蝗虫。既然拥有农药、飞机和卫星的人类仍然无法消灭虫群，技术优势就不等于必胜。",
     "events": [
       "scientists-deaths",
+      "war-room",
       "wang-miao-countdown",
+      "police-hypothesis",
+      "shen-death",
       "eto-fall",
+      "radioactive",
+      "canal-choice",
       "gu-zheng-operation",
       "locusts",
+      "fake-fund",
       "luo-ji-car-crash",
       "luo-ji-facewall",
+      "shot",
       "luo-ji-idyll",
-      "dark-forest-confirmed",
-      "future-city"
+      "shi-sleep",
+      "tree-city",
+      "reunion-shi",
+      "killer",
+      "surface",
+      "dark-forest-confirmed"
     ],
     "concepts": [
       "nanofiber",
@@ -124,7 +163,8 @@
       "gu-zheng-operation",
       "universe-flicker",
       "ghost-countdown",
-      "judgment-day"
+      "judgment-day",
+      "joint-command"
     ],
     "legacy": "他留下了一种朴素的侦查方法。先设想有人希望自己绝望，再重新审视那些足以让人绝望的证据。",
     "portraitIndex": 7
@@ -143,10 +183,14 @@
     "events": [
       "scientists-deaths",
       "wang-miao-countdown",
+      "temporary-stop",
       "three-body-game",
-      "eto-gathering",
+      "temple",
       "wei-calculation",
-      "three-branches"
+      "shen-death",
+      "eto-gathering",
+      "three-branches",
+      "eto-judgment"
     ],
     "concepts": [
       "eto",
@@ -170,35 +214,54 @@
     "storyline": "从墓地谈话到意外遇袭，罗辑在完全不知情的状态下成了面壁者。庄颜与女儿去往未来后，他在冰湖上想通黑暗森林的逻辑，向外广播一颗恒星的位置。冬眠醒来，他赶上联合舰队覆灭，又从旧观测资料中等到了答案。雪地工程、执剑生涯和冥王星博物馆，构成他漫长人生的后三段。",
     "choices": "罗辑第一次以整颗陌生恒星做实验，第二次把自己也放进了代价里。墓碑前的枪口指着他自己，对方要阻止的却是太阳把一段信号传出去。",
     "events": [
+      "ant",
       "luo-ji-ye-wenjie",
       "crisis-era-begins",
       "luo-ji-car-crash",
+      "novelist",
       "face-wall-plan-launch",
+      "pdc-limits",
       "luo-ji-facewall",
+      "shot",
       "wall-breakers",
       "luo-ji-idyll",
+      "shi-sleep",
+      "tyler-secret",
+      "tyler-lake",
+      "family-sleep",
       "ice-lake",
       "curse-broadcast",
+      "flu",
       "thought-stamp",
+      "great-ravine",
+      "curse-light",
+      "future-city",
+      "tree-city",
+      "abolish",
+      "reunion-shi",
+      "killer",
+      "surface",
       "droplet-massacre",
+      "solar-jam",
       "dark-forest-confirmed",
       "snow-engineering",
+      "oil",
+      "life-switch",
       "luo-ji-deterrence",
       "deterrence-era-peace",
-      "cheng-xin-awake",
-      "deterrence-failure",
-      "australia",
-      "shelter-era-begins",
-      "singer-two-dimensional",
-      "roji-final-stand",
-      "cheng-xin-escape",
-      "tyler-secret",
-      "future-city",
-      "solar-jam",
       "old-listener",
+      "deterrence-grid",
+      "cultural-mirror",
+      "sword-election",
       "handover-clock",
+      "deterrence-failure",
       "tea",
-      "hidden-engine"
+      "safe-message",
+      "shelter-era-begins",
+      "hidden-engine",
+      "roji-final-stand",
+      "flat-earth",
+      "cheng-xin-escape"
     ],
     "concepts": [
       "cosmic-sociology",
@@ -222,7 +285,10 @@
       "trisolaris-destroyed",
       "reinforcement-future",
       "deterrence-game",
-      "civilization-museum"
+      "civilization-museum",
+      "dust-code",
+      "pdc",
+      "imaginary-person"
     ],
     "legacy": "威慑最困难的一步是交接。罗辑能让对手相信他会兑现威胁，却无法把这种可信度像一件器物那样交给下一位执剑人。",
     "portraitIndex": 1
@@ -239,19 +305,20 @@
     "storyline": "伊文斯与叶文洁结识，继承巨额资产后，把审判日号改造成第二红岸。他与三体通信，掌握大量只向少数人开放的资料。巨轮驶入巴拿马运河，古筝行动终结了他的生命。",
     "choices": "他把纠正人类对其他物种的伤害寄托在一支外来舰队身上，却没有充分理由相信，急需生存空间的来者会接受他对物种平等的理解。",
     "events": [
-      "second-red-coast",
-      "eto-gathering",
-      "eto-fall",
-      "gu-zheng-operation",
       "evans-forest",
+      "species-line",
+      "second-red-coast",
+      "transparent-mind",
+      "eto-gathering",
       "three-branches",
-      "transparent-mind"
+      "gu-zheng-operation"
     ],
     "concepts": [
       "eto",
       "trisolaran-civilization",
       "judgment-day",
-      "arrival-faction"
+      "arrival-faction",
+      "pan-species"
     ],
     "legacy": "他和三体方面有关谎言的谈话留下一道裂缝。对于不能自然区分想法与表达的听者，人类讲给孩子听的故事都会成为危险信号。",
     "portraitIndex": 10
@@ -269,10 +336,11 @@
     "choices": "当拯救派把数学研究当成挽救文明的希望时，潘寒选择用暴力让这项研究停下来。",
     "events": [
       "three-body-game",
-      "eto-gathering",
-      "eto-fall",
       "wei-calculation",
-      "three-branches"
+      "shen-death",
+      "eto-gathering",
+      "three-branches",
+      "eto-judgment"
     ],
     "concepts": [
       "eto",
@@ -293,10 +361,17 @@
     "storyline": "他请汪淼协助调查，参与对审判日号的行动部署。危机公开后，他投入太空军建设，与章北海等人讨论战略信心和跨时代的人才储备。",
     "choices": "在所有常规方案都有严重缺陷的时候，他容许史强这样的局外人把不合常规的思路说完。",
     "events": [
+      "war-room",
       "wang-miao-countdown",
+      "canal-choice",
+      "insects-message",
       "crisis-era-begins",
+      "space-command-born",
+      "defeat-report",
+      "escape-law",
       "zhang-beihai-future",
-      "escape-law"
+      "elevator",
+      "reinforcements"
     ],
     "concepts": [
       "face-wall-plan",
@@ -320,10 +395,16 @@
     "storyline": "第一卷从她留下的疑问追到粒子加速器。第三卷则把镜头推得更远，回到她生前关于生命是否参与塑造宇宙的思考。两处叙述合在一起，才看得见她怀疑的深度。",
     "choices": "她将一个通常留在实验室里的问题，追到了宇宙学。若没有生命，今天观察到的世界会保持同样的模样吗？",
     "events": [
+      "village-blood",
+      "family-return",
+      "life-option",
+      "yang-last",
       "scientists-deaths",
+      "ant",
       "luo-ji-ye-wenjie",
+      "billiard",
       "wang-miao-countdown",
-      "billiard"
+      "family-visit"
     ],
     "concepts": [
       "scientific-boundary",
@@ -331,7 +412,8 @@
       "farmer-hypothesis",
       "particle-collider",
       "sophon",
-      "cosmic-sociology"
+      "cosmic-sociology",
+      "cosmic-evolution"
     ],
     "legacy": "在其他人还忙于寻找破坏实验的凶手时，她已经问到了最后一卷的主题。若文明能改变自然条件，我们研究的物理环境里可能也藏着历史。",
     "portraitIndex": 8
@@ -349,12 +431,22 @@
     "choices": "他必须在证据尚未出现时违抗军令。等到所有人都知道迎战意味着什么，主力舰队已经没有足够的时间和距离撤走。",
     "events": [
       "crisis-era-begins",
-      "zhang-beihai-future",
-      "great-ravine",
-      "zhang-beihai-escape",
-      "dark-battle",
+      "tang-yard",
+      "space-command-born",
+      "father-hospital",
+      "defeat-report",
       "escape-law",
+      "zhang-beihai-future",
+      "elevator",
       "engine-choice",
+      "reinforcements",
+      "great-ravine",
+      "command-transfer",
+      "zhang-beihai-escape",
+      "cygnus",
+      "stellar-vote",
+      "dark-battle",
+      "ultimate",
       "two-survivors"
     ],
     "concepts": [
@@ -372,7 +464,10 @@
       "star-fleet-civilization",
       "reinforcement-future",
       "human-fleet",
-      "infrasound-h-bomb"
+      "infrasound-h-bomb",
+      "fuel-port",
+      "defeatism",
+      "space-command"
     ],
     "legacy": "最后活下来的是追兵中的蓝色空间号。章北海得到了一个自己永远看不到的结果，也把“能否为未来牺牲别人的现在”这道难题留给读者。",
     "portraitIndex": 2
@@ -390,8 +485,12 @@
     "choices": "他想让一部分人无论如何都相信人类会战败，从而使星际逃亡始终有人推动。他把自己对未来的判断变成了别人无法拒绝的内心事实。",
     "events": [
       "face-wall-plan-launch",
+      "pdc-limits",
       "wall-breakers",
+      "poison-water",
       "thought-stamp",
+      "faith-office",
+      "abolish",
       "hines-sign"
     ],
     "concepts": [
@@ -417,13 +516,17 @@
     "choices": "他的计划需要同胞批准并建成一套足以毁掉同胞自己的装置。计划还没来得及威慑对手，就先碰到了授权问题。",
     "events": [
       "face-wall-plan-launch",
+      "pdc-limits",
       "wall-breakers",
-      "mercury"
+      "mercury",
+      "cradle",
+      "life-switch"
     ],
     "concepts": [
       "face-wall-plan",
       "wall-breaker",
-      "stellar-hydrogen-bomb"
+      "stellar-hydrogen-bomb",
+      "cradle"
     ],
     "legacy": "对照罗辑后来的做法，两人都让胜利失去吸引力。差别在于罗辑试图借用宇宙中已经存在的力量。",
     "portraitIndex": 14
@@ -441,12 +544,16 @@
     "choices": "本图鉴按中文原作中量子幽灵舰队的叙述理解这条线。泰勒打算让失去常规存在形式的战士继续作战，计划却依然需要他们自己的意志。",
     "events": [
       "face-wall-plan-launch",
+      "pdc-limits",
       "wall-breakers",
-      "tyler-secret"
+      "ball-plan",
+      "tyler-secret",
+      "tyler-lake"
     ],
     "concepts": [
       "face-wall-plan",
-      "wall-breaker"
+      "wall-breaker",
+      "quantum-fleet"
     ],
     "legacy": "破壁人不需要掌握比面壁者更多的资源。只要把计划说给它最需要瞒住的人听，就可能让计划先在内部瓦解。",
     "portraitIndex": 15
@@ -464,10 +571,16 @@
     "choices": "在许多人把探测器当作礼物时，他要求继续放大表面，确认一个本应存在的细节为什么始终没有出现。",
     "events": [
       "scientists-deaths",
+      "billiard",
+      "proton-news",
+      "canal-choice",
+      "insects-message",
       "locusts",
+      "ball-plan",
       "droplet-arrival",
+      "capture",
       "droplet-massacre",
-      "billiard"
+      "two-flee"
     ],
     "concepts": [
       "droplet",
@@ -493,7 +606,9 @@
     "storyline": "庄颜与罗辑在湖边共同生活，后来带着女儿进入冬眠。她留在未来等待的事实，迫使罗辑重新看待两百年后的战争。",
     "choices": "决定进入冬眠，意味着把一家人眼前的共同生活换成一次并无保证的未来重逢。书中许多关于这场分别的细节，都来自罗辑这一侧。",
     "events": [
-      "luo-ji-idyll"
+      "luo-ji-idyll",
+      "shi-sleep",
+      "family-sleep"
     ],
     "concepts": [
       "hibernation"
@@ -513,36 +628,63 @@
     "storyline": "她把云天明推荐给阶梯计划，又在冬眠后因一颗星星重回公共生活。威慑崩溃后，她接收了云天明的童话，参与人类自救。掩体纪元，她要求维德放下武器。太阳系跌入二维时，她与艾AA乘星环号逃离。到了蓝星，她与云天明失之交臂，最终与关一帆走入小宇宙。",
     "choices": "在控制中心，程心放弃了立即发动广播。在星环城，她又一次拒绝用眼前许多人的生命下注。两次选择都引起争论，也都不能用事后才掌握的信息替代当时的处境。",
     "events": [
+      "pia",
       "yun-tianming-chengxin",
+      "sail-route",
+      "brain-cargo",
+      "interruption",
+      "oath",
+      "seed-bag",
       "ladder-plan",
       "cheng-xin-awake",
-      "deterrence-failure",
-      "australia",
-      "fairy-tales",
-      "three-paths",
-      "star-ring-city",
-      "singer-two-dimensional",
-      "roji-final-stand",
-      "cheng-xin-escape",
-      "galaxy-era-meeting",
-      "death-lines",
-      "mini-universe",
-      "returner-return",
-      "universe-restart",
-      "life-option",
-      "brain-cargo",
+      "wade-shot",
+      "candidates",
+      "sword-election",
       "handover-clock",
+      "deterrence-failure",
       "lost-world",
+      "australia",
+      "fraisse",
+      "blindness",
       "message-arrives",
+      "sight",
       "tea",
+      "safe-message",
       "reunion",
+      "lamps",
+      "fairy-tales",
+      "decode",
+      "three-paths",
+      "warning-post",
+      "wake-ban",
       "lagrange-farewell",
+      "asia-one",
+      "light-two",
+      "star-ring-city",
+      "surrender",
+      "wake-ring",
+      "roji-final-stand",
+      "flat-earth",
+      "split-sky",
+      "cheng-xin-escape",
       "folded-home",
+      "star-voyage",
+      "galaxy-era-meeting",
+      "third-world",
       "cosmic-wars",
+      "zero-path",
       "gray-planet",
+      "coming-home",
+      "death-lines",
+      "sixteen-days",
       "stone",
+      "mini-universe",
+      "pocket-farm",
       "two-clocks",
-      "languages"
+      "returner-return",
+      "languages",
+      "bottle",
+      "universe-restart"
     ],
     "concepts": [
       "ladder-plan",
@@ -571,7 +713,13 @@
       "slow-mist",
       "solar-accelerator",
       "vacuum-decay",
-      "black-domain-plan"
+      "black-domain-plan",
+      "coded-tales",
+      "return-movement",
+      "star-program",
+      "seeds",
+      "radiation-sail",
+      "pocket-geometry"
     ],
     "legacy": "几乎所有针对程心的争论都能反过来问一遍。若一个社会希望保护具体的人，谁来承担保护社会时可能必须伤害具体的人的责任？",
     "portraitIndex": 3
@@ -588,17 +736,25 @@
     "storyline": "云天明接受了阶梯计划的手术。偏离航道的大脑后来被三体世界接收，他重新拥有身体。与程心远程会面时，他讲出三个故事。等他赶到蓝星，死线扩散让两人错过重逢。他和艾AA在那里度过余生，留下石刻与通往小宇宙的门。",
     "choices": "面对能随时中止谈话的监视者，他选择讲故事。每个意象既要在童话里有合理用途，也要能使地球上的研究者联想到另一个技术问题。",
     "events": [
+      "star-market",
+      "hospital",
+      "hu-gift",
       "yun-tianming-chengxin",
+      "interruption",
+      "oath",
+      "seed-bag",
       "ladder-plan",
+      "reunion",
+      "lamps",
       "fairy-tales",
+      "painting",
+      "sailor",
       "cheng-xin-escape",
       "galaxy-era-meeting",
+      "coming-home",
       "death-lines",
-      "mini-universe",
-      "life-option",
-      "brain-cargo",
-      "reunion",
-      "stone"
+      "stone",
+      "mini-universe"
     ],
     "concepts": [
       "ladder-plan",
@@ -611,7 +767,11 @@
       "mini-universe",
       "star-ring-city",
       "fairy-tales",
-      "blue-planet"
+      "blue-planet",
+      "life-choice",
+      "star-program",
+      "coded-tales",
+      "seeds"
     ],
     "legacy": "他送给程心的三份礼物，各有一次延迟。星星要等到发现行星，童话要等到读懂隐喻，门要等到收礼者穿过漫长的时间。",
     "portraitIndex": 4
@@ -629,16 +789,28 @@
     "choices": "她为可能在极遥远未来归来的朋友保留一条消息。用能在地质变化中存留的载体写下日常生活，本身就是一场与时间的合作。",
     "events": [
       "cheng-xin-awake",
-      "australia",
-      "three-paths",
-      "star-ring-city",
-      "singer-two-dimensional",
-      "roji-final-stand",
-      "cheng-xin-escape",
-      "galaxy-era-meeting",
-      "death-lines",
+      "wade-shot",
+      "sword-election",
       "lost-world",
+      "australia",
+      "fraisse",
+      "blindness",
+      "sight",
+      "decode",
+      "three-paths",
+      "warning-post",
+      "wake-ban",
+      "star-ring-city",
+      "wake-ring",
+      "roji-final-stand",
+      "flat-earth",
+      "split-sky",
+      "cheng-xin-escape",
       "folded-home",
+      "star-voyage",
+      "galaxy-era-meeting",
+      "coming-home",
+      "death-lines",
       "stone"
     ],
     "concepts": [
@@ -647,7 +819,9 @@
       "solar-system-2d",
       "star-ring-ship",
       "slow-mist",
-      "blue-planet"
+      "blue-planet",
+      "soap-boat",
+      "coded-tales"
     ],
     "legacy": "那几行记录告诉程心，自己错过的时间里有人好好生活过。在一部不断计数文明损失的小说中，这也是一份值得保存的结果。",
     "portraitIndex": 18
@@ -664,20 +838,30 @@
     "storyline": "关一帆参与对四维碎块的探索。很久以后，他在蓝星遇见程心和艾AA，又与程心前往灰星。返航时两人被卷入低光速区域，错过了蓝星上朋友们的一生。他们随后进入647号小宇宙。",
     "choices": "面对可能改变物理常数的敌人，他尝试把今天的自然条件视为过去事件留下的痕迹。小说没有把他的每个猜想都变成确证。",
     "events": [
+      "chase",
+      "cabin",
       "four-d-fragment",
+      "ballot",
       "broadcast-of-coordinates",
       "ring-graveyard",
+      "puddle",
       "galaxy-era-meeting",
-      "death-lines",
-      "mini-universe",
-      "returner-return",
-      "universe-restart",
-      "chase",
       "four-worlds",
+      "third-world",
       "cosmic-wars",
+      "zero-path",
       "gray-planet",
+      "coming-home",
+      "death-lines",
+      "sixteen-days",
+      "stone",
+      "mini-universe",
+      "pocket-farm",
       "two-clocks",
-      "languages"
+      "returner-return",
+      "languages",
+      "bottle",
+      "universe-restart"
     ],
     "concepts": [
       "lightspeed-ship",
@@ -694,7 +878,11 @@
       "death-line",
       "blue-planet",
       "dark-ring",
-      "vacuum-decay"
+      "vacuum-decay",
+      "world-layers",
+      "ship-vote",
+      "light-tomb",
+      "return-movement"
     ],
     "legacy": "和程心一起离开小宇宙时，他再次接受了一个没有可靠预测的未来。与第一次离开地球不同，这一次身后连熟悉的宇宙都未必会保留。",
     "portraitIndex": 19
@@ -709,17 +897,18 @@
     "who": "歌者在一艘远航的种子里从事清理工作。小说借他的感官和语言展示一个陌生文明的劳动日常，外形与生理结构仍然模糊。",
     "role": "读者已经陪人类生活了几个世纪。换到歌者的视角，两个文明的所有挣扎却只表现为少量有待分类的信号。",
     "storyline": "他从过往通信中辨认出太阳系的位置，注意到这里有能为居民遮挡打击的巨行星。取得长老同意后，他用上了二向箔。对话还透露出，清理者自己也在面对严酷的战争。",
-    "choices": "更彻底的打击会使可以生活的高维空间继续减少。歌者所在的文明之所以放宽使用限制，与他们自己也在为另一种生存形态做准备有关。",
+    "choices": "本来需要慎重使用的二向箔，这次很快就得到了批准。他由此猜测母世界也许已在准备另一种生存形态。那是他对一场遥远战争的推断。",
     "events": [
-      "singer-two-dimensional",
-      "cleaner"
+      "cleaner",
+      "home-front"
     ],
     "concepts": [
       "singer",
       "dark-forest-strike",
       "two-dimensional-foil",
       "dark-forest",
-      "black-domain"
+      "black-domain",
+      "fringe-world"
     ],
     "legacy": "章节的纪年顺序留下了疑点。即使太阳系接到的是另一名清理员发出的二向箔，歌者这章依旧解释了为什么掩体会失效。",
     "portraitIndex": 20
@@ -735,12 +924,18 @@
     "storyline": "维德推动把载荷缩减到一颗大脑。威慑纪元，他试图杀死执剑人候选人程心，未遂入狱。出狱后，他从程心手中接过星环公司的研究力量，承诺若危及人命便让她作最终决定。多年后，他真的在对峙中把她唤醒。",
     "choices": "维德手中有足以使联邦付出巨大代价的武器，也有违约的现实条件。他仍然听从程心的决定，投降并接受处决。这个承诺比许多强制性规则都更有效。",
     "events": [
-      "ladder-plan",
-      "cheng-xin-awake",
-      "three-paths",
-      "star-ring-city",
+      "pia",
+      "sail-route",
       "brain-cargo",
+      "oath",
+      "ladder-plan",
+      "wade-shot",
+      "three-paths",
+      "wake-ban",
       "lagrange-farewell",
+      "collider",
+      "star-ring-city",
+      "surrender",
       "hidden-engine"
     ],
     "concepts": [
@@ -753,7 +948,8 @@
       "trisolaran-fleet",
       "star-ring-city",
       "solar-accelerator",
-      "black-domain-plan"
+      "black-domain-plan",
+      "pia"
     ],
     "legacy": "星环号的存在说明研究没有完全消失。它没有告诉我们，若维德当时开战，人类就一定能造出足够多的船。",
     "portraitIndex": 5
@@ -771,13 +967,18 @@
     "choices": "当其他舰船在猜测谁会先动手时，他先让自己的舰员具备承受攻击的条件。这与首先开火是两件不同的事。",
     "events": [
       "zhang-beihai-escape",
+      "stellar-vote",
       "dark-battle",
+      "vacuum",
+      "two-survivors",
       "bronze-trial",
+      "schneider-warning",
+      "chase",
       "four-d-fragment",
+      "ballot",
       "broadcast-of-coordinates",
       "ring-graveyard",
-      "two-survivors",
-      "chase",
+      "puddle",
       "four-worlds"
     ],
     "concepts": [
@@ -789,7 +990,9 @@
       "gravity-broadcast",
       "dark-battle",
       "star-fleet-civilization",
-      "infrasound-h-bomb"
+      "infrasound-h-bomb",
+      "ship-vote",
+      "fleet-law"
     ],
     "legacy": "后来的银河人类很难被归入某一个英雄的功绩。开走第一艘船、保住幸存的船、决定继续向外走，分别属于不同的人。",
     "portraitIndex": 21
@@ -806,8 +1009,12 @@
     "storyline": "东方延绪向章北海移交控制权限。自然选择号突然加速，整艘船被带向深空。主力舰队毁灭后，返航失去原有意义。她与章北海一同面对五艘飞船无法相互信任的困局。",
     "choices": "在秩序瓦解以后，她仍需要作为一名舰长判断怎样保护自己的船员。能否主动牺牲另几艘船，超出了旧军令所能回答的范围。",
     "events": [
+      "command-transfer",
       "zhang-beihai-escape",
-      "dark-battle"
+      "cygnus",
+      "stellar-vote",
+      "dark-battle",
+      "ultimate"
     ],
     "concepts": [
       "fleet-international",
@@ -833,7 +1040,10 @@
     "choices": "揭开一项计划也等于揭开自己的双重身份。她选择让听证会知道真相，最亲密的合作者也在同一刻成了被揭露的人。",
     "events": [
       "wall-breakers",
+      "poison-water",
       "thought-stamp",
+      "faith-office",
+      "abolish",
       "hines-sign"
     ],
     "concepts": [
@@ -856,10 +1066,14 @@
     "storyline": "当雷志成发现来自宇宙的消息，叶文洁决定消除泄密的可能。一次崖壁作业中，杨卫宁和雷志成共用的安全绳被叶文洁切断，两人坠亡。",
     "choices": "他做出的选择早在事故前就已发生。替一位受到怀疑的年轻学者提供位置，需要承担真实的个人风险。",
     "events": [
+      "earth-portrait",
       "ye-wenjie-redcoast",
+      "sun-noise",
+      "red-coast-secret",
+      "jovian-echo",
       "trisolaran-reply",
-      "red-coast-cliff",
-      "red-coast-secret"
+      "second-log",
+      "red-coast-cliff"
     ],
     "concepts": [
       "red-coast",
@@ -880,6 +1094,7 @@
     "storyline": "在两人交往的日子里，罗辑逐渐能够在想象中同笔下的人物相处。成为面壁者之后，他有了把想象交给别人去寻找的资源。",
     "choices": "白蓉把创造人物当作一种需要投入真切感受的创作方法。罗辑照做了，投入的感情却开始改变他现实里的亲密关系。",
     "events": [
+      "novelist",
       "luo-ji-idyll"
     ],
     "concepts": [
@@ -900,13 +1115,20 @@
     "storyline": "威慑时期，她参与两个文明的交流。威慑崩溃后，她执行迁徙命令。广播时代，她又出现在程心与云天明的远程会谈中。到了647号小宇宙，熟悉的形象再次出现。",
     "choices": "从款待宾客到执行强制命令，她的态度随着两个文明的政治关系改变。读者能够确认她传达了什么命令，却很难据此断定她个人的感情。",
     "events": [
-      "deterrence-failure",
-      "australia",
-      "mini-universe",
+      "cultural-mirror",
       "lost-world",
+      "second-armada",
+      "australia",
+      "blindness",
       "message-arrives",
+      "light-hit",
       "tea",
-      "two-clocks"
+      "safe-message",
+      "lamps",
+      "mini-universe",
+      "pocket-farm",
+      "two-clocks",
+      "bottle"
     ],
     "concepts": [
       "sophon",
@@ -917,7 +1139,9 @@
       "trisolaris-destroyed",
       "fairy-tales",
       "sophon-project",
-      "deterrence-game"
+      "deterrence-game",
+      "safety-notice",
+      "australia-order"
     ],
     "legacy": "两个世界最为人熟知的一张面孔，恰恰没有告诉人类三体人的真实相貌。外交形象与文明本体之间始终存在距离。",
     "portraitIndex": 26
@@ -936,13 +1160,15 @@
     "alias": "",
     "isCore": false,
     "events": [
+      "listener-room",
       "listener-warning",
-      "first-departure",
+      "listener-judgment",
       "old-listener"
     ],
     "concepts": [
       "do-not-answer",
-      "trisolaran-civilization"
+      "trisolaran-civilization",
+      "listening-post"
     ]
   },
   {
@@ -950,7 +1176,6 @@
     "name": "魏成",
     "tagline": "研究三体问题的数学家",
     "group": "origin",
-    "emblem": "sophon",
     "who": "申玉菲的丈夫，习惯独自思考数学问题。寺院生活中，他把注意力放到了三个相互吸引的质点上。",
     "role": "他把游戏里王朝更替的宏大问题，缩小成一张纸上的初值和几条轨道。",
     "storyline": "申玉菲为他提供研究条件。有人希望他继续计算，另一些人却要求他立刻停止。汪淼与史强从这些相反的命令里看出裂痕。",
@@ -959,12 +1184,15 @@
     "alias": "",
     "isCore": false,
     "events": [
-      "wei-calculation"
+      "temple",
+      "wei-calculation",
+      "shen-death"
     ],
     "concepts": [
       "three-body-problem",
       "chaos"
-    ]
+    ],
+    "portraitIndex": 35
   },
   {
     "id": "bai-mulin",
@@ -983,7 +1211,871 @@
       "silent-spring"
     ],
     "concepts": [
-      "red-coast"
+      "red-coast",
+      "scientific-integrity"
     ]
+  },
+  {
+    "id": "ye-zhetai",
+    "name": "叶哲泰",
+    "alias": "",
+    "tagline": "物理学教授，叶文洁的父亲",
+    "group": "origin",
+    "isCore": false,
+    "who": "他和妻子绍琳都在大学教授物理。对女儿而言，科学起初存在于父母日常的谈论中。",
+    "role": "晚年的叶文洁会把另一组理论问题留给罗辑。父女都选择了从原理讲起，却在完全不同的处境中发言。",
+    "storyline": "批斗者要求他对科学理论作政治表态，妻子也走上台。他坚持按理论本身作答，最后遭殴打身亡。",
+    "choices": "他不愿为眼前安全改换一个物理问题的答案。",
+    "events": [
+      "shao-stage"
+    ],
+    "concepts": [
+      "scientific-integrity"
+    ],
+    "legacy": "面对暴力，准确的回答能够保住什么？",
+    "portraitIndex": 27
+  },
+  {
+    "id": "shao-lin",
+    "name": "绍琳",
+    "alias": "",
+    "tagline": "物理学教授，叶文洁的母亲",
+    "group": "origin",
+    "isCore": false,
+    "who": "她接受过与丈夫相近的科学训练，也比丈夫更在意一套话语会给说话者带来怎样的后果。",
+    "role": "这次重逢使读者看见，时代过去与一件事得到承认之间未必有直接关系。",
+    "storyline": "在批斗会上，她走到丈夫对面。多年后叶文洁带着杨冬来访，看到母亲已经有了新的家庭和生活秩序。",
+    "choices": "她选择依靠当时能保护自己的语言，后来又尽量让往事留在生活之外。",
+    "events": [
+      "shao-stage",
+      "family-return"
+    ],
+    "concepts": [
+      "scientific-integrity"
+    ],
+    "legacy": "重新开始生活，是否一定需要先向共同经历者解释过去？",
+    "portraitIndex": 28
+  },
+  {
+    "id": "ye-wenxue",
+    "name": "叶文雪",
+    "alias": "",
+    "tagline": "叶文洁的妹妹",
+    "group": "origin",
+    "isCore": false,
+    "who": "她在那个年代投入激进的政治运动，父女之间的私人关系也进入了公开的立场判断。",
+    "role": "她的缺席让一份纸面记录显得格外沉重。留下名字的人，已经不能再回答问题。",
+    "storyline": "她提供涉及父亲的材料，自己却在武斗中死去。后来，姐姐被要求在这些已经无法向她求证的内容上签名。",
+    "choices": "她把一家人内部的记忆交给了家庭之外的审查程序。",
+    "events": [
+      "sister-file"
+    ],
+    "concepts": [
+      "scientific-integrity"
+    ],
+    "legacy": "当作者不在了，谁有资格替她说明留下材料的动机？",
+    "portraitIndex": 29
+  },
+  {
+    "id": "cheng-lihua",
+    "name": "程丽华",
+    "alias": "",
+    "tagline": "审查叶文洁的干部",
+    "group": "origin",
+    "isCore": false,
+    "who": "她在叶文洁因信件受到调查时出现，以为她解决困境为由，要求她确认另一份材料。",
+    "role": "她把一种难以看清边界的制度压力落实在一支笔和一份文件上。",
+    "storyline": "谈话从安抚开始，叶文洁拒绝签名以后，气氛和待遇迅速改变。",
+    "choices": "程丽华把同意签字当作配合，把拒绝确认不了解的事实当作对抗。",
+    "events": [
+      "sister-file"
+    ],
+    "concepts": [
+      "scientific-integrity"
+    ],
+    "legacy": "处在这样的房间里，怎样才算自愿签字？",
+    "portraitIndex": 30
+  },
+  {
+    "id": "lei-zhicheng",
+    "name": "雷志成",
+    "alias": "",
+    "tagline": "红岸基地政委",
+    "group": "origin",
+    "isCore": false,
+    "who": "他和杨卫宁一起接触叶文洁，长期掌握山上人员与信息的管理权限。",
+    "role": "两个人都绕过正式上报途径，一人想控制发现怎样公布，另一人要隐藏回复已经发出。",
+    "storyline": "他了解叶文洁的研究，也另有办法监控往来信息。收到外星来信后，他要她对此保持沉默。随后他在崖壁作业中与杨卫宁一同遇难。",
+    "choices": "在叶文洁的供述里，他想独占第一发现者的地位。这是她的判断，当事人再也无法说明。",
+    "events": [
+      "earth-portrait",
+      "sun-noise",
+      "second-log"
+    ],
+    "concepts": [
+      "red-coast",
+      "solar-amplifier"
+    ],
+    "legacy": "一种对动机的推断，能承担多重的道德后果？",
+    "portraitIndex": 31
+  },
+  {
+    "id": "sha-ruishan",
+    "name": "沙瑞山",
+    "alias": "",
+    "tagline": "密云观测站研究人员",
+    "group": "origin",
+    "isCore": false,
+    "who": "叶文洁的学生，专业工作是从布满干扰的信号里读出宇宙微波背景。",
+    "role": "汪淼不再是异象的唯一目击者。两人看到了相似的波动，能读出的信息却不一样。",
+    "storyline": "老师介绍来一位做纳米材料的访客。他耐心解释常规观测，与汪淼一起等到预定时刻，又比对不同卫星的数据。",
+    "choices": "不相信预报，不妨碍他认真核查这份预报。",
+    "events": [
+      "family-visit",
+      "station-check"
+    ],
+    "concepts": [
+      "radio-telescope",
+      "cmb",
+      "universe-flicker"
+    ],
+    "legacy": "多一名独立观察者，排除了哪些错误，还留下哪些？",
+    "portraitIndex": 32
+  },
+  {
+    "id": "xu-bingbing",
+    "name": "徐冰冰",
+    "alias": "",
+    "tagline": "信息安全部门的计算机专家",
+    "group": "origin",
+    "isCore": false,
+    "who": "史强的协作人员，参与魏成线索的调查。她习惯在听讲述的同时分辨哪些问题还需要追问。",
+    "role": "她和史强代表两种互补的调查经验，汪淼则能听懂数学与物理问题的来历。",
+    "storyline": "汪淼跟着史强去见魏成时，她也在场。数学家的自述与随后在家中发现的情况，让调查从学术组织走向具体的案件。",
+    "choices": "她要在一段充满计算和个人回忆的谈话里找到可以查验的事实。",
+    "events": [
+      "war-room",
+      "shen-death"
+    ],
+    "concepts": [
+      "joint-command"
+    ],
+    "legacy": "如果一项研究同时被人保护和阻止，最先应该查谁的记录？",
+    "portraitIndex": 33
+  },
+  {
+    "id": "stanton",
+    "name": "斯坦顿",
+    "alias": "",
+    "tagline": "参与古筝行动的美军上校",
+    "group": "origin",
+    "isCore": false,
+    "who": "美国海军陆战队军官，参与讨论怎样从审判日号获取通信资料。",
+    "role": "作战会议里跨国协作的细节，让抽象的全人类共同防御变得可信。",
+    "storyline": "他起初对史强的态度并不友善。当方案逐渐显出可行性，职业分工把两人放到了同一边。",
+    "choices": "评价一个不熟悉的人提出的方案，要暂时放下军衔和礼节形成的第一印象。",
+    "events": [
+      "canal-choice"
+    ],
+    "concepts": [
+      "joint-command",
+      "gu-zheng-operation"
+    ],
+    "legacy": "敌人带来的团结，在危机消失后还能保存多久？",
+    "portraitIndex": 34
+  },
+  {
+    "id": "trisolar-head",
+    "name": "三体元首",
+    "alias": "元首",
+    "tagline": "远征决策者",
+    "group": "eto",
+    "isCore": false,
+    "who": "三体文明政治与军事决策的核心人物，面对的是一颗可能在下一次恒星近遇中失去生存条件的行星。",
+    "role": "第一卷最后的叙述把曾经只有方向的敌人拆成了不同岗位和不同利益。",
+    "storyline": "他审问发出警告的监听员，又听取科学执政官的报告，承担推动智子工程时整个母星暴露于试验风险的后果。",
+    "choices": "他要用当下母星的资源和安全，换取数百年后目标依然可占领的可能。",
+    "events": [
+      "listener-judgment",
+      "first-departure",
+      "trisolaran-fleet-launch",
+      "sophon-thread",
+      "sophon-eye",
+      "sophon-workshop",
+      "sophon-pairs"
+    ],
+    "concepts": [
+      "sophon-project",
+      "trisolaran-fleet"
+    ],
+    "legacy": "当每一条政策都能被解释为求生，谁还能质疑它的代价？",
+    "emblem": "trisolaris"
+  },
+  {
+    "id": "science-consul",
+    "name": "科学执政官",
+    "alias": "",
+    "tagline": "智子工程的说明者",
+    "group": "eto",
+    "isCore": false,
+    "who": "他向三体元首解释人类技术增长的危险，以及怎样让微观设备先于舰队到达。",
+    "role": "他的汇报让智子从一种无法解释的恐吓，变成有失败史和条件限制的工程。",
+    "storyline": "几次展开事故之后，一张足以制作电路的质子平面终于出现。折叠、测试和远行又给工程提出新的条件。",
+    "choices": "研发者在母星上空承担超大尺度实验，也不得不面对微观世界是否曾有智慧的疑问。",
+    "events": [
+      "trisolaran-fleet-launch",
+      "sophon-thread",
+      "sophon-eye",
+      "sophon-workshop",
+      "sophon-pairs"
+    ],
+    "concepts": [
+      "sophon-project",
+      "dimensional-unfolding",
+      "micro-cosmos"
+    ],
+    "legacy": "被迫生活在试验场里的人，有多少权力拒绝下一次尝试？",
+    "emblem": "sophon"
+  },
+  {
+    "id": "wu-yue",
+    "name": "吴岳",
+    "alias": "",
+    "tagline": "唐号舰长，章北海的老搭档",
+    "group": "support",
+    "isCore": false,
+    "who": "舰长和政委一起从海军转入太空军。对他而言，真正的困难是看得太清楚，知道两支舰队相隔多少基础研究。",
+    "role": "两人的并行故事让人看见，同一个军事判断可以把一个人送离舰桥，也能把另一个人送上舰桥。",
+    "storyline": "他被老搭档公开点出失败倾向，离开部队。多年后，他又走进信念中心，希望获得自己始终没能建立的确信。",
+    "choices": "吴岳愿意承认悲观，也愿意尝试改变。他始终无法像章北海那样把判断与公开角色分开。",
+    "events": [
+      "tang-yard",
+      "space-command-born",
+      "defeat-report",
+      "faith-office"
+    ],
+    "concepts": [
+      "thought-stamp",
+      "defeatism",
+      "space-command"
+    ],
+    "legacy": "如果把吴岳的坦率当成一种能力，他原本适合承担什么任务？",
+    "portraitIndex": 36
+  },
+  {
+    "id": "father-zhang",
+    "name": "章北海的父亲",
+    "alias": "章父",
+    "tagline": "病床上的老军人",
+    "group": "support",
+    "isCore": false,
+    "who": "他曾是章北海与吴岳的上级。儿子从军后的许多思考，仍以能否经得起他的追问为尺度。",
+    "role": "小说在这场对话中留下的空白，让人很难确定章北海从何时开始制定离开的计划。",
+    "storyline": "太空军刚刚建立，章北海来医院询问未来战争。他能得到的是一再思考的提醒，随后父子失去了继续谈论的机会。",
+    "choices": "父亲没有给一名还要长期执行任务的军官交付现成的战略答案。",
+    "events": [
+      "father-hospital"
+    ],
+    "concepts": [
+      "space-command"
+    ],
+    "legacy": "一句少得几乎算不上指令的话，能影响多长的一段军旅生涯？",
+    "portraitIndex": 37
+  },
+  {
+    "id": "sai",
+    "name": "萨伊",
+    "alias": "",
+    "tagline": "联合国秘书长",
+    "group": "face",
+    "isCore": false,
+    "who": "面壁计划公开时站在会场前方的人。她需要把一项依赖秘密的战略，说给有权监督它的公众听。",
+    "role": "她体现了制度对人的两种用法，同时给予一个人巨大的自由，也找到能使他行动的约束。",
+    "storyline": "她宣布四位人选，处理罗辑多次试图摆脱身份的要求，后来又把庄颜与孩子的去向告诉他。",
+    "choices": "她借助罗辑已有的牵挂，把原本不可感的未来变成他必须在意的地方。",
+    "events": [
+      "star-market",
+      "face-wall-plan-launch",
+      "pdc-limits",
+      "family-sleep"
+    ],
+    "concepts": [
+      "face-wall-plan",
+      "pdc"
+    ],
+    "legacy": "要求某人对全体负责时，集体有权使用他的家庭吗？",
+    "portraitIndex": 38
+  },
+  {
+    "id": "shi-xiaoming",
+    "name": "史晓明",
+    "alias": "",
+    "tagline": "史强的儿子，两代危机的见证者",
+    "group": "origin",
+    "isCore": false,
+    "who": "他看出普通人急于给子孙留下一张船票，利用父亲的工作背景给虚构的机会增加可信度。",
+    "role": "把史家父子的两次相见连起来，危机史就有了一条不属于军方的时间线。",
+    "storyline": "逃亡基金骗局败露后，他与父亲在拘押环境下见面。跨过冬眠，罗辑又从他那里听到地面、大低谷与复兴的故事。",
+    "choices": "他曾把远方的恐慌换成眼前的利益，后来不得不自己生活在当年想象的未来。",
+    "events": [
+      "fake-fund",
+      "great-ravine",
+      "reunion-shi",
+      "surface"
+    ],
+    "concepts": [
+      "escape-fund",
+      "great-ravine"
+    ],
+    "legacy": "过去替恐惧开过价的人，后来会怎样讲述恐惧？",
+    "portraitIndex": 39
+  },
+  {
+    "id": "zhang-yuanchao",
+    "name": "张援朝",
+    "alias": "",
+    "tagline": "危机初期的普通家庭成员",
+    "group": "origin",
+    "isCore": false,
+    "who": "张家的生活围绕亲友、积蓄与新生的一代展开。舰队距离以光年计算，他首先想的是子孙能不能得到照顾。",
+    "role": "他给一次宏大的代际动员提供了最小的计量单位，一户人家愿意拿出多少钱。",
+    "storyline": "饭桌上的消息让他卷入逃亡基金的骗局。新生儿到来的喜悦和电话那一端的坏消息几乎同时落到这个家庭。",
+    "choices": "他愿意相信今天的储蓄有可能替还不会说话的孩子买到几个世纪后的安全。",
+    "events": [
+      "fake-fund"
+    ],
+    "concepts": [
+      "escape-fund"
+    ],
+    "legacy": "真正让人上当的，是对世界末日的信任，还是害怕没有尽到责任？",
+    "portraitIndex": 40
+  },
+  {
+    "id": "miao-fuquan",
+    "name": "苗福全",
+    "alias": "",
+    "tagline": "饭桌上的消息来源",
+    "group": "origin",
+    "isCore": false,
+    "who": "他和张援朝、杨晋文常在一起喝酒聊天。钱、人脉和传闻在这张桌子旁有各自的分量。",
+    "role": "群体传播把有限的真实信息放到了一个远远超出其证明能力的结论里。",
+    "storyline": "危机带来无数未获证实的消息。他把自称查到的背景和逃亡机会告诉朋友，使一个陌生人的承诺听起来更可信。",
+    "choices": "他把能查到的家庭背景当成对方确实掌握船票的依据。",
+    "events": [
+      "fake-fund"
+    ],
+    "concepts": [
+      "escape-fund"
+    ],
+    "legacy": "一条消息有一半可以核实，你会怎样处理剩下的一半？",
+    "portraitIndex": 41
+  },
+  {
+    "id": "yang-jinwen",
+    "name": "杨晋文",
+    "alias": "",
+    "tagline": "张援朝和苗福全的老友",
+    "group": "origin",
+    "isCore": false,
+    "who": "他与两位朋友一同议论生活成本、政策变动与看似遥不可及的战争。",
+    "role": "这组三人谈话构成一座小型民间议会，话题总会从人类整体回到每个人的家里。",
+    "storyline": "饭桌上，宏观的财政问题被翻译成工资与积蓄。等到骗局露出端倪，他们又要互相确认损失。",
+    "choices": "在私人消息和公开说法都难以判断的年代，他与朋友试图靠彼此的见识补足信息。",
+    "events": [
+      "fake-fund"
+    ],
+    "concepts": [
+      "escape-fund"
+    ],
+    "legacy": "没有人给普通家庭完整的成本表，它们怎样决定愿意牺牲多少？",
+    "portraitIndex": 42
+  },
+  {
+    "id": "kent",
+    "name": "坎特",
+    "alias": "",
+    "tagline": "罗辑身边的联络人",
+    "group": "face",
+    "isCore": false,
+    "who": "他熟悉联合国的行政与安保程序，负责把面壁者的特殊要求翻译成可以交付的实际事务。",
+    "role": "制度的特殊权限通过一位办事人的认真变得具体。罗辑口中的私人愿望，也可以进入公共预算。",
+    "storyline": "从会场里的引导到寻找理想住所，罗辑很快发现自己只需描述愿望，就有人去寻找对应的资源。",
+    "choices": "他要让计划得到执行，也必须接受自己可能永远不知道这一步有何用途。",
+    "events": [
+      "shot"
+    ],
+    "concepts": [
+      "face-wall-plan",
+      "pdc"
+    ],
+    "legacy": "对一名不知道目的的执行者，什么才算办错了事？",
+    "portraitIndex": 43
+  },
+  {
+    "id": "lin-ge",
+    "name": "林格",
+    "alias": "",
+    "tagline": "哈勃二号的天文观测者",
+    "group": "support",
+    "isCore": false,
+    "who": "在深空观测岗位上，他要找到一支距离遥远、目标尺寸极小的远征舰队。",
+    "role": "从舰队的刷痕到雪地工程，贯穿的是一个相同的问题，怎样让本来不可见的东西留下能读懂的痕迹。",
+    "storyline": "与军方讨论观测计划、分辨尘埃留下的痕迹，林格一线的工作逐渐缩小了人类对来客所处位置的不确定性。",
+    "choices": "有限的望远镜时间要在多个目标之间竞争。要找到远方舰船，有时得把视线移到它周围的介质上。",
+    "events": [
+      "wake",
+      "curse-light"
+    ],
+    "concepts": [
+      "hubble-dust",
+      "cosmic-dust"
+    ],
+    "legacy": "一张照片能告诉指挥官多近的过去？",
+    "portraitIndex": 44
+  },
+  {
+    "id": "xizi",
+    "name": "西子",
+    "alias": "",
+    "tagline": "水滴考察队成员",
+    "group": "support",
+    "isCore": false,
+    "who": "未来舰队派出的四人小组成员之一，与从旧时代醒来的丁仪面对同一件异常光滑的物体。",
+    "role": "让两代科学人员出现在同一间舱室，把几百年的技术进步与更长的文明差距放到了一起。",
+    "storyline": "在螳螂号舱内，他们试着观察和触碰水滴。仪器一再提高放大倍率，意料中的细节始终没有出现。",
+    "choices": "她在考察现场按照实验习惯推进观察，得到的却是一个足以推翻整支舰队预期的空白。",
+    "events": [
+      "capture"
+    ],
+    "concepts": [
+      "droplet",
+      "strong-force"
+    ],
+    "legacy": "面对过于完美的观测结果，何时应该先退到安全距离？",
+    "portraitIndex": 51
+  },
+  {
+    "id": "dion",
+    "name": "狄奥伦娜",
+    "alias": "",
+    "tagline": "君士坦丁堡的魔法师",
+    "group": "origin",
+    "isCore": false,
+    "who": "围城中的女子，经人引荐向皇帝展示近乎不可能的能力。她能接触到密闭空间中的东西。",
+    "role": "她比未来的舰员早了许多个世纪接触到空间的例外，却没有他们的测量条件与概念。",
+    "storyline": "宫廷试图利用这种能力改变围城的结局。等到她最需要那条穿过障碍的路径时，能力却消失了。",
+    "choices": "她冒险拿有限的经验向掌权者作出保证，以为自己还能再次跨过同一道边界。",
+    "events": [
+      "magic-in-constantinople"
+    ],
+    "concepts": [
+      "four-d-fragment",
+      "dimensions"
+    ],
+    "legacy": "一位目击者描述得再准确，如果后人再也看不见同一现象，她会被怎样记载？",
+    "portraitIndex": 59
+  },
+  {
+    "id": "hu-wen",
+    "name": "胡文",
+    "alias": "",
+    "tagline": "云天明的大学同学",
+    "group": "origin",
+    "isCore": false,
+    "who": "他记得一瓶被野草改变了味道的水，也把同学无意中提出的点子做成了饮料生意。",
+    "role": "幸福或灾难往往来自巨大的组织决策。这条横跨银河的线索却从一位同学愿意偿还的人情出发。",
+    "storyline": "得知云天明重病，胡文到医院探望，把自己认为应当归给他的收益带来。钱后来被用来购买恒星。",
+    "choices": "在没有催讨的情形下，他仍决定承认一个早年说过几句话的人对生意的贡献。",
+    "events": [
+      "hu-gift"
+    ],
+    "concepts": [
+      "star-program"
+    ],
+    "legacy": "假如不知对方会怎样使用礼物，还能判断这份礼物的价值吗？",
+    "portraitIndex": 45
+  },
+  {
+    "id": "yun-sister",
+    "name": "云天明的姐姐",
+    "alias": "云天明姐姐",
+    "tagline": "病房外的家人",
+    "group": "origin",
+    "isCore": false,
+    "who": "弟弟的治疗、家庭日常开销和自己的生活一起压在她身上。弟弟敏锐地觉察到她对费用的顾虑。",
+    "role": "她让法律中的自由选择遇到具体的经济关系。即使没有命令，压力也会到达病床。",
+    "storyline": "安乐死获得法律许可以后，她对这种选择的态度进入云天明的判断。叙述紧贴病床上的人，读者主要通过他的感受理解这个家。",
+    "choices": "她既是照料者，又是结束治疗后可能减轻负担的人，这两个身份很难完全分开。",
+    "events": [
+      "hospital"
+    ],
+    "concepts": [
+      "life-choice"
+    ],
+    "legacy": "怎样才能使一个人相信，自己选择继续活下去也是被家人接受的？",
+    "portraitIndex": 46
+  },
+  {
+    "id": "vadim",
+    "name": "米哈伊尔·瓦季姆",
+    "alias": "瓦季姆",
+    "tagline": "PIA 技术规划中心主任",
+    "group": "face",
+    "isCore": false,
+    "who": "维德领导的战略情报局里，瓦季姆负责组织一支要把星际情报目标变成工程方案的技术团队。",
+    "role": "在程心和维德两种强烈意志之间，还有大量把不可能拆成数量和期限的工程人员。",
+    "storyline": "程心进入机构后，方案在讨论、质疑与反复削减载荷中改变形状。看似无关的年轻工程师提出了新的推进思路。",
+    "choices": "面对一个没有成熟产品可以参考的任务，团队仍然得允许专业边界之外的提议得到评估。",
+    "events": [
+      "pia",
+      "sail-route",
+      "brain-cargo"
+    ],
+    "concepts": [
+      "pia",
+      "ladder-plan"
+    ],
+    "legacy": "当验收目标会在研究中改变，技术负责人应该先保护哪些条件？",
+    "portraitIndex": 47
+  },
+  {
+    "id": "fraisse",
+    "name": "弗雷斯",
+    "alias": "",
+    "tagline": "澳大利亚的原住民老人",
+    "group": "origin",
+    "isCore": false,
+    "who": "他在移民潮中把程心与艾AA接进自己的生活。对他而言，陌生人被迫离开家乡并非只存在于这次危机里。",
+    "role": "从执剑人到需要被扶着走路的普通人，程心经历的落差在弗雷斯身边有了被接纳的地方。",
+    "storyline": "他守着屋子，陪伴失明的程心，也在大迁移结束后继续影响她对生活的理解。",
+    "choices": "在物资和空间都被压缩时，他把很有限的一部分安全感分给了刚来的人。",
+    "events": [
+      "australia",
+      "fraisse",
+      "blindness",
+      "sight"
+    ],
+    "concepts": [
+      "australia-order"
+    ],
+    "legacy": "没有能力拯救一个文明时，保护一个人还算多大的行动？",
+    "portraitIndex": 48
+  },
+  {
+    "id": "cao-bin",
+    "name": "曹彬",
+    "alias": "",
+    "tagline": "物理学家，执剑人候选人",
+    "group": "face",
+    "isCore": false,
+    "who": "危机早期曾与丁仪共事，后来与一批跨时代的候选人一起试图劝退程心。",
+    "role": "他的衰老是程心两次冬眠之间的一只钟。工程对旁观者是瞬间完成的，对留下的人却是一生。",
+    "storyline": "抵抗运动后，他继续参与科学工作。掩体时代，他带程心认识太空城和研究设施。再一次与她通话时，他已在太阳系预警中心。",
+    "choices": "即使当初反对她担任执剑人，他仍选择向她解释新世界最关键的事实。",
+    "events": [
+      "candidates",
+      "resistance",
+      "decode",
+      "light-one",
+      "asia-one",
+      "light-two",
+      "collider",
+      "surrender",
+      "wake-ring"
+    ],
+    "concepts": [
+      "resistance",
+      "sword-holder",
+      "spinning-umbrella"
+    ],
+    "legacy": "谁来替一次长达数十年的技术选择讲述中途放弃过的方案？",
+    "portraitIndex": 49
+  },
+  {
+    "id": "bi-yunfeng",
+    "name": "毕云峰",
+    "alias": "",
+    "tagline": "加速器工程师，执剑人候选人",
+    "group": "face",
+    "isCore": false,
+    "who": "曾设计大型粒子加速器。他和维德都对程心当选的后果有顾虑，在人的生命面前却划出不同的界线。",
+    "role": "一位工程师串起竞选、基础科学与星环城的武装危机，同一项建设的用途也随时代发生了变化。",
+    "storyline": "他向警方提出预警，救了遭遇刺杀的程心。后来他参与抵抗与童话研究，又为环日加速器投入数十年。",
+    "choices": "保护一个人的生命与反对她担任执剑人可以同时成立。他选择公开陈述风险。",
+    "events": [
+      "wade-shot",
+      "candidates",
+      "resistance",
+      "decode",
+      "collider"
+    ],
+    "concepts": [
+      "solar-accelerator",
+      "resistance",
+      "spinning-umbrella"
+    ],
+    "legacy": "当设施服务于设计者未曾预料的目标，责任应追溯到多远？",
+    "portraitIndex": 50
+  },
+  {
+    "id": "scott",
+    "name": "尼尔·斯科特",
+    "alias": "斯科特",
+    "tagline": "青铜时代号舰长",
+    "group": "support",
+    "isCore": false,
+    "who": "从末日战役与黑暗战役中活下来的指挥官，另一艘船上没有可以到庭作证的幸存者。",
+    "role": "法律追问的是一次次具体行为，在远航中形成的新共同体却曾把它们看成一个整体。",
+    "storyline": "他带领舰员归航，随后在法庭上面对关于下令、协同与杀人的质询。他和多名高级军官被判终身监禁。",
+    "choices": "法庭必须确定在集体参与的行动中，舰长独自能够决定什么，又需要哪些人的配合。",
+    "events": [
+      "bronze-home"
+    ],
+    "concepts": [
+      "fleet-law",
+      "bronze-age"
+    ],
+    "legacy": "对舰员负责的义务，能不能为伤害另一艘舰上的人提供辩护？",
+    "portraitIndex": 52
+  },
+  {
+    "id": "schneider",
+    "name": "赛巴斯蒂安·史耐德",
+    "alias": "史耐德",
+    "tagline": "青铜时代号目标甄别军官",
+    "group": "support",
+    "isCore": false,
+    "who": "他在审判中解释漫长太空生活如何改变舰员。一返航，他又被要求把技术工作移交给接收人员。",
+    "role": "蓝色空间号继续远航，追击与反击的历史由此改变。他的信号与三体监听员那一次警告遥相呼应。",
+    "storyline": "利用最后一次接触设备的机会，他向蓝色空间号发出拒绝返航的警告，付出了生命。",
+    "choices": "他已经无法改变自己和同伴的判决，仍决定让另一艘船获得地球没有给它的信息。",
+    "events": [
+      "bronze-quantum",
+      "bronze-home",
+      "schneider-warning"
+    ],
+    "concepts": [
+      "fleet-law",
+      "bronze-age"
+    ],
+    "legacy": "发出警告时，他把谁视作同一艘船上的人？",
+    "portraitIndex": 53
+  },
+  {
+    "id": "west",
+    "name": "韦斯特",
+    "alias": "",
+    "tagline": "万有引力号心理医生",
+    "group": "support",
+    "isCore": false,
+    "who": "长期追击把一群人放进封闭而不能随意离开的工作环境。他负责判断其中的失眠、幻觉与压力。",
+    "role": "从医生的视角写四维空间，读者会先失去对自己感官的信任，然后再质疑舱壁。",
+    "storyline": "来自不同舰员的报告一点点积累。狭小舱室中出现不应在场的人，连熟悉环境的研究者也感受到异常。",
+    "choices": "他必须先认真听完病人的描述，才可能知道问题出在个体还是共享环境。",
+    "events": [
+      "cabin"
+    ],
+    "concepts": [
+      "sophon-gap",
+      "universal-gravity"
+    ],
+    "legacy": "怎样给一项可能来自外部、却只被一个人看见的变化保留记录？",
+    "portraitIndex": 54
+  },
+  {
+    "id": "hunter",
+    "name": "詹姆斯·亨特",
+    "alias": "亨特",
+    "tagline": "万有引力号的反执剑人",
+    "group": "support",
+    "isCore": false,
+    "who": "在船上承担餐饮事务的老人，另有一项极少有人知道的安全任务。",
+    "role": "地面执剑人的使命是保住发射权，深空还有人专门负责在某些情况下结束发射权。",
+    "storyline": "水滴来袭时，他开始判断是否需要毁掉广播控制器。很久以后，关一帆用他的名字称呼另一艘船。",
+    "choices": "系统要求他在正常指挥崩溃时独自判断，但他能够接触的情报仍然受岗位与时间限制。",
+    "events": [
+      "hunter"
+    ],
+    "concepts": [
+      "anti-sword",
+      "universal-gravity"
+    ],
+    "legacy": "两套用来保障安全的制度，什么时候会互相妨碍？",
+    "portraitIndex": 55
+  },
+  {
+    "id": "gao-way",
+    "name": "高Way",
+    "alias": "高 Way",
+    "tagline": "微型黑洞研究者",
+    "group": "support",
+    "isCore": false,
+    "who": "参与光速二号所依托的黑洞项目，与曹彬曾经共事。科学城把人类的日常工作安排在一个极端引力环境旁。",
+    "role": "围绕他的探望、判断与传闻，把抽象的参考系差异带进了人类生活。",
+    "storyline": "一次事故使他落向黑洞。从外界观察，他的身影仿佛停在一段被拉得极长的下落过程中。",
+    "choices": "研究者希望制造能保护一整个世界的边界，自己却成了最先越过边界的人之一。",
+    "events": [
+      "light-one",
+      "light-two"
+    ],
+    "concepts": [
+      "light-city",
+      "black-hole"
+    ],
+    "legacy": "在外面的钟和他的钟之间，究竟是谁在等待谁？",
+    "portraitIndex": 56
+  },
+  {
+    "id": "bai-ice",
+    "name": "白Ice",
+    "alias": "白 Ice",
+    "tagline": "太阳系外围探测人员",
+    "group": "support",
+    "isCore": false,
+    "who": "与瓦西里一道接近预警系统发现的薄片，面对一件测量性质都难以确定的来物。",
+    "role": "对水滴的记忆并不能自动预防下一种武器，人类这次连它将改变什么都要重新学习。",
+    "storyline": "在启示号附近，他尝试近距离检查那张纸，又联想到几个世纪前丁仪接近水滴的场景。两次观测都发生在准备充分却想象不足的时候。",
+    "choices": "他必须在有限时间内判断这件东西的危险，最先看到的却是手套安然穿过它。",
+    "events": [
+      "paper-test",
+      "singer-two-dimensional"
+    ],
+    "concepts": [
+      "foil-field",
+      "sentinel"
+    ],
+    "legacy": "历史相似到什么程度，才足以要求观察者停止接近？",
+    "portraitIndex": 57
+  },
+  {
+    "id": "vasily",
+    "name": "瓦西里",
+    "alias": "",
+    "tagline": "启示号一线探测者",
+    "group": "support",
+    "isCore": false,
+    "who": "在太阳系外围参与调查减速的未知来物，与白Ice同属最先接近它的人。",
+    "role": "一只完好无损的手套，是对普通材料危险性的有效试验，对空间将发生什么却几乎没有预测力。",
+    "storyline": "他坚持随同前往，用戴着手套的手接触纸状物。它没有给出常规碰撞应有的阻力。",
+    "choices": "在引力波、影像与现场感知之间，他选择把自己的身体也带入观测距离。",
+    "events": [
+      "paper-test",
+      "singer-two-dimensional"
+    ],
+    "concepts": [
+      "foil-field",
+      "sentinel"
+    ],
+    "legacy": "检测到没有接触伤害，距离确认安全还有多远？",
+    "portraitIndex": 58
+  },
+  {
+    "id": "dew",
+    "name": "露珠公主",
+    "alias": "露珠",
+    "tagline": "云天明童话中的继承人",
+    "group": "story",
+    "isCore": false,
+    "who": "无故事王国里被选定的继承人，针眼画师的出现使她不得不离开宫殿。",
+    "role": "她把画纸、旋转伞和肥皂三组线索放进一段连续的逃亡，让听众先有理由记住它们。",
+    "storyline": "她在宽姨、卫队长与长帆等人的帮助下逃过画像的威胁，又走上前往墓岛的航路。",
+    "choices": "保住性命之后，她仍然要在安稳的国土和通往海域之外的道路之间选择。",
+    "events": [
+      "painting",
+      "sailor",
+      "deep-prince"
+    ],
+    "concepts": [
+      "spinning-umbrella",
+      "fairy-tales"
+    ],
+    "legacy": "如果没有人关心公主能否脱险，这封藏在故事里的信还能完整地留下来吗？",
+    "portraitIndex": 60
+  },
+  {
+    "id": "needle",
+    "name": "针眼画师",
+    "alias": "针眼",
+    "tagline": "云天明童话里的宫廷画师",
+    "group": "story",
+    "isCore": false,
+    "who": "空灵画师的学生，接受冰沙王子的安排，用一卷特殊的纸替继承权之争改变现实。",
+    "role": "直到太阳系开始展开，读者才更容易从画纸上的逼真与世界里的消失之间辨认出警告。",
+    "storyline": "他画下的人会从原处消失。旋转的伞能让画暂时失去效力，深水王子的特殊比例则使他无法照常完成描绘。",
+    "choices": "他把描绘一个人的能力用来消除那个人。画得越完整，对象越失去自己的行动空间。",
+    "events": [
+      "painting",
+      "deep-prince"
+    ],
+    "concepts": [
+      "snow-paper",
+      "fairy-tales"
+    ],
+    "legacy": "一幅保存了所有细节的画，究竟损失了什么？",
+    "portraitIndex": 61
+  },
+  {
+    "id": "long-sail",
+    "name": "长帆",
+    "alias": "",
+    "tagline": "云天明童话中的航海者",
+    "group": "story",
+    "isCore": false,
+    "who": "熟悉海洋的青年，在饕餮鱼封锁航路时与露珠公主相遇。",
+    "role": "读者能从肥皂船推演曲率驱动，也可以只读一个仍然对海的另一边好奇的人。两层故事彼此支撑。",
+    "storyline": "一小块香皂改变了出海的条件。他帮助露珠穿过危险海面，也让故事把守在国内与寻找外界两种选择同时保留下来。",
+    "choices": "他愿意拿一次真实的出航去验证别人以为已不可能的事。",
+    "events": [
+      "sailor",
+      "deep-prince"
+    ],
+    "concepts": [
+      "soap-boat",
+      "fairy-tales"
+    ],
+    "legacy": "明知材料用完以后可能再也回不来，出海还需要什么理由？",
+    "portraitIndex": 62
+  },
+  {
+    "id": "deep-water",
+    "name": "深水王子",
+    "alias": "深水",
+    "tagline": "云天明童话中不服从透视的王子",
+    "group": "story",
+    "isCore": false,
+    "who": "住在墓岛的王子，远近变化没有让他的可见大小随之改变，令人难以判断他的实际身量。",
+    "role": "把距离变化下仍保持不变的特征，同伞、泡泡放在一起，才出现了一组可供解读的物理线索。",
+    "storyline": "露珠一行找到他，画师却无法用习惯的办法把他纳入画中。后来解读者试着从这个不变的量寻找参照。",
+    "choices": "他以自己的存在破坏画师赖以工作的规则，承担起王国的新责任。",
+    "events": [
+      "deep-prince"
+    ],
+    "concepts": [
+      "fixed-prince",
+      "fairy-tales"
+    ],
+    "legacy": "一个生动的比喻和能够验证的物理结论之间，还缺哪些环节？",
+    "emblem": "fable"
+  },
+  {
+    "id": "elder",
+    "name": "种子长老",
+    "alias": "长老",
+    "tagline": "歌者所在航行单元的管理者",
+    "group": "eto",
+    "isCore": false,
+    "who": "站在清理员之上的管理者，负责调配观察条件与批准特定工具。",
+    "role": "人类耗尽一整个时代防范的灾难，在另一套工作分配里只需要很短的批准。",
+    "storyline": "歌者请求使用大眼睛受阻，申请二向箔却异常顺利。长老随后回应了关于母世界的疑问。",
+    "choices": "在他的优先级里，精细地看清一个偏远目标未必值得，结束这个目标反而较为容易。",
+    "events": [
+      "home-front"
+    ],
+    "concepts": [
+      "singer",
+      "fringe-world"
+    ],
+    "legacy": "如果审批突然放宽，真正改变的是目标，还是使用工具的一方？",
+    "emblem": "web"
   }
 ]

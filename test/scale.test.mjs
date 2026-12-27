@@ -5,8 +5,8 @@ import { makeModel, isLand } from '../src/lib/space/models.mjs';
 import { conceptById } from '../src/lib/data.mjs';
 import { destinations } from '../src/lib/voyage.mjs';
 
-test('十四个参照按米数递增，每个标记都能从标尺反查，资料与关联词条完整',()=>{
-  assert.equal(scales.length,14);
+test('二十个参照按米数递增，每个标记都能从标尺反查，资料与关联词条完整',()=>{
+  assert.equal(scales.length,20);
   assert.equal(new Set(scales.map(s=>s.id)).size,scales.length);
   for(const [i,s] of scales.entries()) {
     assert(s.metres>0 && (!i||s.metres>scales[i-1].metres),s.id);

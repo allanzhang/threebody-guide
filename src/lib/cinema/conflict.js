@@ -1,0 +1,547 @@
+import * as T from 'three';
+import {V,add,group,mesh,block,pipe,hoop,beam,lit,batches,orbit,halo,glint,planet,star,ship,tear,cloud,glass,
+        TAU,blue,pearl,amber,teal,rng,step,pulse,mix,clamp,sin,cos,min,max,abs,sqrt,color,line,replaceLine} from './props.js';
+import {cruiser,probeReflection,microLens} from './hull.js';
+import {ridge,haze} from './landscape.js';
+import {hypercube} from '../space/tableaux.js';
+
+function forest({root,sky}){
+ const rand=rng(5062);
+ const signal=star(root,.41,amber,.3,.1,0);
+ const receivers=Array.from({length:17},(_,i)=>{
+   const theta=i*2.399963,r=2.28+rand()*4.84;
+   const end=V(.3+.13*rand(),.1,0),start=V(cos(theta)*r,r*(rand()-.5)*.78,sin(theta)*r);
+   const trail=line(root,[start,end],i%4===0?amber:blue,.3);
+   const light=glint(root,...start.toArray(),i%4?blue:amber,.39);
+   const answer=halo(root,pearl,.432,2.6);
+   return {trail,start,end,light,answer};
+ });
+ const envelope=mesh(root,new T.SphereGeometry(1,64,38),glass(blue,.8),.3,.1);
+ const nova=glint(root,.3,.1,0,amber,1.14);
+ const ocean=cloud(root,22700,()=>{
+   const a=rand()*TAU,r=1.01+rand()**.75*12;
+   return [r*cos(a),.82*(rand()+rand()-1),r*sin(a),rand()<.21?amber:blue,.16+rand()**6*3.62];
+ },.58,.071);
+ ocean.rotation.z=.14;
+ return {animate(p,alt,aspect,quiet=false){
+   const u=p;
+   if(quiet)p=0;
+   const glow=pulse(p,.77,.052),ending=step(.79,.96,p);
+   ocean.material.opacity=.056+step(.17,.58,p)*.27*(1-ending);
+   sky.visible=true;
+   sky.children[0].material.opacity=.18+.24*(1-ending);
+   signal.scale.setScalar(max(.001,1-glow*.31-ending));
+   nova.scale.setScalar(.02+glow*3.56);
+   receivers.forEach(({trail,start,end,light,answer},i)=>{
+     const f=step(.08+i*.014,.41+i*.013,p);
+     const back=step(.51+i*.003,.765,p);
+     light.scale.setScalar(.04+f*.87*(1-.77*ending));
+     trail.material.opacity=.0001+(.45+.28*sin(13*p+i))*f*(1-ending);
+     answer.position.copy(start).lerp(end,back);answer.material.opacity=step(.55,.59,p)*(1-step(.73,.76,p))*(i%3===0?1:0);
+   });
+   envelope.scale.setScalar(.06+8.3*step(.04,.65,p));envelope.material.uniforms.fade.value=.5*(1-step(.29,.7,p));
+   sky.rotation.y=.08*u;
+   return alt?{from:[1.03,9.58,1],roll:.23+p,at:[0,0,0],fov:52}:
+     {from:[sin(u*2)*3.3,1.2+3.35*u,6.2+2.5*u],at:[.12,0,0],roll:.08-.21*p,fov:49};
+ }};
+}
+function city({root}){
+ const rand=rng(5712);
+ const town=group(root);
+ root.fog=new T.FogExp2(0x11253c,.056);
+ const rock=group(root);ridge(rock,0x70605a,1.39);
+ const hazeLayer=haze(rock,amber,.06,.22);
+ const sun=star(rock,.95,amber,1.05,2.14,-11);
+ const earth=mesh(town,new T.PlaneGeometry(80,70),lit(0x152632),0,-4,-10);earth.rotation.x=-1.571;
+ const metal=lit(0x395063,0x9ac4ea);
+ const trees=[];
+ for(let i=0;i<39;i++){
+   const x=i===0?1.54:(rand()-.5)*25,z=i===0?-.36:-1.6-rand()*22;
+   const h=i===0?6.18:3.25+rand()*5.64;
+   const tree=group(town,x,-4,z);
+   pipe(tree,.061,.34,h,metal,0,h/2);
+   trees.push(tree);
+   for(let k=0;k<4;k++){
+     const y=h*(.44+.162*k);
+     const r=h*.18*(1-.073*k);
+     pipe(tree,r,r*.26,.42,metal,0,y);
+     const ring=hoop(tree,r,.018,beam(k%3?blue:amber,2.43),0,y+.221);
+     ring.rotation.x=1.57;
+   }
+   halo(tree,blue,2.83,1.16,0,h+.09);
+ }
+ const windowMat=beam(pearl,1.64);
+ const buildings=batches(town,new T.BoxGeometry(),metal,5200,(d,i)=>{
+   const t=trees[i%trees.length],a=rand()*TAU;
+   const h=t.children[0].scale.y*t.children[0].geometry.parameters.height;
+   const k=Math.floor(rand()*4),r=h*.18*(.41+rand()*.5)*(1-.073*k);
+   d.position.copy(t.position).add(V(r*cos(a),h*(.44+.162*k)+.31,r*sin(a)));
+   d.rotation.y=-a;d.scale.set(.105,.14+rand()**2*.63,.094);
+ });
+ const windows=batches(town,new T.BoxGeometry(.04,.014,.027),windowMat,11360,(d,i)=>{
+   const coords=buildings.instanceMatrix.array,k=(i%5200)*16;
+   d.position.set(coords[k+12]+.048,coords[k+13]+.1*rand(),coords[k+14]+.047);
+   return rand()<.52?amber:blue;
+ });
+ for(let j=0;j<11;j++){
+   const pts=Array.from({length:65},(_,k)=>{const x=(k/64-.5)*38;return [x,-2+j*.47+.37*cos(k*.27+j),-4-j*1.3+sin(x*.66)]});
+   line(town,pts,j%2?amber:pearl,.54);
+ }
+ const flood=haze(town,blue,-.16,.21);
+ const roof=mesh(town,new T.PlaneGeometry(48,45),beam(0x3269a1,.44),0,5,-6);roof.rotation.x=1.57;
+ const hang=cloud(town,6000,()=>[(rand()-.5)*35,4.5+rand()*.47,-rand()*22,pearl,rand()],.64,.057);
+ return {animate(p,alt){
+   const reveal=step(.04,.45,p);
+   rock.position.y=9*reveal;rock.visible=reveal<.96;
+   rock.rotation.y=.2*p;
+   sun.position.y=1.99+reveal*.96;hazeLayer.position.y=1.1;
+   town.position.y=-7.39*(1-reveal);
+   town.visible=reveal>.03;
+   windowMat.color.copy(color(pearl,.38+1.72*reveal));
+   flood.position.x=p*2.5;hang.rotation.y=p*.054;
+   windows.frustumCulled=false;
+   return alt?{from:[-6,1.64,3.27],at:[1.23,-.41,-2],roll:.03,fov:55}:
+    {from:[mix(-1.41,.18,p),mix(.18,.77,p),mix(7.77,4.51,p)],at:[.42,-.02,-2.79],roll:-.096+.15*p,fov:52};
+ }};
+}
+// 40 × 50 艘实例分为八条可追踪的折返带。动画压缩了接触次数和航行时长。
+function fleet({root,sky,key}){
+ const rand=rng(245);
+ const formations=[],formation=group(root),n=2000;
+ // 单个矩形平面，二十列，每列一百艘。最后两艘单独绘制以保留逃逸航迹。
+ const dummies=n-3; // 其余三艘由首舰特写和两艘幸存舰分别绘制
+ const hull=lit(0xb4c2cf,0xdee8ff,45);
+ const skin=new T.CylinderGeometry(.025,.049,.252,8);
+ const wall=batches(formation,skin,hull,dummies,(d,i)=>{
+   const row=Math.floor((i+1)/100),col=(i+1)%100;
+   const x=(col-49.5)*.153,y=0,z=-row*.482;
+   const order=(row+(row%2?99-col:col)/100)/20;
+   d.position.set(x,y,z);
+   formations.push([x,y,z,.475+.437*order,rand(),rand()]);
+ });
+ const jets=batches(formation,new T.BoxGeometry(.065,.037,.071),beam(0x71b9ff,3),dummies,()=>{});
+ const pod=batches(formation,new T.BoxGeometry(.109,.062,.084),lit(0x77828f),dummies,()=>{});
+ const flash=cloud(formation,dummies*4,i=>{
+   const [x,y,z]=formations[i%dummies];
+   return [x,y,z,i<dummies?pearl:i<dummies*3?amber:0xff673e,1.3+rand()];
+ },1,.29);
+ flash.frustumCulled=false;
+ const shards=batches(formation,new T.TetrahedronGeometry(.019),lit(0xaf9785),dummies,(d,i)=>{
+   d.position.set(...formations[i].slice(0,3));
+ });
+ const flagship=cruiser(root);
+ const vessel=flagship.hull;
+ vessel.position.set(-.74,.02,2.37);vessel.rotation.set(-.14,-.29,-.11);
+ const scope=microLens(root);
+ const spear=tear(root),flare=glint(root,0,0,0,pearl,.54);
+ const escape=[ship(root,0,0,0,.068,teal),ship(root,0,0,0,.068,teal)];
+ const tails=escape.map(()=>line(root,[[0,0,0],[0,0,0]],teal,.88));
+ const impact=glint(root,-1.42,.14,2.56,amber,1.36);
+ const spill=add(root,new T.PointLight(0xff762c,0,8),-1.42,.06,2.83);
+ const trail=Array.from({length:20},()=>line(root,[[0,0,0],[0,0,0]],blue,.78));
+ // 舰阵位于外太阳系。冰巨星只作方位参照，视觉尺寸放大。
+ const iceGiant=planet(root,2.28,9,0x7edcff,12.36,-5.46,-22,[-.95,.24,-.47]);
+ iceGiant.rotation.z=1.72;
+ for(const radius of [2.88,3.48,3.54,3.61,3.82,4.26]){
+   const trace=orbit(root,radius,0x96ccff,radius===3.54?.31:.11);
+   trace.position.copy(iceGiant.position);trace.rotation.set(.19,-.41,1.72,'ZXY');
+ }
+ star(root,.33,pearl,-4.65,4.4,-9);
+ const wreck=group(root,-1.45,.05,2.37);
+ const parts=Array.from({length:774},()=>{
+   const a=TAU*rand(),b=(rand()-.5)*2,r=1.08+rand()**2*5.78;
+   return [V((rand()-.34)*4.17,rand()*.64-.32,rand()*.64-.32),V(r*sin(a),r*b,r*cos(a)),rand()**2];
+ });
+ const armor=batches(wreck,new T.BoxGeometry(),lit(0x818691,0xb5c8d2,45),parts.length,(o,i)=>{
+   o.position.copy(parts[i][0]);return i%5?pearl:amber;
+ });
+ armor.frustumCulled=false;
+ const spark=cloud(wreck,9470,()=>{
+   const r=.02+rand()**1.41*2.27,a=rand()*TAU;
+   return [cos(a)*r,2*(rand()-.5)*r,sin(a)*r,rand()<.23?pearl:amber,.27+rand()**2*2.9];
+ },1,.063);
+ const dust=cloud(formation,14410,()=>{
+   const [x,y,z]=formations[Math.floor(rand()*dummies)];
+   return [x+rand()-.5,(rand()-.5)*2,z+rand()-.5,rand()<.49?amber:pearl,.27+1.34*rand()];
+ },.3,.043);
+ const dummy=new T.Object3D(),px=flash.geometry.attributes.position;
+ const reflection=probeReflection(spear,[spear,flare],sky);
+ return {...reflection,animate(p,alt,aspect){
+   const inspection=scope.at(p);
+   const reveal=step(.005,.126,p),close=step(.116,.243,p);
+   const launch=step(.342,.422,p),fracture=step(.408,.473,p),begin=step(.404,.481,p);
+   const f=clamp((p-.475)/.437)*20,row=min(19,Math.floor(f)),frac=f-row;
+   const x=(row%2?1-frac:frac)*15.147-7.5735,z=-row*.482;
+   const exit=step(.907,.988,p),glow=pulse(p,.424,.018);
+   key.position.set(-3,5,2);key.intensity=2.08+glow*2;
+   if(p>=.248&&p<.341)return inspection;
+   const chase=step(.435,.503,p);
+   const early=step(.013,.104,p);
+   spear.position.set(mix(.93-3.23*launch,x,chase)+exit*12,mix(.16,.023,chase)+exit*3,mix(4.13-2.84*launch,z,chase)+exit*2);
+   const nearSize=.018+.208*early;
+   spear.scale.setScalar(mix(nearSize,mix(.079,.143,alt?1:.3),begin));
+   spear.rotation.z=chase>.5?(row%2?1:-1)*1.571:-1.57+.41*(1-launch);
+   spear.rotation.y=chase>.5?0:-.62+.16*close;
+   flare.position.copy(spear.position);flare.position.x+=chase>.5?(row%2?-.15:.15):.19;
+   flare.scale.setScalar(.035+.22*launch+.077*chase);
+   impact.scale.setScalar(.007+glow*4.52);spill.intensity=glow*39;
+   iceGiant.rotation.y=-.25+p*.09;
+   vessel.visible=fracture<.81;
+   vessel.scale.setScalar(1-.82*fracture);
+   vessel.rotation.z=-.11+.65*fracture;
+   flagship.engines.visible=fracture<.37;
+   wreck.visible=p>.405;
+   if(wreck.visible){
+     const age=(p-.405)*5.16;
+     parts.forEach(([start,v,size],i)=>{
+       dummy.position.copy(start).addScaledVector(v,age);
+       dummy.rotation.set(i*.69+age*2.43,i*.277+age*size,age+i);
+       const s=(.011+.085*size)*(1-.87*step(.5,.77,p));
+       dummy.scale.set(s*1.9,s*.23,s*.79);dummy.updateMatrix();armor.setMatrixAt(i,dummy.matrix);
+     });
+     armor.instanceMatrix.needsUpdate=true;
+     spark.scale.setScalar(.012+age*2.5);spark.material.opacity=.92*(1-step(.419,.568,p));
+   }
+   for(let r=0;r<trail.length;r++){
+     const zz=-r*.482,dir=r%2?-1:1;
+     const part=clamp(f-r);
+     replaceLine(trail[r],[[-dir*7.57,0,zz],[(part*2-1)*7.57*dir,0,zz]]);
+     trail[r].material.opacity=max(0,.97-abs(f-r-.53)*.74);
+   }
+   const turn=step(.623,.86,p);
+   escape.forEach((e,i)=>{
+     const origin=[7.42+.153*i,0,-9.158];
+     e.position.set(origin[0]-turn*5,turn*(2.48-i*.61),origin[2]-turn*(4.86+.62*i));
+     e.rotation.z=1.57+.81*turn;e.rotation.y=1.3*turn;
+     replaceLine(tails[i],[origin,e.position.toArray()]);
+     tails[i].material.opacity=.66*(1-step(.82,.968,p));
+   });
+   dust.material.opacity=.45*step(.69,.968,p);dust.position.y=.35*turn;
+   for(let i=0;i<dummies;i++){
+     const [u,v,w,at,a,b]=formations[i],age=p-at;
+     const k=1-step(0,.018,age);
+     const fear=step(.551,.86,p)*(i>200?1:0);
+     const jx=(a-.5)*.23*fear,jy=(b-.5)*1.46*fear;
+     dummy.position.set(u+jx,v+jy,w);dummy.scale.setScalar(k);
+     dummy.rotation.set(fear*(a-.53),0,fear*(b-.53));
+     dummy.updateMatrix();wall.setMatrixAt(i,dummy.matrix);
+     dummy.position.y-=.085*k;dummy.updateMatrix();pod.setMatrixAt(i,dummy.matrix);
+     dummy.position.y-=.068*k;dummy.updateMatrix();jets.setMatrixAt(i,dummy.matrix);
+     dummy.position.set(u+jx+(a-.5)*age*4,jy+age*(b-.5)*4.4,w+age*1.6*(a-1));
+     dummy.scale.set(1-k,(1-k)*1.57,(1-k)*.6);
+     dummy.rotation.set(p*9+i,p*11+b,i*.78);dummy.updateMatrix();shards.setMatrixAt(i,dummy.matrix);
+     for(let j=0;j<4;j++){
+       const ix=i+j*dummies;
+       if(age<0||age>.053+.078*b)px.setXYZ(ix,2000,2000,2000);
+       else{
+         const angle=i*39.4+j*TAU/4,r=age*(j+2.4)*(1.26+a);
+         px.setXYZ(ix,u+jx+cos(angle)*r,v+jy+sin(angle)*r,w+age*b*1.36);
+       }
+     }
+   }
+   px.needsUpdate=true;
+   for(const obj of [wall,pod,jets,shards])obj.instanceMatrix.needsUpdate=true;
+   const track=step(.442,.51,p)*(1-exit),cx=x*.37*track;
+   if(p<.248){
+      // 舰阵、航母外壳、镜面。检视段为分级特写，舰间距离已压缩。
+      const from=V(4.43,6.85,13.51).lerp(V(alt?-3.52:-1.95,alt?2.47:1.24,6.95),reveal)
+        .lerp(V(alt?1.36:.84,.263,4.87),close);
+      const at=V(0,.06,-2.56).lerp(V(aspect<1?.24:-.34,.21,2.64),reveal).lerp(spear.position,close);
+      return {from:from.toArray(),at:at.toArray(),roll:-.14+.17*close,fov:44,offset:.06};
+   }
+   if(p<.458){
+     return {from:alt?[.74,1.78,5.74]:[-3.41+launch*1.52,1.21,6.53],at:[-.76+1.64*(1-launch),.19,2.45+(1-launch)*1.21],fov:47,roll:-.16+launch*.18};
+   }
+   const shot=step(.458,.565,p);
+   if(alt&&p<.91)return {from:[x+.38,1.32,z+2.69],at:[x-.18,.01,z-.32],fov:56,roll:-.04+sin(p*14)*.084,offset:.02};
+   return {from:[cx+mix(-8.95,1.96,shot),mix(2.47,9.06,shot)+exit*1.28,mix(3.17,7.95,shot)],at:[mix(-6.77,cx,shot),-.27,mix(-.2,-4.12,shot)],roll:-.07+p*.12,fov:51,offset:.017};
+ }};
+}
+
+function battle({root}){
+ const east=group(root,-1.31,.3,0);
+ const ships=Array.from({length:5},(_,i)=>{
+   const a=i*TAU/5;
+   const g=ship(east,cos(a)*2.1,sin(a)*1.88,-sin(a*2)*1.41,.55,i===1?blue:amber);
+   g.rotation.y=.68;return g;
+ });
+ const west=group(root,3.5,-.11,-1.22);
+ ships.push(ship(west,-.43,.81,0,.55),ship(west,.43,-.96,.26,.56,amber));
+ const blasts=[0,2,3,4,6].map((id,j)=>{
+   const pos=ships[id].position;
+   const anchor=id===6?west:east;
+   const ring=mesh(anchor,new T.SphereGeometry(1,30,16),glass(j===3?blue:amber,.82),...pos.toArray());
+   const light=glint(anchor,...pos.toArray(),j===3?blue:amber,.58);
+   const sender=ships[[3,3,1,3,5][j]];
+   const arc=line(anchor,[sender.position,pos],j===3?blue:amber,.5);
+   return {id,ring,light,arc,at:[.31,.36,.63,.4,.54][j]};
+ });
+ const glow=halo(root,blue,21,.18,2,-2,-5);
+ return {animate(p,alt){
+   for(const {id,light,ring,arc,at} of blasts){
+     const age=p-at;
+     ring.visible=age>=0&&age<.24;ring.scale.setScalar(.12+max(0,age)*6.2);
+     ring.material.uniforms.fade.value=.91*(1-step(0,.24,age));
+     light.scale.setScalar(.02+1.63*pulse(p,at,.042));arc.material.opacity=pulse(p,at-.035,.04);
+     const k=step(at,at+.17,p);
+     ships[id].rotation.z=k*.94;ships[id].scale.setScalar(.55-k*.46);
+     for(const item of ships[id].children)if(item.isSprite)item.material.opacity=1-k;
+   }
+   glow.material.opacity=.69+.31*sin(4*p);east.rotation.y=p*.45-.14;west.rotation.y=.8-p;
+   return alt?{from:[5.1,3.6,6.26],at:[.69,.16,-.22],fov:56}:
+     {from:[1.77-p*2.44,.64,9.63-p*1.45],at:[.18,0,.11],fov:45,roll:.14-.22*p};
+ }};
+}
+
+function grave({root}){
+ const rand=rng(7415);
+ const field=group(root),system=group(root);
+ const sign=block(field,[1.57,2.65,.41],lit(0x303642,0xc4d3ef,45),0,-.46,0);
+ sign.rotation.y=-.16;
+ const track=Array.from({length:161},(_,i)=>{
+  const x=i/160,t=(x*3)%1;
+  return [x*1.17-.59,.42*pulse(t,.44,.038)-.17*pulse(t,.5,.035)+.073*pulse(t,.72,.07)-.18,.251+x*.19];
+ });
+ line(field,track,teal,.95);
+ const dot=glint(field,0,0,0,teal,.18);
+ const moon=planet(field,1.47,4,0xd1cbbb,-4.6,2.23,-11);
+ ridge(field,0x29374b,.6);
+ haze(field,blue,-1.64,.16);
+ batches(field,new T.BoxGeometry(.032,1,.023),lit(0x425957),1080,(o,i)=>{
+   o.position.set((rand()-.5)*14,-2.13,-3.6+rand()*7);
+   o.scale.y=.22+rand()*.97;o.rotation.z=(rand()-.5)*1.15;
+ });
+ const sol=star(system,1.2,amber,0,0,0);
+ const earth=planet(system,.27,1,blue,3.93,.09,.09);
+ const switches=group(system);
+ // 分布图展示装置仍在等待，没有在威慑成立后引爆它们。
+ const spots=Array.from({length:3614},(_,i)=>{
+  const a=i*2.39996,r=1.76+2.13*rand(),z=rand()*2-1;
+  return [r*sqrt(1-z*z)*cos(a),r*.69*z,r*sqrt(1-z*z)*sin(a)];
+ });
+ const lights=cloud(switches,spots.length,i=>[...spots[i],i%4?blue:teal,1.8+2*rand()],.88,.086);
+ batches(switches,new T.OctahedronGeometry(.016),lit(0xbcc9df),spots.length,(o,i)=>{o.position.set(...spots[i])});
+ const arcs=[];
+ for(let i=0;i<6;i++){
+   const ray=line(system,[[3.93,.09,.09],spots[19+i*71]],teal,.56);
+   const ring=orbit(system,1.9+i*.32,blue,.23,i*.43);
+   ring.rotation.x=i*.87;
+   arcs.push(ray);
+ }
+ const beacon=glint(system,3.93,.09,.38,teal,.72);
+ return {animate(p,alt){
+   const move=step(.13,.48,p),beat=pulse(p*5%1,.44,.094);
+   dot.position.set(...track[Math.floor(p*480)%160]);
+   field.visible=p<.46;field.position.set(0,-move*10,0);
+   system.visible=p>.14;system.position.set(0,8.1*(1-move),-2.2*(1-move));
+   lights.material.opacity=.34+step(.33,.62,p)*.46+.2*beat;
+   beacon.scale.setScalar(.48+beat);
+   arcs.forEach((a,i)=>a.material.opacity=.08+pulse((p*3)%1,.04+i*.15,.08)*.7);
+   sol.rotation.y=.46*p;moon.rotation.y=.1*p;earth.rotation.y=p;
+   return {from:[(alt?3.12:-1.69)+p*2,.27+p*1.89,5.62+move*5.21],at:[move*.37,0,0],fov:alt?54:42,roll:p*.05};
+ }};
+}
+
+function handover({root}){
+ const globe=planet(root,2.47,1,blue,.48,-1.05,0,[-.57,.61,.4]);
+ globe.rotation.y=-.72;
+ const terminals=[
+  [-3.63,1.8,.35],[-.82,.45,1.6],[.48,.84,1.61],[2.4,.15,1],[1.64,-.47,2.16],[-1.48,-.74,1.52]
+ ];
+ star(root,.35,amber,-5.26,2.57,-3.6);
+ const nodes=terminals.map((end,i)=>{
+   const from=[i?5.4-i*1.4:-5.7,4.8+i%2,2.21+sin(i)*2.4];
+   const endV=V(...end),start=V(...from);
+   const shell=tear(root);shell.scale.setScalar(.293);
+   shell.quaternion.setFromUnitVectors(V(0,-1,0),endV.clone().sub(start).normalize());
+   const path=line(root,[from,end],amber,.46);
+   const trail=line(root,[from,from],pearl,.72);
+   const power=glint(root,...end,blue,.46);
+   const alarm=glint(root,...end,0xff5e31,.62);
+   const bracket=hoop(root,.185,.008,beam(blue,1.85),...end);
+   return {start,endV,shell,path,trail,power,alarm,bracket};
+ });
+ for(let k=0;k<3;k++){
+   const r=orbit(root,2.62+k*.2,blue,.22,.48*k);
+   r.position.copy(globe.position);r.rotation.x=.62-.22*k;
+ }
+ return {animate(p,alt){
+   nodes.forEach(({start,endV,shell,path,trail,power,alarm,bracket},i)=>{
+     const t=.784+i*.038,q=step(.03,t,p),gone=step(t-.008,t+.049,p);
+     shell.position.copy(start).lerp(endV,q);shell.visible=gone<.91;
+     power.scale.setScalar(1-gone);alarm.scale.setScalar(pulse(p,t,.032)*2.69);
+     bracket.material.color.copy(color(gone>.55?0xf83d20:blue,1.78));bracket.rotation.z=p*2;
+     path.material.opacity=.4-.31*gone;
+     replaceLine(trail,[start.clone().lerp(endV,max(0,q-.27)).toArray(),shell.position.toArray()]);
+     trail.material.opacity=.97*(1-gone);
+   });
+   return alt?{from:[-4.25,5.44,8.43],at:[-.33,.53,0],roll:.1*p}:
+     {from:[.55-p*1.32,1.27-p*.64,12.03-3.5*p],at:[-.45,.79-.86*p,0],fov:43,roll:.06-p*.13};
+ }};
+}
+
+function four({root,sky}){
+ const rand=rng(503);
+ const burial=group(root,.18,0,-.15);
+ const passage=group(root);
+ const shipLayer=cruiser(passage),shipOrigin=shipLayer.hull;
+ shipOrigin.position.set(.05,.18,.07);
+ const chamber=group(passage,-.16,.23,.67);
+ const wallMaterial=lit(0x697d88,0xcccfd5,47);
+ const cell=block(chamber,[1.54,1.17,1.21],wallMaterial);
+ add(chamber,new T.LineSegments(new T.EdgesGeometry(cell.geometry),new T.LineBasicMaterial({color:blue})));
+ const ribs=group(chamber);
+ const seal=lit(0x293746,0xffcd7b,36),trim=lit(0x8595a5,0xffd798,49);
+ for(const sign of [-1,1]){
+   for(const plane of [-1,1]){
+     block(ribs,[.075,1.23,.078],trim,.76*sign,0,.6*plane);
+     block(ribs,[1.5,.064,.074],seal,0,.59*sign,.61*plane);
+     block(ribs,[.042,.048,1.24],trim,.77*sign,.59*plane,0);
+   }
+   block(ribs,[1.27,.031,.032],beam(amber,2.17),0,.47*sign,.622);
+   const lid=pipe(ribs,.41,.41,.048,seal,0,0,.614*sign);
+   lid.rotation.x=1.57;
+   hoop(ribs,.341,.029,trim,0,0,.635*sign);
+   hoop(ribs,.256,.007,beam(blue,1.85),0,0,.642*sign);
+   const core=pipe(ribs,.19,.19,.023,trim,0,0,.657*sign);
+   core.rotation.x=1.57;
+ }
+ batches(ribs,new T.BoxGeometry(.057,.16,.985),seal,10,(o,i)=>{
+   o.position.set(i*.147-.66,.539,0);
+ });
+ batches(ribs,new T.BoxGeometry(.046,.029,.91),beam(blue,1.5),16,(o,i)=>{
+   o.position.set(i%2?.776:-.776,Math.floor(i/2)*.123-.412,0);
+ });
+ const glow=new T.MeshPhongMaterial({color:0xffd38d,emissive:0xc65819,shininess:60});
+ const capsule=mesh(chamber,new T.OctahedronGeometry(.37,0),glow);
+ hoop(chamber,.489,.022,beam(amber,1.75));
+ const rim=hoop(chamber,.46,.014,beam(blue,2.37));rim.rotation.x=1.22;
+ const probe=group(passage);
+ const shell=tear(probe);
+ const interior=batches(probe,new T.TorusGeometry(.348,.024,6,32),beam(amber,1.74),14,(o,i)=>{
+   o.rotation.y=1.57;
+   o.position.x=-.75+i*.095;
+   o.scale.setScalar(.12+.91*sin((i+.5)*Math.PI/14)**.72);
+ });
+ const needle=glint(probe,0,.06,.24,blue,1.21);
+ const paths=Array.from({length:7},(_,i)=>line(probe,[[.37,.11,0],[1.21,.8,.75]],teal,.81));
+ const shellCut=new T.MeshBasicMaterial({color:blue,wireframe:true,transparent:true,opacity:.15,depthWrite:false});
+ const xray=mesh(probe,shell.geometry,shellCut);xray.rotation.copy(shell.rotation);
+ const metal=lit(0x344352,0xb2baed,14);
+ hoop(burial,2.73,.29,metal);
+ for(const side of [-1,1]){
+   hoop(burial,2.49,.026,beam(teal,1.85),0,0,.15*side);
+   hoop(burial,3.03,.014,beam(blue,1.66),0,0,.1*side);
+   hoop(burial,2.87,.072,metal,0,0,.29*side);
+ }
+ batches(burial,new T.BoxGeometry(),metal,2630,(o,i)=>{
+   const a=i*TAU/2630,r=2.49+rand()*.51;
+   const h=.09+rand()**3*.58;
+   o.position.set(cos(a)*r,sin(a)*r,(rand()-.5)*.6);
+   o.rotation.z=a;o.scale.set(h,.018+rand()*.1,.14+rand()*.61);
+ });
+ batches(burial,new T.BoxGeometry(.23,.012,.047),beam(pearl,1.47),1330,(o,i)=>{
+   const a=TAU*rand(),r=2.68+.41*rand();
+   o.position.set(r*cos(a),r*sin(a),.31+rand()*.19);o.rotation.z=a;return i%8?teal:amber;
+ });
+ const cube=group(root,.22,0,.18);
+ const points=hypercube(0);
+ const edges=[];
+ points.forEach((pt,i)=>{
+   for(const bit of [1,2,4,8])if(!(bit&i)){
+    const link=line(cube,[pt,points[i^bit]],bit===8?amber:pearl,.84);
+    edges.push({link,i,j:i^bit});
+   }
+ });
+ const dots=points.map((pt,i)=>halo(cube,i<8?amber:teal,.37,2.7,...pt));
+ const oasis=mesh(root,new T.SphereGeometry(.34,45,28),glass(teal,.95),-.82,-.44,1.93);
+ const ruins=cloud(root,19300,()=>{
+   const a=rand()*TAU,r=3.44+rand()**1.64*7;
+   return [r*cos(a),r*sin(a),(rand()+rand()-1)*r*.41,rand()<.2?amber:blue,.33+rand()**4*2.5];
+ },.74,.07);
+ const craft=ship(root,-1,-1.9,1,.37);
+ const lens=glint(burial,2.65,.7,.56,teal,.85);
+ return {animate(p,alt){
+   const unveil=step(.088,.209,p),reach=step(.23,.319,p),enter=step(.335,.514,p),ebb=step(.756,1,p);
+   passage.visible=enter<.999;
+   passage.scale.setScalar(1-.985*enter);
+   passage.position.y=enter*3.43;
+   passage.rotation.set(.19-.3*reach,-.57+.76*unveil,-.08-.26*reach);
+   shipLayer.section(.98*unveil*(1-step(.26,.32,p)));
+   shipOrigin.position.set(-.13-2.01*reach,-.17+.56*reach,-.13-1.14*reach);
+   shipOrigin.rotation.set(.16,.17+.59*reach,.16);
+   chamber.position.z=1.15-.51*reach;
+   ribs.visible=unveil<.41;
+   chamber.rotation.set(.15+.35*p,.34+1.48*p,.09);
+   chamber.scale.setScalar(.81-.52*unveil-.28*reach);
+   cell.material.transparent=true;cell.material.opacity=1-.94*unveil;cell.material.depthWrite=p<.125;
+   capsule.rotation.set(p*11,1.82*p,p*8);
+   probe.position.set(2.78-reach*2.26,-.38,1.88);
+   probe.scale.setScalar(.012+reach*1.04);probe.visible=reach>.04;
+   shell.visible=p<.298;xray.visible=p>=.298;
+   const penetrate=step(.266,.353,p);
+   interior.visible=penetrate>.31;
+   interior.position.x=1.14*step(.317,.405,p);
+   needle.position.set(.32,.12+1.15*penetrate,.32+1.09*penetrate);
+   needle.scale.setScalar(.02+.93*pulse(p,.323,.035));
+   paths.forEach((l,i)=>{
+     const a=TAU*i/7;
+     l.material.opacity=.89*pulse(p,.321,.042);
+     replaceLine(l,[[.21,.2*cos(a),.16*sin(a)],needle.position.toArray()]);
+   });
+   const q=hypercube(p*4.72);
+   edges.forEach(({link,i,j})=>replaceLine(link,[q[i],q[j]]));
+   dots.forEach((dot,i)=>dot.position.set(...q[i]));cube.scale.setScalar((1.57-.39*p)*(.0001+step(.373,.498,p))*(1-.97*step(.58,.77,p)));
+   const shrink=1-.968*ebb;
+   burial.scale.setScalar((.02+step(.381,.602,p))*shrink);
+   burial.visible=p>.378;cube.visible=p>.366&&p<.871;
+   cube.rotation.set(.28,.49-.52*p,-.15+.57*p);
+   burial.rotation.set(.15*sin(3*p),-.62+.61*p,.32*p);
+   ruins.visible=p>.368;
+   ruins.scale.x=ruins.scale.y=1-.82*ebb;
+   ruins.rotation.y=-.38+p*.52;ruins.rotation.z=.24*p;
+   ruins.scale.z=1-.975*step(.66,.99,p);ruins.material.opacity=.78*(1-.62*step(.72,1,p));
+   craft.visible=p>.407;craft.position.x=-2.87+p*3.9;craft.rotation.z=.23;
+   craft.scale.setScalar(.37*enter*(1-.89*ebb));
+   oasis.position.set(-.41+p*2.7,-1.39+.61*p,1.33-p);
+   oasis.scale.setScalar(.01+step(.643,.744,p)*(1-.98*ebb));
+   lens.scale.setScalar(.55+.88*sin(6*p)**2);sky.rotation.z=-.27*p;
+   const out=step(.045,.203,p),distance=4.47+1.86*out-1.23*reach+3.96*enter;
+   return alt?{from:[3.11+enter,2.6,4.31+2.52*enter],at:[.17,-.14,.61*(1-enter)],fov:51,roll:.34*p}:
+     {from:[.52-p*1.32,.96-1.41*out+.84*enter,distance],at:[-.4+.57*out,.14-.19*out,.87*(1-enter)],roll:.12-p*.26,fov:45};
+ }};
+}
+
+function strike({root}){
+ const rand=rng(470);
+ const target=star(root,1.28,amber,.69,.45,-1.2);
+ star(root,.49,0xff7849,-5,2.26,-10);star(root,.31,pearl,5.39,1.51,-8);
+ const world=planet(root,.91,5,0xc89163,-1.93,-.84,1.3,[.74,.53,-.29]);
+ const storm=glint(root,.69,.45,-1.2,0xffad58,2.62);
+ const impact=glint(root,0,0,0,pearl,.46);
+ const trail=line(root,[[6,4,-1],[6,4,-1]],pearl,.9);
+ const shell=mesh(root,new T.SphereGeometry(1,76,45),glass(0xff8761,.54),.69,.45,-1.2);
+ const shock=hoop(root,1,.017,beam(amber,2.25,.77),.69,.45,-1.2);shock.rotation.x=1.23;
+ const ejecta=cloud(root,27860,()=>{
+   const a=rand()*TAU,s=rand()*2-1,r=sqrt(1-s*s),d=.32+rand()**.7*.81;
+   return [cos(a)*d*r,s*d,sin(a)*d*r,rand()<.54?0xff6f35:amber,.54+rand()**4*4.8];
+ },.88,.089);
+ ejecta.position.copy(target.position);
+ const fire=halo(root,0xff491d,7,.89,-1.93,-.84,1.28);
+ return {animate(p,alt){
+   const q=step(.05,.385,p),burst=step(.38,.91,p),flash=pulse(p,.393,.05),spent=step(.79,.99,p);
+   impact.position.set(6.4-q*5.62,3.77-q*3.18,-1.1);
+   replaceLine(trail,[[6.4,3.77,-1.12],impact.position.toArray()]);trail.material.opacity=(1-step(.38,.44,p))*.66;
+   impact.scale.setScalar(.92*(1-burst));storm.scale.setScalar(.06+flash*2.25+burst*.32);
+   target.scale.setScalar(1-.83*burst+.13*flash);world.rotation.y=p*.79;
+   world.userData.uniforms.exposure.value=.73+step(.55,.64,p)*1.59-spent*2.17;
+   const r=.042+burst*7.55;
+   shell.scale.setScalar(r);shock.scale.setScalar(r*1.28);ejecta.scale.setScalar(r);
+   shell.material.uniforms.fade.value=.54*(1-spent);
+   shock.material.opacity=.75*(1-spent);fire.material.opacity=pulse(p,.7,.17);
+   ejecta.material.opacity=.88-.63*spent;
+   return alt?{from:[-4.17,3.4,8.66],at:[.32,0,0],roll:.24}:
+    {from:[.56+p*2.4,.27,8.34+p*4.74],at:[.06,0,0],fov:45,roll:-.062+.15*p};
+ }};
+}
+export const conflict={forest,city,fleet,battle,grave,handover,four,strike};

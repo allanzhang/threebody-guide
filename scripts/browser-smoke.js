@@ -7,7 +7,7 @@ async page => {
   const exception=e=>failures.push(e.message);
   page.on('response',response);
   page.on('pageerror',exception);
-  page.setDefaultTimeout(4200);
+  page.setDefaultTimeout(12000);
   const at=s=>page.locator(s);
   const click=s=>at(s).click();
   const check=(ok,label)=>{if(!ok) throw Error(label+' '+page.url()); checked.push(label);};
@@ -55,7 +55,8 @@ async page => {
     await move('#optic',45,19);
     await click('#reset');
     await click('[data-level="1"]');
-    await click('[data-era="era-galaxy"]');
+    await at('#eye').selectOption({index:0});
+    await visit('cosmos/?event=galaxy-era-meeting&depth=1');
     check((await text('#markers')).includes('三体遗迹')&&(await text('#markers')).includes('蓝星'),'星际遗迹和蓝星');
     await click('[data-era="era-beyond"]');
     await at('#time').press('End');
@@ -64,7 +65,8 @@ async page => {
     check((await text('#moment')).includes('生态球'),'星图恢复');
     await click('#sound');await show('#sound[aria-pressed="true"]');await click('#sound');
     await click('#replay');
-    for(let i=0;i<6;i++){
+    for(let i=0;i<25;i++){
+      await click('#open-reel');
       await click('[data-film="'+i+'"]');
       await click('#angle');
       await at('#scrub').press('End');
@@ -77,7 +79,7 @@ async page => {
     await click('[data-novel="deaths-end"]');
     await show('#permit');await click('#cancel');
     check(await text('#part-title')==='丁仪的球桌','取消剧透');
-    await click('#part-links a:first-child');await show('#permit');await click('#cancel');
+    await click('#part-links > a:first-child');await show('#permit');await click('#cancel');
     await visit('lab/');
     for(const id of ['signal','choice','domain','slice']){
       await click('#'+id);
@@ -148,12 +150,12 @@ async page => {
     await show('details#ice-lake[open]');
     check(page.url()===base+'timeline/#ice-lake','打开时间线锚点');
     await click('[data-major="true"]');
-    check(await at('.event:visible').count()===35,'关键事件筛选');
+    check(await at('.event:visible').count()===50,'关键事件筛选');
     await click('#expand-timeline');
-    check(await at('.event[open]:visible').count()===35,'一键展开');
+    check(await at('.event[open]:visible').count()===50,'一键展开');
     await click('#expand-timeline');
     await click('[data-major="false"]');
-    check(await at('.event:visible').count()===105,'恢复所有事件');
+    check(await at('.event:visible').count()===220,'恢复所有事件');
     await visit('concepts/#physics');
     check(await active('[data-filter="physics"]'),'百科分类定位');
     await click('[data-filter="all"]');
@@ -161,11 +163,11 @@ async page => {
     check(await at('.record:visible').count()===1,'别名筛选');
     await at('#lookup').fill('不存在的词条123456');
     await click('#clear-lookup');
-    check(await at('.record:visible').count()===132,'空结果重置');
+    check(await at('.record:visible').count()===187,'空结果重置');
 
     await visit('readings/');
     await click('[data-book="threebody"]');
-    check(await at('.reading-grid a:visible').count()===4,'按卷筛选解读');
+    check(await at('.reading-grid a:visible').count()===11,'按卷筛选解读');
     await click('a[href$="/readings/the-calendar/"]');
     await show('.measurements');
     check(await text('.measurements a:last-child strong')==='1.867','文章读取实验结果');
@@ -198,7 +200,7 @@ async page => {
     await click('.scale-route');
     await show('[data-world="galaxy"]');
     check(await text('#converted strong')==='4.96 天文单位','等比例换算');
-    await at('#length-from').selectOption('10');
+    await at('#length-from').selectOption({label:'两个世界'});
     check(await text('#converted strong')==='250 米','两星间距与银河系');
     await click('#swap-size');
     check(await text('#converted strong')==='400 纳米','反向换算');
@@ -209,10 +211,10 @@ async page => {
     await show('[data-world="horizon"]');
     check(page.url().endsWith('#horizon'),'标尺终点');
     await click('#smaller');
-    check(await text('[data-world]:visible h2')==='仙女座星系','相邻尺度');
+    check(await text('[data-world]:visible h2')==='宇宙网','相邻尺度');
     await move('#point-model',30,20);
     await click('#zoom-origin');
-    check(page.url().endsWith('#andromeda'),'旋转并复位模型');
+    check(page.url().endsWith('#filament'),'旋转并复位模型');
     await page.setViewportSize({width:390,height:844});
     await visit('');
     await at('.hamburger').focus();

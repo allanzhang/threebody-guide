@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import {pageUrl,eventById,chapters} from '../lib/data.mjs';
+import {scenes} from '../lib/chronology.mjs';
+import {artwork} from '../lib/editorial.mjs';
+import {days,phases} from '../lib/trisolaris.mjs';
+import '../styles/almanac.css';
+const number=n=>String(n+1).padStart(2,'0');
+const caption=i=>i<7?'游戏演绎':i<10?'通信档案':i<13?'两地记录':'后世所知';
+const reference=e=>{
+ const i=chapters.findIndex(c=>c.events.includes(e));
+ if(i<0)throw Error('未收录的事件 '+e);
+ return ['/reader/?part='+(i+1),['卷一','卷二','卷三'][['threebody','dark-forest','deaths-end'].indexOf(chapters[i].bookId)]+' · '+chapters[i].section];
+};
+const images=new Map(scenes.map(([key,,,file])=>[key,artwork(file)]));
+---
+<Base title="三日之下 · 三体文明史" description="从干仓前的湖水到宇宙归还质量的请求，沿三颗太阳下的十五个时刻，分清游戏、通信记录与后人所知。">
+<section class="almanac" data-almanac data-eye="2">
+  <div class="sunset">
+    <img id="calendar-art" src={artwork('trisolaris')} alt="" fetchpriority="high"/>
+    <canvas id="calendar-film" aria-hidden="true"></canvas>
+    <canvas id="turn-view" tabindex="0" aria-label="拖动或按方向键旋转，双击复位"></canvas>
+  </div>
+  <div class="solar-frame wrap">
+    <header>
+      <h1>三日之下 <span>三体文明史</span></h1>
+      <nav class="phases js-only" aria-label="选择历史阶段">
+       {phases.map((label,i)=><button data-age={i} aria-pressed={i===0}><small>0{i+1}</small>{label}</button>)}
+      </nav>
+    </header>
+    <div class="sun-story">
+      <div class="sun-tabs js-only">
+       <button aria-pressed="true" data-voice="yes">处境想象</button><button aria-pressed="false" data-voice="no">原著依据</button>
+      </div>
+      <div id="passages" aria-live="polite">
+       {days.map(({id,stamp,title,voice,record,event,scene,start,end},i)=>{
+         const [href,label]=reference(event);
+         return <article data-age-label={days[i].group} data-day={id} data-still={images.get(scene)} data-scene-id={scene} data-start={start} data-end={end} hidden={i!==0}>
+          <h2>{title}</h2>
+          <small>{caption(i)}　/　{stamp}</small>
+          <p class="experience">{voice}</p><p class="evidence">{record}</p>
+          <nav class="day-links">
+            <a href={pageUrl(href)}>{label} ↗</a>
+            <a href={pageUrl('/scenes/?scene='+scene+'&t='+Math.round(start*1000))}>对应镜头 ↗</a>
+            <a href={pageUrl('/timeline/#'+event)} title={eventById.get(event).title}>相关事件 ↗</a>
+          </nav>
+         </article>
+       })}
+      </div>
+    </div>
+    <div class="sun-clock js-only">
+      <div class="sun-controls">
+        <button id="turn-back" title="上一个时刻" aria-label="上一个时刻"><Icon name="left"/></button>
+        <button id="days-play" aria-pressed="false" aria-label="连续播放"><Icon name="play" size={17}/><Icon name="pause" size={17}/></button>
+        <button id="turn-ahead" aria-label="下一个时刻" title="下一个时刻"><Icon name="right"/></button>
+        <output id="turn-count">01 / {days.length}</output>
+        <input id="turn-seek" type="range" min="0" max="1000" value="0" aria-label="本段画面进度"/>
+        <button id="turn-angle" aria-label="切换机位" aria-pressed="false"><Icon name="orbit" size={19}/><span>换机位</span></button>
+      </div>
+      <nav id="seasons" aria-label="选择文明时刻">
+       {days.map(({label,title},i)=><button title={title} aria-current={i===0?'step':undefined} data-jump={i}>{label}</button>)}
+      </nav>
+    </div>
+  </div>
+</section>
+<section class="almanac-notes wrap">
+ <div>
+  <span>阅读这条历史</span>
+  <h2>谁记得那次日落？</h2>
+  <p>前七段沿汪淼在游戏里看见的次序，随后转向三体一方的通信记录。最后两个时刻，只能从人类留下的见闻回望。切换到“原著依据”可以查证每一段。第一人称是本站对处境的想象。</p>
+  <a class="more" href={pageUrl('/cosmos/?route=11&eye=2&event=listener-room&follow=1')}>接入三体监听网 <Icon name="arrow" size={17}/></a>
+ </div>
+ <div><dl>
+  <dt>第 191 号文明与 1379 号站</dt>
+  <dd>前者给游戏演绎的兴亡排序，后者给同一时期的监听站编号。小说没有给出两套编号之间的换算规则。</dd>
+  <dt>十分之一与百分之一</dt>
+  <dd>汪淼在游戏里听见十分之一光速。三体执政官谈远征时，使用的是百分之一光速量级。按后者匀速估算，跨过四光年就需要约四百年。</dd>
+  <dt>母星与远征者</dt>
+  <dd>两支舰队的航程与母星的历史分别推进。观测到一颗恒星被摧毁，不足以判断所有已经离港的船去了哪里。</dd>
+ </dl><div class="day-links"><a href={pageUrl('/archives/trisolaris/')}>文明档案 ↗</a><a href={pageUrl('/simulation/')}>模拟三体轨道 ↗</a><a href={pageUrl('/epochs/#histories')}>对照其他文明 ↗</a></div>
+ </div>
+</section>
+</Base>
+<script>import '../lib/almanac.js'</script>

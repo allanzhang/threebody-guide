@@ -1,18 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
-import {chapters,books,pageUrl} from '../lib/data.mjs';
-import {artwork} from '../lib/editorial.mjs';
+import {chapters,books,pageUrl,eventById,eraById,characterById,conceptById,archives,categories} from '../lib/data.mjs';
+import {sceneFor} from '../lib/chronology.mjs';
+import {scenePath} from '../lib/cues.mjs';
+import {artwork,eventArt,relatedReadings} from '../lib/editorial.mjs';
 import '../styles/sky.css';
-const sources=['https://se.zhangyue.com/book/detail?appId=f480e0da&bookId=10129346&bookType=1','https://libm.nwupl.edu.cn/bookInfo_01h0155590.html','https://www.yuntaigo.com/book.action?recordid=bmtvbG9saGM5Nzg3MjI5MTY3NjE1'];
+const subjects=new Map(archives.map(a=>[a.type+':'+a.id,[categories[a.type],a.name,'archives/'+a.id+'/']]));
+function thread(key){
+ const [type,id]=key.split(':');
+ if(type==='character')return ['人物',characterById.get(id).name,'characters/'+id+'/'];
+ if(type==='concept')return ['概念',conceptById.get(id).name,'concepts/'+id+'/'];
+ if(!subjects.has(key))throw Error('无效的导读关联 '+key);
+ return subjects.get(key);
+}
+const rows=chapters.map((part,index)=>{
+ const events=part.events.map(id=>eventById.get(id));
+ const art=events.map(e=>eventArt[e.id]).find(Boolean) || eraById.get(events[0].eraId).art;
+ const notes=[...new Set(part.events.flatMap(id=>relatedReadings('events',id)))].filter(r=>r.bookId===part.bookId);
+ return {...part,threads:part.threads.map(thread),art,events:events.map(e=>{const shot=sceneFor(e.id);return [e.id,e.title,shot&&scenePath(shot[0],e.id).slice(1)]}),notes:notes.map(r=>[r.id,r.title]),index};
+});
+const sources=[['三卷合订目录','https://www.dedao.cn/ebook/detail?id=qPKdG1m9B8MaveyJdxRzNnKYlqgVZ3kQBml0o5pL7E4m1r26kQjXDAPObGkYgJ4p'],['《死神永生》分部目录','https://www.yuntaigo.com/book.action?recordid=bmtvbG9saGM5Nzg3MjI5MTY3NjE1']];
 ---
 <Base title="按卷阅读 · 地球往事三部曲" art="red-coast">
 <article class="reader" data-base={pageUrl('/')}>
-<script id="parts" type="application/json" set:html={JSON.stringify(chapters)}/>
+<script id="parts" type="application/json" set:html={JSON.stringify(rows)}/>
 <header>
-  <img src={artwork('red-coast')} alt="" />
+  <img id="reader-art" src={artwork('observatory')} alt="" />
   <div class="wrap">
     <h1>地球往事三部曲</h1>
-    <p>按原著揭示线索的顺序，重走三个故事。</p>
+    <p>跟随原作的讲述顺序，重访每一处伏笔。</p>
     <nav>{books.map(b=><button data-novel={b.id}>{b.title}</button>)}</nav>
   </div>
 </header>
@@ -21,15 +37,25 @@ const sources=['https://se.zhangyue.com/book/detail?appId=f480e0da&bookId=101293
   <label>阅读位置<select id="part" aria-label="阅读位置"></select></label>
   <button id="guard" aria-pressed="true">防剧透已开启</button>
   <p id="protection">阅读页只显示已解锁的段落。离开此页前会提醒你，其他页面含全三卷剧透。</p>
-  <p>按中文本第一卷 35 章与尾声、第二卷序章和上中下部、第三卷六部的时间地点段落编排。标题与梗概由本站撰写，第二卷细分为 25 个阅读段落。</p>
-  <div class="references">{sources.map((s,i)=><a href={s} target="_blank" rel="noopener">卷{['一','二','三'][i]}目录 ↗</a>)}</div>
+  <div class="read-meter"><progress max={chapters.length} id="read-bar"></progress><output id="read-count"></output></div>
+  <details class="method"><summary>编排与底本</summary>
+  <p>导读沿用中文合订本的讲述顺序。《三体》从汪淼的调查开始，按 35 章与尾声阅读。《黑暗森林》按序章和上、中、下三部组织，25 段为本站细分。《死神永生》沿六部、34 个时间地点标题展开，序表与《时间之外的往事》作为叙事框架。</p>
+  <p>本站对照出版目录和可公开检索的文本梳理情节。梗概、细读与问题均为原创，分段和译名可能随版本而异。下方目录包含后续章节名。</p>
+  <div class="references">{sources.map(([name,url])=><a href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}</div></details>
 </aside>
 <section>
   <small id="place"></small>
+  <small id="clue"></small>
   <h2 id="part-title"></h2>
   <p class="prose" id="part-text" aria-live="polite"></p>
+  <p class="prose" id="part-detail"></p>
+  <p class="prose" id="part-reading"></p>
+  <blockquote id="ponder"></blockquote>
   <div class="turn"><button id="back">← 上一段</button><button id="forward" class="cta"></button></div>
-  <div id="part-links"></div>
+  <nav id="part-threads" aria-label="本段人物、设定和地点"></nav>
+  <div id="part-links" aria-label="本段相关事件"></div>
+  <div id="part-notes"></div>
+  <h3>本卷目录</h3>
   <div class="contents" id="contents"></div>
 </section>
 </div>
@@ -53,17 +79,44 @@ aside{font-size:14px;color:var(--dim)}
 aside p{margin:14px 0}
 aside label{display:grid;gap:6px;grid-template-columns:100%}
 #guard{margin-top:20px;color:var(--ice)}
-.references{font-size:12px;gap:13px}
+.references{font-size:13px;gap:10px 15px;flex-wrap:wrap}
 .turn{justify-content:space-between;margin-top:24px}
 .turn .cta{min-height:42px;font-size:14px;padding-inline:18px}
 .prose{font:400 clamp(19px,1.6vw,24px)/2.1 var(--serif);letter-spacing:.05em;color:#d8e0e9}
 #place{color:var(--gold);letter-spacing:.1em}
 h2{font:600 clamp(25px,2.5vw,42px) var(--serif);margin:14px 0 22px}
-#part-links{display:flex;gap:24px;flex-wrap:wrap;font-size:14px;color:var(--ice);margin:24px 0 40px}
+#part-threads{display:flex;flex-wrap:wrap;gap:4px 23px;margin:34px 0 0;border-block:1px solid var(--rule);padding:14px 0}
+#part-threads :global(a){color:var(--ice);font-size:15px;min-height:36px;display:inline-flex;gap:7px;align-items:baseline;padding-block:5px}
+#part-threads :global(a:hover){color:var(--gold)}
+#part-threads :global(small){color:var(--dim);font-size:12px}
+#part-links{font-size:14px;color:var(--ice)}
 .contents{display:grid;gap:6px}
 .contents :global(button){text-align:left;line-height:1.8;padding:11px 0;border-top:1px solid var(--rule);color:var(--copy)}
 .contents :global([aria-current]){color:var(--gold)}
 dialog{margin:auto;padding:28px;width:min(88vw,450px);background:#0a1522;border:1px solid var(--rule);color:white}
 dialog::backdrop{background:#030713c9;backdrop-filter:blur(18px)}
-@media(max-width:760px){.bookspread{grid-template-columns:100%;gap:22px;padding-top:8px}aside{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}aside label{width:57%}aside p{margin:5px 0;font-size:12px}aside p:not(#protection),.references{display:none}nav button{font-size:16px}header{padding-top:calc(var(--mast) + 36px)}header p{margin:12px 0 23px;font-size:14px}}
+@media(max-width:760px){.bookspread{grid-template-columns:100%;gap:22px;padding-top:8px}aside{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}aside label{width:57%}aside p{margin:5px 0;font-size:12px}.method{margin-top:3px}.references{display:flex}nav button{font-size:16px}header{padding-top:calc(var(--mast) + 36px)}header p{margin:12px 0 23px;font-size:14px}}
+.read-meter{display:grid;gap:7px;width:100%;font:13px var(--latin);color:var(--gold);margin:16px 0}
+.read-meter progress{width:100%;height:4px;accent-color:var(--gold)}
+.method summary{cursor:pointer;color:var(--ice);padding:6px 0}
+.method{font-size:13px}
+#clue{display:block;color:var(--dim);font-size:14px;margin:6px 0 0}
+.prose+.prose{margin-top:1em}
+#ponder{font:500 clamp(17px,1.32vw,22px)/1.8 var(--serif);margin:26px 0 40px;padding:8px 16px 8px 23px;border-left:2px solid var(--gold);color:#efcf9d}
+#part-links,#part-notes{display:grid;gap:0;grid-template-columns:100%;margin:26px 0 36px}
+#part-links :global(.source){font-size:14px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+#part-links :global(a:hover),#part-notes :global(a:hover){color:var(--gold)}
+#part-links :global(strong){font:500 17px/1.6 var(--serif);color:var(--copy)}
+#part-links :global(.source.with-scene){grid-template-columns:minmax(0,1fr) auto auto auto}
+#part-notes :global(a){font-size:14px;color:var(--ice);padding:6px 0}
+section h3{font:600 23px var(--serif);margin:0 0 14px}
+@media(min-width:761px){aside{align-self:start;position:sticky;top:calc(var(--mast) + 35px)}}
+@media(max-width:760px){
+ .read-meter{margin:8px 0;gap:3px}.method{width:100%}
+ #part-links :global(.source){font-size:13px;gap:10px}
+ #part-links :global(strong){font-size:15px}
+ #part-links :global(.source.with-scene){grid-template-columns:repeat(3,1fr)}
+ #part-links :global(.source.with-scene strong){grid-column:1/-1}
+ .prose{font-size:18px;line-height:1.95}#clue{font-size:13px}
+}
 </style>

@@ -21,7 +21,7 @@ const nav = [
   ['/lab/', '实验室'],
   ['/readings/', '深度解读'],
 ];
-const extra = [['/reader/', '按卷阅读'], ['/characters/', '人物档案'], ['/concepts/', '宇宙百科'], ['/graph/', '关系图谱'], ['/voyage/', '星际航行'], ['/voyage/scale/', '宇宙尺度'], ['/simulation/', '三体模拟器'], ['/#books', '三部曲导读']];
+const extra = [['/log/', '探索记录'], ['/reader/', '按卷阅读'], ['/characters/', '人物档案'], ['/concepts/', '宇宙百科'], ['/graph/', '关系图谱'], ['/epochs/', '时间深处'], ['/trisolaris/', '三体文明史'], ['/voyage/', '星际航行'], ['/voyage/scale/', '宇宙尺度'], ['/simulation/', '三体模拟器'], ['/#books', '三部曲导读']];
 const path = Astro.url.pathname.replace(/\/+$/, '') + '/';
 const current = (url) => ['/', '/voyage/'].includes(url) ? path === pageUrl(url) : path.startsWith(pageUrl(url));
 const canonical = new URL(path, Astro.site || Astro.url).href;
@@ -58,6 +58,7 @@ const share = new URL(imageUrl('/universe/' + art + '.webp'), canonical).href;
           ))}
         </nav>
         <div class="tools js-only">
+          <a class="tool log-mode" href={pageUrl("/log/")} title="探索记录" aria-label="探索记录"><Icon name="orbit" size={21}/></a>
           <a class="tool read-mode" href={pageUrl("/reader/")} aria-label="阅读进度与防剧透" title="阅读进度与防剧透"><Icon name="book" size={20}/></a>
           <button type="button" class="tool" data-search aria-label="全站搜索" title="全站搜索（/）" aria-haspopup="dialog"><Icon name="search" size={23} /></button>
           <span class="tool-gap"></span>

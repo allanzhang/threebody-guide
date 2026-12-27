@@ -1,3 +1,4 @@
+import {remember} from './journal.js';
 const events = [...document.querySelectorAll('details.event')];
 const sections = [...document.querySelectorAll('.epoch')];
 const nav = document.querySelector('.epoch-index nav');
@@ -26,6 +27,7 @@ function syncHash() {
   if (target.matches('.event')) {
     if (target.hidden) filter(false);
     target.open = true;
+    remember('event:'+target.id);
   }
   requestAnimationFrame(() => target.scrollIntoView({behavior:'instant', block:'start'}));
 }
@@ -42,6 +44,7 @@ function syncIndex() {
 events.forEach(el => {
   el.addEventListener('toggle', () => { updateExpand(); syncIndex(); });
   el.querySelector('summary').addEventListener('click', () => {
+    if(!el.open)remember('event:'+el.id);
     const hash = el.open ? '#' + el.closest('.epoch').id : '#' + el.id;
     history.replaceState(history.state, '', hash);
   });

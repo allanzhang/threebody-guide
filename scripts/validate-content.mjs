@@ -54,7 +54,7 @@ function validate(data) {
 
   for (const ch of characters) {
     required(ch, ['id', 'name', 'tagline', 'group', 'who', 'role', 'storyline', 'events', 'concepts'], 'character');
-    if (!['origin', 'face', 'eto', 'support'].includes(ch.group)) errors.push(`character ${ch.id} 分组非法: ${ch.group}`);
+    if (!['origin', 'face', 'eto', 'support', 'story'].includes(ch.group)) errors.push(`character ${ch.id} 分组非法: ${ch.group}`);
     for (const eid of ch.events) if (!eventIds.has(eid)) errors.push(`character ${ch.id} 引用了不存在的事件 ${eid}`);
     for (const cid of ch.concepts) if (!conceptIds.has(cid)) errors.push(`character ${ch.id} 引用了不存在的概念 ${cid}`);
     if (ch.portrait && !ch.portrait.startsWith('/')) errors.push(`character ${ch.id} portrait 必须以 / 开头`);
@@ -163,7 +163,9 @@ function validateEditorial({ books, readings, eras, events, concepts, characters
   for (const c of characters) {
     fields(c,['choices','legacy']);
     if (c.emblem && existsSync(join(ROOT,'public/universe',c.emblem+'.webp'))) continue;
-    if (!Number.isInteger(c.portraitIndex) || c.portraitIndex<0 || c.portraitIndex>=27 || portraits.has(c.portraitIndex)) errors.push(c.id+' 肖像格重复或越界');
+    if (!Number.isInteger(c.portraitIndex) || c.portraitIndex<0 || c.portraitIndex>=63 || portraits.has(c.portraitIndex)) errors.push(c.id+' 肖像格重复或越界');
+    const sheet = 'cast-' + String.fromCharCode(97 + Math.floor(c.portraitIndex/9)) + '.webp';
+    if (!existsSync(join(ROOT,'public/universe',sheet))) errors.push(c.id+' 肖像图集缺失 '+sheet);
     portraits.add(c.portraitIndex);
   }
   for (const c of concepts) {

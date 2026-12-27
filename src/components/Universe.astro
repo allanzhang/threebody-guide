@@ -2,8 +2,9 @@
 import TitleArt from './TitleArt.astro';
 import Icon from './Icon.astro';
 import StarField from './StarField.astro';
-import { imageUrl, pageUrl } from '../lib/data.mjs';
+import { imageUrl, pageUrl, chapters } from '../lib/data.mjs';
 
+const films=['suns','echo','fleet','foil','end'];
 const views = [
   ['trisolaris','三体星系','距地球约 4 光年','/concepts/trisolaran-civilization/','三轮恒星在群峰中升起，一名观测者立于巨行星的阴影下。'],
   ['red-coast','红岸基地','地球 · 大兴安岭','/concepts/red-coast/','暮色中的雪岭上，红岸基地的天线指向星空。'],
@@ -15,7 +16,7 @@ const views = [
 <section class="universe" aria-label="宇宙巡游" aria-roledescription="幻灯片">
   <div class="scenery">
     {views.map(([id,name,place,url,alt],i) => (
-      <div class:list={['scene',{current:!i}]} aria-hidden={i!==0?'true':'false'} data-scene={id} data-place={place} data-label={name} data-detail={pageUrl(url)}>
+      <div class:list={['scene',{current:!i}]} aria-hidden={i!==0?'true':'false'} data-scene={id} data-place={place} data-label={name} data-detail={pageUrl(url)} data-projection={pageUrl("/scenes/?scene="+films[i])}>
         <picture>
           {i===0 && <source media="(max-aspect-ratio: 2/3)" srcset={imageUrl('/universe/trisolaris-portrait.webp')}/>}
           <img src={i===0 ? imageUrl('/universe/'+id+'.webp') : undefined} data-file={imageUrl('/universe/'+id+'.webp')} alt={alt} fetchpriority="high" decoding="async" width="1672" height="941" />
@@ -28,8 +29,8 @@ const views = [
     <TitleArt />
     <p>从红岸的一束电波，到宇宙的尽头。</p>
     <div class="intro-actions">
-      <a class="cta" href={pageUrl("/cosmos/")}>开始探索 <Icon name="arrow" size={21}/></a>
-      <a class="cta glass" href={pageUrl('/reader/')}><Icon name="book" size={22}/>按卷阅读</a>
+      <a class="cta" href={pageUrl("/cosmos/")} id="home-map"><span data-text>开始探索</span> <Icon name="arrow" size={21}/></a>
+      <a class="cta glass" href={pageUrl('/reader/')} id="home-reader" data-total={chapters.length}><Icon name="book" size={22}/><span data-text>按卷阅读</span></a>
     </div>
   </div>
   <div class="viewport-bar">
@@ -48,11 +49,13 @@ const views = [
       </svg>
       <Icon name="down" size={15}/>
     </a>
+    <div class="view-links">
+    <a class="enter-film" href={pageUrl('/scenes/?scene=suns')} title="观看三日凌空" aria-label="观看三日凌空"><Icon name="play" size={19}/></a>
     <a class="view-info" href={pageUrl(views[0][3])} aria-live="polite" aria-atomic="true">
-      <Icon name="track" size={25} stroke-width="1.15" />
       <span><strong>{views[0][1]}</strong><small>{views[0][2]}</small></span>
       <Icon name="diagonal" size={16}/>
     </a>
+    </div>
   </div>
 </section>
 <script>
@@ -93,6 +96,9 @@ const views = [
   .segments button { position:relative; height:40px; flex:1; }
   .segments button::before { content:""; position:absolute; left:0; right:0; top:50%; height:1px; margin-top:-.5px; background:rgba(219,227,235,.33); transition:background-color .35s; }
   .segments button[aria-pressed=true]::before,.segments button:hover::before { background:var(--gold); height:2px; margin-top:-1px; }
+  .view-links{display:flex;align-items:center;justify-self:end;gap:16px}
+  .enter-film{display:grid;place-items:center;width:42px;height:42px;border:1px solid #f7e7cb8a;border-radius:50%;color:var(--gold);background:#090c1138}
+  .enter-film:hover{background:var(--gold);color:var(--night)}
   .view-info { display:flex; align-items:center; gap:15px; justify-self:end; line-height:1.55; }
   .view-info :global(svg:first-child) { color:var(--gold); }
   .view-info :global(svg:last-child) { opacity:.65; }
@@ -130,8 +136,8 @@ const views = [
     .intro :global(.title-art) { width:clamp(220px,min(58vw,31svh),345px); }
     .intro :global(.title-en) { margin-top:16px; font-size:clamp(9.1px,min(2.4vw,1.28svh),14px); }
     .intro p { margin-top:22px; line-height:1.85; max-width:28em; letter-spacing:.035em; font-size:clamp(12px,3.25vw,16px); text-shadow:0 1px 8px #000,0 1px 3px #000; }
-    .intro-actions { margin-top:25px; gap:12px; }
-    .intro .cta { font-size:14px; min-width:135px; min-height:45px; padding-inline:14px; gap:8px; }
+    .intro-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:min(100%,336px); margin-top:25px; gap:12px; }
+    .intro .cta { font-size:14px; min-width:0; min-height:45px; padding-inline:8px; gap:8px; white-space:nowrap; letter-spacing:.055em; }
     .intro .glass { background:#08152661; }
     .viewport-bar { bottom:max(22px, env(safe-area-inset-bottom)); display:flex; justify-content:space-between; }
     .scroll-guide { display:none; }
@@ -139,6 +145,7 @@ const views = [
     .scene-select .circle { width:36px; height:36px; }
     .segments { width:125px; }
     .frame { margin-left:5px; }
+    .view-links{gap:9px}.enter-film{width:37px;height:37px}
     .view-info { gap:10px; }
     .view-info strong { font-size:14px; }
     .view-info small { font-size:11px; }
@@ -155,10 +162,13 @@ const views = [
     .intro :global(.title-en) { font-size:clamp(9.1px,min(2.54vw,1.28svh),14px); }
   }
   @media(max-width:380px) {
+    .view-info small,.scene-select .total {display:none}
+    .intro .cta{white-space:nowrap}
     .segments,.frame,.total { display:none; }
     .intro p { max-width:21em; }
     .intro-actions { gap:9px; }
-    .intro .cta { min-width:129px; }
+    .intro .cta { min-width:0; padding-inline:6px; gap:6px; font-size:13px; }
+    .intro .cta :global(svg) { width:17px; height:17px; }
   }
   @media(max-height:650px) and (orientation:landscape) {
     .universe { min-height:500px; }

@@ -10,7 +10,7 @@ const powers=Array.from({length:limits.max-limits.min+1},(_,i)=>limits.min+i);
 const code=i=>String(i+1).padStart(2,'0');
 const lyLabel=(lightYear/1e12).toLocaleString('zh-CN',{maximumSignificantDigits:4});
 ---
-<Base title="宇宙尺度 · 三体宇宙" art="galaxy" description="在十四个参照之间拉远视角，比较质子、氢原子、地球、星系和可观测宇宙的尺度，沿途重读《三体》。">
+<Base title="宇宙尺度 · 三体宇宙" art="galaxy" description="在二十个参照之间拉远视角，比较质子、氢原子、地球、星系和可观测宇宙的尺度，沿途重读《三体》。">
   <section class="zoom-atlas" aria-label="宇宙尺度" data-start={start}>
     <div class="scale-targets" aria-hidden="true">{scales.map(s=><i id={s.id}></i>)}</div>
     <div class="zoom-stars"><StarField density={295} speed={.14}/></div>
@@ -36,6 +36,7 @@ const lyLabel=(lightYear/1e12).toLocaleString('zh-CN',{maximumSignificantDigits:
                   <p>{s.body}</p>
                   <div class="story-links">
                     <a class="more" href={pageUrl('/concepts/'+s.link+'/')}>读懂「{conceptById.get(s.link).name}」 <Icon name="arrow" size={17}/></a>
+                    <a class="more" href={pageUrl('/cosmos/?event=solar-amplifier-launch&log='+logAt(i).toFixed(6))}>星图量距 <Icon name="track" size={16}/></a>
                     {s.voyage&&<a class="more" href={pageUrl('/voyage/#'+s.voyage)}>计算航程 <Icon name="arrow" size={17}/></a>}
                   </div>
                 </div>

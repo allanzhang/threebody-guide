@@ -2,7 +2,7 @@
 import { artwork } from '../lib/editorial.mjs';
 const { person, eager = false } = Astro.props;
 const index = person.portraitIndex;
-const atlas = ['cast-a','cast-b','cast-c'][Math.floor(index / 9)];
+const atlas = ['cast-a','cast-b','cast-c','cast-d','cast-e','cast-f','cast-g'][Math.floor(index / 9)];
 const x = -(index%3)*100/3, y = -(Math.floor(index / 3)%3)*100/3;
 ---
 <span class="portrait" aria-hidden="true">

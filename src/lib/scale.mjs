@@ -44,6 +44,11 @@ export const scales = [
     source:['NASA · 氢的 21 厘米谱线','https://science.nasa.gov/image-article/apod-2001-january-13-a-sky-full-of-hydrogen/'],
   },
   {
+    id:'probe',name:'水滴',measure:'探测器长轴',metres:3.5,label:'3.5 米',link:'droplet',group:'小说设定',art:'droplet',
+    body:'三米半的探测器停在丁仪面前，他能用几步走完的距离，足以毁掉太空中的庞大阵列。把镜头向内推回原子尺度，他真正感到恐惧的，是放大之后仍看不见任何起伏的表面。',
+    source:['刘慈欣《黑暗森林》 · 捕获探测器','/books/dark-forest/'],
+  },
+  {
     id:'fast', name:'中国天眼', measure:'FAST 主反射面口径', metres:500, label:'500 米',
     link:'radio-telescope', group:'地面工程', art:'red-coast',
     body:'贵州山谷里的 FAST 用巨大的反射面汇聚来自天外的微弱信号。借它的口径想象一座监听站的规模。红岸还有另一个任务，叶文洁必须设法让地球的声音也能走到远方。',
@@ -68,10 +73,28 @@ export const scales = [
     source:['NASA 喷气推进实验室 · 天文单位的定义','https://ssd.jpl.nasa.gov/glossary/au.html'],
   },
   {
+    id:'oort',name:'奥尔特云',measure:'取太阳至内缘的一种估计',metres:5000*routeLength('sun'),label:'约 5,000 天文单位',
+    link:'sophon-gap',group:'太阳系外围',art:'voyage-neptune',
+    body:'内缘可能距离太阳两千至五千个天文单位。图中以五千为参照，远方稀疏的冰质小天体没有整齐的分界。蓝色空间号和万有引力号的故事，还要走到这片云以外。',
+    source:['NASA · 奥尔特云内外边界','https://science.nasa.gov/solar-system/oort-cloud/facts/'],
+  },
+  {
     id:'trisolaris', name:'两个世界', measure:'地球到三体世界的航程', metres:routeLength('trisolaris'), label:'约 4 光年',
     link:'trisolaran-fleet', group:'小说设定', art:'trisolaris', voyage:'trisolaris',
     body:'一封信往返八年，一支按光速百分之一匀速行驶的舰队要走四百年。情报先到，人还在路上。整个面壁计划的时间窗口，就开在两种速度之间。',
     source:['刘慈欣《三体》 · 书中距离','/books/threebody/'],
+  },
+  {
+    id:'dx3906',name:'DX3906',measure:'从太阳系到赠星的航程',metres:287*lightYear,label:'约 287 光年',
+    link:'blue-planet',group:'小说设定',art:'blue',
+    body:'云天明买下的星，肉眼看不见。程心和艾AA搭乘星环号，船上经过 52 小时便抵达附近。不同段落出现 286 和 287 两个近似读数，此处取后者。星际航程与星系内接近蓝星的一段分开计时。',
+    source:['刘慈欣《死神永生》 · 银河纪元','/books/deaths-end/'],
+  },
+  {
+    id:'orion',name:'猎户支臂',measure:'取太阳到银心的距离',metres:26000*lightYear,label:'约 2.6 万光年',
+    link:'light-year',group:'银河系内部',art:'galaxy',
+    body:'太阳住在银河系的一条支臂上。这里量的是太阳离银心有多远。把红岸和三体星系放回这片恒星的海洋，两者挤在同一个亮点里。歌者检索古老的通信记录时，看到的只是大背景里两处细小的扰动。',
+    source:['NASA · 探索银河系','https://science.nasa.gov/wp-content/uploads/2023/10/Exploring_the_Milky_Way.pdf#page=46'],
   },
   {
     id:'galaxy', name:'银河系', measure:'银河系恒星盘直径', metres:1e5 * lightYear, label:'约 10 万光年',
@@ -84,6 +107,18 @@ export const scales = [
     link:'light-cone', group:'本星系群', art:'galaxy', voyage:'andromeda',
     body:'这里量的是两个星系间的路程。望远镜接收到的光早在人类建造第一台望远镜之前就已出发。把黑暗森林中的猜疑放到这里，一次核实要付出的代价，可能比文明本身的历史还长。',
     source:['NASA · 仙女座星系 M31',path('andromeda').source],
+  },
+  {
+    id:'virgo',name:'室女座星系团',measure:'地球至星系团成员 M87 的距离',metres:54e6*lightYear,label:'约 5,400 万光年',
+    link:'black-hole',group:'星系团',art:'web',
+    body:'在室女座星系团中，巨大的椭圆星系 M87 拥有明亮的喷流。此刻我们看见的那些光出发时，地球上的人类还没有出现。哪怕一直对着同一片天空，两个文明也可能始终错过彼此。',
+    source:['NASA · 哈勃望远镜观测 M87','https://science.nasa.gov/asset/hubble/radiox-rayoptical-image-of-m87/'],
+  },
+  {
+    id:'filament',name:'宇宙网',measure:'选取一段用于比较的视野宽度',metres:300e6*lightYear,label:'3 亿光年',
+    link:'dark-matter-energy',group:'大尺度结构',art:'web',
+    body:'星系沿丝状结构成群分布，交汇处形成星系团，中间是广阔的空洞。这里截取三亿光年的示例视野，呈现一段可能的分布。不能用它推断小说里任一文明的具体坐标。',
+    source:['NASA · 哈勃眼中的宇宙网','https://science.nasa.gov/wp-content/uploads/2024/04/nasa-hubble-focus-dark-universe-2024-apr-v2.pdf#page=30'],
   },
   {
     id:'horizon', name:'可观测宇宙', measure:'今天可观测范围的估计直径', metres:92e9 * lightYear, label:'约 920 亿光年',

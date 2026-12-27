@@ -1,0 +1,77 @@
+.almanac{isolation:isolate;position:relative;background:var(--night);--line:1px solid #e6e9fd35;overflow:hidden}
+.sunset{position:absolute;inset:0;overflow:hidden}
+.sunset img,.sunset canvas,.sunset:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center}
+.sunset img{opacity:.64}
+.sunset #turn-view{cursor:grab;touch-action:pan-y}
+.sunset #turn-view:active{cursor:grabbing}
+.sunset:after{content:'';pointer-events:none;background:linear-gradient(180deg,#020810ed 0%,transparent 33%,transparent 59%,#020912f7 100%),linear-gradient(90deg,#040913fc 0%,#040a14ee 28%,#040913a3 43%,transparent 65%)}
+.solar-frame{min-height:max(700px,100svh);display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--mast) + 17px) 0 34px;position:relative;pointer-events:none}
+.solar-frame :is(button,input,a){pointer-events:auto}
+.solar-frame header,.sun-controls,.phases,.sun-tabs,.day-links,.sun-controls button,.sun-controls output{display:flex;align-items:center}
+.solar-frame header{justify-content:space-between;border-bottom:var(--line);padding-bottom:13px}
+.solar-frame h1{font:600 25px var(--serif);letter-spacing:.11em}
+.solar-frame h1 span{border-left:var(--line);padding-left:17px;font:14px var(--sans);color:var(--copy);margin-left:6px;letter-spacing:.12em}
+.phases{gap:34px}
+.phases button,.sun-tabs button,.day-links a,#turn-angle{font-size:14px;letter-spacing:.055em;min-height:38px;line-height:38px}
+.phases small{color:#c6d4e4aa;font:13px var(--latin);padding-right:8px}
+.solar-frame button[aria-pressed=true],.solar-frame button[aria-current],.almanac a:hover{color:var(--gold)}
+.sun-story{max-width:min(34vw,495px);padding-block:7vh 5vh;text-shadow:0 2px 8px #05070cb0}
+.sun-tabs{gap:24px;color:var(--copy)}
+.sun-tabs button{border-bottom:1px solid transparent}
+.sun-tabs [aria-pressed=true]{border-color:currentColor}
+#passages{pointer-events:auto;min-height:295px}
+#passages h2{font:500 clamp(31px,3.05vw,60px)/1.28 var(--serif);letter-spacing:.045em;margin:24px 0 10px}
+#passages small{color:var(--gold);font-size:13px;letter-spacing:.06em}
+#passages p,.almanac-notes p,.almanac-notes dd{font:400 clamp(16px,1.24vw,21px)/2 var(--serif);color:#ecedf2;margin-top:18px}
+.has-js .almanac:not(.with-record) .evidence,.has-js .almanac.with-record .experience{display:none}
+.day-links{gap:8px 22px;color:var(--ice);flex-wrap:wrap;margin-top:15px}
+.sun-controls{gap:20px;margin:0 auto 25px}
+#days-play{border-radius:50%;background:var(--text);width:48px;height:48px;justify-content:center;color:var(--night);flex-shrink:0}
+#days-play[aria-pressed=false] svg:last-child,#days-play[aria-pressed=true] svg:first-child{display:none}
+#turn-count{font:15px var(--latin);letter-spacing:.07em;white-space:nowrap;min-width:68px}
+#turn-angle{gap:6px;white-space:nowrap}
+#turn-back,#turn-ahead{height:42px}
+#turn-seek{flex:1;height:34px;min-width:50px;cursor:pointer;background:linear-gradient(90deg,var(--gold) var(--turn),#eff9ff48 var(--turn)) center/100% 2px no-repeat}
+#turn-seek::-webkit-slider-thumb{appearance:none;background:var(--gold);width:11px;height:11px;border-radius:50%;box-shadow:0 0 13px #ffd687}
+#seasons{display:grid;grid-template-columns:repeat(15,1fr);gap:4px}
+#seasons button{position:relative;color:var(--copy);font-size:14px;padding:13px 0 9px;letter-spacing:.07em;border-top:var(--line)}
+#seasons button[aria-current],#seasons button:hover{border-color:var(--gold);color:var(--gold)}
+#seasons button[aria-current]:after{content:'';position:absolute;width:6px;height:6px;top:-4px;left:50%;transform:rotate(45deg);background:currentColor;box-shadow:0 0 10px var(--gold)}
+.almanac-notes{display:grid;grid-template-columns:40% 50%;gap:10%;padding-block:var(--space)}
+.almanac-notes span{color:var(--gold);font-size:14px;letter-spacing:.08em}
+.almanac-notes h2{margin-top:20px;font:500 clamp(29px,2.84vw,54px) var(--serif)}
+.almanac-notes dd,.almanac-notes p{color:var(--copy);margin:8px 0 32px}
+.almanac-notes dt{font:500 22px var(--serif)}
+@media(max-width:1150px){
+ .sun-story{max-width:40vw}
+ .day-links{gap:0 12px}.day-links a{font-size:13px}
+}
+@media(max-width:950px),(max-aspect-ratio:1/1){
+ .solar-frame{width:90vw;padding:calc(var(--mast) + 10px) 0 12px;justify-content:start;min-height:100svh}
+ .solar-frame header{padding-bottom:6px}
+ .sunset{inset:var(--mast) 0 auto;height:clamp(310px,49svh,640px)}
+ .sunset:after{background:linear-gradient(180deg,#040910fa,transparent 30%,transparent 69%,#040910)}
+ .sun-story{max-width:620px;width:100%;margin:clamp(154px,calc(49svh - 151px),493px) auto 0;padding:0}
+ .sun-clock{margin-top:auto}
+ .sun-controls{margin:12px 0 19px;gap:13px}
+ #passages{min-height:202px}
+ #passages h2{font-size:30px;margin:11px 0 6px}
+ #passages p{font-size:16px;line-height:1.76;margin-top:10px}
+ #seasons{grid-template-columns:repeat(8,1fr);gap:0}
+ #seasons button{font-size:13px;padding:9px 0}
+ .almanac-notes{grid-template-columns:1fr;gap:40px}
+ .phases{gap:12px}.phases small{display:none}
+ .day-links{margin-top:6px;gap:0 15px}
+}
+@media(max-width:660px){
+ .solar-frame h1{font-size:21px}.solar-frame h1 span,.sun-controls #turn-angle span{display:none}
+ .phases button,.sun-tabs button{font-size:13px;letter-spacing:0}
+ .sun-controls{gap:10px}
+ #days-play{width:37px;height:37px}#turn-count{min-width:47px;font-size:12px}
+ #passages small{font-size:12px}.sun-tabs{gap:19px}
+}
+@media(max-width:370px){
+ .solar-frame h1{font-size:17px}.phases{gap:8px}.phases button{font-size:12px}
+ .day-links{gap:0 11px}.day-links a{font-size:12px}
+ #passages h2{font-size:26px}
+}

@@ -1,8 +1,9 @@
 // 知识图谱数据派生：从内容数据 建节点/边 + 骨架分层（纯函数，服务端与测试共用）
-import { archives, links, books as dbBooks, eras as dbEras, events as dbEvents, concepts as dbConcepts, characters as dbCharacters, pageUrl } from './data.mjs';
+import { scenes, sceneEvents } from './chronology.mjs';
+import { archives, chapters, readings, links, books as dbBooks, eras as dbEras, events as dbEvents, concepts as dbConcepts, characters as dbCharacters, pageUrl } from './data.mjs';
 
 const CONCEPT_COLOR = { law: '#d8c48a', tech: '#5b8db8', org: '#3fa39c', astro: '#9a7ab8', physics: '#b8836a' };
-const CHAR_COLOR = { origin: '#d8c48a', face: '#5b8db8', eto: '#8a6a92', support: '#56616e' };
+const CHAR_COLOR = { origin: '#d8c48a', face: '#5b8db8', eto: '#8a6a92', support: '#56616e', story: '#a781ce' };
 const BOOK_COLOR = '#b8a877';
 
 /** 内部节点 id：`${type}:${rawId}`——内容跨类型存在同名 id（dark-forest 兼书与概念等 6 组），必须命名空间隔离 */
@@ -78,7 +79,21 @@ export function buildGraph(data = null) {
     add({id,type:item.type,ref:item.id,label:item.name});
     for(const event of item.events) push(id,nodeKey('event',event),'archive-event');
   }
-  if(!data) for(const [from,to] of links) push('event:'+from,'event:'+to,'story');
+  const extras = data ? [] : [
+    ...chapters.map((p,i)=>({type:'part', id:String(i), title:p.title, intro:p.text, threads:p.threads, tagline:p.section, events:p.events, bookId:p.bookId})),
+    ...readings.map(r=>({...r, type:'reading', intro:r.lead, tagline:r.theme})),
+    ...scenes.map(shot=>({type:'scene',id:shot[0],title:shot[1],intro:shot[4],events:sceneEvents(shot)})),
+  ];
+  for(const item of extras){
+    const id=nodeKey(item.type,item.id);
+    add({id,type:item.type,ref:item.id,label:item.title});
+    for(const kind of ['event','character','concept']){
+      for(const target of item[kind+'s']||[])push(id,nodeKey(kind,target),item.type+'-'+kind);
+    }
+    for(const target of item.threads||[])push(id,target,'part-subject');
+    if(item.bookId)push(id,nodeKey('book',item.bookId),item.type+'-book');
+  }
+  if(!data) for(const [from,to,kind] of links) push('event:'+from,'event:'+to,kind);
   const degree = new Map();
   for (const e of edges) {
     degree.set(e.source, (degree.get(e.source) || 0) + 1);
@@ -86,7 +101,7 @@ export function buildGraph(data = null) {
   }
   for (const n of nodes) n.degree = degree.get(n.id) || 0;
 
-  return { nodes, edges, nodeById, books, eras, events, concepts, characters, records };
+  return { nodes, edges, nodeById, books, eras, events, concepts, characters, records, extras };
 }
 
 export function topConceptIds(graph, k = 10) {
@@ -113,13 +128,13 @@ export const LAYOUT = { PAD: 65, COL_W: 550, ROW_H: 67, COL_OFF: 136, MAX_ROWS: 
 // 概念/人物分区顺序与标题（与 buildGraph 的 group 颜色表一致）
 const CONCEPT_ORDER = ['law', 'tech', 'org', 'astro', 'physics'];
 const CONCEPT_GROUP_TITLE = { law: '法则与理论', tech: '科技与器物', org: '组织与文明', astro: '天文与宇宙', physics: '物理与时空' };
-const CHAR_ORDER = ['origin', 'face', 'eto', 'support'];
-const CHAR_GROUP_TITLE = { origin: '红岸与地球往事', face: '面壁与执剑', eto: '地球三体组织与异星文明', support: '星舰与远航' };
+const CHAR_ORDER = ['origin', 'face', 'eto', 'support', 'story'];
+const CHAR_GROUP_TITLE = { origin: '红岸与地球往事', face: '面壁与执剑', eto: '地球三体组织与异星文明', support: '星舰与远航', story: '云天明童话' };
 
 /**
  * 分区化布局（方案 A）：
  * 顶部 = 书锚点；中部 = 时间线（纪元分区 + 各纪元事件网格）；
- * 下部 = 概念体系（5 group 分区）+ 人物（4 group 分区）。
+ * 下部 = 概念体系（5 group 分区）+ 人物（5 group 分区）。
  * 每个实体「位置维度 = 颜色维度 = 自身分类」：事件按纪元、概念按 group、人物按 group，
  * 组内多列网格 + 垂直居中，消除单列撑高与大片空白。
  * 返回 { pos, r, W, H, zones }，zones 供前端绘制分区背景与分组标题。
@@ -155,10 +170,13 @@ export function layout(graph) {
     if (!eventsByEra.has(ev.eraId)) eventsByEra.set(ev.eraId, []);
     eventsByEra.get(ev.eraId).push(ev);
   }
-  const eraRows = bandRowsOf(erasSorted.map((e) => (eventsByEra.get(e.id) || []).length));
+  // 每个分区最多容纳四列，扩充行数以避免大纪元挤占相邻分区。
+  const gridRows = (counts, cap, gap) => Math.max(bandRowsOf(counts,cap),
+    ...counts.map(n=>Math.ceil(n / Math.max(1,Math.floor(COL_W/gap)))));
+  const eraRows = gridRows(erasSorted.map((e) => (eventsByEra.get(e.id) || []).length), MAX_ROWS, COL_OFF);
   for (const e of erasSorted) {
     const list = eventsByEra.get(e.id) || [];
-    placeGrid(list.map((ev) => node('event', ev.id)), xi(eraIdx.get(e.id)), EVENT_Y, eraRows);
+    placeGrid(list.map((ev) => node('event', ev.id)), xi(eraIdx.get(e.id)), EVENT_Y, eraRows, {maxRows:eraRows});
     pos.set(node('era', e.id), { x: xi(eraIdx.get(e.id)), y: ERA_Y });
   }
   const eventBottom = EVENT_Y + eraRows * ROW_H;
@@ -169,21 +187,21 @@ export function layout(graph) {
   for (const c of graph.concepts) if (conByGroup.has(c.group)) conByGroup.get(c.group).push(c);
   const conTop = eventBottom + BAND_GAP;
   const conCounts = CONCEPT_ORDER.map((g) => conByGroup.get(g).length);
-  const conRows = bandRowsOf(conCounts, MAX_ROWS_CON);
+  const conRows = gridRows([...conCounts,...['civilization','place','ship'].map(t=>graph.records.filter(a=>a.type===t).length)], MAX_ROWS_CON, COL_OFF_CON);
   for (let i = 0; i < CONCEPT_ORDER.length; i++) {
     const g = CONCEPT_ORDER[i];
-    placeGrid(conByGroup.get(g).sort((a, b) => a.id.localeCompare(b.id)).map((c) => node('concept', c.id)), xi(i), conTop + LABEL_H, conRows, { rowH: ROW_H_CON, colOff: COL_OFF_CON, maxRows: MAX_ROWS_CON });
+    placeGrid(conByGroup.get(g).sort((a, b) => a.id.localeCompare(b.id)).map((c) => node('concept', c.id)), xi(i), conTop + LABEL_H, conRows, { rowH: ROW_H_CON, colOff: COL_OFF_CON, maxRows: conRows });
     zones.push({ kind: 'group', x: xi(i), y: conTop, label: CONCEPT_GROUP_TITLE[g], color: CONCEPT_COLOR[g] });
   }
   const conBottom = conTop + LABEL_H + conRows * ROW_H_CON;
   zones.push({ kind: 'band', x: xi(0) - COL_W / 2, y: conTop - 10, w: 5 * COL_W, label: '概念体系' });
 
-  // ---- 人物 band：4 group 分区（复用前 4 个分区位）----
+  // ---- 人物 band：5 group 分区（复用前 5 个分区位）----
   const chByGroup = new Map(CHAR_ORDER.map((g) => [g, []]));
   for (const c of graph.characters) if (chByGroup.has(c.group)) chByGroup.get(c.group).push(c);
   const charTop = conBottom + BAND_GAP;
   const charCounts = CHAR_ORDER.map((g) => chByGroup.get(g).length);
-  const charRows = bandRowsOf(charCounts);
+  const charRows = gridRows([...charCounts, ...['part','scene','reading'].map(t=>graph.extras.filter(a=>a.type===t).length)],MAX_ROWS,COL_OFF);
   for (let i = 0; i < CHAR_ORDER.length; i++) {
     const g = CHAR_ORDER[i];
     placeGrid(chByGroup.get(g).sort((a, b) => a.id.localeCompare(b.id)).map((c) => node('character', c.id)), xi(i), charTop + LABEL_H, charRows);
@@ -193,16 +211,24 @@ export function layout(graph) {
   zones.push({ kind: 'band', x: xi(0) - COL_W / 2, y: charTop - 10, w: 5 * COL_W, label: '人物' });
 
   // ---- 顶部：书锚点（横向贯穿，作为作品维度背景）----
-  const W = PAD * 2 + Math.max(5,erasSorted.length) * COL_W;
+  const W = PAD * 2 + Math.max(graph.extras.length ? 9 : graph.records.length ? 8 : 5,erasSorted.length) * COL_W;
   const H = charBottom + PAD;
   if (graph.records?.length) {
     for (const [i,type] of ['civilization','place','ship'].entries()){
       const list=graph.records.filter(a=>a.type===type).map(a=>node(type,a.id));
       const x=xi(5+i);
-      placeGrid(list,x,conTop+LABEL_H,conRows,{rowH:ROW_H_CON});
+      placeGrid(list,x,conTop+LABEL_H,conRows,{rowH:ROW_H_CON,maxRows:conRows,colOff:COL_OFF_CON});
       zones.push({kind:'group',x,y:conTop,label:['文明与群体','地点','舰船'][i],color:'#99bbcc'});
     }
   }
+  const groups=[['organization','组织'],['part','按卷导读'],['reading','专题解读'],['scene','星际剧场']];
+  groups.forEach(([type,label],i)=>{
+    const list=(i===0?graph.records:graph.extras).filter(row=>row.type===type).map(row=>node(type,row.id));
+    if(!list.length)return;
+    const x=xi(5+i);
+    placeGrid(list,x,charTop+LABEL_H,charRows,{maxRows:charRows});
+    zones.push({kind:'group',x,y:charTop,label,color:'#adc6da'});
+  });
   const nBooks = Math.max(1, graph.books.length);
   const xFirst = xi(0), xLast = xi(Math.max(5,erasSorted.length) - 1);
   for (const b of [...graph.books].sort((a, b) => a.order - b.order)) {
@@ -235,7 +261,10 @@ export function graphPayload(graph = buildGraph()) {
   const size = nodeSize(graph);
   const main = skeletonIds(graph);
   const refs = {
-    ...Object.fromEntries(['civilization','place','ship'].map(t=>[t,[graph.records.filter(a=>a.type===t), id=>'/archives/'+id+'/']])),
+    ...Object.fromEntries(['civilization','organization','place','ship'].map(t=>[t,[graph.records.filter(a=>a.type===t), id=>'/archives/'+id+'/']])),
+    part: [graph.extras.filter(a=>a.type==='part'),id=>'/reader/?part='+(Number(id)+1)],
+    reading: [graph.extras.filter(a=>a.type==='reading'),id=>'/readings/'+id+'/'],
+    scene: [graph.extras.filter(a=>a.type==='scene'),id=>'/scenes/?scene='+id],
     book: [graph.books, id => '/books/' + id + '/'],
     era: [graph.eras, id => '/timeline/#era-' + id],
     event: [graph.events, id => '/timeline/#' + id],

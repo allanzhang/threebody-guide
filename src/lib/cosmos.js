@@ -1,190 +1,304 @@
-import {stage,ice,gold,tau} from './space/stage.js';
-import {cloudRenderer} from './space/cloud.js';
-import {journeys,watch,scenes} from './chronology.mjs';
+import {replaceAddress} from './address.js';
+import {localStamp} from './signals.mjs';
+import {scenePath} from './cues.mjs';
+import {remember} from './journal.js';
+import {createSky} from './space/atlas-render.js';
+import {journeys,sceneFor,logFor,fleetRoute} from './chronology.mjs';
+import {ruler,depths,parseItinerary,routeKeys,stateAt,toRail,fromRail,nearestLayer,storyLens,logMin,logMax} from './atlas.mjs';
+import {tracks,dateRatio,ratioYear,nearestDate,readingsFor} from './clocks.mjs';
+
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
 const {base,events,links,archives}=JSON.parse($('skydata').textContent);
 const index=new Map(events.map((ev,i)=>[ev.id,i]));
 const qs=new URLSearchParams(location.search);
-const range=$('time'), eye=$('eye'),route=$('route'), auto=$('auto'),canvas=$('model');
-let saved={};
-try{saved=JSON.parse(localStorage.getItem('cosmic-state'))||{}}catch{}
-const start=qs.get('event')||saved.event;
-let i=index.get(start)??index.get('solar-amplifier-launch');
-const inRange=(x,max)=>Number.isInteger(+x)&&x>=0&&x<=max?+x:0;
-eye.selectedIndex=inRange(qs.get('eye')??saved.eye,4);
-route.selectedIndex=inRange(qs.get('route')??(qs.has('event')?0:saved.route),journeys.length-1);
-let level=inRange(qs.get('depth')??(qs.has('event')?1:saved.depth),3);
-let renderer,trail=[],playing=false,elapsed=0,markers=[],zoom=1;
-try{renderer=cloudRenderer(canvas)}catch{canvas.hidden=true}
-const has=id=>i>=index.get(id);
-const before=id=>!has(id);
-function sequence(){
- const ids=journeys[route.selectedIndex][1];
- trail=ids?ids.split(' ').map(id=>index.get(id)):events.map((_,n)=>n);
- range.max=trail.length-1;
- if(!trail.includes(i))i=trail[0];
+const range=$('time'),eye=$('eye'),route=$('route'),dial=$('dial'),auto=$('auto');
+const parse=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}};
+const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true}catch{return false}};
+const saved=['event','via','route','clock','eye','log','depth'].some(k=>qs.has(k))?{}:parse('cosmic-state',{});
+const int=(s,max,d=0)=>s!=null&&Number.isInteger(+s)&&s>=0&&s<=max?+s:d;
+const customSlot=journeys.length;
+let initialized=false,follow=qs.has('follow')?qs.get('follow')==='1':qs.has('depth')||qs.has('log')?false:saved.follow??true;
+let custom=parseItinerary(qs.get('via')||saved.via||parse('cosmic-path',''),events);
+let draft=[],trail=[],playing=false,elapsed=0,dates=[],steps=[];
+eye.selectedIndex=int(qs.get('eye')??saved.eye,eye.length-1);
+route.selectedIndex=qs.has('via')&&custom.length?customSlot:int(qs.get('route')??saved.route,custom.length?customSlot:customSlot-1);
+dial.selectedIndex=int(qs.get('clock')??saved.clock,tracks.length-1);
+let level=int(qs.get('depth')??saved.depth,5,1);
+const anchorLog=level=>ruler[depths.find(d=>d[0]===level)[2]].log;
+const logParam=qs.get('log')??saved.log;
+let physical=logParam!=null&&Number.isFinite(+logParam);
+let log=physical?Math.min(logMax,Math.max(logMin,+logParam)):anchorLog(level);
+let i=index.get(qs.get('event')||saved.event)??(route.selectedIndex||dial.selectedIndex?null:index.get('solar-amplifier-launch'));
+const eraBtns=all('[data-era]'),lensBtns=all('[data-level]');
+const sky=createSky(base,dt=>{
+ if(playing&&!document.querySelector('dialog[open]')&&(elapsed+=dt*1000)>+$('pace').value)shift(1);
+},dir=>{
+ if(physical){
+   const here=ruler.findIndex(r=>r.log>=log-.002);
+   const target=dir>0?here-1:here+(Math.abs(log-ruler[here]?.log)<.002?1:0);
+   setLength(ruler[Math.max(0,Math.min(ruler.length-1,target))].log,true);
+ }else{
+   const depth=depths[depths.findIndex(d=>d[0]===level)+dir];
+   if(depth)focus(depth[0]);
+ }
+},n=>focus(n));
+function sequence(reset=false){
+ let keys=routeKeys(events,route.selectedIndex,dial.selectedIndex,eye.selectedIndex,custom);
+ if(!keys.length){
+   dial.selectedIndex=0;route.selectedIndex=0;
+   keys=routeKeys(events,0,0,eye.selectedIndex);
+ }
+ // 没有交集的路线保留名称，但不把用户送到无记录的空白表。
+ for(const [n,option] of [...route.options].entries()){
+   option.disabled=n!==customSlot&&!routeKeys(events,n,0,eye.selectedIndex,custom).length;
+ }
+ for(const [n,option] of [...dial.options].entries())option.disabled=n>0&&!routeKeys(events,0,n,eye.selectedIndex).length;
+ trail=keys.map(key=>index.get(key));
+ const era=dial.selectedIndex===1;
+ dates=era?tracks[1].filter(row=>keys.includes(row[0])):[];
+ steps=era?dates.map(row=>Math.round(dateRatio(row[1])*1e6)):trail.map((_,n)=>n);
+ range.min=steps[0];range.max=steps.at(-1);range.disabled=trail.length===1;
+ auto.disabled=trail.length===1;
+ $('ticks').replaceChildren(...steps.filter((v,n)=>era||!n||events[trail[n-1]].eraId!==events[trail[n]].eraId).map(v=>{
+   const tick=document.createElement('i');tick.style.left=fraction(v);return tick;
+ }));
+ if(reset||i==null)i=trail[0];
 }
+const fraction=v=>((v-steps[0])/Math.max(1,steps.at(-1)-steps[0])*100)+'%';
 function persist(){
- const state={event:events[i].id,eye:eye.selectedIndex,route:route.selectedIndex,depth:level};
- try{localStorage.setItem('cosmic-state',JSON.stringify(state))}catch{}
- history.replaceState(null,'','?'+new URLSearchParams(state));
+ const state={event:events[i].id,follow:+follow,eye:eye.selectedIndex,route:route.selectedIndex,depth:level,clock:dial.selectedIndex};
+ if(physical)state.log=+log.toFixed(4);
+ if(route.selectedIndex===customSlot)state.via=custom.join(',');
+ save('cosmic-state',state);
+ const params=new URLSearchParams(state);
+ replaceAddress('?'+params);
 }
 function play(on){
  playing=on;elapsed=0;
  auto.textContent=on?'Ⅱ':'▶';auto.setAttribute('aria-pressed',String(on));auto.setAttribute('aria-label',on?'暂停播放':'自动播放');
  sky.run(on);
 }
+function cursor(){
+ const exact=trail.indexOf(i);
+ if(exact>=0)return exact;
+ return trail.findLastIndex(n=>n<i);
+}
 function shift(dir){
- const n=trail.indexOf(i)+dir;
+ const here=cursor(),n=dir<0&&trail[here]!==i?here:here+dir;
  if(n>=0&&n<trail.length){i=trail[n];show()}else play(false);
 }
-function jump(id){
+function jump(id,unmask=false){
  i=index.get(id);play(false);
- if(!trail.includes(i)){route.selectedIndex=0;sequence()}
+ if(unmask)eye.selectedIndex=0;
+ if(!trail.includes(i)||unmask){route.selectedIndex=0;dial.selectedIndex=0;sequence()}
  show();
 }
-function focus(depth){
- level=Math.max(0,Math.min(depth,3));zoom=matchMedia('(prefers-reduced-motion: reduce)').matches?1:.73;
- sky.orient();show();
+function setLength(next,smooth=false){
+ follow=false;log=next;level=nearestLayer(log);physical=true;refresh(smooth);
 }
-const arc=(id)=>base+'archives/'+id+'/';
+function focus(n){
+ follow=false;level=n;log=anchorLog(n);physical=false;
+ sky.orient();refresh(true);
+}
+function refresh(smooth=false){
+ const s=stateAt(events,i,eye.selectedIndex);
+ $('match-event').setAttribute('aria-pressed',String(!!follow));
+ $('match-event').title=follow?'跟随事件切换尺度，点击固定当前尺度':'跟随事件切换尺度';
+ $('match-event').setAttribute('aria-label',$('match-event').title);
+ document.querySelector('[data-sky]').dataset.eye=s.eye;
+ document.dispatchEvent(new CustomEvent('scene',{detail:[0,1,2,3,4,2][level]}));
+ document.dispatchEvent(new CustomEvent('observer',{detail:s.eye}));
+ $('length').value=toRail(log);
+ $('length').setAttribute('aria-valuetext','10 的 '+log.toFixed(2)+' 次方米');
+ $('metric').textContent=physical?'返回航线':'距离比例';
+ $('metric').setAttribute('aria-pressed',String(physical));
+ $('map-hint').textContent=physical?'下方横尺按距离等比 · 上方点云为各尺度形态示意 · 拖动标尺连续缩放':
+    eye.selectedIndex?'仅显示此端的观测 · 星标显示观测来源 · 切回全知可打开档案':
+    '拖动旋转 · 点击星标进入档案 · 方位与航迹为情节示意';
+ lensBtns.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.level===level)));
+ document.querySelector('[data-sky]').dataset.lens=level;
+ sky.update(s,level,physical,log,smooth);
+ persist();
+}
+function addTrace(label,id){
+ const button=document.createElement('button');button.textContent=label;
+ button.onclick=()=>jump(id);$('traces').append(button);
+}
 function show(){
- const ev=events[i],pos=trail.indexOf(i);
- $('stamp').textContent=ev.yearLabel;$('moment').textContent=ev.title;
- $('dispatch').textContent=watch(events,i,eye.selectedIndex);
- $('read').href=base+'timeline/#'+ev.id;
- const shot=scenes.find(s=>s[2]===ev.id);
- const nearest=i===0?'four':has('mini-universe')?'end':has('outer-paper')?'foil':has('four-d-fragment')?'four':has('droplet-arrival')?'fleet':has('ice-lake')?'forest':'echo';
- $('replay').href=base+'scenes/?scene='+(shot?.[0]||nearest);
- range.value=pos;range.style.setProperty('--fraction',pos/(trail.length-1)*100+'%');
- range.setAttribute('aria-valuetext',ev.yearLabel+' '+ev.title);
- $('counter').textContent=(pos+1)+' / '+trail.length;
- $('prev').disabled=!pos;$('next').disabled=pos===trail.length-1;
- for(const b of all('[data-era]')){
+ const ev=events[i],pos=cursor(),exact=trail[pos]===i;
+ const who=eye.selectedIndex,s=stateAt(events,i,who),logbook=s.record;
+ $('stamp').textContent=localStamp(ev,who,logbook.seen);
+ $('moment').textContent=logbook.title;
+ $('dispatch').textContent=logbook.text;
+ $('signal').hidden=!who;
+ $('signal').textContent=who?[logbook.via,logbook.asset,logbook.task].join('  ·  '):'';
+ if(who&&!logbook.seen&&s.i>=0)$('signal').textContent='沿用上一份记录 · '+logFor(who).get(s.sourceId).title+'  /  '+logbook.asset;
+ const cut=sceneFor(ev.id);
+ $('read').hidden=$('guide').hidden=!!who;
+ $('reveal').hidden=!who;
+ $('replay').hidden=!!who||!cut;
+ for(const node of [$('read'),$('guide'),$('replay')])node.removeAttribute('href');
+ if(!who){
+   remember("event:"+ev.id);
+   $('read').href=base+'timeline/#'+ev.id;
+   $('guide').href=base+'reader/?part='+ev.part;
+   if(cut)$('replay').href=base+scenePath(cut[0],ev.id).slice(1);
+ }
+ const values=readingsFor(ev,dial.selectedIndex);
+ $('timing').textContent=who?(who===4?'67 年检索旧通信 · 不代表当年同步收到':exact?'本端可得信息 · 不含其他文明的现场实况':'未收入本端航线 · 前后键可查相邻记录'):
+   !dial.selectedIndex&&s.fleet?'危机纪元 '+s.fleet.year+' 年 · 第一舰队距太阳系 '+s.fleet.remaining.toFixed(2)+' 光年':
+   values?values.join('  ·  '):'按叙事节点前进 · 相邻事件的真实间隔不同';
+ const step=steps[Math.max(0,pos)];
+ range.value=step;range.style.setProperty('--fraction',fraction(step));
+ range.setAttribute('aria-valuetext',$('stamp').textContent+' '+logbook.title);
+ $('counter').textContent=(exact?pos+1:'—')+' / '+trail.length;
+ $('prev').disabled=pos<0||pos===0&&exact;$('next').disabled=pos===trail.length-1;
+ for(const b of eraBtns){
+   const first=events.find(e=>e.eraId===b.dataset.era&&(!who||logFor(who).has(e.id)));
+   b.disabled=!first;b.dataset.to=first?.id||'';
    if(b.dataset.era===ev.eraId)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');
  }
- const destroyed=has('folded-home'),ruin=has('trisolaris-destroyed'),remote=has('galaxy-era-meeting'),late=has('mini-universe');
- const sun=destroyed?'二维太阳系':'太阳系', tri=ruin?'三体遗迹':'三体星系';
- const a=[sun,destroyed?'pluto':'earth',[-.66,-.24,.29]],b=[tri,'three',[.63,.29,-.18]];
- let locations=[
-   [a,b,...(late?[['647 号入口','pocket',[.24,-.65,.4]]]:remote?[['DX3906','dx',[.26,-.65,.4]]]:has('zhang-beihai-escape')?[['星舰人类','exiles',[.03,-.74,.2]]]:[])],
-   [a,b,...(remote?[['蓝星','blue',[.25,-.62,.1]],['灰星','gray',[.81,-.35,.1]]]:has('chase')?[['广播船','gravity',[-.22,-.62,.4]]]:has('dark-battle')?[['蓝色空间号','space',[-.22,-.62,.4]]]:has('zhang-beihai-escape')?[['自然选择号','selection',[-.22,-.62,.4]]]:[])],
-   [[destroyed?'二维遗迹':'太阳','earth',[0,0,0]],['地球','coast',[.42,.19,0]],['冥王星','pluto',[-.97,-.43,.1]],...(has('droplet-arrival')?[['舰队阵列','field',[.7,-.29,.3]]]:[])],
-   destroyed?[['地球遗迹','pluto',[0,0,0]]]:[['红岸基地','coast',[.19,.64,.62]]]
- ][level];
- if(late&&level===1)locations=[['647 号宇宙','pocket',[0,0]],['大宇宙','return',[-.56,.5]]];
- $('markers').replaceChildren();
- markers=locations.map(([label,id,p])=>{
-   const link=document.createElement('a');link.href=arc(id);link.textContent=label;$('markers').append(link);return {link,p};
- });
  $('traces').replaceChildren();
- for(const [a,b] of links.filter(l=>l.includes(ev.id))){
-   const past=ev.id===b,other=past?a:b;
-   const button=document.createElement('button');button.textContent=(past?'前情 · ':'后续 · ')+events[index.get(other)].title;
-   button.onclick=()=>jump(other);$('traces').append(button);
+ if(who){
+   const previous=trail.slice(0,exact?pos:pos+1).at(-1);
+   if(previous!=null)addTrace('上一份记录 · '+logFor(who).get(events[previous].id).title,events[previous].id);
+ }else{
+   const related=links.filter(([a,b])=>a===ev.id||b===ev.id);
+   const rank=([a,b,kind])=>kind==='parallel'?0:kind==='echo'?1:2;
+   const score=link=>rank(link)*1e4+Math.abs(index.get(link[0])-index.get(link[1]));
+   const unique=new Map();
+   for(const edge of related.sort((x,y)=>score(x)-score(y))){
+     const [a,b,kind]=edge;
+     const label=kind==='parallel'?'对照纪年':kind==='echo'?'呼应':b===ev.id?'前情':'后续';
+     if(!unique.has(label))unique.set(label,a===ev.id?b:a);
+   }
+   for(const [label,key] of [...unique].slice(0,3))addTrace(label+' · '+events[index.get(key)].title,key);
+   const archive=archives.filter(a=>a.events.includes(ev.id)).sort((x,y)=>x.events.length-y.events.length)[0];
+   if(archive){
+     const a=document.createElement('a');a.href=base+'archives/'+archive.id+'/';a.textContent=archive.name+' ↗';$('traces').append(a);
+   }
  }
- const matches=archives.filter(a=>a.events.includes(ev.id));
- for(const record of matches.slice(-2)){
-   const link=document.createElement('a');link.href=arc(record.id);link.textContent=record.name+' ↗';$('traces').append(link);
+ const old=level;
+ if(follow&&!physical){
+   level=route.selectedIndex===fleetRoute&&!who&&!dial.selectedIndex?1:storyLens(s);
+   log=anchorLog(level);
  }
- all('[data-level]').forEach((b,k)=>b.setAttribute('aria-pressed',String(k===level)));
- document.dispatchEvent(new CustomEvent('scene',{detail:level+1}));
- elapsed=0;persist();sky.request();
+ elapsed=0;refresh(initialized&&old!==level);
+ initialized=true;
 }
-function paint({width:w,height:h,dpr,unit:r,project:P,star,ring,line,c,time:t,dt,yaw,pitch,static:fixed}){
- if(!w||!h||!markers.length)return;
- if(playing&&!document.querySelector('dialog[open]')&&(elapsed+=dt*1000)>+$('pace').value)shift(1);
- if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
- zoom+=Math.min(1,dt*6)*(1-zoom);
- const flat=has('folded-home'),gone=has('trisolaris-destroyed'),late=has('mini-universe');
- const model=['galaxy',late?'horizon':flat?'relics':gone?'remnants':'trisolaris',flat?'paper':'au',flat?'paper':'earth'][level];
- renderer?.paint({id:model,scale:zoom*(level===0?1.37:level===1?.82:1),yaw,pitch,time:t,opacity:level===1?.45:1,dpr});
- const origin=P([0,0]);
- if(level===0){
-   star(origin,r*.59,gold,.52);
-   for(let m=0;m<3;m++)ring(origin,r*(.52+.39*m),'#99cdf62a',.42,-.36);
- }
- if(level===2&&!flat){
-   for(let k=1;k<9;k++){
-     const path=[];
-     for(let n=0;n<=100;n++){const u=tau*n/100;path.push(P([Math.cos(u)*k*.14,Math.sin(u)*k*.073,Math.sin(u)*k*.1]))}
-     line(path,'#c1e6ff42');
-     star(path[(k*29+Math.floor(t*.8))%100],k===5?15:7,k%2?ice:gold);
-   }
-   star(origin,r*.33,gold);
- }
- if(level===3&&!flat){ring(origin,r*.908,'#8bd9ff66');ring(origin,r*.95,'#8bd9ff24')}
- const projected=markers.map(m=>P(m.p,zoom));
- const active=[-1,0,1,2,1][eye.selectedIndex];
- if(level<2&&!(late&&level===1)){
-   const [a,b,d]=projected;
-   const lerp=(a,b,f)=>a.map((x,j)=>x+(b[j]-x)*f);
-   const path=(from,to,hue,phase)=>{
-     c.setLineDash([3,5]);line([from,to],hue+'b0');c.setLineDash([]);
-     const point=lerp(from,to,phase);
-     line([lerp(from,to,Math.max(0,phase-.12)),point],hue,1.6);
-     star(point,13,hue);
-     ring(point,5+phase*26,hue+'63');
-   };
-   const f=fixed?.6:t*.13%1;
-   if(has('solar-amplifier-launch')&&before('trisolaran-reply')){
-     const back=has('listener-warning');path(back?b:a,back?a:b,back?gold:ice,f);
-   }else if(has('trisolaran-reply')&&before('luo-ji-deterrence')){
-     if(before('trisolaran-fleet-launch'))path(a,b,ice,f);
-   }else if(late||has('galaxy-era-meeting')){if(d)path(a,d,ice,f)}
-   else if(has('broadcast-of-coordinates')&&before('message-arrives')&&d){
-     for(let n=0;n<3;n++)ring(d,r*((f+n/3)%1)*1.25,'#99e2ff4a');
-     path(d,a,ice,f);
-   }else if(has('luo-ji-deterrence')&&!gone)line([a,b],'#91dafa75');
-   if(has('first-departure')&&before('luo-ji-deterrence')){
-     // 按叙事阶段定位远征舰队。探测器先于舰队抵达。
-     const front=has('future-city')?.51:has('great-ravine')?.26:has('crisis-era-begins')?.11:.035;
-     for(let row=0;row<5;row++)for(let j=0;j<=row;j++){
-       const q=lerp(b,a,front+.02*f-.011*row);
-       q[1]+=(j-row/2)*r*.017;star(q,4.4,gold);
-     }
-     if(has('droplet-arrival'))star([a[0]+12,a[1]-7],12,'#ffffff');
-   }
-   if(gone){
-     const pulse=(fixed?.5:(t*.16)%1);
-     ring(b,r*(.09+.13*pulse),'#ff995755');
-     star(b,22,'#c1957a',.34);c.fillStyle='#02050c';c.beginPath();c.arc(b[0],b[1],7,0,tau);c.fill();
-   }
-   if(flat){
-     for(let k=0;k<7;k++)ring(a,r*(.04+.019*k),'#eeb26c8a',.22,-.46);
-   }
-   if(!gone){star(b,r*.22,gold);for(const j of [0,1,2])star([b[0]+r*.084*Math.cos(j*2.1+t*.2),b[1]+r*.084*Math.sin(j*2.1+t*.2)],r*.067,j?gold:ice)}
-   if(!flat)star(a,r*.21,ice);
- }
- let boxes=[];
- markers.forEach(({link},n)=>{
-   const p=projected[n],color=n===1?gold:ice;
-   const relic=level<2&&!(late&&level===1)&&((n===0&&flat)||(n===1&&gone));
-   if(!relic)star(p,16,color);
-   ring(p,n===active?17:9,color+'cc');
-   if(n===active)ring(p,24,color+'77');
-   let half=link.offsetWidth/2;
-   const x=Math.max(half,Math.min(w-half,p[0]+(p[0]<w/2?-30:30)));
-   let y=Math.min(h-56,Math.max(40,p[1]-18));
-   for(const q of boxes)if(Math.abs(q.x-x)<half+q.half&&Math.abs(q.y-y)<35)y=q.y<82?q.y+36:q.y-36;
-   link.style.left=x+'px';link.style.top=y+'px';boxes.push({x,y,half});
-   markers[n].point=p;
-   line([p,[x,y-2]],color+'78');
- });
-}
-const sky=stage($('optic'),paint,dir=>focus(level+dir));
-$('optic').addEventListener('click',e=>{
- const rect=e.currentTarget.getBoundingClientRect();
- const hit=markers.find(({point:p})=>p&&Math.hypot(e.clientX-rect.left-p[0],e.clientY-rect.top-p[1])<15);
- if(hit&&!sky.moved())hit.link.click();
-});
-sequence();show();
-all('[data-level]').forEach(b=>b.onclick=()=>focus(+b.dataset.level));
+range.oninput=()=>{
+ play(false);
+ const at=dial.selectedIndex===1?dates.indexOf(nearestDate(ratioYear(+range.value/1e6),dates)):+range.value;
+ i=trail[at];show();
+};
+range.onkeydown=e=>{
+ if(dial.selectedIndex!==1||!e.key.startsWith('Arrow'))return;
+ e.preventDefault();play(false);shift(['ArrowLeft','ArrowDown'].includes(e.key)?-1:1);
+};
+$('length').oninput=e=>setLength(fromRail(Number(e.currentTarget.value)));
+$('metric').onclick=()=>physical?focus(level):setLength(log);
 $('reset').onclick=()=>sky.orient();
+$('match-event').onclick=()=>{follow=!follow;if(follow)physical=false;show()};
+const scope=document.querySelector('.telescope'),expand=$('expand-sky');
+function expanded(){
+ const active=document.fullscreenElement===scope||scope.classList.contains('windowed');
+ expand.title=active?'退出全屏星图':'全屏星图';
+ expand.setAttribute('aria-label',expand.title);
+ expand.setAttribute('aria-pressed',String(active));expand.textContent=active?'×':'⛶';
+ if(!active&&scope.classList.contains('quiet'))$('veil').click()
+}
+expand.onclick=async()=>{
+ if(document.fullscreenElement===scope){await document.exitFullscreen();return}
+ if(scope.requestFullscreen&&!scope.classList.contains('windowed')){
+   try{await scope.requestFullscreen();return}catch{}
+ }
+ scope.classList.toggle('windowed');expanded();
+};
+$('veil').onclick=()=>{
+ const quiet=scope.classList.toggle('quiet');
+ $('veil').setAttribute('aria-pressed',String(quiet));
+ $('veil').title=$('veil').textContent=quiet?'显示界面':'净画面';
+};
+document.addEventListener('fullscreenchange',expanded);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){
+   if(scope.classList.contains('quiet'))$('veil').click();
+   else if(scope.classList.contains('windowed')){scope.classList.remove('windowed');expanded()}
+ }
+ if(expand.getAttribute('aria-pressed')==='true'&&!e.target.closest('input,button,a,select')){
+   if(e.code==='Space'){e.preventDefault();auto.click()}
+   if(['PageUp','PageDown'].includes(e.key)){e.preventDefault();play(false);shift(e.key==='PageUp'?-1:1)}
+ }
+});
 $('prev').onclick=()=>{play(false);shift(-1)};
 $('next').onclick=()=>{play(false);shift(1)};
 auto.onclick=()=>{if(!playing&&i===trail.at(-1)){i=trail[0];show()}play(!playing)};
-range.oninput=()=>{play(false);i=trail[+range.value];show()};
-route.onchange=()=>{play(false);sequence();i=trail[0];show()};
-eye.onchange=()=>{show();sky.orient([0,-.28,.33,.15,-.4][eye.selectedIndex],eye.selectedIndex===4?.55:0)};
-all('[data-era]').forEach(b=>b.onclick=()=>jump(events.find(e=>e.eraId===b.dataset.era).id));
+$('reveal').onclick=()=>jump(events[i].id,true);
+lensBtns.forEach(b=>b.onclick=()=>focus(+b.dataset.level));
+eraBtns.forEach(b=>b.onclick=()=>{if(b.dataset.to)jump(b.dataset.to)});
+$('compare').onclick=()=>{play(false);$('calendar').showModal()};
+all('[data-jump]').forEach(b=>b.onclick=()=>{$('calendar').close();jump(b.dataset.jump,true)});
+all('[data-dismiss]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+route.onchange=()=>{
+ play(false);
+ if(route.selectedIndex===customSlot&&!custom.length){
+   route.selectedIndex=0;openPlan();return;
+ }
+ dial.selectedIndex=0;follow=true;physical=false;
+ if(route.selectedIndex===customSlot)eye.selectedIndex=0;
+ sequence(true);show();
+};
+dial.onchange=()=>{play(false);follow=true;physical=false;route.selectedIndex=0;sequence(true);show()};
+eye.onchange=()=>{
+ play(false);sequence();show();
+ sky.orient([0,-.28,.33,.15,-.4,.28][eye.selectedIndex],eye.selectedIndex===4?.55:0);
+};
+function edit(){
+ $('stops').replaceChildren(...draft.map((id,j)=>{
+   const li=document.createElement('li'),name=document.createElement('span');
+   name.textContent=(j+1)+'　'+events[index.get(id)].title;li.append(name);
+   for(const [dir,text,label] of [[-1,'↑','上移'],[1,'↓','下移'],[0,'×','移除']]){
+     const b=document.createElement('button');b.textContent=text;
+     b.setAttribute('aria-label',label+name.textContent);b.disabled=!!dir&&!draft[j+dir];
+     b.onclick=()=>{if(!dir)draft.splice(j,1);else [draft[j],draft[j+dir]]=[draft[j+dir],draft[j]];edit()};
+     li.append(b);
+   }
+   return li;
+ }));
+ $('take-route').disabled=!draft.length;
+ $('copy-route').disabled=!draft.length;
+ $('add-stop').disabled=draft.includes($('stop').value)||draft.length>=36;
+ $('manual-link').hidden=true;
+ $('saved-route').textContent=draft.length+' / 36 个时刻 · '+(draft.length?'上移、下移可以改变播放顺序':'选择一个时刻开始编排');
+}
+function openPlan(){
+ play(false);draft=[...custom];$('stop').value=events[i].id;edit();$('itinerary').showModal();
+}
+$('plan').onclick=openPlan;
+$('stop').onchange=edit;
+$('add-stop').onclick=()=>{if(draft.length<36&&!draft.includes($('stop').value))draft.push($('stop').value);edit()};
+$('clear-route').onclick=()=>{draft=[];edit()};
+$('take-route').onclick=()=>{
+ custom=[...draft];save('cosmic-path',custom.join(','));route.selectedIndex=customSlot;
+ follow=true;physical=false;eye.selectedIndex=dial.selectedIndex=0;$('itinerary').close();sequence(true);show();
+};
+$('copy-route').onclick=async()=>{
+ const url=new URL(location.pathname,location.origin);
+ url.search=new URLSearchParams({via:draft.join(','),event:draft[0],follow:1});
+ try{await navigator.clipboard.writeText(url.href);$('saved-route').textContent='已复制航线链接'}
+ catch{const manual=$('manual-link');manual.value=url.href;manual.hidden=false;manual.select();$('saved-route').textContent='选择下方链接复制'}
+};
+sequence();show();
+
+let hideDelay;
+function wakeTools(){
+ if(!scope.classList.contains('quiet'))return;
+ scope.classList.add('awake');clearTimeout(hideDelay);
+ hideDelay=setTimeout(()=>scope.classList.remove('awake'),1700);
+}
+scope.addEventListener('pointermove',wakeTools,{passive:true});
+scope.addEventListener('pointerdown',wakeTools,{passive:true});
+$('veil').addEventListener('click',()=>{
+ wakeTools();
+ document.getElementById('optic').focus({preventScroll:true});
+});

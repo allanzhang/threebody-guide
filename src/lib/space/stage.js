@@ -1,7 +1,7 @@
 // 使用和点云相同的偏航、俯仰、透视投影，让标记与物体同步移动。
 export const tau=Math.PI*2;
 export const ice='#78caff',gold='#ffb060';
-export function stage(canvas,draw,wheel){
+export function stage(canvas,draw,wheel,manual=false){
  const c=canvas.getContext('2d'), reduce=matchMedia('(prefers-reduced-motion: reduce)');
  let moved=false,width,height,dpr,yaw=0,pitch=0,drag,raf,last=0,time=0,running=false;
  const frame=(now)=>{
@@ -30,7 +30,7 @@ export function stage(canvas,draw,wheel){
      c.beginPath();c.ellipse(pos[0],pos[1],r,Math.max(.2,r*squash),angle,0,tau);c.strokeStyle=hue;c.lineWidth=1;c.stroke();
    }
    draw({width,height,dpr,unit,c,project,line,star,ring,time,dt,yaw,pitch,static:reduce.matches});
-   if(!reduce.matches||running)request();
+   if((!manual&&!reduce.matches)||running)request();
  };
  function request(){if(!raf)raf=requestAnimationFrame(frame)}
  function resize(){
@@ -40,9 +40,34 @@ export function stage(canvas,draw,wheel){
    request();
  }
  function orient(x=0,y=0){yaw=x;pitch=Math.max(-1.5,Math.min(1.5,y));request()}
- canvas.onpointerdown=e=>{moved=false;drag=[e.clientX,e.clientY,yaw,pitch];canvas.setPointerCapture(e.pointerId)};
- canvas.onpointermove=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>5)moved=true;if(drag)orient(drag[2]+(e.clientX-drag[0])*.007,drag[3]+(e.clientY-drag[1])*.007)};
- canvas.onlostpointercapture=()=>drag=null;
+ const fingers=new Map();
+ let span=0;
+ const apart=()=>{
+   const [[x,y],[u,v]]=[...fingers.values()];
+   return Math.max(1,Math.hypot(x-u,y-v));
+ };
+ canvas.onpointerdown=e=>{
+   canvas.setPointerCapture(e.pointerId);
+   fingers.set(e.pointerId,[e.clientX,e.clientY]);
+   if(fingers.size===1){moved=false;drag=[e.clientX,e.clientY,yaw,pitch]}
+   else{moved=true;drag=null;span=apart()}
+ };
+ canvas.onpointermove=e=>{
+   if(!fingers.has(e.pointerId))return;
+   fingers.set(e.pointerId,[e.clientX,e.clientY]);
+   if(fingers.size>1){
+     const size=apart();
+     if(wheel&&Math.abs(Math.log(size/span))>.24){wheel(size>span?1:-1);span=size}
+     return;
+   }
+   if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>5)moved=true;
+   if(drag)orient(drag[2]+(e.clientX-drag[0])*.007,drag[3]+(e.clientY-drag[1])*.007);
+ };
+ canvas.onlostpointercapture=e=>{
+   fingers.delete(e.pointerId);drag=null;
+   if(fingers.size===1)drag=[...[...fingers.values()][0],yaw,pitch];
+   if(fingers.size>=2)span=apart();
+ };
  canvas.onkeydown=e=>{
    if(e.key.startsWith('Arrow')){
      orient(yaw+(e.key==='ArrowRight'?.19:e.key==='ArrowLeft'?-.19:0),pitch+(e.key==='ArrowDown'?.15:e.key==='ArrowUp'?-.15:0));e.preventDefault();

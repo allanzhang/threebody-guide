@@ -14,7 +14,8 @@
     "prepare": "node scripts/install-git-hooks.mjs"
   },
   "dependencies": {
-    "astro": "^5.0.0"
+    "astro": "^5.0.0",
+    "three": "0.180.0"
   },
   "devDependencies": {
     "parse5": "^7.3.0"

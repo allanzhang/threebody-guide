@@ -11,11 +11,19 @@ export function getStaticPaths() {
 const { item, i } = Astro.props;
 const book = bookById.get(item.bookId);
 const experience=({
-  'the-cipher':['scenes/?scene=foil','观察降维前沿'],'the-stories':['readings/the-cipher/','逐条解读三个童话'],
+  'the-cipher':['lab/#cipher','从七个谜面亲手解读'],'the-stories':['readings/the-cipher/','逐条解读三个童话'],
   'four-plans':['cosmos/?route=2&event=ice-lake','进入威慑航线'],'history-of-space':['lab/#slice','切开四维球'],
   'the-listener':['lab/#signal','计算回信时间'],'forest-conditions':['lab/#choice','运行文明博弈'],
   'the-tomb':['scenes/?scene=four','旋转四维投影'],'the-fleet':['scenes/?scene=fleet','俯瞰末日战役'],
-  'the-ecosphere':['scenes/?scene=end','前往宇宙尽头'],'expanding':['cosmos/?route=3&event=engine-choice&eye=3','跟随星舰人类']
+  'the-ecosphere':['scenes/?scene=end','前往宇宙尽头'],'expanding':['cosmos/?route=3&event=zhang-beihai-escape&eye=3','跟随星舰人类'],
+  'the-handover':['lab/#minutes','对照地球和深空的十分钟'],'two-captains':['cosmos/?route=10&event=tang-yard','重走章北海的航线'],
+  'three-journeys':['cosmos/?clock=3&event=star-voyage','切换到船内时间'],'sun-as-type':['lab/#sunlight','观察太阳的两种结局'],
+  'scale-of-an-eye':['cosmos/?route=13&event=sophon-thread&follow=1','跟随智子工程'],
+  'missed-delivery':['cosmos/?route=11&eye=2&event=listener-room&follow=1','从三体监听端出发'],
+  'five-halls':['cosmos/?route=10&event=stellar-vote&eye=3&follow=1','进入星舰地球'],
+  'six-guests':['lab/#minutes','看两端的选择'],'seed-packet':['lab/#cipher','从故事中寻找线索'],
+  'missing-address':['cosmos/?event=four-worlds&eye=3&follow=1','用星舰人类的记录看银河'],
+  'two-returns':['scenes/?scene=end','回到宇宙尽头'],'a-gift':['scenes/?scene=miss','回望蓝星']
 })[item.id];
 const toc = item.sections.map((s,i)=>['chapter-'+i,s.heading]);
 toc.push(['related','回到原著']);

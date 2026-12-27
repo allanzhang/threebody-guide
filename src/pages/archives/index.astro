@@ -8,11 +8,11 @@ import Icon from '../../components/Icon.astro';
 <Base title="宇宙档案 · 三体宇宙" art="bridge">
 <Masthead heading="宇宙档案" lead="同一片银河，故乡、避难所与猎场。" art="bridge"/>
 <div class="archive wrap">
-<nav>{Object.entries(categories).map(([t,k])=><a href={'#'+t}>{k}</a>)}
+<nav><a href={pageUrl('/trisolaris/')}>三日之下 · 三体文明史 ↗</a>{Object.entries(categories).map(([t,k])=><a href={'#'+t}>{k}</a>)}
 {[['characters','人物档案'],['concepts','宇宙百科'],['graph','关系图谱']].map(([path,k])=><a href={pageUrl('/'+path+'/')}>{k} ↗</a>)}</nav>
 {Object.entries(categories).map(([t,label])=>
 <section id={t}>
-<h2 class="display">{label}<small>{['与群体','与星系','与舰队'][Object.keys(categories).indexOf(t)]}</small></h2>
+<h2 class="display">{label}<small>{({civilization:'与群体',organization:'与机构',place:'与星系',ship:'与舰队'})[t]}</small></h2>
 <div class="shelf">{archives.filter(a=>a.type===t).map(a=>
 <a href={pageUrl('/archives/'+a.id+'/')}>
 <img src={artwork(a.art)} loading="lazy" alt=""/>

@@ -18,7 +18,7 @@ const index = group.items.indexOf(item);
 const next = group.items[(index+1)%group.items.length];
 const prev = group.items[(index+group.items.length-1)%group.items.length];
 const id = type+':'+item.id;
-const art = person ? ({origin:'red-coast',face:'ice',eto:'trisolaris',support:'fleet'})[item.group] : conceptArt(item);
+const art = person ? ({origin:'red-coast',face:'ice',eto:'trisolaris',support:'fleet',story:'fable'})[item.group] : conceptArt(item);
 const rows = (person ? [
   ['人物来历', item.who],
   ['故事轨迹', item.storyline],

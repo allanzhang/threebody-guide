@@ -1,4 +1,6 @@
 ---
+import {scenePath} from '../lib/cues.mjs';
+import {sceneFor} from '../lib/chronology.mjs';
 import Chips from './Chips.astro';
 import Linkify from './Linkify.astro';
 import Save from './Save.astro';
@@ -7,9 +9,10 @@ import { bookById, pageUrl, archives, links, eventById, chapters, eraById } from
 import { artwork, eventArt, relatedReadings } from '../lib/editorial.mjs';
 const { ev } = Astro.props;
 const book = bookById.get(ev.bookId);
+const film=sceneFor(ev.id);
 const records=archives.filter(a=>a.events.includes(ev.id));
 const art = eventArt[ev.id] || records.find(a=>a.type!=='civilization')?.art || eraById.get(ev.eraId).art;
-const chapter = chapters.findIndex(c=>c.events.includes(ev.id));
+const parts=chapters.map((c,i)=>({...c,i})).filter(c=>c.events.includes(ev.id));
 const related = relatedReadings('events', ev.id);
 ---
 <div class="event-content">
@@ -26,11 +29,12 @@ const related = relatedReadings('events', ev.id);
   {ev.note && <small>{ev.note}</small>}
   <nav class="thread">
     <a href={pageUrl('/cosmos/?event='+ev.id)}>定位宇宙星图</a>
-    <a href={pageUrl('/reader/?part='+(chapter+1))}>原著段落</a>
+    {film&&<a href={pageUrl(scenePath(film[0],ev.id))}>观看 · {film[1]} ↗</a>}
+    {parts.map(p=><a href={pageUrl('/reader/?part='+(p.i+1))}>导读 · {p.section} · {p.clue}</a>)}
     {records.map(r=><a href={pageUrl('/archives/'+r.id+'/')}>{r.name}</a>)}
-    {links.filter(pair=>pair.includes(ev.id)).map(([a,b])=>{
+    {links.filter(pair=>pair.includes(ev.id)).map(([a,b,kind])=>{
       const other=eventById.get(a===ev.id?b:a);
-      return <a href={'#'+other.id}>{a===ev.id?'后续':'前情'} · {other.title}</a>
+      return <a href={'#'+other.id}>{kind==='parallel'?'对照纪年':kind==='echo'?'呼应':a===ev.id?'后续':'前情'} · {other.title}</a>
     })}
   </nav>
   <Chips item={ev}/>

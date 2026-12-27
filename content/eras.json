@@ -9,7 +9,7 @@
     "color": "#e4a083",
     "colorSoft": "#241f16",
     "intro": "一座被围困的城市里，封闭的空间短暂地出现了入口。几个世纪后，远离地球的舰员才有机会看懂这段旧事。",
-    "art": "ring"
+    "art": "byzantium"
   },
   {
     "id": "era-coast",
@@ -26,8 +26,8 @@
   {
     "id": "era-crisis",
     "name": "危机纪元",
-    "years": "危机纪元元年至 208 年",
-    "startYear": 2007,
+    "years": "危机纪元元年至 208 年 · 至公元 2208",
+    "startYear": 2010,
     "order": 3,
     "heroTitle": "四百年的倒计时",
     "color": "#e4a083",
@@ -38,19 +38,19 @@
   {
     "id": "era-deterrence",
     "name": "威慑纪元",
-    "years": "威慑纪元 1 至 62 年",
+    "years": "威慑纪元 1 至 62 年 · 2208—2270",
     "startYear": 2208,
     "order": 4,
     "heroTitle": "悬在两个世界之间的剑",
     "color": "#92ceec",
     "colorSoft": "#16202b",
     "intro": "两个文明共享了一段和平，也都知道它有一个极其脆弱的条件。握住开关的人，必须让对方相信自己有决心按下去。",
-    "art": "ice"
+    "art": "handover"
   },
   {
     "id": "era-broadcast",
     "name": "威慑后与广播纪元",
-    "years": "威慑交接至广播纪元",
+    "years": "威慑后与广播纪元 · 2270—2332",
     "startYear": 2270,
     "order": 5,
     "heroTitle": "坐标已经发出",
@@ -62,32 +62,32 @@
   {
     "id": "era-shelter",
     "name": "掩体纪元",
-    "years": "掩体纪元 1 至 67 年",
+    "years": "掩体纪元 1 至 67 年 · 2333—2400",
     "startYear": 2333,
     "order": 6,
     "heroTitle": "没有背面的避难所",
     "color": "#e2ba8b",
     "colorSoft": "#221d2c",
     "intro": "人类把城市建在巨行星背后，准备应对一次恒星爆发。太阳系边缘出现的薄片，却带来一种无法被行星遮挡的危险。",
-    "art": "foil"
+    "art": "shelter"
   },
   {
     "id": "era-galaxy",
     "name": "银河纪元",
-    "years": "银河纪元 409 年起",
+    "years": "银河纪元 409 年至 DX3906 黑域纪元",
     "startYear": 2687,
     "order": 7,
     "heroTitle": "没有地球的人类",
     "color": "#bac6ed",
     "colorSoft": "#1a1c22",
-    "intro": "星舰的后代在银河系定居。一次短途飞行让两个人错过了整整一千八百九十万年。",
+    "intro": "银河纪元从公元 2273 年起与广播、掩体等纪年并行。此处转入远航者的叙事，直到 DX3906 黑域内两只钟相差约一千八百九十万年。",
     "art": "blue"
   },
   {
     "id": "era-beyond",
     "name": "时间之外",
-    "years": "大宇宙晚期与小宇宙",
-    "startYear": 17000000000,
+    "years": "公元 18906416 年起 · 小宇宙独立计时",
+    "startYear": 18906416,
     "order": 8,
     "heroTitle": "最后一笔质量",
     "color": "#bac6ed",

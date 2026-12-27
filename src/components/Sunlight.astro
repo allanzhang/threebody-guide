@@ -1,0 +1,95 @@
+---
+import {pageUrl} from '../lib/data.mjs';
+import {artwork} from '../lib/editorial.mjs';
+const coord=Array.from({length:30},(_,n)=>n===0?[.48,.53,.32]:
+ [2,6,9].map(k=>.171+(Math.sin(13.8*(n+k*.047)*k)*.5+.5)*.658));
+const views=[[0,1],[1,2],[2,0]];
+const distances=[4,20,50];
+---
+<div data-test="sunlight" hidden>
+ <div class="sim-heading">
+  <div><span class="experiment">雪地工程 · 远方的望远镜</span><h2>太阳发出那封信了吗？</h2></div>
+  <div class="state-buttons">
+   <button data-hold="yes" aria-pressed="true">原著 · 信号维持</button>
+   <button data-hold="no" aria-pressed="false">推演 · 信号中断</button>
+  </div>
+ </div>
+ <div class="sun-grid">
+  <div class="solar-view" style={{'--photo':'url("'+artwork('voyage-sun')+'")'}}>
+   <small id="sun-badge">太阳系 · 墓地交涉</small>
+   <div class="readout">
+    <div><span>远方接收的日光</span><span id="sun-wait"></span></div>
+    <svg viewBox="0 0 480 74" role="img" aria-label="假想的光变曲线，信号维持时没有人为遮暗">
+      {[12,32,52,72].map(y=><path d={'M0 '+y+'h480'} stroke="#9ec6ef35"/>)}
+      <path id="light-curve" d="M0 14H480" fill="none" stroke="#ffd89a" stroke-width="2"/>
+      <circle id="light-head" cx="0" cy="14" r="4" fill="#fff9dc"/>
+    </svg>
+    <div class="maps">
+     {views.map(([u,v],i)=><div>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+       {coord.map((a,j)=><g data-dot={j}>
+         <circle cx={100*a[u]} cy={100*a[v]} r={j?1.35:2} fill={j?'#dfedff':'#ffc067'}/>
+         {j===0&&<circle cx={100*a[u]} cy={100*a[v]} r="6" fill="none" stroke="#ffc067"/>}
+       </g>)}
+      </svg>
+      <span>投影 {'ⅠⅡⅢ'[i]}</span>
+     </div>)}
+    </div>
+   </div>
+  </div>
+  <div class="observer">
+   <p>按罗辑在墓地的陈述，维持信号每秒发出一次，太阳轨道上的 3,614 处装置保持静默。试着改变结局，再到远处看看，当地的人何时才能察觉。</p>
+   <fieldset><legend>设置与太阳的距离</legend>
+    {distances.map(n=><button data-apart={n} aria-pressed={n===4?'true':'false'}>{n} 光年</button>)}
+   </fieldset>
+   <label for="sun-elapsed">距交涉开始 <output for="sun-elapsed" id="sun-age"></output></label>
+   <input class="sky-range" id="sun-elapsed" type="range" min="0" max="66" value="0"/>
+   <div class="sun-jump">
+    <button data-elapsed="0">地球此刻</button><button data-elapsed="1">首束光抵达</button><button data-elapsed="2">收满一年多</button>
+   </div>
+   <div class="sun-log" role="status"><h3 id="sun-state"></h3><p id="sun-report"></p></div>
+  </div>
+ </div>
+ <details class="assumptions">
+  <summary>三张图与观测时长如何理解</summary>
+  <p>按罗辑的解释，三幅位置图能合成三维星图，指向三体世界，也让太阳系暴露。从单一位置接收完整信号需要一年多。这里取 15 个月，假定观察者静止，忽略装置反应、尘埃扩散与自然光变。投影、亮度波形、解读顺序和观察距离均为教学示意，不对应真实星表。</p>
+ </details>
+ <div class="go-to"><a href={pageUrl('/scenes/?scene=grave')}>回到墓地 ↗</a><a href={pageUrl('/readings/sun-as-type/')}>读懂罗辑的布置 ↗</a></div>
+</div>
+<style>
+.sun-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(25px,4vw,78px);margin-top:22px}
+button{color:var(--copy);min-height:42px}
+button:hover,.sun-jump button{color:var(--ice)}
+button[aria-pressed=true],#sun-age,.sun-log h3{color:var(--gold)}
+.state-buttons,fieldset,.sun-jump,.readout>div,label{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+.state-buttons button{border-bottom:1px solid var(--rule);font-size:15px}
+.state-buttons [aria-pressed=true]{border-color:currentColor}
+.solar-view{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,2.7vw,48px);background:linear-gradient(0deg,#020712fa 0%,#040a18db 47%,#0208153d 74%,#020815a8),var(--photo) center 25%/cover;min-height:470px}
+.solar-view small{font-size:14px;letter-spacing:.1em;text-shadow:0 1px 8px black}
+.readout>div,label{justify-content:space-between;gap:8px}
+.readout,.sun-jump button{font-size:14px}
+.readout>svg{width:100%;margin:12px 0 20px;display:block;overflow:visible}
+.readout .maps{flex-wrap:nowrap;gap:13%;text-align:center;color:var(--dim);letter-spacing:.08em;font-size:12px}
+.maps svg{width:100%;margin-bottom:5px;background:#09142569;border:1px solid #9acad349;border-radius:50%}
+.maps [data-dot]{opacity:0}
+.maps [data-dot].received{opacity:1}
+.observer{align-self:center;font-size:15px}
+.observer p{line-height:1.9;color:var(--copy)}
+fieldset{border:0;padding:0;margin:22px 0;min-width:0}
+fieldset button{border-bottom:1px solid var(--rule)}
+fieldset [aria-pressed=true]{border-color:currentColor}
+.sun-jump{gap:4px 16px}
+.sun-log{min-height:144px;margin-top:16px}
+.sun-log h3{font:500 22px/1.7 var(--serif);margin-bottom:7px}
+input{width:100%;display:block}
+@media(max-width:820px){
+ .sun-grid{grid-template-columns:100%;margin-top:16px}
+ .solar-view{min-height:330px}
+ .readout{margin-top:70px}
+ .state-buttons{gap:6px 15px}
+ .readout,.sun-jump button,.state-buttons button{font-size:13px}
+ .sun-jump{justify-content:space-between;gap:4px}
+ .maps svg{max-height:100px;display:block;aspect-ratio:1;width:auto;max-width:100%}
+ .observer{font-size:14px}
+}
+</style>

@@ -1,50 +1,112 @@
 ---
 import Base from '../layouts/Base.astro';
-import {pageUrl, eventById} from '../lib/data.mjs';
-import {scenes} from '../lib/chronology.mjs';
+import {pageUrl, eventById, chapters, bookById} from '../lib/data.mjs';
+import {scenes,sceneEvents} from '../lib/chronology.mjs';
 import {artwork} from '../lib/editorial.mjs';
-import StarField from '../components/StarField.astro';
-import '../styles/sky.css';
+import Icon from '../components/Icon.astro';
+import Save from '../components/Save.astro';
+import '../styles/film.css';
+import {cues,entry,reelSegments} from '../lib/cues.mjs';
+const numbers=scenes.map((_,i)=>String(i+1).padStart(2,'0'));
+const companion={
+  grave:['切换到远方观测','/lab/#sunlight'],echo:['测算信号往返','/lab/#signal'],forest:['试一场文明博弈','/lab/#choice'],four:['观察四维截面','/lab/#slice'],
+  wake:['推演黑域','/lab/#domain'],fable:['解开童话密码','/lab/#cipher'],handover:['对照两条战线','/lab/#minutes'],
+  rend:['从游戏到三体文明史','/trisolaris/?turn=tear'],computer:['参观人列计算机','/concepts/human-column-computer/'],suns:['改变三日轨道','/simulation/'],cycles:['改变三日轨道','/simulation/'],miss:['比较蓝星与船钟','/epochs/'],end:['门内与门外的时间','/epochs/?clock=pocket'],city:['冬眠期间的地球','/epochs/?clock=sleep']
+};
 ---
-<Base title="史诗场景 · 三体宇宙" art="droplet">
-<section class="sky theater" style={{"--nebula":'none'}}>
-  <StarField density={460} speed={.22}/>
-  <div class="flight">
-    <header class="flight-top">
-      <h1>史诗场景</h1>
-      <nav>{scenes.map(([id,title,key,art],n)=><button data-film={n} data-art={artwork(art)}>{title}</button>)}</nav>
-    </header>
-    <div class="telescope">
-      <canvas id="optic" tabindex="0" aria-label="动态场景，可拖动或用方向键改变视角"></canvas>
-      <div class="depth"><button id="angle">切换视角</button><button id="again">重新播放</button></div>
-    </div>
-    {scenes.map(([id,title,key,art,lead],n)=>
-      <article class="brief" hidden={n!==0}>
-        <div class="stamp">{eventById.get(key).yearLabel}</div>
-        <h2>{title}</h2><p>{lead}</p><p class="aside">{eventById.get(key).turning}</p>
-        <div class="enter"><a class="more" href={pageUrl('/cosmos/?event='+key)}>星图定位 ↗</a><a class="more" href={pageUrl('/timeline/#'+key)}>阅读事件 ↗</a></div>
-      </article>
-    )}
-    <footer class="clock">
-      <div class="timebar">
-        <button id="run" class="go" aria-label="播放场景">▶</button>
-        <input id="scrub" type="range" aria-label="场景进度" min="0" max="1000" value="0"/>
-        <output id="phase"></output>
+<Base title="史诗场景 · 三体宇宙" art="droplet" description="红岸回声、末日战役、四维墓地、太阳系二维化与宇宙尽头。沿着二十五幕立体场景，拖动时间，变换机位，回到三部曲。">
+<section class="screening">
+  <div class="theater" id="theater" data-projection="loading" style={{'--still':'url("'+artwork('red-coast')+'")'}}>
+    <canvas id="film-surface" aria-hidden="true"></canvas>
+    <canvas id="optic" tabindex="0" aria-label="拖动或使用方向键旋转镜头，空格播放或暂停"></canvas>
+    <header class="reel-head">
+      <h1><button id="open-reel" aria-haspopup="dialog" aria-controls="reel-menu" aria-label="史诗场景，选择场次"><Icon name="list" size={21}/>史诗场景 <span id="index-label">01 / {scenes.length}</span><Icon name="down" size={15}/></button></h1>
+      <div class="film-tools">
+        <button id="angle" title="切换机位" aria-pressed="false"><Icon name="orbit" size={20}/><span>切换机位</span></button>
+        <button id="clean" title="隐藏界面" aria-label="隐藏界面"><Icon name="track" size={20}/><span>纯净观影</span></button>
+        <button id="full" title="进入全屏" aria-label="进入全屏" aria-pressed="false"><Icon name="expand"/><Icon name="shrink"/></button>
       </div>
-      <div class="dates" id="marks"></div>
-    </footer>
-    <aside class="sky-note"><span>拖动旋转，滑动时间轴观察关键瞬间。布局、航迹与时长为艺术示意。</span><a href={pageUrl('/lab/')}>进入实验室 ↗</a></aside>
+    </header>
+    <button id="restore" hidden><Icon name="list" size={18}/>显示界面</button>
+    <div id="projecting" role="status">正在布置镜头</div>
+    <div class="film-lower">
+      <div class="reel-title" aria-live="polite">
+        {scenes.map(([id,title,key,art,lead],n)=>
+          <article class="brief" hidden={n!==0}>
+            <div class="film-date">{eventById.get(key).yearLabel}</div>
+            <h2 class:list={[{long:title.length>8}]}>{title}</h2>
+            <p>{lead}</p>
+            {id==='forest'&&<div class="dark-choice">
+              <span>假设分支</span><button id="silent-film" aria-pressed="false">保持沉默</button><button id="call-film" aria-pressed="true">播出坐标</button>
+            </div>}
+            <div class="film-links">
+              <a data-episode href={pageUrl('/timeline/#'+key)}>阅读事件 <Icon name="diagonal" size={14}/></a>
+              <a data-location href={pageUrl('/cosmos/?event='+key)}>星图定位 <Icon name="orbit" size={17}/></a>
+              <Save id={'scene:'+id}/>
+            </div>
+          </article>
+        )}
+      </div>
+      <aside class="on-set"><span id="shot-mode" aria-live="polite"></span><span>拖动旋转 · 双击复位</span></aside>
+      <footer class="film-clock">
+        <div class="deck">
+          <button id="prev-film" title="上一幕" aria-label="上一幕"><Icon name="left" size={19}/></button>
+          <button id="run" aria-label="播放场景" aria-pressed="false"><Icon name="play" size={19}/><Icon name="pause" size={19}/></button>
+          <button id="next-film" title="下一幕" aria-label="下一幕"><Icon name="right" size={19}/></button>
+          <button id="again" aria-label="重新播放" title="重新播放"><Icon name="reset" size={19}/></button>
+          <input id="scrub" type="range" aria-label="场景进度" min="0" max="1000" step="1" value="0"/>
+          <output id="phase" for="scrub" aria-live="off">0%</output>
+          <button id="sequence" aria-pressed="false" title="自动播放下一幕">连播<i></i></button>
+        </div>
+        <nav id="marks" aria-label="本幕关键瞬间"></nav>
+      </footer>
+    </div>
+    <dialog id="reel-menu" aria-labelledby="reel-heading">
+      <header><h2 id="reel-heading">选择场次</h2><button id="close-reel" aria-label="关闭选幕"><Icon name="close" size={25}/></button></header>
+      <div class="reel-list">
+        {scenes.map(([id,title,key,art],n)=><button type="button" data-film={n} data-art={artwork(art)}>
+          <img loading="lazy" width="300" height="164" src={artwork(art)} alt=""/>
+          <span>{numbers[n]}</span><strong>{title}</strong>
+        </button>)}
+      </div>
+    </dialog>
   </div>
+</section>
+<section class="wrap film-notes">
+  <div class="cue-sheet" id="cue-sheet" hidden>
+   <h2>镜头索引</h2>
+   {scenes.map(([key])=><div data-frames={key} hidden>{cues[key].map(([t,label],i)=><button data-cut={t}><span>{String(i+1).padStart(2,'0')}</span>{label}</button>)}</div>)}
+  </div>
+  {scenes.map((s,i)=>{
+    const [id,title,key]=s,keys=sceneEvents(s),e=eventById.get(key);
+    const part=chapters.findIndex(row=>row.events.includes(key));
+    return <article hidden={i!==0}>
+      <div>
+        <div class="eye-name">第 {numbers[i]} 幕 · {bookById.get(e.bookId)?.title??title}</div>
+        <h2>{e.title}</h2>
+        <p data-synopsis>{e.summary}</p>
+        <p data-turning>{e.turning}</p>
+        {['suns','cycles','computer','rend'].includes(id)&&<p>这里的文明编号来自三体游戏。天体轨道、潮汐破坏和时间跨度按故事分镜绘制，不作为真实天文预报。</p>}
+        {id==='fleet'&&<p>检视镜头单独放大水滴、战舰和两种材料。舰队从木星基地出发，在天王星轨道以外交战。背景冰巨星为放大的方位参照。远景只复原一百艘一列的两千艘主阵列，阵列外另有机动舰。折线路径是穿阵过程的示意。</p>}
+        {id==='forest'&&<p>原著中的罗辑确实发出了坐标。沉默分支、光点和回看的视线是本站设计的假设，展示一次广播可能留下什么。对方的身份、数量和具体位置都没有得到证实。</p>}
+        {id==='four'&&<p>这里把第四维截面、隐藏的舱室和探测器内层并置。透视外壳是一种帮助理解的类比，书中没有交代水滴的内部图纸。</p>}
+        {id==='foil'&&<p>星体剖面、舱室和城市展开是依照小说设定创作的视觉比喻。读者看到的颜色、尺寸和顺序经过编排，无法用来推导真实天体的内部结构。</p>}
+      </div>
+      <nav aria-label="关联线索">
+        {part>=0&&<a data-book-link href={pageUrl('/reader/?part='+(part+1))}><span>回到原著顺序 · {chapters[part].section}</span> <Icon name="diagonal" size={16}/></a>}
+        {['cycles','suns','computer','departure','sophon','strike'].includes(id)&&<a href={pageUrl('/trisolaris/?turn='+({suns:'suns',cycles:'night',computer:'row',departure:'bearing',sophon:'circuit',strike:'fall'}[id]))}>三体文明史 <Icon name="diagonal" size={16}/></a>}
+        {id==='forest'&&<a href={pageUrl('/network/')}>比较三种选择下的文明网络 <Icon name="diagonal" size={16}/></a>}
+        {id==='echo'&&<a href={pageUrl('/epochs/?clock=echo')}>对照收发两端的时间 <Icon name="diagonal" size={16}/></a>}
+        {companion[id]&&<a href={pageUrl(companion[id][1])}>{companion[id][0]} <Icon name="diagonal" size={16}/></a>}
+        {reelSegments(keys).map(({id,start})=>{
+          const row=eventById.get(id),index=chapters.findIndex(p=>p.events.includes(id));
+          return <a href={pageUrl('/timeline/#'+id)} data-clip={id} data-entry={entry[id]} data-from={start} data-chapter={index+1} data-section={chapters[index].section}
+            data-title={row.title} data-book={bookById.get(row.bookId).title} data-summary={row.summary} data-turn={row.turning}>{row.title}<Icon name="arrow" size={16}/></a>
+        })}
+      </nav>
+    </article>
+  })}
+  <small>场景为读者创作的空间示意。镜头间距、时间压缩、物体大小与高维投影只服务于叙事。人物推断与实际发生的事件可在时间线中对读。</small>
 </section>
 </Base>
 <script>import '../lib/theater.js'</script>
-<style>
-.theater:before{opacity:.43;background:linear-gradient(90deg,#03060cc9,#03102177 48%,#01040bd9),linear-gradient(0deg,#03080f,transparent 35% 70%,#03080f),var(--nebula) 62% 53%/cover}
-.aside{color:var(--dim);margin-top:15px;font-size:14px}
-nav{display:flex;gap:clamp(14px,2.6vw,48px);font-size:15px}
-nav button{padding:8px 0;border-bottom:1px solid transparent}
-nav [aria-pressed=true]{color:var(--gold);border-color:currentColor}
-#marks{display:flex}
-#phase{min-width:48px}
-@media(max-width:840px){.theater nav{display:grid;grid-template-columns:repeat(3,auto);width:100%;gap:0 14px;font-size:13px}.theater .flight-top{gap:6px}.theater .telescope{height:clamp(300px,40svh,430px)}.theater .brief{padding-bottom:5px}.aside{margin-top:8px}}
-</style>

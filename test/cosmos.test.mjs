@@ -38,7 +38,7 @@ test('路线、观察者、前情和后续均有可用的事件节点',()=>{
  for(const id of ['curse-broadcast','dark-forest-confirmed','snow-engineering','luo-ji-deterrence'])assert.ok(eventById.get(id).isMajorEvent);
 });
 test('四维旋转投影与实验室的边界条件',()=>{
- for(const key of ['remnants','relics'])assert.ok(makeModel(key,500).every(Number.isFinite));
+ for(const key of ['remnants','relics','game','night','fable'])assert.ok(makeModel(key,500).every(Number.isFinite));
  for(const angle of [0,Math.PI*.5,Math.PI]){
    const p=hypercube(angle);assert.equal(p.length,16);assert.ok(p.flat().every(Number.isFinite));
  }

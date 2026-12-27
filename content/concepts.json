@@ -9,6 +9,7 @@
     "events": [
       "trisolaran-fleet-launch",
       "three-body-game",
+      "temple",
       "wei-calculation"
     ],
     "characters": [
@@ -49,7 +50,8 @@
     "science": "恒纪元和乱纪元是书中按生存条件划分的时期。多星系统也可以有长期稳定的行星轨道。要估算某地的温度，还须知道各颗恒星的光度、距离、行星大气和自转。",
     "events": [
       "three-body-game",
-      "calendar-fire"
+      "calendar-fire",
+      "mozi-model"
     ],
     "characters": [
       "wang-miao"
@@ -59,7 +61,8 @@
       "dehydration",
       "three-body-game",
       "perihelion-aphelion",
-      "transit"
+      "transit",
+      "flying-stars"
     ],
     "details": "一个恒纪元再长也有尽头。游戏中的报时者既要辨认眼下的天气，还得决定什么时候叫醒一整座仓库的人。一次过早的乐观可能使刚复苏的社会全军覆没。",
     "chilling": "不能确定好天气还能维持多久时，什么样的工程值得开工？",
@@ -80,12 +83,11 @@
     "inBook": "在杨冬墓前，叶文洁让罗辑考虑一个极端尺度的社会。把每个文明暂时当成一个行为者，先假设它重视生存，又会在物质总量有限的宇宙里不断扩张。猜疑链和技术爆炸将这两条假设连到后来的黑暗森林推演。",
     "science": "这是小说搭建的思想实验。把文明看作一个人，便于推演信息延迟与利害冲突，也忽略了内部的政治分歧。两条公理本身推不出每个文明都必然攻击陌生人。",
     "events": [
+      "ant",
       "luo-ji-ye-wenjie",
-      "eto-fall",
       "luo-ji-car-crash",
       "luo-ji-facewall",
-      "ice-lake",
-      "universe-restart"
+      "ice-lake"
     ],
     "characters": [
       "ye-wenjie",
@@ -96,7 +98,9 @@
       "dark-forest",
       "suspect-chain",
       "tech-explosion",
-      "fermi-paradox"
+      "fermi-paradox",
+      "scale-bias",
+      "cosmic-evolution"
     ],
     "details": "第一卷恰好已经给过反例。三体监听员和三体统治者听到同一封来信，却希望地球采取相反的行动。后来歌者所在的社会也有自己的分工。",
     "chilling": "假如监听者有权不向上级报告，一次星际接触到底发生在两个文明之间，还是两个人之间？"
@@ -110,26 +114,31 @@
     "science": "发射定向电波、接收微弱的射电信号都有现实技术基础。发射功率、天线指向、传播距离与接收端的噪声都会影响信息能走多远。红岸的机构、历史和通信成果属于小说。",
     "events": [
       "ye-zhetai",
+      "silent-spring",
       "red-coast-foundation",
+      "earth-portrait",
       "ye-wenjie-redcoast",
+      "red-coast-secret",
       "solar-amplifier-launch",
       "trisolaran-reply",
+      "second-log",
       "red-coast-cliff",
-      "second-red-coast",
-      "silent-spring",
-      "red-coast-secret",
       "no-remorse",
+      "second-red-coast",
       "ruins"
     ],
     "characters": [
       "ye-wenjie",
       "yang-weining",
-      "bai-mulin"
+      "bai-mulin",
+      "lei-zhicheng"
     ],
     "related": [
       "solar-amplifier",
       "radio-telescope",
-      "do-not-answer"
+      "do-not-answer",
+      "cosmic-letter",
+      "village"
     ],
     "details": "叶文洁在群体生活中最为孤立的时候，拥有了向极遥远处说话的能力。后来海上的第二红岸把同一种力量交给一个私人组织。",
     "chilling": "一封写给全人类的信，最先落进了一个保密单位。谁能决定公开它？"
@@ -144,19 +153,23 @@
     "events": [
       "red-coast-foundation",
       "ye-wenjie-redcoast",
+      "jovian-echo",
       "solar-amplifier-launch",
       "trisolaran-reply",
       "curse-broadcast",
       "droplet-massacre",
-      "snow-engineering",
-      "solar-jam"
+      "solar-jam",
+      "snow-engineering"
     ],
     "characters": [
       "ye-wenjie",
-      "yang-weining"
+      "yang-weining",
+      "lei-zhicheng"
     ],
     "related": [
-      "red-coast"
+      "red-coast",
+      "solar-noise",
+      "dust-code"
     ],
     "details": "第一卷用这项发现打开通道，第二卷罗辑又利用太阳向外发送坐标。水滴封锁太阳后，找出替代的发送办法便成了地球最后的难题。",
     "chilling": "同一部发射机，为什么在叶文洁手里像一扇门，在罗辑手里却像一支枪？",
@@ -174,18 +187,18 @@
     "science": "质子有内部结构。把质子展开到宏观尺度、在其上制造计算机，再用纠缠实时收发可控信息，都是小说的技术设定。量子纠缠产生统计关联，现实中的量子传态仍需要经典通信。",
     "events": [
       "sophon-blockade",
+      "transparent-mind",
       "scientists-deaths",
       "wang-miao-countdown",
       "universe-flicker",
-      "eto-fall",
+      "proton-news",
       "gu-zheng-operation",
+      "insects-message",
       "locusts",
       "face-wall-plan-launch",
       "luo-ji-facewall",
-      "deterrence-failure",
-      "fairy-tales",
-      "transparent-mind",
-      "lost-world"
+      "lost-world",
+      "fairy-tales"
     ],
     "characters": [
       "ye-wenjie",
@@ -212,7 +225,8 @@
       "ghost-countdown",
       "arrival-faction",
       "second-fleet",
-      "solar-accelerator"
+      "solar-accelerator",
+      "sophon-link"
     ],
     "details": "智子能看到面壁者留下的文件，也能听到他下的命令。它难以直接读出一个人未曾表达的打算。这个缺口决定了地球后来怎样组织反击。",
     "chilling": "如果一套情报系统几乎什么都看得到，让对手自己误读所见，可能比藏起证据更有效。",
@@ -234,8 +248,9 @@
     "science": "游戏把陌生世界翻译成地球人看得懂的历史舞台。秦始皇和牛顿可以同场出现，这已经说明它经过叙事加工。游戏中的年代、形象和技术演示不能直接当作三体人的历史档案。",
     "events": [
       "three-body-game",
+      "triple-sun",
       "eto-gathering",
-      "triple-sun"
+      "game-expedition"
     ],
     "characters": [
       "wang-miao",
@@ -243,7 +258,8 @@
     ],
     "related": [
       "human-column-computer",
-      "chaotic-era"
+      "chaotic-era",
+      "flying-stars"
     ],
     "details": "通关需要解决一个认识问题。走到线下聚会又要面对一个政治问题。对那个文明处境的理解越深，招募者越容易把同情引向认同。",
     "chilling": "假如玩家在第一关就知道远征舰队的目的地，还会为那些文明的毁灭感到同样的遗憾吗？"
@@ -280,7 +296,9 @@
     "science": "纳米技术研究的典型尺度约为一到一百纳米。微小样品的优异性能要延伸到长距离构件，仍需解决缺陷、连接和承载等问题。小说对材料性能作了外推。",
     "events": [
       "wang-miao-countdown",
-      "gu-zheng-operation"
+      "temporary-stop",
+      "gu-zheng-operation",
+      "elevator"
     ],
     "characters": [
       "wang-miao",
@@ -332,11 +350,13 @@
     "inBook": "叶文洁是组织统帅，伊文斯掌握海上通信渠道。成员都在为三体世界的到来活动，对人类该有怎样的未来却分歧极大。汪淼参加玩家聚会后，终于接触到这场分裂。",
     "science": "ETO 是小说中的跨国组织。降临派寄望外力毁掉令他们失望的旧人类，拯救派关心怎样救助三体文明，幸存派希望自己或后代能保有位置。不同动机可以暂时共用同一套组织。",
     "events": [
+      "evans-forest",
       "second-red-coast",
       "eto-gathering",
+      "eto-judgment",
       "eto-fall",
-      "gu-zheng-operation",
-      "evans-forest"
+      "radioactive",
+      "gu-zheng-operation"
     ],
     "characters": [
       "ye-wenjie",
@@ -352,7 +372,8 @@
       "judgment-day",
       "arrival-faction",
       "salvation-faction",
-      "survivor-faction"
+      "survivor-faction",
+      "pan-species"
     ],
     "details": "只要伊文斯能决定哪些通信内容可以流入组织，其他成员相信的三体世界就可能和他接触的相去甚远。古筝行动也因此把获取档案列作目标。",
     "chilling": "一个自称代表外星文明的组织，内部有多少人真正读过对方的原话？",
@@ -370,17 +391,19 @@
     "inBook": "三体人生活在受三颗恒星影响的行星上。脱水使个体有机会熬过恶劣气候，却无法阻止更大的天体灾难。收到地球的消息后，一处能够抵达的宜居世界出现在他们面前。",
     "science": "三体人的生理构造、交流方式和社会形态都是文学设定。书中人类主要通过游戏、截获的通信和代表他们的人形智子认识这个文明。几种媒介都经过不同程度的转译。",
     "events": [
+      "listener-room",
+      "listener-warning",
+      "listener-judgment",
       "trisolaran-reply",
       "trisolaran-fleet-launch",
       "three-body-game",
       "universe-flicker",
       "eto-gathering",
-      "eto-fall",
       "ladder-plan",
       "luo-ji-deterrence",
       "australia",
       "trisolaris-destroyed",
-      "listener-warning"
+      "languages"
     ],
     "characters": [
       "ye-wenjie",
@@ -397,7 +420,9 @@
       "gu-zheng-operation",
       "do-not-answer",
       "arrival-faction",
-      "salvation-faction"
+      "salvation-faction",
+      "listening-post",
+      "cultural-mirror"
     ],
     "details": "三体人与同类交流时，思想的外显让他们起初很难理解人类的欺骗。后来，他们却能判断人类社会希望选出怎样的执剑人。接触也在改变观察者。",
     "chilling": "把监听员、元首和舰队放在一起看，还能把三体人说成只拥有一种意志的群体吗？"
@@ -411,7 +436,9 @@
     "science": "小说借一个学术团体讨论科学方法的限度。有效的质疑需要提出可以区分不同解释的证据。利用困惑让研究者放弃检验，则会把讨论引向另一个方向。",
     "events": [
       "scientists-deaths",
-      "wang-miao-countdown"
+      "war-room",
+      "wang-miao-countdown",
+      "police-hypothesis"
     ],
     "characters": [
       "wang-miao",
@@ -423,7 +450,8 @@
       "sophon",
       "uncertainty-principle",
       "shooter-hypothesis",
-      "farmer-hypothesis"
+      "farmer-hypothesis",
+      "scientific-integrity"
     ],
     "details": "同一个场合里，研究者可能真诚地担忧理论遇到瓶颈，组织者却在物色有影响力的潜在同伴。参加讨论本身不足以证明谁已经加入地球三体组织。",
     "chilling": "一场关于知识边界的研讨，在哪一步开始变成了对人的筛选？",
@@ -496,7 +524,8 @@
     ],
     "related": [
       "cosmic-sociology",
-      "dark-forest"
+      "dark-forest",
+      "safety-notice"
     ],
     "details": "黑暗战役把这个难题搬进更小的空间。几艘军舰明明能立即通话，但在极少的生存资源面前，没人能确保另一艘舰的武器会一直沉默。",
     "chilling": "在迟早有人反悔的担忧面前，怎样的行为能比一句保证更有说服力？",
@@ -536,14 +565,17 @@
     "science": "书中用强相互作用力材料解释水滴的坚固。现实中的强相互作用束缚夸克，剩余强相互作用能结合原子核。把这种作用延展到宏观外壳并使其具有书中性能，是科幻设想。",
     "events": [
       "droplet-arrival",
+      "capture",
       "droplet-massacre",
       "dark-battle",
+      "solar-jam",
+      "chase",
       "deterrence-failure",
-      "four-d-fragment",
-      "solar-jam"
+      "four-d-fragment"
     ],
     "characters": [
-      "ding-yi"
+      "ding-yi",
+      "xizi"
     ],
     "related": [
       "white-dwarf-neutron-star",
@@ -573,16 +605,20 @@
     "science": "小说把信念写成一个能够被外力永久固定的命题。现实中的记忆、情绪、判断与行为相互影响，不能由这段虚构技术推断存在能随意写入绝对信念的装置。",
     "events": [
       "wall-breakers",
+      "poison-water",
       "thought-stamp",
+      "faith-office",
       "hines-sign"
     ],
     "characters": [
       "zhang-beihai",
       "hines",
-      "yamamoto-keiko"
+      "yamamoto-keiko",
+      "wu-yue"
     ],
     "related": [
-      "face-wall-plan"
+      "face-wall-plan",
+      "defeatism"
     ],
     "details": "思想钢印让人确信一个判断，却没有规定每个人接下来要做什么。有人可能在绝望中停下，也有人会因此寻找出路。章北海的行动尤其不能简单归因于这台机器。",
     "chilling": "如果志愿者事先同意放弃怀疑，他是否也替以后那个可能掌握了新证据的自己作了决定？"
@@ -596,9 +632,10 @@
     "science": "引力波是时空扰动，能以光速传播。现实探测器可以记录双黑洞等致密天体并合产生的微弱信号。书中能安装在飞船上、主动向远方传送复杂信息的发射机是虚构工程。",
     "events": [
       "deterrence-era-peace",
+      "deterrence-grid",
       "deterrence-failure",
+      "ballot",
       "broadcast-of-coordinates",
-      "australia",
       "message-arrives"
     ],
     "characters": [
@@ -612,7 +649,8 @@
       "neutrino",
       "gravitational-wave",
       "blue-space",
-      "universal-gravity"
+      "universal-gravity",
+      "ship-vote"
     ],
     "details": "两艘星舰最后公开的是三体世界的坐标。地球的危险还来自过去的通信记录，由两个世界之间的关联，可以继续追踪另一个信号源。",
     "chilling": "远离母星的人按下了按钮，代价却要由从未参与表决的人一起承担。",
@@ -633,11 +671,11 @@
     "science": "威慑的关键在于对手相信你有能力、有机会，也有足够的决心实施报复。这三件事可以分别变化。装置越先进，使用者的意志仍有可能越受怀疑。",
     "events": [
       "snow-engineering",
+      "life-switch",
       "luo-ji-deterrence",
       "deterrence-era-peace",
-      "cheng-xin-awake",
-      "deterrence-failure",
-      "old-listener"
+      "old-listener",
+      "deterrence-failure"
     ],
     "characters": [
       "luo-ji",
@@ -651,7 +689,9 @@
       "droplet-massacre",
       "great-ravine",
       "star-ring-city",
-      "deterrence-game"
+      "deterrence-game",
+      "cradle",
+      "australia-order"
     ],
     "details": "雪地工程通过太阳的光线传递信息。后来执剑人掌握的是引力波广播开关。两套技术在不同年代承担相似的政治功能，容易在回忆中混成一件事。",
     "chilling": "一场成功的威慑可能几十年都没有真正使用过。继承者怎样让对手相信，自己接过了全部能力？"
@@ -666,20 +706,26 @@
     "events": [
       "luo-ji-deterrence",
       "deterrence-era-peace",
-      "cheng-xin-awake",
+      "deterrence-grid",
+      "wade-shot",
+      "candidates",
+      "handover-clock",
       "deterrence-failure",
-      "roji-final-stand",
-      "handover-clock"
+      "lost-world",
+      "roji-final-stand"
     ],
     "characters": [
       "luo-ji",
       "cheng-xin",
       "ai-aa",
-      "wade"
+      "wade",
+      "cao-bin"
     ],
     "related": [
       "deterrence",
-      "deterrence-game"
+      "deterrence-game",
+      "anti-sword",
+      "resistance"
     ],
     "details": "程心面对开关时，威慑原本要阻止的袭击已经开始。她还能够惩罚进攻者，却没有把握凭广播救下眼前的人。决策时刻的利害关系已经改变。",
     "chilling": "若一项制度要求被选中的人必须愿意背弃选民最珍视的东西，它该如何选人？",
@@ -696,11 +742,16 @@
     "science": "这套制度把秘密从文件转移到目标。对手可以看见一项工程的施工进度，却不一定知道工程究竟为谁、在何时、用来做什么。代价是监督者同样难以识别滥权。",
     "events": [
       "sophon-blockade",
+      "transparent-mind",
       "crisis-era-begins",
       "face-wall-plan-launch",
+      "pdc-limits",
       "luo-ji-facewall",
+      "shot",
       "wall-breakers",
-      "transparent-mind"
+      "tyler-lake",
+      "family-sleep",
+      "abolish"
     ],
     "characters": [
       "luo-ji",
@@ -709,11 +760,16 @@
       "rey-diaz",
       "tyler",
       "yamamoto-keiko",
-      "bai-rong"
+      "bai-rong",
+      "sai",
+      "kent"
     ],
     "related": [
       "thought-stamp",
-      "wall-breaker"
+      "wall-breaker",
+      "imaginary-person",
+      "pdc",
+      "quantum-fleet"
     ],
     "details": "最初的罗辑连自己为什么入选都不知道。越想证明自己毫无计划，越容易让旁人认为逃避也是计谋。授权一旦生效，他便失去了让别人相信自己在说真话的能力。",
     "chilling": "面壁者做了一个错误的决定，谁能够在不要求他交出秘密的情况下及时叫停？"
@@ -726,6 +782,8 @@
     "inBook": "在危机纪元，亚洲、欧洲和北美三大舰队发展出自己的政治身份。舰队国际和地球国际之间的分野，使第一次迎接水滴成为技术问题之外的一场代表权之争。",
     "science": "这是小说想象的太空政治结构。长期独立的能源、居住和生产体系，让最初依赖地面建设的舰队有可能发展出与地面社会不同的利益。",
     "events": [
+      "abolish",
+      "droplet-arrival",
       "dark-battle"
     ],
     "characters": [
@@ -737,7 +795,9 @@
       "stellar-hydrogen-bomb",
       "droplet-massacre",
       "reinforcement-future",
-      "human-fleet"
+      "human-fleet",
+      "space-command",
+      "pdc"
     ],
     "details": "舰队国际仍然围绕太阳系生活。黑暗战役前后出现的星舰地球，则要在难以返回母港的条件下决定新的规则。两者代表了人类走向深空的不同阶段。",
     "chilling": "当一支舰队已经能照顾几代居民，地球对它下达的命令还凭什么获得服从？"
@@ -750,11 +810,14 @@
     "inBook": "云天明的故事里，一块肥皂能让小船前进。研究者由此联想到改变飞船附近的空间。曲率驱动最终给了星环号逃离二维化的能力，航迹又可能暴露掌握这项技术的文明。",
     "science": "广义相对论用时空几何描述引力。水面张力不均能推动小船，不能由此推出相同的办法能改变时空。小说中的引擎、低光速尾迹和黑域是对物理概念的想象。",
     "events": [
+      "second-armada",
       "fairy-tales",
+      "decode",
       "three-paths",
+      "wake-ban",
+      "lagrange-farewell",
       "star-ring-city",
-      "cheng-xin-escape",
-      "lagrange-farewell"
+      "cheng-xin-escape"
     ],
     "characters": [
       "cheng-xin",
@@ -771,7 +834,8 @@
       "star-ring-ship",
       "death-line",
       "solar-accelerator",
-      "black-domain-plan"
+      "black-domain-plan",
+      "soap-boat"
     ],
     "details": "同一门技术可以带来两种相反的前途。有人想搭船离开，也有人想利用它留下的低光速区域把自己永远关在家里。",
     "chilling": "一条逃生航线如果会替远方观察者标出起点，谁可以批准第一次试航？"
@@ -787,8 +851,8 @@
       "fairy-tales",
       "three-paths",
       "star-ring-city",
-      "cheng-xin-escape",
-      "hidden-engine"
+      "hidden-engine",
+      "cheng-xin-escape"
     ],
     "characters": [
       "cheng-xin",
@@ -826,6 +890,7 @@
     "events": [
       "fairy-tales",
       "three-paths",
+      "third-world",
       "death-lines"
     ],
     "characters": [
@@ -838,7 +903,8 @@
       "star-ring-ship",
       "death-line",
       "slow-mist",
-      "black-domain-plan"
+      "black-domain-plan",
+      "light-tomb"
     ],
     "details": "黑域和外交承诺有一个关键差别。即使未来掌权的人想改变决定，也可能再没有机会走出来。它的可信度和代价来自同一个地方。",
     "chilling": "今天的人可以为了自己的安全，替所有后代放弃星空吗？"
@@ -852,9 +918,9 @@
     "science": "降维是小说的物理设定。日常的照片、投影和切片都保留了原来的三维世界。书中发生的事情更彻底，连物体赖以维持结构的一个空间方向也消失了。",
     "events": [
       "shelter-era-begins",
+      "outer-paper",
       "singer-two-dimensional",
-      "cheng-xin-escape",
-      "outer-paper"
+      "cheng-xin-escape"
     ],
     "characters": [
       "luo-ji",
@@ -867,7 +933,9 @@
       "singer",
       "dark-forest-strike",
       "dimensions",
-      "solar-system-2d"
+      "solar-system-2d",
+      "snow-paper",
+      "foil-field"
     ],
     "details": "歌者选择二向箔的段落标在掩体纪元 67 年，太阳系外围发现异常的段落却回到 66 年。两段写法说明了清理者的判断，抵达的那张箔是否直接出自歌者之手仍有讨论余地。",
     "chilling": "如果不同的清理者都能识别同一处藏身地，找到其中一个发射者，能让剩下的危险消失吗？",
@@ -895,7 +963,10 @@
       "dark-forest-strike",
       "dimensions",
       "solar-system-2d",
-      "vacuum-decay"
+      "vacuum-decay",
+      "fringe-world",
+      "foil-field",
+      "world-layers"
     ],
     "details": "四维碎块里的魔戒对人类说起自己的往昔。后来读者回想起那片正在消失的空间，才明白在太阳系发生的事也许已经在别处发生过很多次。",
     "chilling": "假如每一场胜利都让整个宇宙少一种可能，最后存活的文明将继承怎样的世界？"
@@ -908,10 +979,8 @@
     "inBook": "关一帆提到一种极端设想。既然战争可能使原初宇宙失去维度和更高的光速，某些文明便想一路走到尽头，寻找重新开始的机会。书中并未展示一次已经成功的宇宙重启。",
     "science": "这是人物讨论的宇宙史推测。现实宇宙学研究膨胀、物质与能量组成，未来演化依赖具体模型。现有观测不足以把小说中的降维、归零和重生当成必然循环。",
     "events": [
-      "mini-universe",
-      "returner-return",
-      "universe-restart",
-      "languages"
+      "zero-path",
+      "mini-universe"
     ],
     "characters": [
       "cheng-xin"
@@ -923,7 +992,9 @@
       "entropy-heat-death",
       "ecosphere",
       "dark-ring",
-      "vacuum-decay"
+      "vacuum-decay",
+      "world-layers",
+      "return-movement"
     ],
     "details": "临近结尾的回归运动向小宇宙发出归还质量的请求。把质量交还给大宇宙，和主动把宇宙推向最低维度，涉及不同的行动，不能只因都指向新生便混为一谈。",
     "chilling": "愿意为下一轮宇宙付出代价的人，能否征得这一轮宇宙中所有生命的同意？",
@@ -932,8 +1003,7 @@
       "https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/big-bang-and-the-evolution-of-the-universe/"
     ],
     "alias": [
-      "归零运动",
-      "回归运动"
+      "归零运动"
     ]
   },
   {
@@ -944,18 +1014,26 @@
     "inBook": "程心参与的阶梯计划试图把人类探测器送向正在飞来的三体舰队。运载能力一再压缩，最后留下的载荷是云天明的大脑。光帆偏离计划航线后，地球失去了追踪这份载荷的能力。",
     "science": "光帆可以利用辐射携带的动量获得推力。小说把远距离推进、极端加速和人的保存与重建组合到一次任务里。云天明后来重获身体依靠三体技术，超出现实能力。",
     "events": [
+      "pia",
       "yun-tianming-chengxin",
-      "ladder-plan",
-      "life-option",
-      "brain-cargo"
+      "sail-route",
+      "brain-cargo",
+      "interruption",
+      "oath",
+      "ladder-plan"
     ],
     "characters": [
       "cheng-xin",
       "yun-tianming",
-      "wade"
+      "wade",
+      "vadim"
     ],
     "related": [
-      "fairy-tales"
+      "fairy-tales",
+      "life-choice",
+      "star-program",
+      "pia",
+      "radiation-sail"
     ],
     "details": "云天明的用处起初在于他或许有机会观察对方。到后来人们真正能接收的情报，却装在他作为一个讲故事的人所拥有的想象力里。",
     "chilling": "飞行计划已经失败，任务却在多年后以另一种方式继续。一次远征该在哪个时刻结算成败？",
@@ -974,6 +1052,7 @@
     "events": [
       "three-paths",
       "shelter-era-begins",
+      "asia-one",
       "star-ring-city"
     ],
     "characters": [],
@@ -982,7 +1061,9 @@
       "red-giant",
       "star-ring-city",
       "space-elevator",
-      "black-domain-plan"
+      "black-domain-plan",
+      "sentinel",
+      "rotating-city"
     ],
     "details": "巨行星同时进入清理者的计算。歌者注意到目标恒星旁有适合藏身的地方，这才考虑使用另一类手段。人类和对手准确辨认出了同一个地理条件。",
     "chilling": "越适合当掩体的地方，会不会越容易使观察者想到要绕开掩体？",
@@ -998,16 +1079,18 @@
     "inBook": "歌者在一艘航行中的种子上整理来自各处的信息。他从地球和三体之间早年的往来辨认出一组值得处理的坐标。发现巨行星可能留下死角后，他向长老提出动用二向箔。",
     "science": "读者对歌者文明的了解来自一名工作人员的视角。母世界、边缘世界、战争和迁入低维的计划只露出很小一角。没有证据说明他的文明就代表所有高技术文明。",
     "events": [
-      "singer-two-dimensional",
-      "cleaner"
+      "cleaner",
+      "home-front"
     ],
     "characters": [
-      "ge-zhe"
+      "ge-zhe",
+      "elder"
     ],
     "related": [
       "two-dimensional-foil",
       "solar-system-2d",
-      "slow-mist"
+      "slow-mist",
+      "fringe-world"
     ],
     "details": "地球人花几代人的时间才弄明白自己暴露了什么。歌者翻检旧信息、估量成本，事情很快就走到了审批阶段。两边叙事所占的篇幅本身，就是实力差距的一部分。",
     "chilling": "在一个普通岗位上，什么样的组织分工能让摧毁别人的太阳变成日常小事？"
@@ -1020,9 +1103,7 @@
     "inBook": "在关一帆对宇宙往事的讲述里，归零者试图借极端手段使已经改变的宇宙恢复原初状态。他们设想把维度继续推向更低处，直至出现重启的机会。",
     "science": "这是遥远文明的一种主张，读者听到的是转述。小说没有交付一套已被验证的宇宙复原理论，也没有让人看见归零成功后的景象。",
     "events": [
-      "returner-return",
-      "universe-restart",
-      "languages"
+      "zero-path"
     ],
     "characters": [],
     "related": [
@@ -1039,11 +1120,11 @@
     "inBook": "云天明留给程心一扇通向小宇宙的门。程心和关一帆在里面遇见人形智子，开始经营一处有田地和住所的小世界。这里的时间与外界不同，他们有希望越过大宇宙的漫长岁月。",
     "science": "小宇宙在书中有独立空间和边界，又能通过出入口交换物质。它与现实宇宙学里讨论的其他宇宙、黑洞内部等猜想没有可以直接等同的关系。",
     "events": [
-      "death-lines",
       "mini-universe",
+      "pocket-farm",
+      "two-clocks",
       "returner-return",
-      "universe-restart",
-      "two-clocks"
+      "universe-restart"
     ],
     "characters": [
       "cheng-xin",
@@ -1053,7 +1134,10 @@
     "related": [
       "return-to-zero",
       "ecosphere",
-      "vacuum-decay"
+      "vacuum-decay",
+      "pocket-geometry",
+      "memory-bottle",
+      "return-movement"
     ],
     "details": "一扇门使这片田园看上去自给自足。回归运动的广播却提醒住户，构成桌椅、水和土壤的质量，仍然在一本大得多的账上。",
     "chilling": "一座私人避难所如果需要从全体共有的世界分走物质，它究竟能有多独立？",
@@ -1072,6 +1156,7 @@
     "science": "天文学家确实会通过恒星亮度的细小变化寻找凌日行星。小说反过来设想，若能控制遮挡，也可以主动做出具有特定规律的光变信号。工程精度和接收条件属于虚构。",
     "events": [
       "snow-engineering",
+      "oil",
       "luo-ji-deterrence"
     ],
     "characters": [
@@ -1081,7 +1166,10 @@
       "deterrence",
       "gravity-broadcast",
       "cosmic-dust",
-      "stellar-hydrogen-bomb"
+      "stellar-hydrogen-bomb",
+      "hubble-dust",
+      "cradle",
+      "dust-code"
     ],
     "details": "水滴针对的是太阳放大电波的旧办法，罗辑改用亮度变化。摆在所有人眼前的施工记录一直没有隐藏，隐藏的是那些位置合在一起的意义。",
     "chilling": "如果一张施工图本身就是一封信，对手要站到多远才能读懂它？",
@@ -1097,9 +1185,11 @@
     "inBook": "地球三体组织指派破壁人，分别追踪泰勒、雷迪亚兹和希恩斯。他们试着从面壁者公开的行动、过往经历和资源配置中还原真实计划。罗辑没有对应的专职破壁人。",
     "science": "这是面壁制度带来的逆向推理问题。行动可以有多种解释，能同时解释许多反常投入并预测下一步的猜想更值得重视。宣布一种解释也可能直接破坏计划的政治基础。",
     "events": [
+      "shot",
       "wall-breakers",
-      "thought-stamp",
+      "ball-plan",
       "tyler-secret",
+      "thought-stamp",
       "mercury",
       "hines-sign"
     ],
@@ -1111,7 +1201,9 @@
       "yamamoto-keiko"
     ],
     "related": [
-      "face-wall-plan"
+      "face-wall-plan",
+      "quantum-fleet",
+      "killer-code"
     ],
     "details": "山杉惠子既是希恩斯的妻子和研究伙伴，也是破壁人三号。两个人能共同实现一项极复杂的研究，却可以对同一台设备的最终目的抱有相反的理解。",
     "chilling": "说出一个人的计划和阻止那个计划，什么时候会变成同一件事？"
@@ -1125,15 +1217,16 @@
     "science": "光粒是小说对这类高速打击物的称呼。物理学中的光子没有静质量。具有静质量的物体在速度逼近光速时能量急剧上升，书中驱动它、精确命中并毁掉恒星的过程属于想象。",
     "events": [
       "dark-forest-confirmed",
-      "broadcast-of-coordinates",
+      "light-hit",
       "trisolaris-destroyed",
-      "singer-two-dimensional",
+      "warning-post",
       "cleaner"
     ],
     "characters": [],
     "related": [
       "dark-forest",
-      "trisolaris-destroyed"
+      "trisolaris-destroyed",
+      "sentinel"
     ],
     "details": "人类从两次远方观测中得到一份珍贵的灾难样本，随后用这份样本安排整个文明的避难工程。样本越清晰，其他没有见过的危险就越容易被低估。",
     "chilling": "谁能保证第三次攻击会和前两次一样？",
@@ -1151,9 +1244,10 @@
     "science": "小说中的政策会随时代变化。早期人类担心社会失去团结，后期还要顾及曲率航迹向外暴露的风险。判断一次出走，得先分清当时有哪些条件与选择。",
     "events": [
       "crisis-era-begins",
+      "fake-fund",
+      "escape-law",
       "zhang-beihai-future",
-      "zhang-beihai-escape",
-      "escape-law"
+      "zhang-beihai-escape"
     ],
     "characters": [
       "zhang-beihai",
@@ -1164,7 +1258,9 @@
       "great-ravine",
       "natural-selection",
       "star-fleet-civilization",
-      "reinforcement-future"
+      "reinforcement-future",
+      "defeatism",
+      "escape-fund"
     ],
     "details": "章北海的违令、青铜时代号的归航受审、维德的秘密研究分别对应军令、求生伦理和技术管制。给它们贴上同一个名字，很容易把三次不同的争执抹平。",
     "chilling": "如果禁止任何人离开能够维持今天的公平，却会使明天无人幸存，这条禁令还有没有正当性？",
@@ -1183,8 +1279,13 @@
       "crisis-era-begins",
       "luo-ji-facewall",
       "luo-ji-idyll",
+      "shi-sleep",
       "zhang-beihai-future",
+      "family-sleep",
+      "flu",
+      "reinforcements",
       "great-ravine",
+      "reunion-shi",
       "cheng-xin-awake"
     ],
     "characters": [
@@ -1211,6 +1312,7 @@
     "inBook": "公开星际坐标可能引来与目标毫无交往的第三方。罗辑的咒语、三体母星的灾难和太阳系的二维化，让人类逐渐认识到，攻击者不必登陆，也未必会先发出任何警告。",
     "science": "小说给出了多种清理方案，选择可能取决于目标结构、成本、时间和技术条件。坐标被发现、有人决定出手、攻击抵达是不同阶段，中间可能相隔很多年。",
     "events": [
+      "curse-light",
       "dark-forest-confirmed",
       "trisolaris-destroyed",
       "shelter-era-begins",
@@ -1236,11 +1338,14 @@
     "group": "astro",
     "inBook": "汪淼在游戏里看见天上时有飞星，又会有新的太阳逼近地平线。把那些明亮的小点也看作遥远的恒星，许多互相矛盾的记录才有了共同解释。",
     "science": "太阳这样的恒星可以在内部持续进行核聚变。地球这样的行星绕恒星运行，反射星光，也会发出自身的热辐射。只凭肉眼看见的亮度，很难断定一个小点是行星还是遥远的恒星。",
-    "events": [],
+    "events": [
+      "life-option"
+    ],
     "characters": [],
     "related": [
       "three-body-problem",
-      "red-giant"
+      "red-giant",
+      "flying-stars"
     ],
     "chilling": "抬头所见最亮的星，是否就是对你脚下这颗行星引力最大的星？",
     "details": "假设一颗恒星的光度保持不变，距离增加到原来的十倍，单位面积接收到的辐射约剩百分之一。一颗飞星和一轮烈日之间，或许只差距离。",
@@ -1288,7 +1393,6 @@
       "solar-amplifier-launch",
       "trisolaran-reply",
       "trisolaran-fleet-launch",
-      "eto-fall",
       "yun-tianming-chengxin",
       "curse-broadcast",
       "luo-ji-deterrence",
@@ -1297,7 +1401,8 @@
     "characters": [],
     "related": [
       "alpha-centauri",
-      "astronomical-unit"
+      "astronomical-unit",
+      "star-program"
     ],
     "chilling": "若对方收到信后等了两年才答复，仅用往返总时长估算的距离偏大还是偏小？",
     "details": "一艘以光速百分之一匀速飞行的船，走完四光年在地球参考系约需四百年。船员再快地回信，也无法让后方实时知道航程中的每一次变化。",
@@ -1365,8 +1470,8 @@
     "science": "天文学中的凌日常指较小天体从观测者和太阳之间通过，在日面上留下剪影。类似的遮挡也能造成远方恒星亮度周期性下降，是搜寻系外行星的常用方法。",
     "events": [
       "three-body-game",
-      "snow-engineering",
-      "triple-sun"
+      "triple-sun",
+      "snow-engineering"
     ],
     "characters": [],
     "related": [
@@ -1473,11 +1578,13 @@
     "inBook": "掩体城市需要长久维持与行星和太阳的相对位置。用一个比小说简单得多的三体模型，可以先看看在运动的太阳系里，相对静止是什么意思。",
     "science": "圆形限制性三体问题假设两个大天体相互绕转，第三个物体的质量可以忽略。在跟着大天体旋转的坐标系中有五个平衡点。L1、L2、L3 不稳定，L4 和 L5 在一定质量比下稳定。",
     "events": [
+      "deterrence-failure",
       "shelter-era-begins"
     ],
     "characters": [],
     "related": [
-      "shelter-plan"
+      "shelter-plan",
+      "rotating-city"
     ],
     "chilling": "保持相对位置和获得可靠遮挡，是太空城设计者必须分别解决的两道题。",
     "details": "位于拉格朗日点附近的航天器仍然在绕行。处在背日方向也不等于恰好处在行星本影里，遮挡条件要另外按天体大小和距离计算。",
@@ -1627,16 +1734,21 @@
     "science": "射电望远镜收集天空中的无线电波。大型天线有利于收集弱信号，多台天线组成的干涉阵列可以分辨更小的角尺度。主动向外发射还需要独立的发射系统。",
     "events": [
       "red-coast-foundation",
+      "sun-noise",
+      "red-coast-secret",
       "trisolaran-reply",
-      "red-coast-secret"
+      "family-visit"
     ],
     "characters": [
-      "ye-wenjie"
+      "ye-wenjie",
+      "sha-ruishan"
     ],
     "related": [
       "red-coast",
       "electromagnetic-spectrum",
-      "pulsar"
+      "pulsar",
+      "solar-noise",
+      "listening-post"
     ],
     "chilling": "一道只出现一次的信号，怎样才能从私人记忆变成别人可以复核的发现？",
     "details": "来自地面的电器或卫星也可能产生规则的信号。重新指向目标、换地点复核，都是区别天体信号和附近干扰的思路。书中真正取消怀疑的是一封带有明确意图的警告。",
@@ -1656,9 +1768,12 @@
     "events": [
       "snow-engineering"
     ],
-    "characters": [],
+    "characters": [
+      "lin-ge"
+    ],
     "related": [
-      "snow-project"
+      "snow-project",
+      "hubble-dust"
     ],
     "chilling": "让一颗星变暗和让别人知道是谁故意使它变暗，哪个更难？",
     "details": "天然尘埃会造成复杂的光变。书中的远方观察者即便看见太阳变暗，也得识别出变化的结构，才可能把一片尘雾读作一份有意发送的星图。",
@@ -1742,13 +1857,16 @@
     "events": [
       "light-two"
     ],
-    "characters": [],
+    "characters": [
+      "gao-way"
+    ],
     "related": [
       "event-horizon",
       "black-domain",
       "singularity",
       "supernova",
-      "gravitational-wave"
+      "gravitational-wave",
+      "light-city"
     ],
     "chilling": "如果一个文明希望别人知道它无法再构成威胁，彻底隐身和公开展示一道边界会有何区别？",
     "details": "黑洞附近的热气体可以很亮，远方还能通过绕行天体的轨道或引力透镜发现它。看不到从内部发出的光，不妨碍外界认识它的质量和位置。",
@@ -1769,7 +1887,8 @@
     ],
     "characters": [],
     "related": [
-      "black-hole"
+      "black-hole",
+      "light-city"
     ],
     "chilling": "一封信永远发不出来，是否意味着跨过边界的那个人从未经历过此事？",
     "details": "遥远的观察者收到的光会越来越红、越来越弱。把远方收到消息的时刻和当事人手表上的时刻混为一谈，会让一次穿越看上去充满矛盾。",
@@ -1811,9 +1930,13 @@
     "inBook": "汪淼要观察一段异乎寻常的闪烁，目标是仿佛来自天空各个方向的微波背景。小说把一束比人类文明古老得多的光，变成一张只为一个人显示数字的屏幕。",
     "science": "宇宙诞生约 38 万年后，电子和原子核得以大量结合，光子开始较自由地穿过空间。随着宇宙膨胀，这些光的波长被拉长，今天呈现约 2.7 开尔文的近黑体辐射。",
     "events": [
+      "family-visit",
+      "station-check",
       "universe-flicker"
     ],
-    "characters": [],
+    "characters": [
+      "sha-ruishan"
+    ],
     "related": [
       "big-bang",
       "universe-flicker"
@@ -1906,8 +2029,9 @@
     "inBook": "三体人选择把极小的质子变成智子的载体。对正在决定往几光年外运送什么的文明来说，载体尺寸和质量格外重要。小说让工程师先把微观结构放大到可以施工的尺度。",
     "science": "原子核由质子和中子等核子构成，最普通的氢原子核就是一颗质子。质子带正电，内部包含夸克和胶子等成分。认识这些成分，并不意味着能够把一个质子铺成电路板。",
     "events": [
+      "sophon-workshop",
       "sophon-blockade",
-      "sophon-workshop"
+      "proton-news"
     ],
     "characters": [],
     "related": [
@@ -1931,10 +2055,12 @@
     "inBook": "丁仪从水滴表面的异常光滑认识到，人类熟悉的材料比较已经不够。书中用一种强相互作用力材料，解释它何以承受猛烈撞击并维持近乎完美的形状。",
     "science": "强相互作用把夸克束缚在质子、中子等强子内部。核子间的剩余强相互作用有助于结合原子核。普通材料的化学键主要涉及电磁相互作用，所在尺度大得多。",
     "events": [
-      "droplet-arrival",
+      "capture",
       "droplet-massacre"
     ],
-    "characters": [],
+    "characters": [
+      "xizi"
+    ],
     "related": [
       "droplet",
       "white-dwarf-neutron-star"
@@ -2043,13 +2169,15 @@
     "inBook": "三体人用成对智子保持地球和母星之间的实时联系。这样一来，第一卷用八年等来的问答，到面壁计划时代已经成了几乎没有延迟的监视。",
     "science": "纠缠描述多个量子系统间无法拆成独立状态的关联。单方不能任意指定测量结果，让另一方立即读出选定的一串文字。量子传态也需要通过经典通道传送测量信息。",
     "events": [
+      "sophon-pairs",
       "sophon-blockade"
     ],
     "characters": [],
     "related": [
       "sophon",
       "light-speed",
-      "sophon-project"
+      "sophon-project",
+      "sophon-link"
     ],
     "chilling": "假如智子送回的每份情报仍要走上四年，面壁者还能争取到多大的行动窗口？",
     "details": "设想两位观察者各自记录一串结果。将记录放在一起比较，才看得到特定关联。从远方独自看到的那一列数字中，读不出另一方临时决定发送的命令。",
@@ -2123,7 +2251,6 @@
     "events": [
       "solar-amplifier-launch",
       "trisolaran-fleet-launch",
-      "australia",
       "singer-two-dimensional",
       "cheng-xin-escape"
     ],
@@ -2138,7 +2265,11 @@
       "cosmic-velocity",
       "light-cone",
       "antimatter-annihilation",
-      "neutrino"
+      "neutrino",
+      "radiation-sail",
+      "spinning-umbrella",
+      "magic-bubbles",
+      "fixed-prince"
     ],
     "chilling": "如果飞船已经非常接近光速，船员打开一盏向前照的灯，自己测到的光速是多少？",
     "details": "介质可以改变光脉冲在其中的传播速度。曲率航迹和黑域却要求一道更根本的改变，连真空本身容许的速度都不同了。这是小说作出的额外假设。",
@@ -2161,8 +2292,9 @@
     "science": "在理想匀速航段中，地球参考系经过时间 t，飞船上的钟经过 t√(1−v²/c²)。取 0.99 倍光速，地球计时十年，对应船上约一年五个月。",
     "events": [
       "cheng-xin-escape",
+      "star-voyage",
       "galaxy-era-meeting",
-      "death-lines",
+      "sixteen-days",
       "two-clocks"
     ],
     "characters": [
@@ -2171,7 +2303,8 @@
     ],
     "related": [
       "light-speed",
-      "lightspeed-ship"
+      "lightspeed-ship",
+      "neural-computer"
     ],
     "chilling": "船上的人只等了几个小时，等待这艘船的人却可能用完一生。应当用谁的钟约定重逢时间？",
     "details": "这个公式适合比较给定航段的两只钟。蓝星情节还包含小说特有的低光速区、航行与控制问题，不能直接代入日常真空光速还原全部时间差。",
@@ -2188,6 +2321,7 @@
     "inBook": "假设红岸发信的时间和地点已经标在纸上，以光速向外扩展的信号给宇宙分出了一道边界。边界外的人在自己的此刻还不可能因那封信改变行动。",
     "science": "把一个空间方向画成横轴、时间画成纵轴，左右传播的光会画出两条斜线。恢复更多空间方向，就得到光锥。未来光锥描述一个事件能够影响的范围，过去光锥描述能够影响它的来源。",
     "events": [
+      "curse-light",
       "broadcast-of-coordinates"
     ],
     "characters": [
@@ -2195,7 +2329,8 @@
     ],
     "related": [
       "dark-forest",
-      "light-speed"
+      "light-speed",
+      "scale-bias"
     ],
     "chilling": "三体母星毁灭的光抵达地球时，来自那个方向的哪些事情已经来不及改变？",
     "details": "广播会把越来越多原本与事件无关的观察者纳入影响范围。决定收回发射命令的人，不能再派出一封更快的普通电报追上前一封。",
@@ -2233,18 +2368,23 @@
     "science": "在三维空间里定位通常需要三个独立坐标。书中四维碎块多出的是一个空间方向。相对论里常说的四维时空则包含三个空间维度和一个时间维度，两种“四维”意义不同。",
     "events": [
       "magic-in-constantinople",
+      "yang-last",
       "scientists-deaths",
       "four-d-fragment",
       "ring-graveyard",
       "singer-two-dimensional"
     ],
     "characters": [
-      "chu-yan"
+      "chu-yan",
+      "dion"
     ],
     "related": [
       "dimensional-reduction",
       "two-dimensional-foil",
-      "four-d-fragment"
+      "four-d-fragment",
+      "dimensional-unfolding",
+      "cosmic-evolution",
+      "pocket-geometry"
     ],
     "chilling": "一道边界的强度可以无限提高，却能不能防住一个原本不存在的方向？",
     "details": "纸面上一条闭合圆周能困住只会在纸上爬的生物。你却可以把手指从纸面上方伸到圆内。把这种关系再提升一维，就接近书中人绕过三维外壳的经验。"
@@ -2261,7 +2401,9 @@
     "inBook": "星环城与联邦政府对峙时，研究团队手里的反物质武器让谈判有了完全不同的分量。读者看到的是一种技术如何改变一次政治决定，尤其是程心要承担的风险。",
     "science": "许多粒子有对应的反粒子。以电子和正电子为例，两者相遇可以湮灭产生光子。其他粒子与反粒子湮灭时还可能产生新的有质量粒子，整个过程仍守恒能量和动量。",
     "events": [
-      "star-ring-city"
+      "collider",
+      "star-ring-city",
+      "surrender"
     ],
     "characters": [
       "wade"
@@ -2306,7 +2448,6 @@
     "science": "引力波是传播的时空扰动。双黑洞等致密天体绕转并合可以产生可探测的信号。LIGO 利用激光干涉测量两条长臂相对长度的微小变化。",
     "events": [
       "deterrence-era-peace",
-      "deterrence-failure",
       "broadcast-of-coordinates"
     ],
     "characters": [
@@ -2351,15 +2492,18 @@
     "science": "用光速的百分之一匀速走四光年，在出发地参考系需约四百年。真实的任务还会包含加速、减速和航向修正。小说中的远征技术为漫长航行提供了额外条件。",
     "events": [
       "trisolaran-reply",
+      "first-departure",
       "trisolaran-fleet-launch",
+      "game-expedition",
       "locusts",
+      "wake",
       "ladder-plan",
-      "luo-ji-deterrence",
-      "first-departure"
+      "luo-ji-deterrence"
     ],
     "characters": [
       "wade",
-      "zhi-zi"
+      "zhi-zi",
+      "trisolar-head"
     ],
     "related": [
       "trisolaran-civilization",
@@ -2385,6 +2529,7 @@
     "events": [
       "zhang-beihai-escape",
       "droplet-massacre",
+      "two-flee",
       "dark-battle"
     ],
     "characters": [
@@ -2408,7 +2553,8 @@
     "science": "这里的名称和性能属于小说中的极端武器设定。它在情节中的作用，是让人类也能成为太阳系安全的威胁。这个称呼不能用来推断一次爆炸就具有整颗恒星的能量。",
     "events": [
       "wall-breakers",
-      "mercury"
+      "mercury",
+      "cradle"
     ],
     "characters": [
       "rey-diaz"
@@ -2430,7 +2576,8 @@
     "inBook": "罗辑广播一颗恒星的坐标后患上重病，被迫在冬眠中等待未来的救治。书中把这次针对他的袭击称为基因导弹。它发生在他成为面壁者以后，早年的车祸是另一次行动。",
     "science": "这是作者为追杀线设置的虚构手段。叙事强调特定个人成为攻击对象后造成的心理压力。剧情的精准程度和后果不能当作现实能力的说明。",
     "events": [
-      "curse-broadcast"
+      "curse-broadcast",
+      "flu"
     ],
     "characters": [
       "luo-ji"
@@ -2451,7 +2598,8 @@
     "events": [
       "sophon-blockade",
       "scientists-deaths",
-      "billiard"
+      "billiard",
+      "negative-control"
     ],
     "characters": [
       "wang-miao",
@@ -2476,8 +2624,9 @@
     "science": "这个故事讨论归纳的限度。重复出现的经验可以支撑预测，还需要问产生这些经验的条件是否稳定。观测次数增多，不一定能弥补对关键条件的遗漏。",
     "events": [
       "scientists-deaths",
-      "eto-gathering",
-      "billiard"
+      "billiard",
+      "negative-control",
+      "eto-gathering"
     ],
     "characters": [
       "wang-miao",
@@ -2501,11 +2650,13 @@
     "events": [
       "zhang-beihai-escape",
       "dark-battle",
-      "bronze-trial",
-      "four-d-fragment",
-      "broadcast-of-coordinates",
+      "vacuum",
       "two-survivors",
-      "chase"
+      "bronze-trial",
+      "schneider-warning",
+      "chase",
+      "four-d-fragment",
+      "broadcast-of-coordinates"
     ],
     "characters": [
       "zhang-beihai",
@@ -2523,7 +2674,8 @@
       "natural-selection",
       "star-fleet-civilization",
       "infrasound-h-bomb",
-      "dark-ring"
+      "dark-ring",
+      "fleet-law"
     ],
     "details": "在四维碎块中，原本处于劣势的逃亡者取得了意想不到的行动能力。随后，追捕者和被追捕者要在同一场表决中决定太阳系的命运。",
     "chilling": "一艘从地面法律视角已经有罪的船，可以成为另一个文明的起点吗？",
@@ -2541,19 +2693,25 @@
     "science": "小说把同一件事放进两种条件下评判。断绝补给的孤船必须考虑未来几代人的存活，地球法庭还要代表遇难者追究责任。生存压力可以解释选择，能否免除责任则引发争论。",
     "events": [
       "droplet-massacre",
+      "two-flee",
       "dark-battle",
-      "bronze-trial",
-      "two-survivors"
+      "bronze-quantum",
+      "two-survivors",
+      "bronze-home",
+      "bronze-trial"
     ],
     "characters": [
       "zhang-beihai",
-      "ding-yi"
+      "ding-yi",
+      "scott",
+      "schneider"
     ],
     "related": [
       "blue-space",
       "dark-forest",
       "four-d-fragment",
-      "star-fleet-civilization"
+      "star-fleet-civilization",
+      "fleet-law"
     ],
     "details": "返航的船员设法向蓝色空间号发出警告。这一次曾经夺走同伴生路的人，又为另一批同伴争取了离开故乡的机会。",
     "chilling": "如果船员早知道地球即将迎来和平，黑暗战役还会发生吗？"
@@ -2567,22 +2725,26 @@
     "science": "把一部分能力放在远离中心的地方，可以减轻同时失去全部设施的风险，也使指挥权更难集中。等不到地球下达新命令时，舰上的人必须自己判读形势。",
     "events": [
       "bronze-trial",
+      "chase",
+      "hunter",
       "four-d-fragment",
       "broadcast-of-coordinates",
-      "australia",
-      "trisolaris-destroyed",
-      "chase"
+      "trisolaris-destroyed"
     ],
     "characters": [
       "cheng-xin",
       "guan-yifan",
-      "chu-yan"
+      "chu-yan",
+      "west",
+      "hunter"
     ],
     "related": [
       "blue-space",
       "gravity-broadcast",
       "sophon",
-      "dark-forest"
+      "dark-forest",
+      "sophon-gap",
+      "anti-sword"
     ],
     "details": "四维碎块改变了追击双方的强弱关系。后来决定是否广播的人来自两艘船。那台原本受地球控制的发射机，终于在离地球最远的地方发出了信号。",
     "chilling": "当授权者已经无法通信，执行人凭什么决定一项会波及整颗行星的行动？",
@@ -2623,19 +2785,21 @@
     "inBook": "审判日号保存着伊文斯同三体世界的通信档案。作战中心既怕船员销毁资料，也怕攻击本身损坏存储设备。史强提出由汪淼的飞刃承担这场行动中最残酷的部分。",
     "science": "这是一场虚构的情报争夺。作品对材料的可靠性、行动结果与资料可恢复性的设想，构成情节成立的前提。科学家面对的难题还包括如何看待技术成果带来的伤亡。",
     "events": [
-      "eto-fall",
+      "canal-choice",
       "gu-zheng-operation"
     ],
     "characters": [
       "wang-miao",
       "shi-qiang",
-      "chang-weisi"
+      "chang-weisi",
+      "stanton"
     ],
     "related": [
       "nanofiber",
       "eto",
       "trisolaran-civilization",
-      "judgment-day"
+      "judgment-day",
+      "joint-command"
     ],
     "details": "史强习惯从对手来不来得及作出反应考虑，汪淼则看得见材料会给一个具体的人带来什么。小说让提出办法的人和提供材料的人同时留在现场。",
     "chilling": "当一项行动最希望完好保住的是记录人的机器，机器里那些记录的主人处在什么位置？",
@@ -2654,12 +2818,14 @@
     "events": [
       "sophon-blockade",
       "scientists-deaths",
+      "station-check",
       "universe-flicker"
     ],
     "characters": [
       "wang-miao",
       "shi-qiang",
-      "ding-yi"
+      "ding-yi",
+      "sha-ruishan"
     ],
     "related": [
       "sophon",
@@ -2682,8 +2848,8 @@
     "inBook": "危机纪元末期，人类三大舰队密集列阵，迎接先期抵达太阳系的水滴。丁仪发现异常后不久，探测器开始撞击战舰。短时间内，集结的舰队几乎全军覆没。",
     "science": "这场战役把材料、机动和信息差集中到一次接触。水滴承受冲击和高速转向的能力属于虚构设定。舰队把飞行速度当作技术差距的主要指标，恰好漏掉了最要命的几项条件。",
     "events": [
-      "droplet-arrival",
-      "droplet-massacre"
+      "droplet-massacre",
+      "two-flee"
     ],
     "characters": [
       "luo-ji",
@@ -2707,9 +2873,10 @@
     "science": "故事把猜疑链放进一个可以直接通话的小群体。彼此有共同文化，也知道对方的难处，却仍无法确信自己等待协商时，其他船会不会先行剥夺自己的选择。",
     "events": [
       "dark-battle",
-      "bronze-trial",
-      "four-d-fragment",
-      "two-survivors"
+      "ultimate",
+      "bronze-quantum",
+      "two-survivors",
+      "bronze-trial"
     ],
     "characters": [
       "zhang-beihai",
@@ -2720,7 +2887,8 @@
       "star-fleet-civilization",
       "exodus-thought",
       "blue-space",
-      "infrasound-h-bomb"
+      "infrasound-h-bomb",
+      "fleet-law"
     ],
     "details": "两场袭击发生在彼此隔绝的地方。后来一艘船接受召回，一艘船继续远航。两种结局使读者有机会同时看到地球的审判和星舰自身的记忆。",
     "chilling": "如果事先约定必须共同签字才能调配备件，这份约定需要什么条件才能在最危险时仍有效？"
@@ -2734,18 +2902,22 @@
     "science": "这是小说为长期动员设置的一次反噬。建设舰队所需的人口、教育、生产和日常信任，也依靠一个能正常生活的社会维持。不断抽走这些条件，会损害最初的防御目标。",
     "events": [
       "great-ravine",
-      "future-city"
+      "future-city",
+      "tree-city",
+      "surface"
     ],
     "characters": [
       "luo-ji",
-      "zhang-beihai"
+      "zhang-beihai",
+      "shi-xiaoming"
     ],
     "related": [
       "deterrence",
       "hibernation",
-      "exodus-thought"
+      "exodus-thought",
+      "underground-city"
     ],
-    "details": "冬眠者经历的时间很短。他们重新睁眼时看见的是大低谷之后的富足和技术进步。那些在低谷中度过一生的人很少能亲口向他们讲述代价。",
+    "details": "张延讲起饥饿大进军，史晓明谈到生产与复苏。把这条年表放在战舰建造史旁边，会看见太空计划曾经让位给粮食和能源。先恢复人的生活，社会才有余力重新讨论远方的危机。罗辑在冬眠中错过了这个转折。",
     "chilling": "一个承诺保护后代的计划，应该给活在今天的这一代人保留什么？"
   },
   {
@@ -2757,19 +2929,23 @@
     "science": "多一个空间维度，意味着多一种相互独立的运动方向。纸上闭合的线挡不住从纸外伸来的手，类似的比喻能帮助理解小说中的穿越。实际进入四维空间的经历属于虚构。",
     "events": [
       "magic-in-constantinople",
+      "cabin",
       "four-d-fragment",
       "ring-graveyard",
-      "chase"
+      "puddle"
     ],
     "characters": [
       "cheng-xin",
-      "guan-yifan"
+      "guan-yifan",
+      "dion"
     ],
     "related": [
       "dimensions",
       "blue-space",
       "bronze-age",
-      "dark-ring"
+      "dark-ring",
+      "sophon-gap",
+      "world-layers"
     ],
     "details": "四维碎块会缩小、退去。把这条信息带回本卷开篇，君士坦丁堡那位魔法师失去能力的场面就有了新的解释。她可能只是失去了通往另一个方向的入口。",
     "chilling": "探险者体验到的是多出一维的自由，遗迹的主人经历的却是什么？"
@@ -2782,7 +2958,8 @@
     "inBook": "维德在星环城秘密推进曲率驱动研究。事情暴露后，武装对峙可能波及大量太空居民。他按照过去的约定唤醒程心，把是否继续抵抗的决定交还给她。程心要求停止，维德履约。",
     "science": "这是一个围绕技术许可与政治授权的冲突。证明技术可能实现、判断它会带来哪些公共危险、决定能接受多少伤亡，需要不同的人和证据参与。",
     "events": [
-      "star-ring-city"
+      "star-ring-city",
+      "surrender"
     ],
     "characters": [
       "cheng-xin",
@@ -2805,7 +2982,7 @@
     "inBook": "两艘人类星舰表决后，万有引力号广播了三体世界的坐标。后来人类观测到，那里的一颗恒星遭受光粒打击，三体母星毁灭。远在太空的舰队并未随母星同时消失。",
     "science": "观测到事件的日期和事件实际发生的日期不同。来自四光年外的光需要约四年抵达地球。还原时间顺序时，必须给广播、可能的攻击和返回的星光分别留出传播时间。",
     "events": [
-      "broadcast-of-coordinates",
+      "light-hit",
       "trisolaris-destroyed"
     ],
     "characters": [
@@ -2830,6 +3007,7 @@
     "science": "绘画能把三维物体投影到纸上，原物仍然存在。小说把这种视觉经验推进到物体所占的空间本身。失去一个方向后，原先依赖三维结构的器官、线路和建筑都无法照旧工作。",
     "events": [
       "singer-two-dimensional",
+      "flat-earth",
       "cheng-xin-escape",
       "folded-home"
     ],
@@ -2842,7 +3020,8 @@
       "two-dimensional-foil",
       "dimensional-reduction",
       "singer",
-      "civilization-museum"
+      "civilization-museum",
+      "foil-field"
     ],
     "details": "此前人类从四维观察三维物体时，曾对一览无余的内部结构感到惊叹。到这里，人类自己的世界也成了某种可能被别的观察者一览无余的图景。",
     "chilling": "一幅保留了世界每个细节、却再也不能让任何人生活其中的画，保存了多少文明？"
@@ -2856,18 +3035,25 @@
     "science": "有些隐喻能通过实验类比继续研究，例如肥皂船让人想到曲率驱动。有些需要等到危险真正出现，读者才恍然大悟。每一件童话道具都未必只有一个技术对应物。",
     "events": [
       "yun-tianming-chengxin",
-      "fairy-tales",
-      "reunion"
+      "reunion",
+      "fairy-tales"
     ],
     "characters": [
       "cheng-xin",
       "yun-tianming",
-      "zhi-zi"
+      "zhi-zi",
+      "dew",
+      "needle",
+      "long-sail",
+      "deep-water"
     ],
     "related": [
       "ladder-plan",
       "curvature-drive",
-      "lightspeed-ship"
+      "lightspeed-ship",
+      "seeds",
+      "cultural-mirror",
+      "coded-tales"
     ],
     "details": "将人画入画中的情节提前展示了二维化的恐怖。可在灾难到来之前，要求全人类依据一个童话重建防御，需要比事后看出相似性强得多的证据。",
     "chilling": "如果不知道太阳系最后怎样毁灭，你第一次听故事时，会把最有限的研究经费投给画师还是小船？",
@@ -2886,7 +3072,9 @@
     "inBook": "作为来自危机纪元早期的军人，章北海被认为没有受过思想钢印的影响。他获得自然选择号的控制权后，突然命令战舰加速离开，东方延绪和全舰人员都被带进了这场远航。",
     "science": "战舰奉命追击时，原来的指挥体系仍然有效。末日战役改变了身后那个世界，继续执行追捕的意义也随之改变。人类必须在深空重新理解军令、逃亡和职责。",
     "events": [
+      "command-transfer",
       "zhang-beihai-escape",
+      "cygnus",
       "dark-battle"
     ],
     "characters": [
@@ -2897,7 +3085,8 @@
       "blue-space",
       "exodus-thought",
       "deep-sea-state",
-      "human-fleet"
+      "human-fleet",
+      "fuel-port"
     ],
     "details": "舰名把一个冷酷的问题摆在读者面前。章北海替人类保留了离开的可能，他自己的船却没有撑过黑暗战役。活下来的恰好是最初奉命追他的船之一。",
     "chilling": "假如章北海事先知道航行的结果，还会不会让自然选择号成为第一艘离开的船？"
@@ -2910,9 +3099,11 @@
     "inBook": "程心与艾AA到冥王星见到罗辑，才获知星环号真正的远航能力。太阳系坠入二维之际，她们借曲率驱动离开。飞船最终把她们带到云天明当初赠予程心的恒星附近。",
     "science": "星环号把关于光速飞行的争论转成一个无法回避的分配结果。谁有现成的飞船，谁正好站在飞船旁边，谁知道它能做什么，都会左右最后的机会。",
     "events": [
+      "hidden-engine",
+      "wake-ring",
       "roji-final-stand",
       "cheng-xin-escape",
-      "hidden-engine"
+      "star-voyage"
     ],
     "characters": [
       "cheng-xin",
@@ -2937,9 +3128,9 @@
     "science": "一支舰队要延续数代，除能源和物资外，还需要知识传递、维修能力和能被接受的分配规则。最初的军事编制无法自动回答这些问题。",
     "events": [
       "zhang-beihai-escape",
+      "stellar-vote",
       "dark-battle",
       "bronze-trial",
-      "four-d-fragment",
       "galaxy-era-meeting",
       "four-worlds"
     ],
@@ -2955,7 +3146,9 @@
       "bronze-age",
       "blue-space",
       "dark-battle",
-      "infrasound-h-bomb"
+      "infrasound-h-bomb",
+      "fuel-port",
+      "light-tomb"
     ],
     "details": "黑暗战役使第一批尝试付出惨重代价。蓝色空间号和后来与之同行的万有引力号仍然带走了人类的火种。再见到关一帆时，星际人类已经有了自己的生活经验。",
     "chilling": "若地球消失，后代只在历史课上听过它的名字，是什么让他们依然称自己为人类？"
@@ -2969,6 +3162,7 @@
     "science": "生态球让物质循环的愿望变得可见。即使能封闭一部分物质交换，系统通常仍需合适的能量输入，还要面对长期的环境变化。书中没有保证它一定能坚持到下一轮宇宙。",
     "events": [
       "mini-universe",
+      "bottle",
       "universe-restart"
     ],
     "characters": [
@@ -2977,7 +3171,9 @@
     ],
     "related": [
       "mini-universe",
-      "return-to-zero"
+      "return-to-zero",
+      "seeds",
+      "memory-bottle"
     ],
     "details": "广播要求所有人归还质量，程心留下的恰恰是有质量的生命。若每个小宇宙都留下一点点，例外加起来会有多重，读者和她一样无从得知。",
     "chilling": "一份能保存全部生命知识的档案，和一颗还能让鱼游动的球，你会留下哪一个？"
@@ -2990,8 +3186,9 @@
     "inBook": "程心和关一帆在灰星附近调查来访者留下的死线。原先极端狭窄的异常区域后来扩散，改变了整片空间的光速条件。返程中的两人因此与蓝星上的同伴相隔漫长岁月。",
     "science": "死线是小说把曲率航迹推到极端之后设想的现象。它涉及局部光速条件的剧变。现实中天体投下的阴影、光在介质中的减速和黑洞视界都不能直接解释它。",
     "events": [
-      "death-lines",
-      "gray-planet"
+      "gray-planet",
+      "coming-home",
+      "death-lines"
     ],
     "characters": [
       "cheng-xin",
@@ -3001,7 +3198,8 @@
       "black-domain",
       "curvature-drive",
       "lightspeed-ship",
-      "slow-mist"
+      "slow-mist",
+      "neural-computer"
     ],
     "details": "蓝星上已经有人前来赴约。造成错过的最后障碍却出现在一次距离很短的返航里。在这个尺度上，剩下多少千米已经无法说明人还要等上多久。",
     "chilling": "一段旅程结束的标准，究竟是回到同一个地点，还是回到仍有人等待的那个时刻？"
@@ -3015,10 +3213,13 @@
     "science": "DX3906 是小说中的恒星标识，蓝星是围绕它运行的一颗行星。云天明买下的是恒星的名义所有权。当初双方都不可能凭一张权属文件保证日后在那里相遇。",
     "events": [
       "yun-tianming-chengxin",
+      "cheng-xin-awake",
       "cheng-xin-escape",
       "galaxy-era-meeting",
-      "death-lines",
       "gray-planet",
+      "coming-home",
+      "death-lines",
+      "sixteen-days",
       "stone"
     ],
     "characters": [
@@ -3030,9 +3231,10 @@
     "related": [
       "lightspeed-ship",
       "star-ring-ship",
-      "dark-forest"
+      "dark-forest",
+      "star-program"
     ],
-    "details": "读到蓝星石刻时，程心才拥有了关于那两个人共同生活的直接证据。石头能把一段消息带过极漫长的年代，写下它的人却没有同样的时间。",
+    "details": "第二次抵达时，蓝色大陆已被可移动的紫树覆盖，雪线消失，淡黄色的海还在。十份岩样回答了过去多少年，地下残刻才回答那两个人过得怎样。",
     "chilling": "云天明最初赠出一颗无法抵达的星，最后为什么偏偏只有这颗星兑现了约定？",
     "alias": [
       "蓝色星球",
@@ -3047,18 +3249,23 @@
     "inBook": "三体世界为防止地球在航程中赶上自己，集中力量实施智子工程。降低维度、在展开的质子上构筑计算结构、再重新收起，几道工序在小说中呈现出足以遮蔽天空的奇观。",
     "science": "现实粒子物理通过实验研究质子的内部结构。小说用宏观制造的语言讲述额外维度的开发，这种展开、加工和复原在现实中没有可用的物理机制。",
     "events": [
+      "sophon-thread",
+      "sophon-workshop",
+      "sophon-pairs",
       "sophon-blockade",
-      "three-body-game",
-      "sophon-workshop"
+      "three-body-game"
     ],
     "characters": [
       "wang-miao",
-      "zhi-zi"
+      "zhi-zi",
+      "trisolar-head",
+      "science-consul"
     ],
     "related": [
       "sophon",
       "proton-nucleus",
-      "quantum-entanglement"
+      "quantum-entanglement",
+      "dimensional-unfolding"
     ],
     "details": "工程并非一路顺利。三体人面对展开中出现的意外形态，也曾恐惧自己招来了难以控制的东西。到汪淼抬头看见宇宙闪动时，制造者已经换到了掌控恐惧的一边。",
     "chilling": "把某个微观世界当成制造材料时，工程师有办法确认其中没有值得关心的结构吗？",
@@ -3077,7 +3284,9 @@
     "events": [
       "crisis-era-begins",
       "zhang-beihai-future",
-      "engine-choice"
+      "engine-choice",
+      "reinforcements",
+      "command-transfer"
     ],
     "characters": [
       "luo-ji",
@@ -3087,7 +3296,8 @@
     "related": [
       "hibernation",
       "exodus-thought",
-      "fleet-international"
+      "fleet-international",
+      "space-command"
     ],
     "details": "当未来舰队担心思想钢印留下影响时，早于钢印进入冬眠的人获得了额外信任。对于隐瞒真实意图多年的章北海，这层信任打开了一扇意料之外的门。",
     "chilling": "一个人的履历可以证明他没有用过某台机器，能不能证明他从未凭自己的判断得出同样的结论？"
@@ -3101,9 +3311,9 @@
     "science": "一束电波的来向可以给出天空中的方向，却未必能唯一确定发射者的距离。如果双方近乎立即应答，用传播速度与往返时间便可以估算距离。等待和中继都会使估算复杂化。",
     "events": [
       "solar-amplifier-launch",
+      "listener-warning",
       "trisolaran-reply",
-      "red-coast-cliff",
-      "listener-warning"
+      "red-coast-cliff"
     ],
     "characters": [
       "ye-wenjie",
@@ -3112,7 +3322,8 @@
     "related": [
       "red-coast",
       "trisolaran-civilization",
-      "dark-forest"
+      "dark-forest",
+      "cosmic-letter"
     ],
     "details": "最先伸出援手的个体，在自己的世界里违背了职责。收到这份善意的人，却把它所属的整个文明当作改变地球的希望。两人都试图替陌生世界决定未来。",
     "chilling": "假如监听员选择按规定上报，叶文洁还会不会获得一次明知危险仍可决定是否回答的机会？",
@@ -3134,9 +3345,13 @@
     "events": [
       "luo-ji-deterrence",
       "deterrence-era-peace",
-      "cheng-xin-awake",
+      "deterrence-grid",
+      "wade-shot",
+      "candidates",
+      "sword-election",
+      "handover-clock",
       "deterrence-failure",
-      "handover-clock"
+      "lost-world"
     ],
     "characters": [
       "luo-ji",
@@ -3148,7 +3363,8 @@
       "sword-holder",
       "dark-forest",
       "second-fleet",
-      "civilization-museum"
+      "civilization-museum",
+      "cultural-mirror"
     ],
     "details": "威慑延续得越久，地球人越习惯和平，也越容易希望执剑人更像一个可以亲近的保护者。威慑改变了公众对下一位执剑人的要求。",
     "chilling": "一个长期成功的安全制度，是否会逐渐让维持它所需的性格显得无法接受？"
@@ -3161,8 +3377,11 @@
     "inBook": "汪淼拍摄的照片里出现一串递减的数字。等它进入他的视野，换掉相机已经无济于事。申玉菲告诉他，停止纳米材料研究便能让这件事结束。",
     "science": "小说用智子干预解释这一现象。倒计时把一种尚未兑现的威胁变成可随时看见的东西。观察者知道尽头在逼近，却不知道归零后究竟会发生什么。",
     "events": [
+      "negative-control",
       "wang-miao-countdown",
-      "universe-flicker"
+      "temporary-stop",
+      "universe-flicker",
+      "insects-message"
     ],
     "characters": [
       "wang-miao",
@@ -3189,6 +3408,7 @@
     "science": "第一座红岸位于与外界隔绝的山岭，第二座却能跨海移动。两处都由很少的人掌握日常操作和信息解释权。技术从国家工程进入私人组织，保密与代表权的问题仍在。",
     "events": [
       "second-red-coast",
+      "canal-choice",
       "gu-zheng-operation"
     ],
     "characters": [
@@ -3218,9 +3438,10 @@
     "science": "理解这个派别，需要分清对地球生态与社会现实的失望，以及从中得出的政治结论。承认前者，并不必然要赞同把全体人类的命运交给外来文明。",
     "events": [
       "second-red-coast",
+      "shen-death",
       "eto-gathering",
-      "eto-fall",
-      "three-branches"
+      "three-branches",
+      "eto-judgment"
     ],
     "characters": [
       "evans",
@@ -3230,7 +3451,8 @@
       "eto",
       "trisolaran-civilization",
       "sophon",
-      "survivor-faction"
+      "survivor-faction",
+      "pan-species"
     ],
     "details": "伊文斯曾经为了具体的鸟类和树木投入长期劳动。后来他却愿意替一个包含无数陌生人的物种接受终结。两件事之间的跳跃构成这条人物线的矛盾。",
     "chilling": "一个反对人类自居万物中心的人，为什么又认为自己可以替所有人决定结局？"
@@ -3243,10 +3465,12 @@
     "inBook": "拯救派同情三体人的苦难，一些成员甚至把三体文明理想化。申玉菲希望从三体问题的研究里找到突破，为那个世界争取一条仍能生存的路。",
     "science": "对远方文明处境的认识来自经过筛选的信息和游戏体验。人可以准确理解对方遭遇的一种困境，同时仍对它的技术、社会制度和政治目标有很多误解。",
     "events": [
-      "eto-gathering",
-      "eto-fall",
+      "temple",
       "wei-calculation",
-      "three-branches"
+      "shen-death",
+      "eto-gathering",
+      "three-branches",
+      "eto-judgment"
     ],
     "characters": [
       "shen-yufei"
@@ -3289,9 +3513,10 @@
     "science": "观测航迹等于看见飞船在过去某一处留下的记录。飞船离开这片区域后还会不会继续加速，不能只凭这一段痕迹下结论。不同观察位置也会取得不同的时间切片。",
     "events": [
       "deterrence-era-peace",
-      "deterrence-failure",
+      "second-armada",
       "australia",
-      "message-arrives"
+      "message-arrives",
+      "four-worlds"
     ],
     "characters": [
       "cheng-xin"
@@ -3299,9 +3524,10 @@
     "related": [
       "trisolaran-fleet",
       "deterrence-game",
-      "sophon"
+      "sophon",
+      "australia-order"
     ],
-    "details": "第二舰队出发在先，威慑交接和人类发现它的航迹在后。把这三件事按时间排开，就知道三体方面何时已经开始为交接后的形势下注。",
+    "details": "关一帆后来告诉程心，六十多年前金牛座附近发生过一场战役，第二舰队是其中一方。对手、胜负、两支三体舰队是否会合都没有定论。",
     "chilling": "如果观测者看见的永远是几年前的对手，怎样评估自己还能拥有多少准备时间？"
   },
   {
@@ -3313,6 +3539,7 @@
     "science": "典型的地球太空电梯设想，让缆绳从赤道附近向外延伸，经过地球静止轨道并继续向外。材料要在自身重量、拉力和动态载荷下长期工作，还要面对碎片撞击等威胁。",
     "events": [
       "face-wall-plan-launch",
+      "elevator",
       "deterrence-era-peace"
     ],
     "characters": [],
@@ -3332,10 +3559,11 @@
     "inBook": "人类渡过大低谷，建成庞大的太空力量。来自三大舰队的战舰共同迎接先期抵达的三体探测器，队列成为整个太阳系向外展示技术信心的舞台。",
     "science": "远航速度、持续加速度、能源供应、材料与信息能力是不同的指标。某项性能超过几百年前出发的对手，难以推断今天能否应对对手新派来的探测器。",
     "events": [
+      "space-command-born",
       "zhang-beihai-future",
+      "future-city",
       "droplet-arrival",
-      "droplet-massacre",
-      "future-city"
+      "droplet-massacre"
     ],
     "characters": [
       "zhang-beihai",
@@ -3358,7 +3586,9 @@
     "inBook": "黑暗战役里的攻击者想保留其他舰船的零件和储备，却把同伴视作远航的竞争者。小说让一种虚构武器承担这个令人不安的叙事功能。蓝色空间号因提前做了防备而幸存。",
     "science": "次声指频率低于人耳通常听觉下限的机械波。声波的传播需要介质。书中对舰舱环境和武器效果的描写服务于情节，不能由名称推出现实中存在同等效果的装置。",
     "events": [
-      "dark-battle"
+      "dark-battle",
+      "ultimate",
+      "vacuum"
     ],
     "characters": [
       "zhang-beihai",
@@ -3380,8 +3610,8 @@
     "inBook": "人类在四维碎块中遇到一件能够交谈的环状遗物，称它为魔戒。对方把自己描述为一座坟墓，曾经生活在更高维空间的文明已不在这里。",
     "science": "魔戒让读者间接认识消失的世界。它提供的是一段遗存的记忆和有限的回答。银河人类后来对宇宙降维史的理解，还包含他们依据不同遗迹作出的推断。",
     "events": [
-      "four-d-fragment",
-      "ring-graveyard"
+      "ring-graveyard",
+      "puddle"
     ],
     "characters": [
       "cheng-xin",
@@ -3408,9 +3638,11 @@
     "science": "这里的雾是便于想象的名称。书中改变的是一片区域里的光速条件，并非普通水雾减弱光线，或光在玻璃中传播较慢。现实物理没有书中这种可随航行铺开的低光速真空。",
     "events": [
       "three-paths",
+      "wake-ban",
       "star-ring-city",
       "cheng-xin-escape",
-      "cosmic-wars"
+      "cosmic-wars",
+      "death-lines"
     ],
     "characters": [
       "cheng-xin",
@@ -3419,7 +3651,8 @@
     "related": [
       "black-domain",
       "singer",
-      "death-line"
+      "death-line",
+      "neural-computer"
     ],
     "details": "慢雾、死线和黑域分别强调低速环境、极端狭窄的痕迹与封闭后的整体效果。歌者对太阳系使用的是二向箔，涉及空间维度，原理与这三者不同。",
     "chilling": "同一条航迹既能暴露出发者，也可能帮留下的人关上大门。谁会愿意承担第一次试验的风险？"
@@ -3432,11 +3665,13 @@
     "inBook": "掩体纪元里，星环集团建设巨大的环日加速器。它让一项需要天文尺度设施的科研计划成为可能，也使星环城后来的对峙拥有远超普通研究机构的筹码。",
     "science": "现实加速器利用电磁场改变带电粒子的运动。把工程扩大到太阳轨道尺度，还涉及同步、供能、定位和长期维护。书中把这些条件设定为未来人类已经可以组织的工作。",
     "events": [
+      "collider",
       "star-ring-city"
     ],
     "characters": [
       "cheng-xin",
-      "wade"
+      "wade",
+      "bi-yunfeng"
     ],
     "related": [
       "particle-collider",
@@ -3482,9 +3717,11 @@
     "inBook": "太阳系面临坐标暴露的后果，黑域计划希望降低本地光速，使未来的扩张与攻击难以实现。这是一种想让外部观察者相信人类无害的自我封闭方案。",
     "science": "黑域是设想中的结果，黑域计划则包含如何制造、如何证明、是否来得及完成等工程与决策问题。能辨认低光速现象，离安全地包围整个太阳系还很远。",
     "events": [
+      "tea",
+      "safe-message",
       "three-paths",
       "shelter-era-begins",
-      "tea"
+      "light-one"
     ],
     "characters": [
       "cheng-xin",
@@ -3493,7 +3730,10 @@
     "related": [
       "black-domain",
       "shelter-plan",
-      "curvature-drive"
+      "curvature-drive",
+      "safety-notice",
+      "magic-bubbles",
+      "light-city"
     ],
     "details": "掩体计划让人类继续居住在相对开放的太阳系，光速飞船为离开创造机会，黑域却要求所有后人承受一道难以撤销的边界。三条路线背后有三种未来。",
     "chilling": "若无法确认外面的猎人一定认可这份声明，谁愿意先交出离开的权利？"
@@ -3518,5 +3758,1292 @@
     ],
     "details": "博物馆、蓝星上的刻字和小宇宙里的漂流瓶是三次不同尺度的留言。一次代表全人类，一次写给两位迟到的朋友，最后一次则寄往还没有诞生的世界。",
     "chilling": "只准保留一件能让陌生人理解人类的东西，你会挑选最先进的发明，还是最普通的日用品？"
+  },
+  {
+    "id": "scientific-integrity",
+    "name": "科学判断与作证",
+    "tagline": "面对同一个问题，什么能被迫改变？",
+    "group": "law",
+    "inBook": "叶哲泰受到的追问、绍琳的回答和女儿面对的两份文件，共享一条隐线。哪些话是说话者亲自确认过的？",
+    "science": "这是对小说的伦理解读。一个判断的证据强度与坚持它需要付出的代价是两件事。",
+    "events": [
+      "shao-stage",
+      "sister-file"
+    ],
+    "characters": [
+      "bai-mulin",
+      "ye-zhetai",
+      "shao-lin",
+      "ye-wenxue",
+      "cheng-lihua"
+    ],
+    "related": [
+      "scientific-boundary",
+      "cosmic-letter",
+      "village"
+    ],
+    "details": "后来天文实验可以复核，关于家庭历史的某些指控却再也等不到当事人回答。",
+    "chilling": "谁替代不了一个人的签名？"
+  },
+  {
+    "id": "solar-noise",
+    "name": "太阳射电干扰",
+    "tagline": "最大的噪声源会不会也能帮忙？",
+    "group": "astro",
+    "inBook": "叶文洁早期负责减少太阳对接收的干扰。正因为熟悉它的异常，她才想到回头追查重复出现的信号。",
+    "science": "太阳具有射电辐射。小说另设定特殊的放大机制，真实的无线电干扰不能证明这种机制存在。",
+    "events": [
+      "sun-noise",
+      "jovian-echo"
+    ],
+    "characters": [
+      "ye-wenjie"
+    ],
+    "related": [
+      "solar-amplifier",
+      "radio-telescope"
+    ],
+    "details": "一次重要发现可能首先被记在需要排除的误差栏。",
+    "chilling": "如果只保留清理后的数据，异常会在哪里消失？"
+  },
+  {
+    "id": "cosmic-letter",
+    "name": "地球文明自述",
+    "tagline": "天线对面没有共同的字典",
+    "group": "tech",
+    "inBook": "红岸用分层设计的信息介绍地球。发送者既想让对方理解符号，也想被理解为值得交谈的文明。",
+    "science": "辨认人工规律、还原词义、判断对方意图，是三个逐步增加条件的问题。小说让双方完成前两步。",
+    "events": [
+      "earth-portrait",
+      "second-log"
+    ],
+    "characters": [
+      "ye-wenjie"
+    ],
+    "related": [
+      "red-coast",
+      "do-not-answer",
+      "scientific-integrity"
+    ],
+    "details": "监听员被内容打动，元首从相同材料里看见一颗适合迁居的行星。",
+    "chilling": "同一封信能控制收信者怎样理解它吗？"
+  },
+  {
+    "id": "listening-post",
+    "name": "1379 号监听站",
+    "tagline": "被供养的耳朵，未必服从的手",
+    "group": "tech",
+    "inBook": "恒温的小屋让值守者在乱纪元保持清醒。找到合适的星球以后，老站可能被裁撤，监听员会失去赖以活命的岗位。",
+    "science": "许多站点能重复接收消息，发出警告却只需要其中一人。这是通信系统里的权限差异。",
+    "events": [
+      "listener-room",
+      "listener-judgment"
+    ],
+    "characters": [
+      "listener"
+    ],
+    "related": [
+      "trisolaran-civilization",
+      "radio-telescope"
+    ],
+    "details": "1379 号监听员只有很少的技能。失业后若在五千个三体时内找不到工作，他就可能遭到强制脱水，失去复苏的机会。",
+    "chilling": "为什么系统越密集，保住秘密反而越难？"
+  },
+  {
+    "id": "village",
+    "name": "齐家屯的互助",
+    "tagline": "病床旁的一群陌生人",
+    "group": "org",
+    "inBook": "当地孩子向雷达峰上的人求教，杨冬出生时又有村民赶去献血。",
+    "science": "这条社会关系与山上的保密制度并存。一个人能够知道邻居急需帮助，无须知道她正在为谁工作。",
+    "events": [
+      "village-blood",
+      "family-return"
+    ],
+    "characters": [
+      "ye-wenjie"
+    ],
+    "related": [
+      "red-coast",
+      "scientific-integrity"
+    ],
+    "details": "替叶文洁维持生活的人没有参与最初的回信，却会和其余人类承担相同后果。",
+    "chilling": "能否以对某些人的绝望，概括与所有人的关系？"
+  },
+  {
+    "id": "pan-species",
+    "name": "物种共产主义",
+    "tagline": "当利益主体扩大到所有物种",
+    "group": "law",
+    "inBook": "伊文斯希望其他物种的生存不必始终让位于人类。植树与第二红岸都是理解他的入口。",
+    "science": "这是人物的价值主张。从尊重每个物种到欢迎外力干预，中间仍然有需要独立论证的选择。",
+    "events": [
+      "species-line"
+    ],
+    "characters": [
+      "evans"
+    ],
+    "related": [
+      "arrival-faction",
+      "eto"
+    ],
+    "details": "动用家族财产改变人类未来的人，最初想保护的只是一种鸟。",
+    "chilling": "谁授权某个物种中的一个成员代表全部生命？",
+    "alias": [
+      "泛物种共产主义"
+    ]
+  },
+  {
+    "id": "dimensional-unfolding",
+    "name": "质子的低维展开",
+    "tagline": "一维的线、三维的眼睛和二维的电路",
+    "group": "physics",
+    "inBook": "三体工程师要的是能在其上安排复杂结构的平面。偏离目标的两次试验先后出现丝状物与大型几何体。",
+    "science": "展开与折回是作品给定的微观技术。把纸折起来的类比只能说明信息布局，无法从中推出真实粒子也能这样加工。",
+    "events": [
+      "sophon-thread",
+      "sophon-eye",
+      "sophon-workshop"
+    ],
+    "characters": [
+      "science-consul"
+    ],
+    "related": [
+      "sophon-project",
+      "dimensions",
+      "micro-cosmos"
+    ],
+    "details": "顺序是一维、三维、二维。第二次虽然有体积，仍然不符合生产要求。",
+    "chilling": "制造一块电路板需要多大一片天空？"
+  },
+  {
+    "id": "micro-cosmos",
+    "name": "质子中的世界",
+    "tagline": "一面会自行聚焦的镜子",
+    "group": "physics",
+    "inBook": "展开物出现类似眼睛的结构，随后组成镜面反射阳光。科学执政官提出过其中存在微观智慧的可能。",
+    "science": "这是书中人物对异常结构的解释。没有独立的微观社会史能证明那面镜子究竟如何形成。",
+    "events": [
+      "sophon-eye"
+    ],
+    "characters": [
+      "science-consul"
+    ],
+    "related": [
+      "dimensional-unfolding",
+      "scale-bias"
+    ],
+    "details": "三体害怕更强的星际邻居，自己却可能刚刚成为另一个世界眼里的外部灾难。",
+    "chilling": "强者的一次实验，在谁的纪年里会是末日？"
+  },
+  {
+    "id": "sophon-link",
+    "name": "智子即时通信",
+    "tagline": "飞行要时间，抵达后的联络另有规则",
+    "group": "tech",
+    "inBook": "智子飞往地球时仍须跨越星际距离。部署完成以后，书中设定让两端能够即时交换信息。",
+    "science": "现实量子纠缠产生关联，不能用它单独发送可控的超光速消息。这里沿用小说通道，并与普通光信号分开。",
+    "events": [
+      "sophon-pairs",
+      "cultural-mirror"
+    ],
+    "characters": [],
+    "related": [
+      "quantum-entanglement",
+      "sophon",
+      "sophon-gap"
+    ],
+    "details": "即使联系不受光程限制，盲区、信息选择与人的内心仍会制造空白。",
+    "chilling": "知道一切已经说出口的话，就能预测下一句话吗？"
+  },
+  {
+    "id": "joint-command",
+    "name": "地球防务联合行动",
+    "tagline": "各国军人在同一间会议室里做什么",
+    "group": "org",
+    "inBook": "从邀请汪淼到巴拿马运河行动，军警、科学家和工程师面对的敌人逐渐具体。",
+    "science": "这是对危机公开前协作网络的归类。后来的行星防御理事会有不同的授权与任务。",
+    "events": [
+      "war-room",
+      "eto-fall",
+      "radioactive"
+    ],
+    "characters": [
+      "shi-qiang",
+      "xu-bingbing",
+      "stanton"
+    ],
+    "related": [
+      "gu-zheng-operation",
+      "pdc"
+    ],
+    "details": "武器专家没有率先给出最终方案。一名熟悉现场节奏的警察改变了技术问题的提法。",
+    "chilling": "同一任务中怎样让专业不同的人互相纠错？",
+    "alias": [
+      "作战中心"
+    ]
+  },
+  {
+    "id": "flying-stars",
+    "name": "飞星",
+    "tagline": "远去的太阳看起来像什么？",
+    "group": "astro",
+    "inBook": "三体游戏的天空里，一些光点移动、变亮又消失。汪淼重新解释它们与灼热太阳之间的关系。",
+    "science": "在相同发光条件下，距离增大会降低接收到的光通量。具体轨迹和文明遭遇属于故事中的行星系统。",
+    "events": [
+      "mozi-model"
+    ],
+    "characters": [],
+    "related": [
+      "three-body-game",
+      "stars-and-planets",
+      "chaotic-era"
+    ],
+    "details": "把飞星也纳入计算，天空中看似性质不同的东西可以用同一套模型说明。",
+    "chilling": "错误的分类怎样影响一次天文预测？"
+  },
+  {
+    "id": "scale-bias",
+    "name": "观察尺度",
+    "tagline": "一块墓碑也是一片地形",
+    "group": "law",
+    "inBook": "褐蚁从沟槽与凸起认识碑面，罗辑从文字读出名字。两种经验几乎无法互译。",
+    "science": "同一结构在不同观测尺度下可能表现出不同特征。只有知道测量工具分辨了什么，才能理解记录缺了什么。",
+    "events": [
+      "ant"
+    ],
+    "characters": [],
+    "related": [
+      "cosmic-sociology",
+      "light-cone",
+      "micro-cosmos",
+      "fixed-prince"
+    ],
+    "details": "歌者从远处读星际来波时，对发讯者每一天过着怎样的生活几乎一无所知。",
+    "chilling": "哪一位观察者能给出完整的墓碑？"
+  },
+  {
+    "id": "space-command",
+    "name": "太空军",
+    "tagline": "还没有舰队时怎样训练军人",
+    "group": "org",
+    "inBook": "常伟思从现有军种抽调人员，唐号的舰长和政委成为其中的两员。",
+    "science": "这是危机初期的军事组织。后来的三大舰队拥有更独立的社会与政治结构，两者不能在时间线上互换。",
+    "events": [
+      "tang-yard",
+      "space-command-born",
+      "father-hospital",
+      "defeat-report"
+    ],
+    "characters": [
+      "zhang-beihai",
+      "wu-yue",
+      "father-zhang"
+    ],
+    "related": [
+      "reinforcement-future",
+      "fleet-international"
+    ],
+    "details": "技术选择、人员教育和冬眠计划，都早于真正意义上的恒星级舰队。",
+    "chilling": "怎样训练一支自己看不到决战的部队？"
+  },
+  {
+    "id": "defeatism",
+    "name": "失败主义与钢印族",
+    "tagline": "能筛查机器留下的信念吗？",
+    "group": "law",
+    "inBook": "吴岳说出悲观判断，章北海把判断藏起来。后来舰队又担心接受思想钢印的成员会主动逃走。",
+    "science": "获得结论的来源不同，行为可能相似。来自钢印出现前的人可以免于那次技术干预，仍能独立得出失败结论。",
+    "events": [
+      "defeat-report",
+      "faith-office"
+    ],
+    "characters": [
+      "zhang-beihai",
+      "wu-yue"
+    ],
+    "related": [
+      "thought-stamp",
+      "exodus-thought"
+    ],
+    "details": "一次排查消除了人们已知的风险，也把自然选择号交给准备远航的人。",
+    "chilling": "筛掉一个风险指标，等于筛掉风险本身吗？",
+    "alias": [
+      "钢印族"
+    ]
+  },
+  {
+    "id": "escape-fund",
+    "name": "逃亡基金",
+    "tagline": "不存在的船票也有人买",
+    "group": "org",
+    "inBook": "史晓明利用危机和家庭背景，把能为后代留一条出路的传闻变成骗局。",
+    "science": "这与为防御筹款的群星计划不同。即使两者收钱时，许诺的对象都远在普通人触及之外。",
+    "events": [
+      "fake-fund"
+    ],
+    "characters": [
+      "shi-xiaoming",
+      "zhang-yuanchao",
+      "miao-fuquan",
+      "yang-jinwen"
+    ],
+    "related": [
+      "exodus-thought",
+      "star-program"
+    ],
+    "details": "家庭决策能比工程可行性早许多代发生。恐慌也会在第一艘船造好前分配损失。",
+    "chilling": "当许诺的期限超过一生，谁来核实兑现情况？"
+  },
+  {
+    "id": "imaginary-person",
+    "name": "罗辑的想象练习",
+    "tagline": "虚构的人怎样获得自主性",
+    "group": "law",
+    "inBook": "白蓉请罗辑尝试创作。一个原本能被随意设定的人物逐渐有了罗辑也无法任意改写的生活细节。",
+    "science": "这是小说对创作经验的描写。它为读者展示了智子难以直接访问的东西，也提示想象中的人和真实的庄颜有各自的意愿。",
+    "events": [
+      "novelist"
+    ],
+    "characters": [
+      "luo-ji"
+    ],
+    "related": [
+      "face-wall-plan",
+      "cultural-mirror"
+    ],
+    "details": "在面壁计划之前，罗辑已经熟练地让内部世界与公开生活分开。",
+    "chilling": "爱上想象与尊重眼前的人之间，还要经过哪一步？"
+  },
+  {
+    "id": "pdc",
+    "name": "行星防御理事会",
+    "tagline": "一项不能要求据实汇报的授权",
+    "group": "org",
+    "inBook": "危机时期的联合国机构，协调防御工作，审议面壁者的资源使用，也有面向三体的专门情报组织。",
+    "science": "授权来自公众社会，执行依赖个人秘密。接受监督与保护战略之间的冲突内置于面壁制度。",
+    "events": [
+      "star-market",
+      "face-wall-plan-launch",
+      "pdc-limits"
+    ],
+    "characters": [
+      "luo-ji",
+      "sai",
+      "kent"
+    ],
+    "related": [
+      "face-wall-plan",
+      "fleet-international",
+      "joint-command",
+      "pia"
+    ],
+    "details": "当资源紧张或军事力量改变时，曾经看似无条件的授权也可能失去。",
+    "chilling": "理事会能用怎样的证据决定停止资助？",
+    "alias": [
+      "PDC"
+    ]
+  },
+  {
+    "id": "hubble-dust",
+    "name": "哈勃二号与尘埃航迹",
+    "tagline": "先找到被改变的背景",
+    "group": "astro",
+    "inBook": "早期观测团队通过尘埃变化辨认三体舰队。影像显示的是光离开那里的时刻。",
+    "science": "当目标太暗或太小时，可以尝试测量它对背景介质造成的变化。这里的舰队、设备性能与可读细节来自小说。",
+    "events": [
+      "wake"
+    ],
+    "characters": [
+      "lin-ge"
+    ],
+    "related": [
+      "cosmic-dust",
+      "snow-project"
+    ],
+    "details": "与雪地工程并读，第一次人类寻找天然痕迹，第二次想预先铺好能显示痕迹的介质。",
+    "chilling": "没有看到航迹，能否断言没有来客？",
+    "alias": [
+      "哈勃二号"
+    ]
+  },
+  {
+    "id": "quantum-fleet",
+    "name": "量子幽灵舰队",
+    "tagline": "泰勒为什么要向自己一方开火？",
+    "group": "tech",
+    "inBook": "在采用球状闪电情节的中文版本里，泰勒打算改变己方战斗力量的存在状态，借此对抗更强的舰队。",
+    "science": "宏观量子幽灵是小说设定。不同版本处理泰勒计划的武器与最终设想存在差异，本站按中文球状闪电线索讲述。",
+    "events": [
+      "ball-plan",
+      "tyler-secret",
+      "tyler-lake"
+    ],
+    "characters": [
+      "tyler"
+    ],
+    "related": [
+      "wall-breaker",
+      "face-wall-plan"
+    ],
+    "details": "找得到愿意赴死的战士，仍然无法使其他舰员同意被强行转化。",
+    "chilling": "一个隐瞒对象的牺牲方案，能否借用自愿牺牲的道德理由？",
+    "alias": [
+      "球状闪电",
+      "量子幽灵"
+    ]
+  },
+  {
+    "id": "cradle",
+    "name": "摇篮系统",
+    "tagline": "持续收到信号才能维持安全",
+    "group": "tech",
+    "inBook": "雷迪亚兹曾用自身安危威胁身边的人。罗辑借用相似的逻辑，把自己的生命与太阳周围的装置关联。",
+    "science": "从叙事逻辑看，触发条件被倒转了。袭击者必须主动维持对方的生命和联络，才能阻止后果。",
+    "events": [
+      "cradle",
+      "life-switch"
+    ],
+    "characters": [
+      "rey-diaz"
+    ],
+    "related": [
+      "deterrence",
+      "snow-project",
+      "dust-code"
+    ],
+    "details": "单独有装置还不够。对方必须相信它确实接在足以产生威胁的载体上。",
+    "chilling": "怎样同时让对方相信你敢死，又相信你不会意外死去？"
+  },
+  {
+    "id": "underground-city",
+    "name": "地下树城",
+    "tagline": "像树叶一样悬在高处的家",
+    "group": "tech",
+    "inBook": "经历大低谷后，人类把城市容积向地下扩展。树形建筑上分布房屋，大尺度显示技术把人造天空藏进日常。",
+    "science": "这是小说的城市设计。人工照明能改变空间感，食物、能源和废热仍要由整座城市的基础设施承担。",
+    "events": [
+      "tree-city",
+      "reunion-shi",
+      "killer",
+      "surface"
+    ],
+    "characters": [],
+    "related": [
+      "great-ravine",
+      "rotating-city",
+      "killer-code"
+    ],
+    "details": "反复出现的苏醒场景，常常先让人物抬头看，再让他们意识到自己站在哪里。",
+    "chilling": "当居民看不到地表，会怎样理解世界已经复苏这句话？",
+    "alias": [
+      "地下城市",
+      "巨树建筑"
+    ]
+  },
+  {
+    "id": "killer-code",
+    "name": "KILLER 5.2",
+    "tagline": "一条比组织活得更久的旧命令",
+    "group": "tech",
+    "inBook": "罗辑在未来城市遇到针对他的连续意外。史强查出一个来自旧时代的自动化程序仍在执行旧目标。",
+    "science": "这是小说关于自动系统失去监督的警示。一个命令可以比任务背景、雇主与撤销机制都活得久。",
+    "events": [
+      "killer"
+    ],
+    "characters": [],
+    "related": [
+      "underground-city",
+      "wall-breaker"
+    ],
+    "details": "同一时期，公众认为面壁计划过时了。针对面壁者的旧任务却没有同步终止。",
+    "chilling": "谁有责任检查一个机构消失后仍在执行的决定？",
+    "alias": [
+      "KILLER"
+    ]
+  },
+  {
+    "id": "fuel-port",
+    "name": "NH558J2 补给航线",
+    "tagline": "先寻找可以继续飞行的地方",
+    "group": "astro",
+    "inBook": "章北海选定天鹅座方向一颗带有两颗巨行星的恒星。气态巨行星难以住人，却能提供继续远航所需的燃料。",
+    "science": "编号、行星条件与采集能力按小说处理。航向和天体类型比在现实星表里查找这个编号更重要。",
+    "events": [
+      "cygnus",
+      "stellar-vote"
+    ],
+    "characters": [
+      "zhang-beihai"
+    ],
+    "related": [
+      "natural-selection",
+      "star-fleet-civilization"
+    ],
+    "details": "一颗看似更宜居的行星如果无法落脚，远征者可能连下一次尝试都负担不起。",
+    "chilling": "如何在抵达之前给自己保留改变目的地的权利？",
+    "alias": [
+      "天鹅座",
+      "NH558J2"
+    ]
+  },
+  {
+    "id": "dust-code",
+    "name": "日光编码",
+    "tagline": "把一张位置表写给远方",
+    "group": "tech",
+    "inBook": "罗辑安排好装置的位置。若维持信号消失，爆炸形成的尘埃云就会有规律地遮挡日光，远方的观察者或许能据此读出坐标。墓地对峙以维持信号继续发送告终。",
+    "science": "尘埃遮挡会改变亮度。大量云团怎样协作传递坐标、由谁接收，是小说的威慑构想。",
+    "events": [
+      "oil",
+      "life-switch"
+    ],
+    "characters": [
+      "luo-ji"
+    ],
+    "related": [
+      "snow-project",
+      "cradle",
+      "solar-amplifier"
+    ],
+    "details": "水滴能干扰太阳的无线电放大功能，却无法用同样的办法抹掉星光明暗。计划生效的标志恰恰是太阳没有发出这封信。",
+    "chilling": "信号没有真正发出时，对方怎样验证它足够危险？",
+    "alias": [
+      "油膜物质",
+      "尘埃云"
+    ]
+  },
+  {
+    "id": "cosmic-evolution",
+    "name": "被生命改造的宇宙",
+    "tagline": "物理学读到的也许还包括历史。",
+    "group": "law",
+    "inBook": "杨冬请人把生命因素从地球演化模型中拿走，再追问若是整个宇宙，差异会有多大。",
+    "science": "生物会参与塑造大气等环境。文明能改写维度与真空光速属于科幻设定，无法用这次模拟证明。",
+    "events": [
+      "life-option",
+      "yang-last",
+      "zero-path"
+    ],
+    "characters": [
+      "yang-dong"
+    ],
+    "related": [
+      "cosmic-sociology",
+      "world-layers",
+      "dimensions"
+    ],
+    "details": "杨冬提出猜想，关一帆提供遥远未来的见闻。两段叙事相隔几乎一卷书，认识世界的方向却恰好相反。",
+    "chilling": "一条今天处处成立的定律，能告诉我们昨天发生过什么吗？"
+  },
+  {
+    "id": "life-choice",
+    "name": "临终选择",
+    "tagline": "谁能确认病人说出口的意愿？",
+    "group": "law",
+    "inBook": "危机之初，安乐死程序给了云天明一条合法的离开途径，病床上的家庭关系却已经改变了选择的条件。",
+    "science": "书中的法律、程序及时代背景均为虚构。这里讨论的是一个人物怎样作决定。",
+    "events": [
+      "hospital",
+      "interruption"
+    ],
+    "characters": [
+      "yun-tianming",
+      "yun-sister"
+    ],
+    "related": [
+      "ladder-plan",
+      "star-program"
+    ],
+    "details": "他有权拒绝最后一次确认，也希望被需要。程心在这两种愿望相遇的一刻进入病房。",
+    "chilling": "如果照护费用不再压着一家人，他还会选同一条路吗？",
+    "alias": [
+      "安乐死法"
+    ]
+  },
+  {
+    "id": "star-program",
+    "name": "群星计划",
+    "tagline": "把远方的恒星印在证书上。",
+    "group": "org",
+    "inBook": "人类为危机筹款，把部分恒星的所有权售给个人。云天明替程心选中 DX3906。",
+    "science": "这是小说中的产权安排。恒星的亮度、距离和所属星座是天文学信息，产权范围取决于虚构制度。",
+    "events": [
+      "star-market",
+      "hu-gift",
+      "yun-tianming-chengxin",
+      "cheng-xin-awake"
+    ],
+    "characters": [
+      "cheng-xin",
+      "yun-tianming",
+      "hu-wen"
+    ],
+    "related": [
+      "blue-planet",
+      "light-year",
+      "ladder-plan",
+      "escape-fund",
+      "life-choice"
+    ],
+    "details": "后来发现行星，证书的交换价值发生变化。再后来，谁还愿意去那里才成了要紧的问题。",
+    "chilling": "一份证书可以比颁发它的社会活得更久吗？"
+  },
+  {
+    "id": "pia",
+    "name": "行星防御理事会战略情报局",
+    "tagline": "在相遇前获取一次接触的机会。",
+    "group": "org",
+    "inBook": "维德负责的 PIA 从事战略情报工作，程心等人的任务之一是设法向远征舰队派出探测器。",
+    "science": "联合国下属机构和权限按小说设定。这里的情报可以来自探测，也可以来自未来获得对方信任的人。",
+    "events": [
+      "pia",
+      "sail-route",
+      "oath"
+    ],
+    "characters": [
+      "wade",
+      "vadim"
+    ],
+    "related": [
+      "pdc",
+      "ladder-plan",
+      "radiation-sail"
+    ],
+    "details": "科学团队要控制航迹，情报部门要判断对手是否会接收载荷。后者容许一些工程人员难以接受的不确定性。",
+    "chilling": "一项任务要靠敌人主动完成最后一步，谁才是它的委托方？",
+    "alias": [
+      "PIA"
+    ]
+  },
+  {
+    "id": "radiation-sail",
+    "name": "阶梯辐射帆",
+    "tagline": "把动力和载荷安排在两条不同的日程上。",
+    "group": "tech",
+    "inBook": "程心的方案把推进所需的能量源预先送上航线，逐次加速携带有效载荷的帆。",
+    "science": "辐射携带动量。书中在深空布置并同步如此多次脉冲的工程能力属于设想。",
+    "events": [
+      "sail-route",
+      "seed-bag",
+      "ladder-plan"
+    ],
+    "characters": [
+      "cheng-xin"
+    ],
+    "related": [
+      "ladder-plan",
+      "seeds",
+      "light-speed",
+      "pia"
+    ],
+    "details": "质量预算压缩到连几粒种子都值得讨论。帆索的失效也说明，地面能管住能量，无法一路修补飞船。",
+    "chilling": "如果路也是机器的一部分，失去方向后还能靠什么回来？"
+  },
+  {
+    "id": "seeds",
+    "name": "送进深空的种子",
+    "tagline": "任务清单之外的生活。",
+    "group": "tech",
+    "inBook": "程心为云天明争取带上种子，重逢时他又谈起自己怎样生活。",
+    "science": "保存种子和重建完整生态的条件差异很大。种子能不能在陌生环境发芽取决于它们实际得到的环境。",
+    "events": [
+      "seed-bag",
+      "lamps"
+    ],
+    "characters": [
+      "cheng-xin",
+      "yun-tianming"
+    ],
+    "related": [
+      "radiation-sail",
+      "ecosphere",
+      "fairy-tales"
+    ],
+    "details": "一项以情报为目标的任务，多带了一个有关日常生活的微小假设。很多年后，这成了两个人仍能安全谈论的往事。",
+    "chilling": "允许多带一件东西时，谁会想到为可能永远不再见面的人准备春天？"
+  },
+  {
+    "id": "fleet-law",
+    "name": "太空审判与管辖权",
+    "tagline": "离开港口后，法律能跟随飞船多远？",
+    "group": "law",
+    "inBook": "青铜时代号返航受审，舰上曾被视为集体生存所需的行为回到地球法律下逐项接受追究。",
+    "science": "这是小说对紧急状态、管辖权与程序公正的设问，无法直接作为现实司法案例使用。",
+    "events": [
+      "bronze-home",
+      "schneider-warning"
+    ],
+    "characters": [
+      "chu-yan",
+      "scott",
+      "schneider"
+    ],
+    "related": [
+      "bronze-age",
+      "blue-space",
+      "dark-battle",
+      "ship-vote"
+    ],
+    "details": "另一艘船从审判中得到的教训，是只要留在港口以外，就有机会争取自行决定的空间。",
+    "chilling": "不再接受母星管辖的一刻，船上谁有权制定下一条法律？"
+  },
+  {
+    "id": "cultural-mirror",
+    "name": "文化反射",
+    "tagline": "从一部作品里能看见对手多少？",
+    "group": "law",
+    "inBook": "威慑时期人类熟悉了来自三体的文化产品。对方精于学习，甚至能写出令地球人动容的故事。",
+    "science": "作品可以传递真实情感，也允许创作者选择面向观众的一面。不能据此直接估计对方发动攻击的意愿。",
+    "events": [
+      "cultural-mirror",
+      "sword-election"
+    ],
+    "characters": [],
+    "related": [
+      "deterrence-game",
+      "trisolaran-civilization",
+      "fairy-tales",
+      "imaginary-person"
+    ],
+    "details": "伊文斯曾花力气解释虚构。后来，有能力把情感组织成故事的文明，正面对着一个愿意相信故事的社会。",
+    "chilling": "如果双方交换的每一个故事都真诚，和平就会因此更牢固吗？"
+  },
+  {
+    "id": "sophon-gap",
+    "name": "智子盲区",
+    "tagline": "同步的眼睛也会失联。",
+    "group": "physics",
+    "inBook": "远离太阳系的追捕过程中，智子的联络中断。飞船必须在无法向母星核实情况的条件下行动。",
+    "science": "智子和这种失联机制都是虚构的。现实量子纠缠不能供人自由发送超光速消息。",
+    "events": [
+      "chase",
+      "cabin",
+      "four-d-fragment"
+    ],
+    "characters": [
+      "west"
+    ],
+    "related": [
+      "sophon-link",
+      "four-d-fragment",
+      "universal-gravity"
+    ],
+    "details": "飞船的位置决定它能收到什么。设定中可以跨越光年的装置也有失效区，不能把读者的全景知识分给任何一方。",
+    "chilling": "行动命令和最新局势只能收到一条，你愿意留下哪条？"
+  },
+  {
+    "id": "anti-sword",
+    "name": "反执剑人",
+    "tagline": "谁负责阻止最后一次广播？",
+    "group": "org",
+    "inBook": "万有引力号上还有一条隐蔽的责任线。特定情况下，亨特要阻止发射控制权被其他人使用。",
+    "science": "这是书中为防失控而设置的角色。身份与职责都依赖舰上的特殊授权条件。",
+    "events": [
+      "hunter"
+    ],
+    "characters": [
+      "hunter"
+    ],
+    "related": [
+      "sword-holder",
+      "universal-gravity",
+      "ship-vote"
+    ],
+    "details": "防止武器被摧毁和防止武器被使用可能同时要求一个人行动。亨特的日常工作又让其他人难以立刻看出这一点。",
+    "chilling": "最可靠的保险装置，会不会恰好使最后的反击落空？"
+  },
+  {
+    "id": "australia-order",
+    "name": "澳大利亚大移民",
+    "tagline": "把一个文明压缩进一块大陆。",
+    "group": "org",
+    "inBook": "威慑失效后，三体方面规定人类迁入澳大利亚，后来连在当地维持生活的工具和聚居方式也遭到限制。",
+    "science": "人口、物资与时限遵循小说设定。地图上可供站立的面积很难说明水、粮食、交通和医疗能否支撑当地人口。",
+    "events": [
+      "australia",
+      "fraisse",
+      "resistance",
+      "blindness",
+      "sight"
+    ],
+    "characters": [
+      "zhi-zi",
+      "fraisse"
+    ],
+    "related": [
+      "resistance",
+      "deterrence",
+      "second-fleet"
+    ],
+    "details": "迁入和生存是两道不同的问题。程心先看见人有可能搬到那里，接着才听懂对方为第二道问题准备的答案。",
+    "chilling": "一片没有铁丝网的大陆，怎样变成了囚笼？"
+  },
+  {
+    "id": "resistance",
+    "name": "地球抵抗运动",
+    "tagline": "离开集中区的人仍在战斗。",
+    "group": "org",
+    "inBook": "迁徙命令执行后，人类抵抗力量继续在部分地区作战，执剑人的一些旧日竞选者也参与其中。",
+    "science": "作品在这一阶段把信息限制在移民能得到的范围内。书中给出的局部消息不足以复原一张精确的全球战线图。",
+    "events": [
+      "resistance"
+    ],
+    "characters": [
+      "cao-bin",
+      "bi-yunfeng"
+    ],
+    "related": [
+      "australia-order",
+      "sword-holder"
+    ],
+    "details": "在集中区承担维持生活的责任，在外面承担抵抗的责任，这两类人都得面对资源越来越少的局面。",
+    "chilling": "如果没有深空传回的消息，抵抗还能够争取到什么？"
+  },
+  {
+    "id": "ship-vote",
+    "name": "两舰公决",
+    "tagline": "曾经的追捕者和逃亡者组成临时共同体。",
+    "group": "law",
+    "inBook": "褚岩让两舰共 1415 人决定是否广播。全员三分之二的门槛要求至少 944 个赞成，弃权也影响结果。",
+    "science": "这是书中一次应急表决。门槛按全员计算，与只计算已投票人数的规则会得出不同结果。",
+    "events": [
+      "ballot",
+      "broadcast-of-coordinates"
+    ],
+    "characters": [
+      "guan-yifan",
+      "chu-yan"
+    ],
+    "related": [
+      "anti-sword",
+      "gravity-broadcast",
+      "fleet-law"
+    ],
+    "details": "关一帆从追捕舰这一边走向按钮，改变了两艘船各投各票的局面。最后一批手同时按下，很难把责任推给某一个人。",
+    "chilling": "当远方数十亿人的命运取决于一次投票，谁能代表那些没能到场的人？"
+  },
+  {
+    "id": "safety-notice",
+    "name": "安全声明",
+    "tagline": "向可能永远不回答的观察者证明无害。",
+    "group": "law",
+    "inBook": "智子在茶会上承认存在这样一种可能，具体手段还要靠人类自己寻找。黑域后来进入讨论。",
+    "science": "在这个虚构宇宙里，约束自身的可观测状态可能比一句口头承诺更可信。它无法保证所有观察者都采用相同判据。",
+    "events": [
+      "safe-message",
+      "wake-ban"
+    ],
+    "characters": [
+      "zhi-zi"
+    ],
+    "related": [
+      "black-domain-plan",
+      "suspect-chain",
+      "light-tomb"
+    ],
+    "details": "发送者不认识接收者，也没有办法约好一套通信协议。声明必须尽可能让陌生观察者自行读懂。",
+    "chilling": "要让外界确信你永远无法威胁它，你愿意把哪些可能性永久交出去？"
+  },
+  {
+    "id": "coded-tales",
+    "name": "童话的双层隐喻",
+    "tagline": "把一组意思分散在几个故事里。",
+    "group": "law",
+    "inBook": "解读小组对照人名、地点、物件和故事之间重复的规则。单看一个词，很容易走向无数条岔路。",
+    "science": "这里是叙事分析。一条解释若能同时说明几处彼此独立的细节，可信度会更高，仍须区分人物当时的结论与读者事后的理解。",
+    "events": [
+      "lamps",
+      "painting"
+    ],
+    "characters": [
+      "cheng-xin",
+      "yun-tianming",
+      "ai-aa"
+    ],
+    "related": [
+      "fairy-tales",
+      "snow-paper",
+      "fixed-prince",
+      "soap-boat"
+    ],
+    "details": "人物得在未知答案的情况下选择研发路线。小说让读者体验一次很难重来的阅读，然后才给出检验它的代价。",
+    "chilling": "你在读到画师时认出了什么，又在结尾之后才确信了什么？"
+  },
+  {
+    "id": "snow-paper",
+    "name": "雪浪纸与画像",
+    "tagline": "一张纸给出了两种方向。",
+    "group": "physics",
+    "inBook": "纸会卷曲又能熨平，这一点帮助解读者锁定空间形态。针眼把人画进去的能力却有另一层令人不安的意义。",
+    "science": "画中人消失属于童话。把这个细节与太阳系遭遇的降维打击联系起来，是事后回读。",
+    "events": [
+      "painting"
+    ],
+    "characters": [
+      "needle"
+    ],
+    "related": [
+      "coded-tales",
+      "soap-boat",
+      "two-dimensional-foil"
+    ],
+    "details": "解出一条有用的线索，反而可能让人停止在同一处继续寻找。被理解的雪浪纸和被忽略的画像可以同时成立。",
+    "chilling": "一件物品已经承担了一个隐喻，你还会继续怀疑它吗？",
+    "alias": [
+      "雪浪纸"
+    ]
+  },
+  {
+    "id": "soap-boat",
+    "name": "赫尔辛根默斯肯的肥皂船",
+    "tagline": "船的后方发生变化，船向前走。",
+    "group": "tech",
+    "inBook": "长帆的船、香皂和饕餮海让解读者联想到水盆里的小实验，再借雪浪纸缩小含义范围。",
+    "science": "肥皂改变局部表面张力，船两侧受力不再平衡。这个现象提供类比，不能证明空间推进可行。",
+    "events": [
+      "sailor",
+      "decode"
+    ],
+    "characters": [
+      "ai-aa",
+      "long-sail"
+    ],
+    "related": [
+      "coded-tales",
+      "curvature-drive",
+      "snow-paper"
+    ],
+    "details": "故事借用一种读者可以亲眼看到的运动，试图把人引向另一种还没有办法直接观察的运动。",
+    "chilling": "同样是船的后方留下痕迹，哪一条才是逃离需要付的代价？",
+    "alias": [
+      "肥皂船"
+    ]
+  },
+  {
+    "id": "spinning-umbrella",
+    "name": "旋转的黑伞",
+    "tagline": "保持某个速度，伞才有用。",
+    "group": "tech",
+    "inBook": "公主的伞被制成实物。几个来自公元世纪的人认出了类似蒸汽机离心调速器的结构，开始寻找和恒定速度有关的线索。",
+    "science": "离心调速器通过负反馈稳定转速。把稳定转速引申成光速属于故事中的解码过程。",
+    "events": [
+      "sailor",
+      "decode"
+    ],
+    "characters": [
+      "cao-bin",
+      "bi-yunfeng",
+      "dew"
+    ],
+    "related": [
+      "fixed-prince",
+      "magic-bubbles",
+      "light-speed"
+    ],
+    "details": "从伞可以猜出自动控制，也可以猜出恒速。需要再和深水王子异常的视觉比例配对，解释才逐渐收敛。",
+    "chilling": "当最后一个认得老机器的人离去，故事会失去哪一层含义？",
+    "alias": [
+      "离心调速器"
+    ]
+  },
+  {
+    "id": "magic-bubbles",
+    "name": "魔泡树",
+    "tagline": "追上一团没有重量的泡泡。",
+    "group": "physics",
+    "inBook": "捕捉泡泡与制作香皂的细节，给旋转的伞和深水王子提供了新的参照。研究者考虑过收集光能与降低光速两条解释。",
+    "science": "无质量、恒速和改变真空光速在此组成一串文学暗示。现实中的肥皂泡当然有质量。",
+    "events": [
+      "deep-prince",
+      "decode"
+    ],
+    "characters": [],
+    "related": [
+      "light-speed",
+      "spinning-umbrella",
+      "black-domain-plan"
+    ],
+    "details": "选择降低光速的方向，还用到了读者自己的目标。他们急于找到一种被远方文明承认的安全声明。",
+    "chilling": "如果目的变了，另一种解法会变得更有说服力吗？"
+  },
+  {
+    "id": "fixed-prince",
+    "name": "深水王子的身高",
+    "tagline": "从远岸望去，他依然一样高。",
+    "group": "physics",
+    "inBook": "王子的可见大小不随距离改变，透视规则在他身上失效。解读者从这个反常量联想到不随参照系改变的物理量。",
+    "science": "现实中固定长度物体的视角会随距离改变。这里拿视觉上的不变去引导对真空光速的联想。",
+    "events": [
+      "deep-prince",
+      "decode"
+    ],
+    "characters": [
+      "deep-water"
+    ],
+    "related": [
+      "spinning-umbrella",
+      "light-speed",
+      "scale-bias",
+      "coded-tales"
+    ],
+    "details": "对针眼而言，这种反常造成了无法画准的难题。对解读者而言，它给旋转的伞提供了另一条独立线索。",
+    "chilling": "换一个站立的位置，有什么量仍值得信赖？"
+  },
+  {
+    "id": "sentinel",
+    "name": "太空预警系统",
+    "tagline": "一道跑在来袭物前面的微弱信号。",
+    "group": "tech",
+    "inBook": "人类希望利用光粒与它发出的辐射之间极小的速差，让遥远哨站为太空城争取时间。",
+    "science": "不同速度的信号远行后会拉开到达时间。光粒的构造、实际速度和探测条件遵循书中设定。",
+    "events": [
+      "warning-post",
+      "paper-test",
+      "wake-ring"
+    ],
+    "characters": [
+      "bai-ice",
+      "vasily"
+    ],
+    "related": [
+      "light-particle",
+      "shelter-plan",
+      "foil-field"
+    ],
+    "details": "系统针对一种预期的攻击设计。后来一个能减速、甚至让人靠近的来物，使所有预案失去了最重要的前提。",
+    "chilling": "当警报没有按预期响起，是安全了，还是敌人用了另一种办法？",
+    "alias": [
+      "太空前哨"
+    ]
+  },
+  {
+    "id": "rotating-city",
+    "name": "自转太空城",
+    "tagline": "脚下的重力来自一座旋转的城。",
+    "group": "tech",
+    "inBook": "居民沿圆筒内壁生活，仰起头就可以看见另一片街区。部分城市躲在巨行星背日一侧。",
+    "science": "半径与角速度共同决定维持圆周运动所需的加速度。建造巨大封闭城市还涉及材料、散热和资源循环等问题。",
+    "events": [
+      "asia-one"
+    ],
+    "characters": [],
+    "related": [
+      "shelter-plan",
+      "lagrange-point",
+      "underground-city"
+    ],
+    "details": "能让人舒适行走的结构与能替城市挡住火光的轨道是两项设计。前者成功也无法证明后者应对了一切威胁。",
+    "chilling": "第一次看见天上的城市时，你会寻找地平线，还是先寻找出口？",
+    "alias": [
+      "亚洲一号"
+    ]
+  },
+  {
+    "id": "light-city",
+    "name": "光速科学城",
+    "tagline": "两座城市为同一道问题选择不同的实验。",
+    "group": "tech",
+    "inBook": "光速一号与二号服务于寻找降低光速或制造类似约束的办法。高Way在光速二号推进了黑洞研究。",
+    "science": "物体难以从引力场中逃逸与局部真空光速降低有不同的物理含义。小说将两者放入同一项战略讨论。",
+    "events": [
+      "light-one"
+    ],
+    "characters": [
+      "gao-way"
+    ],
+    "related": [
+      "black-hole",
+      "black-domain-plan",
+      "event-horizon"
+    ],
+    "details": "实验风险、政府支持和研究进度共同改变了科学城的命运。公开路线受挫后，另一个团队仍在寻找出路。",
+    "chilling": "如果技术成功的标志是永远逃不出去，谁能替城市里的居民验收？"
+  },
+  {
+    "id": "fringe-world",
+    "name": "母世界与边缘世界",
+    "tagline": "清理者自己也在打仗。",
+    "group": "org",
+    "inBook": "歌者的母世界卷入同边缘世界的战争。长老批准使用二向箔的态度，让歌者猜测家园也在做改变生存形态的准备。",
+    "science": "两方的疆域、起源与全貌没有完整交代。本站把它们作为战争双方记录，不给出虚构的星图坐标。",
+    "events": [
+      "home-front"
+    ],
+    "characters": [
+      "ge-zhe",
+      "elder"
+    ],
+    "related": [
+      "singer",
+      "world-layers",
+      "dimensional-reduction"
+    ],
+    "details": "读者只获得一名低层职员的观察。他有权选择工具，却没有权了解本方最高层准备怎样收场。",
+    "chilling": "当使用者已经打算离开这一层空间，他还会为留下的人保留多少余地？"
+  },
+  {
+    "id": "foil-field",
+    "name": "二向箔的封装与展开",
+    "tagline": "一张能穿过的薄片，怎样耗尽一个星系？",
+    "group": "physics",
+    "inBook": "来物在约束下可以被近距离观察。封装失效后，周围的空间向低维跌落，受影响的范围越来越大。",
+    "science": "二维图像能表达立体信息，不会使真实空间失去一个维度。封装与降维的动力学都是小说设定。",
+    "events": [
+      "paper-test",
+      "singer-two-dimensional",
+      "split-sky"
+    ],
+    "characters": [
+      "bai-ice",
+      "vasily"
+    ],
+    "related": [
+      "two-dimensional-foil",
+      "dimensional-reduction",
+      "solar-system-2d",
+      "sentinel"
+    ],
+    "details": "手套能够穿过来物只说明当时的接触结果。预警系统却要根据这短短一段观测，判断它接下来会怎样变化。",
+    "chilling": "如果最危险的过程还没开始，第一次测量该怎样写进报告？"
+  },
+  {
+    "id": "world-layers",
+    "name": "宇宙的维度史",
+    "tagline": "遥远的物理常数也可能有战史。",
+    "group": "physics",
+    "inBook": "关一帆转述银河人类对战争的理解。今天熟悉的空间，可能是更高维度不断损失后留下的局部结果。",
+    "science": "高维数学有严格定义。远古文明通过战争改变宏观维数，是本书的世界观假设，人物也没有亲历全部过程。",
+    "events": [
+      "flat-earth",
+      "split-sky"
+    ],
+    "characters": [
+      "guan-yifan"
+    ],
+    "related": [
+      "cosmic-evolution",
+      "four-d-fragment",
+      "dimensional-reduction",
+      "return-to-zero",
+      "fringe-world"
+    ],
+    "details": "四维碎块让人看见一个高维世界退潮的边缘。到太阳系跌入平面时，人类终于成了自己曾经旁观的那一方。",
+    "chilling": "一种武器若能消灭允许它存在的环境，使用者要先学会什么？"
+  },
+  {
+    "id": "light-tomb",
+    "name": "光墓",
+    "tagline": "一字之差，分开了帷幕两边的人。",
+    "group": "astro",
+    "inBook": "三号世界判断自身面临暴露风险，选择主动封闭。关一帆谈起它时，其他世界已经无法像从前那样同它往来。",
+    "science": "这是小说中的低光速区域。不能把现实中因引力形成的黑洞和它的生成方式混为一谈。",
+    "events": [
+      "third-world",
+      "sixteen-days"
+    ],
+    "characters": [
+      "guan-yifan"
+    ],
+    "related": [
+      "black-domain",
+      "safety-notice",
+      "star-fleet-civilization"
+    ],
+    "details": "里面的人称它为光幕，期待得到保护。外面的人称它为光墓，因为从此再也不会有消息出来。关一帆相信里面的人过得很好，但他说的恰好是自己无法查证的事。",
+    "chilling": "如果母星永远不能回信，远方的人该在地图上把它标为哪里？",
+    "alias": [
+      "光幕"
+    ]
+  },
+  {
+    "id": "neural-computer",
+    "name": "神经元计算机",
+    "tagline": "环境变化后，飞船还有另一套处理信息的办法。",
+    "group": "tech",
+    "inBook": "死线扩散后，常规控制系统失灵。神经元计算机恢复控制，程心才有机会醒来并了解船内经过的时间。",
+    "science": "现实可以研究生物神经元处理信号的能力。书中设备在极低光速下接管飞船的表现属于科幻。",
+    "events": [
+      "death-lines",
+      "sixteen-days"
+    ],
+    "characters": [],
+    "related": [
+      "death-line",
+      "slow-mist",
+      "time-dilation"
+    ],
+    "details": "船员醒来先得知道船内过了多久。至于目的地经历的时间，还得离开飞船、检查地表的岩石才能回答。",
+    "chilling": "当时钟坏掉，什么东西还在替你计时？"
+  },
+  {
+    "id": "pocket-geometry",
+    "name": "有限无界的田野",
+    "tagline": "沿着田埂一直走，最终回到身后。",
+    "group": "physics",
+    "inBook": "在 647 号小宇宙里，沿一个方向走可以回到出发点。门决定人能否进入大宇宙，走得更远却不会翻过一堵外墙。",
+    "science": "有限而没有边界的空间可以用数学模型描述。模型本身无法说明如何制造独立宇宙或跨越它的门。",
+    "events": [
+      "mini-universe",
+      "pocket-farm"
+    ],
+    "characters": [
+      "cheng-xin"
+    ],
+    "related": [
+      "mini-universe",
+      "dimensions",
+      "return-movement"
+    ],
+    "details": "屋子、溪流和一小块庄稼地把抽象的空间问题缩小到人用脚就能丈量的距离。",
+    "chilling": "假如可以绕家园走一整圈，你会把门放在哪里？"
+  },
+  {
+    "id": "memory-bottle",
+    "name": "宇宙漂流瓶",
+    "tagline": "交还物质之后，希望还留下能被读懂的记忆。",
+    "group": "tech",
+    "inBook": "程心和关一帆准备把文明记录托付给漂流瓶。它和生态球分别带着可供阅读的过去与仍在呼吸的现在。",
+    "science": "任何可保存的信息都需要物理载体。记录能否跨越宇宙的终结，小说没有给出已验证的答案。",
+    "events": [
+      "bottle",
+      "universe-restart"
+    ],
+    "characters": [],
+    "related": [
+      "ecosphere",
+      "mini-universe",
+      "return-movement"
+    ],
+    "details": "它没有约定好收件人，也没有能保证未来还会有人使用的语言。把瓶子留下，已经是一种对读者存在的假设。",
+    "chilling": "要让一个从未见过地球的读者认出我们，你愿意留下什么？",
+    "alias": [
+      "漂流瓶"
+    ]
+  },
+  {
+    "id": "return-movement",
+    "name": "回归运动",
+    "tagline": "请把取走的质量还给大宇宙。",
+    "group": "org",
+    "inBook": "面向小宇宙的广播呼吁归还质量，发出请求的回归运动与主张把维度降至尽头的归零者分别出现在不同语境。",
+    "science": "宇宙命运与小宇宙质量外流之间的这种关系属于虚构设定。广播提出一个条件，书中没有公布最终的宇宙结果。",
+    "events": [
+      "returner-return",
+      "languages",
+      "universe-restart"
+    ],
+    "characters": [
+      "cheng-xin",
+      "guan-yifan"
+    ],
+    "related": [
+      "mini-universe",
+      "memory-bottle",
+      "return-to-zero",
+      "pocket-geometry"
+    ],
+    "details": "程心和关一帆能决定自己归还多少，无法逐一确认所有门后的人是否同样响应。",
+    "chilling": "一个无法验证别人是否履约的约定，能走到哪里？"
   }
 ]

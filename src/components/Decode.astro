@@ -1,0 +1,74 @@
+---
+import {fronts,clockText,windowSeconds,members,quorum,riddles} from '../lib/lab.mjs';
+import {pageUrl,eventById} from '../lib/data.mjs';
+import {artwork} from '../lib/editorial.mjs';
+import Icon from './Icon.astro';
+---
+<div class="decoding" data-test="cipher" hidden>
+ <div class="cipher-picture" style={{'--backdrop':'url("'+artwork('fable')+'")'}}>
+   <div class="experiment">云天明的三个童话</div>
+   <h2>从王国到星空</h2>
+   <p>第一次听故事的人不知道结局。先用他们能得到的线索作答，再回头看看当时遗漏了什么。</p>
+   <div id="riddle-count" aria-live="polite">已解开 0 / {riddles.length}</div>
+ </div>
+ <div class="cipher-body">
+  <nav class="riddle-list" aria-label="选择童话线索">
+    {riddles.map(({name},i)=><button data-riddle={i}><span>{'0'+(i+1)}</span>{name}<Icon name="check" size={17}/></button>)}
+  </nav>
+  <div id="riddle-text">
+    {riddles.map(({source,name,clue,choices,key,first,later},i)=>
+    <article hidden={i!==0} data-puzzle={i}>
+      <div class="experiment">{source} · 线索 {i+1}</div>
+      <h3>{name}</h3><p>{clue}</p>
+      <div class="answers">{choices.map((label,n)=><button data-answer={n}><span>{'ABC'[n]}</span>{label}</button>)}</div>
+      <div class="explain" role="status" aria-live="polite"></div>
+      <div class="riddle-detail" hidden>
+       <h4>解读当时</h4><p>{first}</p>
+       <details><summary>读完全书再看</summary><p>{later}</p></details>
+       <div class="go-to"><a href={pageUrl('/concepts/'+key+'/')}>查阅设定 ↗</a><button data-advance>下一条 →</button></div>
+      </div>
+    </article>)}
+   <div class="all-solved" hidden>
+     <div class="experiment">三条解读路径</div><h3>它们指向不同的未来</h3>
+     <dl>
+       <dt>曲率驱动</dt><dd>卷曲的纸与受推动的船，把想象带向航行。</dd>
+       <dt>黑域</dt><dd>伞、王子、泡沫和无法离开的海，把一项技术变成一种承诺。</dd>
+       <dt>降维</dt><dd>余下那幅画最终成为警告。把它归进已有答案的那一刻，它也最容易被遗忘。</dd>
+     </dl>
+     <button id="solve-again">重新解读 ↺</button>
+   </div>
+  </div>
+ </div>
+ <div class="go-to"><a href={pageUrl('/readings/the-cipher/')}>对照阅读 · 七条线索 ↗</a><a href={pageUrl('/scenes/?scene=fable')}>重回饕餮海 ↗</a></div>
+</div>
+<div class="fronts" data-test="minutes" hidden>
+ <div class="sim-heading">
+   <div><div class="experiment">威慑终年 · 双线阅读</div><h2>最后十分钟</h2></div>
+   <div class="elapsed">{clockText(0)} — {clockText(windowSeconds)}<small>两端时刻相差 {windowSeconds} 秒</small></div>
+ </div>
+ <p class="preface">同一组起止时刻，在小说中出现了两次。按阅读顺序切换，看看地球和深空各自能知道什么。阶段之间不等时。</p>
+ <nav class="sync-switch" aria-label="对照阶段">
+   {fronts.map((row,i)=><button data-phase={i}><i></i>{row.phase}</button>)}
+ </nav>
+ {fronts.map(({stamp,local,remote,gap,links},i)=><article hidden={i!==1} data-window={i}>
+   <div class="sync-window">
+     {['地球','深空'].map((title,n)=>
+       <div style={{'--backdrop':'url("'+artwork(n?'fleet':'handover')+'")'}}>
+        <span class="experiment">{n?'万有引力号与蓝色空间号':i===4?'澳大利亚':'太阳系'}</span>
+        <h3>{title}</h3><p>{n?remote:local}</p>
+        <a href={pageUrl('/timeline/#'+links[n])}>{eventById.get(links[n]).title} ↗</a>
+       </div>
+     )}
+   </div>
+   <div class="sync-note"><span>{stamp}</span><p>{gap}</p></div>
+ </article>)}
+ <div id="vote-pane" hidden>
+  <h3>球形大厅里，需要几票？</h3>
+  <p>两舰全员共 {members} 人。门槛为全员的三分之二，仍在值勤的人同样计算在内。拖动票数检验这条规则。</p>
+  <label for="ballot">赞成票 <output id="vote-count" for="ballot">795</output> / {members}</label>
+  <div class="vote-meter" style={{'--quorum':(100*quorum/members)+'%'}}><input type="range" id="ballot" min="0" max={members} value="795" class="sky-range"/></div>
+  <div id="vote-result" aria-live="polite"></div>
+  <div class="thresholds">{[[795,'关一帆上前时'],[quorum-1,'还差一票'],[quorum,'达到门槛']].map(([value,title])=><button data-vote={value}>{title}</button>)}</div>
+ </div>
+ <div class="go-to"><a href={pageUrl('/scenes/?scene=handover')}>重放地面视角 ↗</a><a href={pageUrl('/scenes/?scene=four')}>进入四维碎块 ↗</a></div>
+</div>

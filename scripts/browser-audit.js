@@ -24,7 +24,7 @@ async page=>{
       if(document.documentElement.scrollWidth>innerWidth+1)list.push('body '+document.documentElement.scrollWidth);
       if(!document.querySelector('h1')?.textContent.trim())list.push("h1 missing");
       const visible=n=>n.offsetWidth&&n.offsetHeight&&getComputedStyle(n).visibility!=='hidden';
-      const groups=['#mast .mast-inner','#primary','.steps','.viewport-bar','.intro-actions','.depart','.kg-tools','.kg-title','.section-head','.clocks','.tools-line','.throttle label','.timeline-tools','.mission-head p','.expedition .flight-info','.measure-heading','.stage-line','.compare-controls','.read-filters','.timebar','.depth','.flight-top','.tabs','.dates','.launches','.turn'];
+      const groups=['#mast .mast-inner','#primary','.steps','.viewport-bar','.intro-actions','.depart','.kg-tools','.kg-title','.section-head','.clocks','.tools-line','.throttle label','.timeline-tools','.mission-head p','.expedition .flight-info','.measure-heading','.stage-line','.compare-controls','.read-filters','.timebar','.depth','.flight-top','.tabs','.dates','.launches','.turn','.view-links','.net-scrub','.net-hud','.net-head','.net-policies','.macro-paths','.cinema-clips','.eon-type nav','.dual-time','.eon-axis','#eon-cuts','.lens-tools','.film-tools','.deck','#marks','.reel-head','.log-intro nav','.paths','.totals','.volume-part nav','.sim-setup','#moves','#part-threads','.sun-controls','#seasons','.phases','.sun-tabs','.day-links'];
       for(const name of groups)for(const container of document.querySelectorAll(name)){
         if(!visible(container))continue;
         const children=Array.from(container.children).filter(visible);

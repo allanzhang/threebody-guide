@@ -23,11 +23,17 @@
     "name": "三体文明",
     "art": "trisolaris",
     "events": [
+      "listener-room",
       "listener-warning",
+      "listener-judgment",
       "first-departure",
+      "sophon-eye",
       "sophon-workshop",
       "transparent-mind",
       "old-listener",
+      "cultural-mirror",
+      "second-armada",
+      "light-hit",
       "trisolaris-destroyed"
     ],
     "intro": "在没有可靠四季的世界，脱水保留个体，远征争取种群的未来。",
@@ -59,6 +65,7 @@
       "broadcast-of-coordinates",
       "galaxy-era-meeting",
       "four-worlds",
+      "third-world",
       "cosmic-wars",
       "gray-planet"
     ],
@@ -72,9 +79,9 @@
     "name": "四维遗民",
     "art": "ring",
     "events": [
-      "magic-in-constantinople",
       "four-d-fragment",
       "ring-graveyard",
+      "puddle",
       "cosmic-wars"
     ],
     "intro": "星舰进入四维碎块，遇到把自己描述为墓地的环状遗迹。",
@@ -87,9 +94,8 @@
     "name": "歌者的母世界",
     "art": "galaxy",
     "events": [
-      "trisolaris-destroyed",
-      "outer-paper",
       "cleaner",
+      "home-front",
       "cosmic-wars"
     ],
     "intro": "歌者在远离母世界的岗位上搜寻坐标、核查威胁，向长老申请工具。",
@@ -103,8 +109,7 @@
     "art": "voyage-milky-way",
     "events": [
       "cosmic-wars",
-      "gray-planet",
-      "returner-return"
+      "zero-path"
     ],
     "intro": "关一帆转述一种极端设想。把降维进行到底，或许有机会恢复宇宙最初的状态。",
     "detail": "假如每次局部胜利都在损耗公共的空间，最终的修复是否也要以所有既存结构为代价？这是人物推测下的难题。",
@@ -116,9 +121,10 @@
     "name": "回归运动",
     "art": "ecosphere",
     "events": [
-      "mini-universe",
+      "two-clocks",
       "returner-return",
       "languages",
+      "bottle",
       "universe-restart"
     ],
     "intro": "以多种语言向小宇宙请求归还质量的跨文明行动。",
@@ -167,12 +173,13 @@
     "art": "droplet",
     "events": [
       "droplet-arrival",
+      "capture",
       "droplet-massacre",
-      "solar-jam"
+      "two-flee"
     ],
-    "intro": "太阳系内迎接三体探测器的编队区域。",
-    "detail": "近距离列阵便于整齐地记录一场历史性接触。它也使转向和规避所需的空间变得稀少。",
-    "echo": "从编队全景放大到水滴的镜面，技术差距才变得可读。"
+    "intro": "联合舰队从木星基地起航，在天王星轨道以外拦截探测器。",
+    "detail": "木星是集结与出发的地方。越过土星轨道后舰队开始减速，最后在距探测器约一千千米处与它同步。矩形阵列长边排列一百艘战舰，短边二十艘，另有十余艘在阵列外机动。",
+    "echo": "丁仪乘穿梭机回望时，那是一张几乎融入银河的网。能让每艘船都看清接触过程的排列，也把它们放在一条条笔直的攻击线上。"
   },
   {
     "id": "cloud",
@@ -181,9 +188,13 @@
     "art": "fleet",
     "events": [
       "chase",
+      "cabin",
+      "hunter",
       "four-d-fragment",
+      "ballot",
       "broadcast-of-coordinates",
-      "ring-graveyard"
+      "ring-graveyard",
+      "puddle"
     ],
     "intro": "万有引力号追逐蓝色空间号的深空区域，原书也称奥尔特星云外。",
     "detail": "远离地球意味着更长的通信延迟，却也使备用广播系统与地面控制中心不可能被同一处打击同时毁掉。",
@@ -195,8 +206,8 @@
     "name": "光速二号",
     "art": "ring",
     "events": [
-      "light-two",
-      "star-ring-city"
+      "light-one",
+      "light-two"
     ],
     "intro": "研究微型黑洞的太空城，名称很容易被误认成一艘飞船。",
     "detail": "事故让旁观者必须给一个似乎无限延长的过程划定终点。观测图像、当事人经历与社会制度各有一套时间。",
@@ -222,10 +233,14 @@
     "name": "DX3906 星系",
     "art": "blue",
     "events": [
+      "star-market",
       "yun-tianming-chengxin",
+      "cheng-xin-awake",
       "cheng-xin-escape",
+      "star-voyage",
       "galaxy-era-meeting",
-      "gray-planet"
+      "gray-planet",
+      "death-lines"
     ],
     "intro": "云天明买下的恒星。多年后，赠礼成了离开太阳系的航向。",
     "detail": "飞向同一颗星不等于能够重逢。两条航线可以交于同一处空间，却落在不同时代。",
@@ -238,11 +253,13 @@
     "art": "blue",
     "events": [
       "galaxy-era-meeting",
+      "coming-home",
       "death-lines",
+      "sixteen-days",
       "stone"
     ],
-    "intro": "有海洋和生命的行星，也是两支人类相遇的地方。",
-    "detail": "同一片土地经历了两种等待。有人在地面活完一生，有人只经历短暂航行便抵达千万年后的景色。",
+    "intro": "淡黄色海洋、蓝色陆地和雪线，是两支人类第一次相遇时看到的蓝星。",
+    "detail": "亨特号再次降落时，陆地已变成紫色，空气含氧量升高，紫树会移动。星际访客留下的建筑痕迹已难寻，四行石刻却因岩层下沉而部分保留。",
     "echo": "石刻把两个无法再重叠的现在接在一起。"
   },
   {
@@ -252,6 +269,7 @@
     "art": "voyage-neptune",
     "events": [
       "gray-planet",
+      "coming-home",
       "death-lines"
     ],
     "intro": "邻近蓝星的行星，陌生来访者留下危险的死线。",
@@ -265,8 +283,11 @@
     "art": "ecosphere",
     "events": [
       "mini-universe",
+      "pocket-farm",
       "two-clocks",
       "returner-return",
+      "languages",
+      "bottle",
       "universe-restart"
     ],
     "intro": "一片可供耕种、拥有独立时间的空间，云天明留给程心的礼物。",
@@ -280,11 +301,13 @@
     "art": "canal",
     "events": [
       "second-red-coast",
+      "transparent-mind",
       "three-branches",
+      "canal-choice",
       "gu-zheng-operation"
     ],
-    "intro": "伊文斯掌握的移动通信基地。",
-    "detail": "船上的记录比船本身更重要。警方必须在对方来得及清除资料之前控制它。",
+    "intro": "伊文斯把一艘六万吨级的油轮改造成第二红岸基地。",
+    "detail": "叶文洁从空中看见巨大的抛物面天线。多年后汪淼守在运河边，看到黑色的船身与白色的上层建筑，那面显眼的天线已经不见。人们只能指望船内还留着与三体世界的往来记录。",
     "echo": "被截获的通信让叙事第一次跨过四光年，来到监听员身旁。"
   },
   {
@@ -296,6 +319,8 @@
       "first-departure",
       "trisolaran-fleet-launch",
       "sophon-blockade",
+      "wake",
+      "ladder-plan",
       "droplet-arrival",
       "luo-ji-deterrence"
     ],
@@ -309,10 +334,12 @@
     "name": "自然选择号",
     "art": "bridge",
     "events": [
-      "zhang-beihai-future",
-      "engine-choice",
+      "command-transfer",
       "zhang-beihai-escape",
-      "dark-battle"
+      "cygnus",
+      "stellar-vote",
+      "dark-battle",
+      "ultimate"
     ],
     "intro": "章北海接管的恒星级战舰。",
     "detail": "加速命令把一艘受地球指挥的战舰变成一个必须自行寻找未来的社会，还把追击者带离主战场。",
@@ -324,9 +351,13 @@
     "name": "青铜时代号",
     "art": "fleet",
     "events": [
+      "two-flee",
       "dark-battle",
+      "bronze-quantum",
       "two-survivors",
-      "bronze-trial"
+      "bronze-home",
+      "bronze-trial",
+      "schneider-warning"
     ],
     "intro": "黑暗战役中幸存、选择归航的星舰。",
     "detail": "舰员面对的是在地面继续生效的法律。远航处境如何进入法庭，决定了幸存者怎样叙述牺牲者。",
@@ -339,10 +370,16 @@
     "art": "bridge",
     "events": [
       "zhang-beihai-escape",
+      "stellar-vote",
+      "ultimate",
+      "vacuum",
       "two-survivors",
-      "bronze-trial",
+      "schneider-warning",
+      "chase",
       "four-d-fragment",
+      "ballot",
       "broadcast-of-coordinates",
+      "ring-graveyard",
       "four-worlds"
     ],
     "intro": "从追击者变成星际移民的舰船。",
@@ -356,10 +393,12 @@
     "art": "fleet",
     "events": [
       "chase",
-      "deterrence-failure",
+      "cabin",
+      "hunter",
       "four-d-fragment",
+      "ballot",
       "broadcast-of-coordinates",
-      "message-arrives",
+      "ring-graveyard",
       "four-worlds"
     ],
     "intro": "携带引力波广播装置的飞船，原本承担追击任务。",
@@ -373,12 +412,961 @@
     "art": "lightsail",
     "events": [
       "hidden-engine",
+      "wake-ring",
       "roji-final-stand",
       "cheng-xin-escape",
+      "star-voyage",
       "galaxy-era-meeting"
     ],
     "intro": "从太阳系驶向 DX3906 的光速飞船。",
     "detail": "一艘能离开二维化区域的船来自漫长的秘密研究。有限座位重现了危机初期曾试图用禁令解决的分配问题。",
     "echo": "抵达之后，人类的发展已经有了与太阳系无关的分支。"
+  },
+  {
+    "id": "edge",
+    "type": "civilization",
+    "name": "边缘世界",
+    "art": "web",
+    "events": [
+      "cleaner",
+      "home-front",
+      "cosmic-wars"
+    ],
+    "intro": "歌者从幕后听说的战争对手，和母世界同在一场漫长的消耗中。",
+    "detail": "工作的流程丝毫没有因家园交战而停止。什么时候放松对某些工具的限制，倒成了雇员猜测战况的途径。",
+    "echo": "作品留下的是歌者的推断，双方的物种形态、确切位置和最终胜负均未展示。"
+  },
+  {
+    "id": "micro",
+    "type": "civilization",
+    "name": "质子展开中的微观世界",
+    "art": "sophon",
+    "events": [
+      "sophon-thread",
+      "sophon-eye",
+      "sophon-workshop"
+    ],
+    "intro": "质子展开实验曾产生表现出有组织活动的结构。三体人在造武器时，也成为了另一个尺度上的来袭者。",
+    "detail": "在肉眼终于可以分辨这一切时，微观结构原有的环境也已经被破坏。三体人所见的反击或许也是一场极短的末日。",
+    "echo": "把这一段与太阳系遭遇的展开并读，试着交换观测者和被展开者的位置。"
+  },
+  {
+    "id": "bunker",
+    "type": "civilization",
+    "name": "掩体世界居民",
+    "art": "shelter",
+    "events": [
+      "shelter-era-begins",
+      "asia-one",
+      "star-ring-city",
+      "surrender",
+      "wake-ring",
+      "folded-home"
+    ],
+    "intro": "把生活搬进巨行星阴影中的太阳系人类，仍与母星保持来往。",
+    "detail": "城市的外壳、人工日照和通勤习惯都围绕一场预想中的灾难设计。这种准备深入到家庭生活，也决定了人们如何看待少数人的飞船。",
+    "echo": "宇宙中的危险换了形式，几十年的城市规划便失去它最核心的防护意义。"
+  },
+  {
+    "id": "sealed",
+    "type": "civilization",
+    "name": "光墓中的人类",
+    "art": "blue",
+    "events": [
+      "four-worlds",
+      "third-world",
+      "cosmic-wars"
+    ],
+    "intro": "来自地球的远航者在三号世界作出了其他世界没有作出的选择。",
+    "detail": "决定把自己封闭起来之后，外界很难再更新关于那里的一切认识。连他们如何记述这次决定都不再是其他世界能够知道的事。",
+    "echo": "这是银河人类中的一支。联系的中止无法证明社会已经消亡。"
+  },
+  {
+    "id": "unknown",
+    "type": "civilization",
+    "name": "灰星来客",
+    "art": "voyage-neptune",
+    "events": [
+      "gray-planet",
+      "coming-home",
+      "death-lines"
+    ],
+    "intro": "考察者从灰星上空的遗迹推断，曾有陌生的星际旅行者在这个星系停留。",
+    "detail": "关一帆熟悉这类来访者的危险之处。没有人能从一道航迹读出所有动机，更无法接通一条质询用途的线路。",
+    "echo": "这里只记录留下的证据。来客是否属于某个已知群体，缺少可以确认的身份线索。"
+  },
+  {
+    "id": "frontiers",
+    "type": "organization",
+    "name": "科学边界",
+    "art": "observatory",
+    "events": [
+      "scientists-deaths",
+      "war-room",
+      "billiard",
+      "wang-miao-countdown",
+      "wei-calculation"
+    ],
+    "intro": "一个讨论基础科学极限的学术组织，也是汪淼进入调查的入口。",
+    "detail": "有些参与者在实验失常后失去信心，有些人利用这种动摇接触科学家。两类人不能一概视为同一组织的核心成员。",
+    "echo": "研究者本就应该允许质疑。谁在选择质疑发生的时机，才成为调查的关键。"
+  },
+  {
+    "id": "command",
+    "type": "organization",
+    "name": "地球防务联合行动",
+    "art": "bridge",
+    "events": [
+      "war-room",
+      "police-hypothesis",
+      "radioactive",
+      "canal-choice",
+      "gu-zheng-operation"
+    ],
+    "intro": "常伟思主持的作战中心让不同阵营的军人、警察和科学家第一次共享敌情。",
+    "detail": "对手远在天边，能被搜查、抓捕和审讯的却都是地球人。大史借此把不可验证的惊异变成一个个可以跑现场的问题。",
+    "echo": "运河行动得到的记录，使人类得以第一次从另一端重建通信史。"
+  },
+  {
+    "id": "eto",
+    "type": "organization",
+    "name": "地球三体组织",
+    "art": "canal",
+    "events": [
+      "second-red-coast",
+      "eto-gathering",
+      "three-branches",
+      "eto-judgment",
+      "eto-fall",
+      "gu-zheng-operation"
+    ],
+    "intro": "成员把一场来自外星的干预视作地球问题的出路，随后分裂出相互矛盾的诉求。",
+    "detail": "有人愿意让人类退出历史，有人愿意拯救对方，也有人想给后代留一条活路。对信息的控制阻碍了不同理想之间的交涉。",
+    "echo": "从叶文洁的被捕到审判日号毁灭，再到破壁人的出现，组织的公开活动和隐蔽影响分别结束。"
+  },
+  {
+    "id": "pdc",
+    "type": "organization",
+    "name": "行星防御理事会",
+    "art": "bridge",
+    "events": [
+      "crisis-era-begins",
+      "face-wall-plan-launch",
+      "pdc-limits",
+      "abolish"
+    ],
+    "intro": "代表公众给面壁者授权，又必须替公众监督面壁者的机构。",
+    "detail": "预算、军事管辖与人类认可的底线不会自动消失。监督者看不懂一项真正的隐蔽计划时，连削减经费也可能恰好完成计划。",
+    "echo": "面壁者的工作随政治判断变化而暂停，远处的试验结果仍在返回途中。"
+  },
+  {
+    "id": "pia",
+    "type": "organization",
+    "name": "战略情报局",
+    "art": "lightsail",
+    "events": [
+      "pia",
+      "sail-route",
+      "brain-cargo",
+      "oath",
+      "ladder-plan",
+      "decode"
+    ],
+    "intro": "由维德主持的 PIA 把打听敌人情况这件事推向了恒星际空间。",
+    "detail": "一个低概率的情报方案，先后需要工程师、医生、候选人和接收者作决定。每经过一道选择，发起者都少了一分控制。",
+    "echo": "阶梯计划的回报超出原本的一代人，也超出了情报机关能事先规定的问题清单。"
+  },
+  {
+    "id": "army",
+    "type": "organization",
+    "name": "中国太空军",
+    "art": "fleet",
+    "events": [
+      "tang-yard",
+      "space-command-born",
+      "defeat-report",
+      "zhang-beihai-future",
+      "reinforcements"
+    ],
+    "intro": "吴岳与章北海离开海军时，一支几乎还没有战舰的军队刚刚诞生。",
+    "detail": "第一代军人能影响的主要是人才、信念与技术方向。冬眠又给了其中极少数人亲自进入未来指挥系统的机会。",
+    "echo": "在出发之前就承认失败的人与拒绝承认失败的人，实际选择可能出人意料地接近。"
+  },
+  {
+    "id": "international",
+    "type": "organization",
+    "name": "舰队国际",
+    "art": "fleet",
+    "events": [
+      "escape-law",
+      "elevator",
+      "command-transfer",
+      "droplet-arrival",
+      "droplet-massacre",
+      "bronze-trial"
+    ],
+    "intro": "太空力量逐渐拥有自己的资源、组织和政治地位。地球与太空之间的边界在危机中形成。",
+    "detail": "舰队内部仍有相互独立的力量。争夺接触荣誉、维持联合阵形和共同处理逃亡者时，都能看见这种结构。",
+    "echo": "由地球支持建立的制度，与以后在失去补给的星舰上形成的规则有着不同的出发点。"
+  },
+  {
+    "id": "committee",
+    "type": "organization",
+    "name": "童话解读委员会",
+    "art": "fable",
+    "events": [
+      "reunion",
+      "lamps",
+      "fairy-tales",
+      "decode",
+      "three-paths"
+    ],
+    "intro": "来自多个领域的解读者尝试从口述的故事中提取可供人类行动的线索。",
+    "detail": "艾AA在日常物件上获得突破，认识机械史的人又在一把伞上找到类比。解题靠的是团队里不重合的经历。",
+    "echo": "一个线索被成功使用过一次，容易让研究者错过它在另一个问题上的意义。"
+  },
+  {
+    "id": "halo",
+    "type": "organization",
+    "name": "星环集团",
+    "art": "shelter",
+    "events": [
+      "yun-tianming-chengxin",
+      "lagrange-farewell",
+      "collider",
+      "star-ring-city",
+      "surrender",
+      "hidden-engine"
+    ],
+    "intro": "恒星的产权与行星的发现改变了程心拥有的资源。她后来把研究的指挥权交给维德。",
+    "detail": "星环掌握太空城和研究力量。工作越接近成功，项目与社会之间关于谁能离开的分歧也越难回避。",
+    "echo": "组织公开放弃了武装抵抗，技术积累却通过另外的途径保存下来。"
+  },
+  {
+    "id": "resistance",
+    "type": "organization",
+    "name": "地球抵抗力量",
+    "art": "red-coast",
+    "events": [
+      "candidates",
+      "australia",
+      "resistance",
+      "message-arrives"
+    ],
+    "intro": "迁徙命令下达后，一部分人选择在规定的聚居地以外抵抗。",
+    "detail": "程心认识的一些执剑人竞争者出现在这些消息里。过去他们争的是以一人承担责任的资格，如今面对的是失去统一防御的人群。",
+    "echo": "改变占领局势的信号从远离战区的另一群人手里发出。"
+  },
+  {
+    "id": "byzantium",
+    "type": "place",
+    "name": "君士坦丁堡",
+    "art": "byzantium",
+    "events": [
+      "magic-in-constantinople"
+    ],
+    "intro": "1453 年，一座即将失守的城市，城中短暂出现了无法解释的出入方式。",
+    "detail": "狄奥伦娜能够绕开守卫，连封闭物体的内部也不再遥不可及。但她既不能测定机会还剩多久，也无法把它交给别人。",
+    "echo": "后来的远航者学会用更高的空间维度理解相似的现象。两处异象并未被证实属于同一块空间。"
+  },
+  {
+    "id": "terra",
+    "type": "place",
+    "name": "地球",
+    "art": "voyage-moon",
+    "events": [
+      "ye-zhetai",
+      "solar-amplifier-launch",
+      "scientists-deaths",
+      "great-ravine",
+      "australia",
+      "flat-earth"
+    ],
+    "intro": "一颗能把讯息送出太阳系，却要等上许多年才会收到回答的行星。",
+    "detail": "雷达峰、运河、地下城市和移民区都在同一片有限表面。人类长期把自己的生存与守住这颗行星看成同一回事。",
+    "echo": "降维前沿抵达后，星图改用二维遗迹。人类的故事还在另一条航线上继续。"
+  },
+  {
+    "id": "sun",
+    "type": "place",
+    "name": "太阳",
+    "art": "voyage-sun",
+    "events": [
+      "jovian-echo",
+      "solar-amplifier-launch",
+      "curse-broadcast",
+      "solar-jam",
+      "snow-engineering",
+      "folded-home"
+    ],
+    "intro": "一颗恒星先是通信工具，后来被水滴封锁，最后连亮度变化也成了潜在信号。",
+    "detail": "直接发射、借助太阳放大、让星光被尘埃遮挡，这是三种机制。封住其中一种，并不意味着人类就只能沉默。",
+    "echo": "掩体工程假设最危险的灾难会由太阳爆发开始，但太阳与行星最后共同落向平面。"
+  },
+  {
+    "id": "solar",
+    "type": "place",
+    "name": "太阳系",
+    "art": "voyage-sun",
+    "events": [
+      "solar-amplifier-launch",
+      "droplet-arrival",
+      "luo-ji-deterrence",
+      "shelter-era-begins",
+      "outer-paper",
+      "folded-home"
+    ],
+    "intro": "太阳、行星和人类太空城市所在的共同空间。",
+    "detail": "飞船能离开一颗行星，太空城能躲开一道强光。若危险本身正在改变整个系统的几何条件，前两种躲避都可能失效。",
+    "echo": "撤离一座城市、离开一个恒星系与保住一个文明，是三项时间尺度截然不同的任务。"
+  },
+  {
+    "id": "flat",
+    "type": "place",
+    "name": "二维太阳系",
+    "art": "foil",
+    "events": [
+      "singer-two-dimensional",
+      "flat-earth",
+      "split-sky",
+      "cheng-xin-escape",
+      "folded-home"
+    ],
+    "intro": "太阳系失去一维之后留下的展开结构，冥王星和太阳同样是其中的一部分。",
+    "detail": "前沿先后抵达不同天体，短暂形成了两套星空。只有在过程完成后，才可以把整个家园都称作二维遗迹。",
+    "echo": "能被远方看见的图像仍要经过光的传播。遗迹的存在并不表示旧航道还能通行。"
+  },
+  {
+    "id": "flat-earth",
+    "type": "place",
+    "name": "二维地球",
+    "art": "foil",
+    "events": [
+      "flat-earth",
+      "split-sky",
+      "folded-home"
+    ],
+    "intro": "从外太阳系辨认到的地球展开形貌。",
+    "detail": "地层显出一层层纹路，海洋展开成巨大的复杂图案。原本需要钻入行星才能看到的结构，现在被迫同时出现在视野里。",
+    "echo": "它是二维太阳系形成过程中的一个时刻。行星先失去厚度，逃离的飞船随后才出发。"
+  },
+  {
+    "id": "ruins",
+    "type": "place",
+    "name": "雷达峰遗址",
+    "art": "red-coast",
+    "events": [
+      "red-coast-foundation",
+      "trisolaran-reply",
+      "ruins"
+    ],
+    "intro": "红岸基地停止工作后，叶文洁最后回望的山顶。",
+    "detail": "天线的基座旁有一块被野草遮盖的小碑，标出基地存在的时间为 1968 至 1987 年，落款在 1989 年。此刻从这里发出的第一封信早已越过两颗恒星间的距离。",
+    "echo": "站在同一处地理坐标上，第一次发送和最后一次回望隔着一段无法撤销的历史。"
+  },
+  {
+    "id": "station",
+    "type": "place",
+    "name": "密云观测站",
+    "art": "observatory",
+    "events": [
+      "family-visit",
+      "station-check",
+      "universe-flicker"
+    ],
+    "intro": "沙瑞山值守的观测地点。汪淼带着一个精确的时间预告来到这里。",
+    "detail": "面对仿佛整个宇宙都在参与的现象，观测站里的人先检查仪器、数据与其他观测来源。",
+    "echo": "有能力控制观测者附近的最后一层光路，就有可能伪装出发生在极远处的事。"
+  },
+  {
+    "id": "canal",
+    "type": "place",
+    "name": "巴拿马运河",
+    "art": "canal",
+    "events": [
+      "canal-choice",
+      "gu-zheng-operation",
+      "insects-message"
+    ],
+    "intro": "海洋上难以控制的移动目标，航经这里时必须通过一段可预测的水道。",
+    "detail": "为了取得通信记录，行动者不能让船上的人有足够时间销毁资料。进入运河后，同一艘船的速度和位置都更容易预判。",
+    "echo": "狭窄的河道让两颗恒星之间的往事第一次有了可以被翻阅的副本。"
+  },
+  {
+    "id": "game",
+    "type": "place",
+    "name": "三体游戏世界",
+    "art": "trisolaris",
+    "events": [
+      "three-body-game",
+      "calendar-fire",
+      "mozi-model",
+      "triple-sun",
+      "human-computer",
+      "great-tear",
+      "game-expedition"
+    ],
+    "intro": "从朝歌到巨型计算阵列，地球历史的外衣下反复出现一个无法安排季节的世界。",
+    "detail": "游戏让玩家通过一次次失败形成对三体处境的直觉。不同文明的顺序和人物都经过叙事安排。",
+    "echo": "这里的王朝和人物属于虚拟演绎，不能直接当作三体母星的真实历史年表。"
+  },
+  {
+    "id": "post",
+    "type": "place",
+    "name": "1379 号监听站",
+    "art": "observatory",
+    "events": [
+      "listener-room",
+      "listener-warning",
+      "listener-judgment"
+    ],
+    "intro": "收到地球最早一封星际来信的岗位。",
+    "detail": "在这里，可以得到维持清醒的口粮，也可能被巡回供给车漏掉。监听员有过一次几乎饿死的经历，后来把它当作理解整个文明的线索。",
+    "echo": "给远方的个人判断留出几分钟，足以让收信者在几年后面临另一种选择。"
+  },
+  {
+    "id": "three-ruins",
+    "type": "place",
+    "name": "三体母星遗迹",
+    "art": "trisolaris",
+    "events": [
+      "light-hit",
+      "trisolaris-destroyed",
+      "tea"
+    ],
+    "intro": "恒星遭到打击后遗留的母星废墟。",
+    "detail": "光在两个世界间需要传播多年。母星已经毁灭时，地球的望远镜仍可能接收着灾难以前的星光。",
+    "echo": "已经改变航向的舰队不在母星上。丧失家园与文明全部消亡不是同一个判断。"
+  },
+  {
+    "id": "lake",
+    "type": "place",
+    "name": "罗辑的湖畔住所",
+    "art": "ice",
+    "events": [
+      "luo-ji-idyll",
+      "tyler-lake",
+      "family-sleep",
+      "ice-lake"
+    ],
+    "intro": "一栋为罗辑寻来的房子，有很长一段时间，它几乎是面壁资源最醒目的用途。",
+    "detail": "泰勒来访，家人离开，冰层破裂。在一个被当作逃避责任的地方，罗辑重新提起了墓地里的两个问题。",
+    "echo": "他终于有了可以试验的想法，但需要再付出比一生更久的等待。"
+  },
+  {
+    "id": "grave",
+    "type": "place",
+    "name": "公墓",
+    "art": "ice",
+    "events": [
+      "ant",
+      "luo-ji-ye-wenjie",
+      "life-switch",
+      "luo-ji-deterrence"
+    ],
+    "intro": "蚂蚁和人共享的地面，先后承载一次学术谈话和一次星际谈判。",
+    "detail": "早年罗辑只需在这里听几句话。后来他把自己的生命体征、远处的装置与两个星系的命运连在一起。",
+    "echo": "从地面看，这里几乎没有发生战斗。从宇宙中的某些位置看，这里足以改变一颗恒星的外观。"
+  },
+  {
+    "id": "mercury",
+    "type": "place",
+    "name": "水星",
+    "art": "voyage-sun",
+    "events": [
+      "mercury",
+      "cradle"
+    ],
+    "intro": "雷迪亚兹的面壁计划把最靠近太阳的行星也纳入威胁范围。",
+    "detail": "表面的军事工程与真正企图分开。破壁揭示了那套设想需要全人类共同承担的代价。",
+    "echo": "水星并未真的按计划坠向太阳。区分计划和结果，才能理解后来的威慑为什么仍有机会。"
+  },
+  {
+    "id": "curse",
+    "type": "place",
+    "name": "187J3X1",
+    "art": "voyage-proxima",
+    "events": [
+      "curse-broadcast",
+      "curse-light",
+      "dark-forest-confirmed"
+    ],
+    "intro": "距地球约五十光年的试验目标。罗辑把它的相对位置送往未知的听众。",
+    "detail": "信号出去要时间，打击发生要时间，恒星最后的光回来也要时间。观测者只能确认变化，无法看到整条因果链。",
+    "echo": "这个远方的结果为威慑提供了依据，也成了日后质疑罗辑的理由。"
+  },
+  {
+    "id": "treecity",
+    "type": "place",
+    "name": "地下树城",
+    "art": "treecity",
+    "events": [
+      "great-ravine",
+      "future-city",
+      "tree-city",
+      "killer"
+    ],
+    "intro": "危机纪元后期，人们在巨大的地下空间中生活，居所依附树形支撑生长。",
+    "detail": "人工天空、自动服务和无处不在的联网设备改变了日常。对刚醒来的罗辑，舒适的城市也处处是可能接收指令的终端。",
+    "echo": "走上地面还能看到另一种生活。用地下城替整颗地球作证，会漏掉复苏的代价。"
+  },
+  {
+    "id": "nh",
+    "type": "place",
+    "name": "NH558J2",
+    "art": "galaxy",
+    "events": [
+      "cygnus",
+      "stellar-vote",
+      "dark-battle"
+    ],
+    "intro": "章北海为自然选择号选定的天鹅座方向恒星。",
+    "detail": "从太阳系出发要走十八光年。按当时的航速和不确定性，船上估计航程约两千年。两颗类木行星可供补给。公民大会认可了一个没有宜居地面的目的地。",
+    "echo": "这是一处航行目标。后来银河人类建立的几个世界，不能凭猜测直接标到这颗恒星上。"
+  },
+  {
+    "id": "cabin",
+    "type": "place",
+    "name": "万有引力号舱内",
+    "art": "bridge",
+    "events": [
+      "cabin",
+      "hunter",
+      "four-d-fragment",
+      "ballot",
+      "broadcast-of-coordinates"
+    ],
+    "intro": "一条延伸数十年的追击航线上，心理医生、厨师与科学家共享同一个封闭空间。",
+    "detail": "四维碎块使原本安全的船壳不再可靠。舰上的人重新判断过去的异常，也重新决定谁有权限触碰发射装置。",
+    "echo": "两个阵营之间的界线先在舱壁上失效。随后大家聚集到蓝色空间号的球形大厅，共同决定万有引力号上那套设备的用途。"
+  },
+  {
+    "id": "sword",
+    "type": "place",
+    "name": "威慑控制中心",
+    "art": "handover",
+    "events": [
+      "deterrence-grid",
+      "sword-election",
+      "handover-clock",
+      "deterrence-failure",
+      "lost-world"
+    ],
+    "intro": "执剑人的值守地点，可以在极短时间内决定是否启动广播。",
+    "detail": "交接有一个精确的时刻。探测器早已按航线逼近，真正留给新任持有者的是无法用选举重来的一小段时间。",
+    "echo": "同一时段，另一套装置正随万有引力号远在太阳系以外。"
+  },
+  {
+    "id": "australia",
+    "type": "place",
+    "name": "澳大利亚移民区",
+    "art": "ice",
+    "events": [
+      "australia",
+      "fraisse",
+      "resistance",
+      "blindness",
+      "message-arrives",
+      "sight"
+    ],
+    "intro": "威慑崩溃后，大规模迁徙把旧世界的城市与家庭挤到同一块大陆。",
+    "detail": "在世界地图上这只需要画一支箭头。到了弗雷斯的屋檐下，迁徙才被拆成每个人能不能吃饭、睡觉和保留尊严的问题。",
+    "echo": "决定移民区命运的广播早已发出。人们必须在不知道这个结果的情况下度过眼前的日子。"
+  },
+  {
+    "id": "ring-grave",
+    "type": "place",
+    "name": "四维碎块与魔戒",
+    "art": "ring",
+    "events": [
+      "four-d-fragment",
+      "ring-graveyard",
+      "puddle",
+      "cosmic-wars"
+    ],
+    "intro": "在四维海洋剩下的局部空间内，一座环形遗迹仍能回应来访者。",
+    "detail": "人类在这里获得接近物体内部的能力，对这片空间的原住者而言，环境却正在不断缩小。",
+    "echo": "从三维一侧看到的几个截面，未必代表彼此分开的几个物体。"
+  },
+  {
+    "id": "fable",
+    "type": "place",
+    "name": "无故事王国与饕餮海",
+    "art": "fable",
+    "events": [
+      "fairy-tales",
+      "painting",
+      "sailor",
+      "deep-prince",
+      "decode"
+    ],
+    "intro": "云天明讲述的王国、海洋与远方的岛屿，属于故事中的故事。",
+    "detail": "针眼的画室让人从现实消失，长帆的航路让人穿过危险的海，海内居民和出海者最后获得了不同的生活。",
+    "echo": "这里按寓言导航。在真实星系地图中找不到一条名叫饕餮海的航道。"
+  },
+  {
+    "id": "hub",
+    "type": "place",
+    "name": "地日拉格朗日点附近",
+    "art": "lightsail",
+    "events": [
+      "three-paths",
+      "lagrange-farewell"
+    ],
+    "intro": "程心与维德在地日之间重新划定各自的权力，确认将由谁继续推进受到限制的研究。",
+    "detail": "维德从她手中接过研究，却同意在可能危及人类时把她唤醒。场面很安静，后来却牵涉整座城市。",
+    "echo": "在两种引力共同作用的位置作出约定，很适合与多年后两股力量僵持的场景对读。"
+  },
+  {
+    "id": "jupiter",
+    "type": "place",
+    "name": "木星背日侧",
+    "art": "shelter",
+    "events": [
+      "shelter-era-begins",
+      "asia-one",
+      "wake-ring"
+    ],
+    "intro": "掩体计划中规模庞大的太空城群落所在区域。",
+    "detail": "行星在背离太阳的一侧留下阴影。城市把它当作针对恒星爆发的屏障，仍要解决自身旋转、能源与位置维持。",
+    "echo": "阴影能挡住从特定方向传播的辐射，却不能使这一带空间停止降维。"
+  },
+  {
+    "id": "asia",
+    "type": "place",
+    "name": "亚洲一号",
+    "art": "shelter",
+    "events": [
+      "asia-one",
+      "light-two",
+      "star-ring-city"
+    ],
+    "intro": "木星一带的圆筒形太空城，程心在这里第一次熟悉掩体世界的日常。",
+    "detail": "城市靠绕长轴旋转给居民提供重量。木星城群和木星一同绕日，靠主动调整保持在背日侧。居民脚下的重力和城外的遮蔽，分别需要两套运动。",
+    "echo": "曾经被想象成末日避难所的工程，在后代眼中是从出生起就有的家乡。"
+  },
+  {
+    "id": "light-one",
+    "type": "place",
+    "name": "光速一号",
+    "art": "shelter",
+    "events": [
+      "light-one",
+      "light-two"
+    ],
+    "intro": "与光速二号同属寻找低光速环境的科研路线。",
+    "detail": "书中先介绍降低光速的努力，再把焦点转向另一座城市的黑洞实验。两座科学城与后来完成远航的星环号用途不同。",
+    "echo": "从项目名称很难预知实际成果。最后改变命运的技术，在另一条受到限制的路径上继续发展。"
+  },
+  {
+    "id": "star-ring-city",
+    "type": "place",
+    "name": "星环城",
+    "art": "bridge",
+    "events": [
+      "collider",
+      "star-ring-city",
+      "surrender",
+      "hidden-engine"
+    ],
+    "intro": "维德和研究人员掌握的太空城市，也是一次武装对峙的所在地。",
+    "detail": "反物质武器可以使拦截者止步，也使住在城市里的人变成承担后果的那一方。程心被唤醒时，谈判已经进行到最后。",
+    "echo": "星环城是居住与研究场所。星环号才是后来从冥王星附近起航的飞船。"
+  },
+  {
+    "id": "neptune",
+    "type": "place",
+    "name": "海王星外侧",
+    "art": "voyage-neptune",
+    "events": [
+      "outer-paper",
+      "paper-test",
+      "singer-two-dimensional"
+    ],
+    "intro": "从海王星城市群落出发的调查者在外太阳系与纸片状来物接触。",
+    "detail": "减速过程使它与原先设想的来袭物明显有别。起初一只手套甚至可以安全穿过它。",
+    "echo": "失去封装后，能离开附近区域所需的条件也随之改变。"
+  },
+  {
+    "id": "worlds",
+    "type": "place",
+    "name": "银河人类的四个世界",
+    "art": "galaxy",
+    "events": [
+      "four-worlds",
+      "third-world",
+      "cosmic-wars"
+    ],
+    "intro": "银河人类的四处家园之外，另有两处正在拓荒。",
+    "detail": "一号与四号世界的博物馆保存着蓝色空间号和万有引力号。关一帆告诉来客两艘船的去处，避开了它们的坐标。三号世界已经无法传出新消息。",
+    "echo": "星图把这些世界作为叙事节点。它们彼此的方位和距离没有被虚构成精确测量。"
+  },
+  {
+    "id": "third",
+    "type": "place",
+    "name": "三号世界",
+    "art": "blue",
+    "events": [
+      "four-worlds",
+      "third-world"
+    ],
+    "intro": "银河人类因担心位置暴露而主动封闭的一处家园。",
+    "detail": "它与一、二、四号世界最大的区别，在于外面的人还能否得到它的新消息。关一帆的介绍因此留下了一处空白。",
+    "echo": "它并非程心和关一帆后来被困的蓝星。两处低光速区形成的原因不同。"
+  },
+  {
+    "id": "black-dx",
+    "type": "place",
+    "name": "DX3906 黑域",
+    "art": "blue",
+    "events": [
+      "gray-planet",
+      "death-lines",
+      "sixteen-days",
+      "stone",
+      "mini-universe"
+    ],
+    "intro": "死线扩散改变了这一带的光速，原本短暂的重逢被拉开成地质年代。",
+    "detail": "留在蓝星的人度过一生，飞船里的旅人只读到十六天。地面留下的刻字把两段时间重新接在一起。",
+    "echo": "用于保存信息的岩层与用于离开的门，都需要有人在预期旅人无法按时回来之后作出决定。"
+  },
+  {
+    "id": "milky",
+    "type": "place",
+    "name": "银河系",
+    "art": "galaxy",
+    "events": [
+      "curse-broadcast",
+      "message-arrives",
+      "cleaner",
+      "four-worlds",
+      "cosmic-wars"
+    ],
+    "intro": "太阳与三体所在的星系。把它的直径画满屏幕，约四光年的邻近关系几乎压成一个点。",
+    "detail": "熟悉的星座来自地球上看到的方向。远方的文明若想定位另一颗恒星，还需要能还原相对位置的额外信息。",
+    "echo": "在这一层寻找地球与三体时，可以切回真实比例，观察两个标签为何不得不合并。"
+  },
+  {
+    "id": "web",
+    "type": "place",
+    "name": "大宇宙",
+    "art": "web",
+    "events": [
+      "cosmic-wars",
+      "zero-path",
+      "two-clocks",
+      "returner-return",
+      "universe-restart"
+    ],
+    "intro": "众多文明共享、又因各自的选择不断改变的时空。",
+    "detail": "星系在大尺度上沿丝状结构分布。这里的宇宙网用作尺度参照，书中的战争、维度史与质量回归另以叙事图层标出。",
+    "echo": "故事始于一封可能被别人收到的信，终局仍需要陌生文明听懂同一个请求。"
+  },
+  {
+    "id": "tang",
+    "type": "ship",
+    "name": "唐号",
+    "art": "canal",
+    "events": [
+      "tang-yard",
+      "space-command-born",
+      "defeat-report"
+    ],
+    "intro": "吴岳和章北海原本要共同服役的在建航空母舰。",
+    "detail": "调令到来时，两位军人离开了尚未真正开始的海上生涯。军舰仍在船坞，太空军甚至还没有自己的舰船。",
+    "echo": "它属于海军。顺着两个人的去向才能从造船厂抵达遥远未来的星舰。"
+  },
+  {
+    "id": "ladder",
+    "type": "ship",
+    "name": "阶梯探测器",
+    "art": "lightsail",
+    "events": [
+      "sail-route",
+      "brain-cargo",
+      "seed-bag",
+      "ladder-plan",
+      "reunion"
+    ],
+    "intro": "依靠沿途多次推动加速的极轻载荷，带着云天明的大脑和种子。",
+    "detail": "任务把发动机分布在路上，留给探测器的纠错空间很小。帆索故障让地球失去对会合结果的把握。",
+    "echo": "重逢时人类已经无法重建失联后的每一个细节，却终于知道这位乘客活了下来。"
+  },
+  {
+    "id": "mantis",
+    "type": "ship",
+    "name": "螳螂号",
+    "art": "droplet",
+    "events": [
+      "droplet-arrival",
+      "capture",
+      "droplet-massacre"
+    ],
+    "intro": "把三体探测器纳入舱内的无人飞船。",
+    "detail": "丁仪等人登船研究表面，接触距离不断缩短，得到的纹理和结构信息却没有相应增加。",
+    "echo": "能被轻易收进舱内的物体，并未因此失去自行运动的能力。"
+  },
+  {
+    "id": "ultimate",
+    "type": "ship",
+    "name": "终极规律号",
+    "art": "fleet",
+    "events": [
+      "stellar-vote",
+      "dark-battle",
+      "ultimate",
+      "vacuum"
+    ],
+    "intro": "天鹅座方向五艘飞船中最先实际发动攻击的一艘。",
+    "detail": "目标是取得可以继续远航的物资。选择保留船体的打击方式，给提前作了准备的蓝色空间号留下机会。",
+    "echo": "先开火与取得最终生存权，在这场战斗中落在两艘不同的飞船上。"
+  },
+  {
+    "id": "enterprise",
+    "type": "ship",
+    "name": "企业号",
+    "art": "fleet",
+    "events": [
+      "stellar-vote",
+      "dark-battle",
+      "ultimate"
+    ],
+    "intro": "追击自然选择号的四舰之一，随后同它分享一个目的地。",
+    "detail": "五艘船在同一条远航路线上，补给的总量却不足以让每一艘都放心到达。企业号在第一轮打击中失去了舰员。",
+    "echo": "从地球上看，逃亡舰队正在远离。直到视角移上星舰，才看见舰与舰之间也在形成边界。"
+  },
+  {
+    "id": "explorer",
+    "type": "ship",
+    "name": "探空号",
+    "art": "fleet",
+    "events": [
+      "stellar-vote",
+      "dark-battle",
+      "ultimate"
+    ],
+    "intro": "与企业号等舰一同参与追击，后来成为五舰临时共同体的一员。",
+    "detail": "当战术目标变成夺取推进剂和设备，几乎完好的船壳也可能是一座坟墓。探空号的结局要从舱内判断。",
+    "echo": "五舰共同出发的历史，最终只由其中一舰上的幸存者带往新的世界。"
+  },
+  {
+    "id": "quantum",
+    "type": "ship",
+    "name": "量子号",
+    "art": "fleet",
+    "events": [
+      "two-flee",
+      "dark-battle",
+      "bronze-quantum"
+    ],
+    "intro": "同青铜时代号一起冲出末日战役阵列的幸存舰。",
+    "detail": "能够及时机动让两舰躲过水滴。脱离母星之后，只有一个同伴也意味着只有一个能提供补给的目标。",
+    "echo": "这条双舰航线独立于天鹅座方向的五舰，不能把两场交火画在同一处。"
+  },
+  {
+    "id": "drops",
+    "type": "ship",
+    "name": "水滴编队",
+    "art": "droplet",
+    "events": [
+      "droplet-arrival",
+      "capture",
+      "droplet-massacre",
+      "solar-jam",
+      "chase",
+      "deterrence-failure",
+      "four-d-fragment"
+    ],
+    "intro": "先后进入不同战区的多枚三体探测器。",
+    "detail": "首枚水滴突破主阵列并干扰太阳。几十年后，接近地球目标和伴随追击舰的水滴分别执行任务。",
+    "echo": "地面威慑失效与深空反击发生在相近时段，两处结局不能相互替代。"
+  },
+  {
+    "id": "second",
+    "type": "ship",
+    "name": "三体第二舰队",
+    "art": "voyage-trisolaris",
+    "events": [
+      "lost-world",
+      "second-armada",
+      "australia",
+      "message-arrives",
+      "wake-ban",
+      "four-worlds"
+    ],
+    "intro": "可以进行光速航行的新一批远征者。",
+    "detail": "人类通过观测推知对方的能力已经改变。远方的加速与近处的人能看见它的那天相隔数年。",
+    "echo": "蓝星相会时，关一帆提到六十多年前金牛座附近一次惨烈的交战，确认第二舰队参战。战场多了一片残骸云，对手是谁、谁获胜，以及两支舰队有没有会合，都是未知数。"
+  },
+  {
+    "id": "revelation",
+    "type": "ship",
+    "name": "启示号",
+    "art": "foil",
+    "events": [
+      "outer-paper",
+      "paper-test",
+      "singer-two-dimensional"
+    ],
+    "intro": "与阿拉斯加号一同执行来物调查的飞船。",
+    "detail": "外太阳系预警留下一个反常问题。为什么一个被用来进行打击的物体要先减速，让附近的观察者有机会靠近？",
+    "echo": "正是在能被检查的阶段，危险的作用方式最不容易识别。"
+  },
+  {
+    "id": "alaska",
+    "type": "ship",
+    "name": "阿拉斯加号",
+    "art": "voyage-neptune",
+    "events": [
+      "outer-paper",
+      "paper-test",
+      "singer-two-dimensional"
+    ],
+    "intro": "参与近距离检查纸片状物体的另一艘飞船。",
+    "detail": "调查者试图从反射、穿透与接触中得到资料。用熟悉的物性测试一小块空间，几乎样样都得不到预想的读数。",
+    "echo": "从研究目标到寻找逃离路径，留给两艘船的时间远短于一轮完整的研究。"
+  },
+  {
+    "id": "seed",
+    "type": "ship",
+    "name": "歌者所在的种子",
+    "art": "web",
+    "events": [
+      "cleaner",
+      "home-front"
+    ],
+    "intro": "歌者工作和航行的载体。这里有分工、工具的使用权限和对远处母世界的零碎消息。",
+    "detail": "歌者翻检过去的通信痕迹，识别已经被别的清理者处理的目标，又为另一个目标向长老申请工具。",
+    "echo": "掩体纪元的年份交错提醒读者，不能只因为看见它的操作，就断言先前抵达太阳系的那一枚来自这里。"
+  },
+  {
+    "id": "hunter",
+    "type": "ship",
+    "name": "亨特号",
+    "art": "blue",
+    "events": [
+      "galaxy-era-meeting",
+      "gray-planet",
+      "coming-home",
+      "death-lines",
+      "sixteen-days"
+    ],
+    "intro": "关一帆为小飞船取的名字，纪念万有引力号上的亨特。",
+    "detail": "它原本只有序列编号。关一帆和程心乘它前往灰星，再向已经传来好消息的蓝星飞回。",
+    "echo": "与跨越恒星际空间的星环号分开记录。最后那段被拉长的时间发生在这个星系内部。"
+  },
+  {
+    "id": "shuttle",
+    "type": "ship",
+    "name": "蓝星穿梭机",
+    "art": "blue",
+    "events": [
+      "galaxy-era-meeting",
+      "gray-planet",
+      "coming-home"
+    ],
+    "intro": "连接蓝星地面与轨道上飞船的短程交通工具。",
+    "detail": "告别时，艾AA留在草地上挥手。两位出发者距离仍在视野中的朋友只有一次普通的升空。",
+    "echo": "飞船航行的代价与旅程的距离没有简单关系。最短的一段告别，反而把最后一次见面留在了身后。"
   }
 ]

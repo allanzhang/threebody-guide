@@ -6,8 +6,11 @@ import PersonCard from '../components/PersonCard.astro';
 import Icon from '../components/Icon.astro';
 import ReadingGrid from '../components/ReadingGrid.astro';
 import { books, characters, concepts, pageUrl } from '../lib/data.mjs';
+import {scenes,journeys} from '../lib/chronology.mjs';
 import { artwork, readings, romans } from '../lib/editorial.mjs';
 import '../styles/home.css';
+const stations=journeys[12][1].split(' ');
+const screenings=['sophon','fleet','four','foil','miss','end'].map(id=>scenes.find(s=>s[0]===id));
 const people = characters.filter(c=>c.isCore).sort((a,b)=>a.portraitIndex-b.portraitIndex);
 ---
 <Base home>
@@ -24,10 +27,10 @@ const people = characters.filter(c=>c.isCore).sort((a,b)=>a.portraitIndex-b.port
   <Universe/>
   <nav class="launches wrap" aria-label="选择探索路线">
     {[
-      ['两个世界的来信','跟随红岸信号','/cosmos/?route=1&depth=1&eye=0&event=solar-amplifier-launch'],
-      ['威慑的代价','重走罗辑的推演','/cosmos/?route=2&eye=1&event=luo-ji-ye-wenjie'],
-      ['没有地球的人类','从舰桥眺望银河','/cosmos/?route=3&eye=3&event=engine-choice'],
-      ['宇宙的边界','从魔法走向降维','/cosmos/?route=4&eye=0&event=magic-in-constantinople']
+      ['两个世界的来信','跟随红岸信号','/cosmos/?route=1&follow=1&eye=0&event=solar-amplifier-launch'],
+      ['威慑的代价','重走罗辑的推演','/cosmos/?route=2&eye=0&event=luo-ji-ye-wenjie'],
+      ['没有地球的人类','从舰桥眺望银河','/cosmos/?route=3&eye=3&event=zhang-beihai-escape'],
+      ['三日之下','重返三体文明的黎明','/trisolaris/']
     ].map(([name,action,path])=><a href={pageUrl(path)}><strong>{name}</strong><span>{action} ↗</span></a>)}
   </nav>
   <section class="wrap section trilogy" id="books">
@@ -47,6 +50,39 @@ const people = characters.filter(c=>c.isCore).sort((a,b)=>a.portraitIndex-b.port
           </div>
         </a>
       ))}
+    </div>
+  </section>
+  <section class="macro-crossing">
+    <img src={artwork('web')} width="2048" height="1024" loading="lazy" alt="在宇宙网的暗色空洞之间，星系聚集成发亮的丝状结构"/>
+    <div class="wrap">
+      <div class="macro-core">
+        <span>跨卷航线　/　{stations.length} 站</span>
+        <h2>从一颗质子<br/>到最后的生态球</h2>
+        <p>跟随一条航线，穿过智子的电路、两千艘战舰和四维文明的遗址。等所有的星光暗下来，再看一株水草怎样生长。</p>
+        <a class="cta" href={pageUrl('/cosmos/?route=12&event=sophon-thread&follow=1')}>从质子出发 <Icon name="arrow" size={19}/></a>
+      </div>
+      <div class="macro-paths">
+        {[
+          ['第一次读','从汪淼的调查开始','/reader/?part=1'],
+          ['重读原著','把两只钟放在一起','/epochs/'],
+          ['科学与想象','推演文明如何相遇','/network/'],
+          ['我的旅程','重访停留过的世界','/log/']
+        ].map(([who,action,url])=><a href={pageUrl(url)}><small>{who}</small><strong>{action}</strong><Icon name="diagonal" size={17}/></a>)}
+      </div>
+    </div>
+  </section>
+  <section class="wrap section cinema-ribbon">
+    <div class="section-head">
+      <h2>史诗场景</h2>
+      <a class="more" id="home-film" href={pageUrl('/scenes/')}><span data-text>观看全部 {scenes.length} 幕</span><Icon name="arrow" size={17}/></a>
+    </div>
+    <div class="cinema-clips">
+      {screenings.map(([id,title,,art])=>
+        <a href={pageUrl('/scenes/?scene='+id)}>
+          <img src={artwork(art)} width="1672" height="941" alt="" loading="lazy"/>
+          <Icon name="play" size={18}/>
+          <div><small>第 {String(scenes.findIndex(row=>row[0]===id)+1).padStart(2,'0')} 幕</small><h3>{id==='miss'?'重返蓝星':title}</h3></div>
+        </a>)}
     </div>
   </section>
   <EraExplorer/>

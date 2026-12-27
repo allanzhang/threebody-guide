@@ -7,16 +7,24 @@ import fragment from './cloud.frag.glsl?raw';
 function software(canvas) {
   const ctx=canvas.getContext('2d');
   if (!ctx) return null;
-  let model, points;
+  let model, points, previous;
+  const recent=new Map();
   return {
     accelerated:false,
-    paint({id,yaw,pitch,opacity,scale}) {
+    paint({id,yaw,pitch,opacity,scale,overlay=false}) {
       if (model!==id) {
         model=id;
-        points=makeModel(id,18000);
+        if(!recent.has(id)){
+          if(recent.size>=3)recent.delete(recent.keys().next().value);
+          recent.set(id,makeModel(id,15000));
+        }
+        points=recent.get(id);
       }
       const {width:w,height:h}=canvas;
-      ctx.clearRect(0,0,w,h);
+      const signature=[id,w,h,yaw,pitch,opacity,scale].join(':');
+      if(previous===signature&&!overlay)return;
+      previous=signature;
+      if(!overlay)ctx.clearRect(0,0,w,h);
       const r=Math.min(w,h)*.412*scale;
       const a=Math.cos(yaw), b=Math.sin(yaw), c=Math.cos(pitch), d=Math.sin(pitch);
       const px=Math.max(1,Math.min(w,h)/320);
@@ -42,26 +50,29 @@ export function cloudRenderer(canvas) {
   if (!gl) return software(canvas);
   const {prog,loc}=link(gl,vertex,fragment);
   const count=matchMedia('(max-width:760px)').matches?45000:97000;
-  const geometry=gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER,geometry);
-  for(let i=0;i<2;i++) {
-    gl.enableVertexAttribArray(i);
-    gl.vertexAttribPointer(i,4,gl.FLOAT,false,32,i*16);
-  }
+  for(let i=0;i<2;i++) gl.enableVertexAttribArray(i);
   gl.useProgram(prog);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE,gl.ONE);
   gl.clearColor(0,0,0,0);
   const recent = new Map();
   let model;
-  function paint({id,yaw,pitch,opacity,scale,time,dpr}) {
+  function paint({id,yaw,pitch,opacity,scale,time,dpr,overlay=false}) {
     if(model!==id) {
-      // 缓存最近三个模型以便前后切换，避免整条旅程的顶点数据常驻内存。
+      // 在两层星云间连续穿行时复用显存。驱逐旧层也要释放对应的 GL 缓冲区。
       if(!recent.has(id)) {
-        if(recent.size>=3) recent.delete(recent.keys().next().value);
-        recent.set(id,makeModel(id,count));
+        if(recent.size>=3){
+          const key=recent.keys().next().value;
+          gl.deleteBuffer(recent.get(key));
+          recent.delete(key);
+        }
+        const buffer=gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+        gl.bufferData(gl.ARRAY_BUFFER,makeModel(id,count),gl.STATIC_DRAW);
+        recent.set(id,buffer);
       }
-      gl.bufferData(gl.ARRAY_BUFFER,recent.get(id),gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER,recent.get(id));
+      for(let i=0;i<2;i++) gl.vertexAttribPointer(i,4,gl.FLOAT,false,32,i*16);
       model=id;
     }
     const {width:w,height:h}=canvas;
@@ -69,7 +80,7 @@ export function cloudRenderer(canvas) {
     const extent=.83*edge*scale;
     const px=Math.max(.92*dpr,edge/560)*Math.sqrt(97000/count);
     gl.viewport(0,0,w,h);
-    gl.clear(gl.COLOR_BUFFER_BIT);
+    if(!overlay)gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform4f(loc.uAngle,Math.cos(yaw),Math.sin(yaw),Math.cos(pitch),Math.sin(pitch));
     gl.uniform4f(loc.uStage,extent/w,extent/h,px*Math.min(1.5,Math.sqrt(scale)),
       opacity*Math.min(1.9,edge/(520*px)*Math.sqrt(97000/count))*Math.min(1,scale*1.7));

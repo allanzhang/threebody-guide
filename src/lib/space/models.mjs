@@ -74,7 +74,47 @@ export function makeModel(id,count) {
     const x=cos(a)*r,y=sin(a)*r;
     dot(.8+x,.34+y*.68+x*.25,-.2+y*.7,rand()<.67?amber:red,.068,1.25);
   }
+  // 两个叙事内景与实物标尺隔离。游戏的金字塔与童话的帆船都是可旋转的局部空间。
+  function citadel(i,morning){
+    const u=rand(),v=rand()*2-1;
+    if(i%11<2){
+      if(!morning){cluster(-.63,.48,-.4,.046,ice);return}
+      const [x,y,r,c]=[[.58,.51,.16,amber],[-.55,.32,.105,gold],[-.15,.78,.071,hot]][i%3];
+      const [dx,dy,dz]=sphere();
+      dot(x+r*dx,y+r*dy,-.48+r*dz,c,.45,1.35);return;
+    }
+    if(i%11<6){
+      const step=Math.floor(19*u),size=.495*((step+1)/19),y=.289-step*.039;
+      const edge=i%7===0?rand():0;
+      const x=size*v,z=size*(i%2?1:-1);
+      dot(i%4<2?x:z,y-.031*edge,i%4<2?z:x,morning?gold:pale,edge?.19:.41,1.39);return;
+    }
+    const z=v*1.14,x=(u-.5)*2.94;
+    const y=-.44+z*.04+(.51+.28*sin(3*z+x*6)+.125*sin(x*13))*max(0,-z-.28)+normal()*.008;
+    dot(x,y,z,morning&&i%3?amber:blue,.046+rand()*.24,1.82);
+  }
   const models={
+    night(i){citadel(i,false)},
+    game(i){citadel(i,true)},
+    fable(i){
+      const u=rand(),v=rand()*2-1;
+      if(i%10<5){
+        const z=1.26*v,x=(u-.5)*2.83;
+        const y=-.34-z*.18+.019*sin(13*x+5*z)*cos(18*z+3*sin(x));
+        const reflection=abs(x+.74+sin(85*z)*.038)<u*.46;
+        dot(x,y,z,reflection?gold:sin(x*11+z*3)>.8?cyan:blue,.16+rand()*.32,1.41);return;
+      }
+      if(i%10===5){
+        const w=1-.29*u,z=(rand()-.5)*.43*w,x=v*.5*w;
+        dot(x,-.25-u*.109+x*x*.13,z,gold,.57,1.42);return;
+      }
+      if(i%10<8){
+        const x=v*(v<0?.36:.46)*u, z=.107*sin(v*PI)*u;
+        dot(x,.65-u*.847-(v>0?.18*(1-u):0),z,v<0?ice:hot,.52,1.37+rand()*.52);return;
+      }
+      const [x,y,z]=sphere(),[a,b,c,r]=[[.72,.26,.42,.124],[.57,.59,.2,.056],[-.7,.44,-.65,.295],[-.4,.19,.41,.046],[.88,-.06,-.3,.08]][Math.floor(rand()*5)];
+      dot(a+r*x,b+r*y,c+r*z,a<-.5?gold:y>0?cyan:violet,.48-.34*abs(z),1.54);
+    },
     proton(i) {
       const phi=tau*(i%3)/3+.53;
       if(rand()<.35) {
@@ -129,6 +169,13 @@ export function makeModel(id,count) {
       const visible=Math.pow(1-abs(z),4);
       dot(x*r,y*r,z*r,layer===2?gold:rand()<.42?blue:ice,.057+.75*visible+(stripe?.25:0),1.2+rand()*1.75);
     },
+    probe(){
+      const t=rand(),a=rand()*tau,rad=.87*sqrt(t*(1-t))*(1.1-t);
+      const x=t*2-.88,y=cos(a)*rad,z=sin(a)*rad;
+      const horizon=Math.abs(cos(2*a)+.27*x);
+      const sheen=horizon<.14||Math.abs(sin(a))<.12;
+      dot(x*.948-y*.3,.3*x+.948*y,z,sheen?snow:sin(a)>.3?blue:gold,sheen?.68:.15,1.45+rand());
+    },
     fast() {
       const k=rand(), a=Math.floor(rand()*6)*tau/6+.32;
       let x,y,z;
@@ -175,6 +222,52 @@ export function makeModel(id,count) {
         dot(r*c,(r*s*.48+r*c*.15)+j,r*s*.87,i%4===2?hot:blue,.045+rand()*.13);
       }
     },
+    oort(){
+      if(rand()<.12){cluster(0,0,0,.05,amber);return}
+      const [x,y,z]=sphere(),r=.87*rand()**.25+.14;
+      const k=rand();
+      dot(x*r,y*r,z*r,k>.88?hot:rand()>.68?blue:ice,k**3*.53+.029,k<.024?rand()*9+2:rand()*1.66+.79);
+    },
+    plane(i) {
+      // 仍能辨认日地轨道，但整幅结构的所有点共处一个平面。
+      const a=rand()*tau;
+      const r=(i%5===0?rand()**2*.26:rand()>.38?(.16+.118*(i%8))*(1+.012*normal()):rand()**.62);
+      const x=r*cos(a),y=r*sin(a);
+      const cut=Math.sin(x*42+y*19)*.5+.5;
+      dot(x,.39*x+.42*y,.72*y-.18*x,i%7>1&&cut>.22?gold:ice,.035+.28*rand(),1.2+rand());
+    },
+    pocket(i) {
+      // 周期边界示意，沿任意两个独立方向绕行都会回到原位置。
+      const a=rand()*tau,b=i%3===1?rand()*tau:i%48/48*tau;
+      const r=.71+.28*cos(b),y=.28*sin(b);
+      dot(r*cos(a),y+.47*r*sin(a),r*sin(a)-.35*y,i%17===1?amber:cyan,.07+rand()*.32);
+    },
+    seed(i) {
+      if(i%8===0){
+        const a=rand()*tau,k=rand()-.5;
+        const r=k>.24?.027:.079;
+        dot(-.73+r*cos(a)+.18*k,-.48+.52*k,.12+r*sin(a),gold,.17,1.1);
+      }else if(i%4===1){
+        const a=i%97*2.399,t=rand(),r=.27*rand()+.19*t+.048*sin(7*t+a);
+        dot(r*cos(a),-.66+(.47+.36*sin(a*3))*t,r*sin(a),[.27,.89,.55],.17,1.24);
+      }else if(i%7===0){
+        const a=rand()*tau,r=.74*sqrt(rand());
+        dot(r*cos(a),.33+.008*normal(),r*sin(a),cyan,.1,1.24);
+      }else{
+        const [x,y,z]=sphere(),r=.81;
+        dot(r*x,r*y,r*z,y>.46?snow:cyan,.013+.29*(1-Math.abs(z))**4+.21*(y<-.78),1.38);
+      }
+    },
+    adjacent(i) {
+      const [x,y,z,r,c]=[[-.81,-.31,0,.064,cyan],[.72,.38,.1,.155,amber],[.95,.18,0,.08,ice],[.52,.21,-.1,.052,gold]][i%4];
+      cluster(x,y,z,r,c);
+    },
+    void() {dot(0,0,0,blue,0)},
+    lone() { cluster(-.81,-.31,0,.085,cyan); },
+    triple(i) {
+      const [x,y,z,r,c]=[[.72,.38,.1,.155,amber],[.95,.18,0,.08,ice],[.52,.21,-.1,.052,gold]][i%3];
+      cluster(x,y,z,r,c);
+    },
     remnants(i) {
       if(i%4===0)cluster(-.81,-.31,0,.064,cyan);
       else debris();
@@ -196,10 +289,39 @@ export function makeModel(id,count) {
         cluster(x,y,z,r,c);
       }
     },
+    dx3906(i){
+      if(i%5===0){cluster(-.78,-.41,-.06,.093,gold);return}
+      if(i%3===0){cluster(.69,.34,-.11,.074,ice);return}
+      const t=rand()*2-1,s=.11+rand()*.43;
+      dot(.95*t+s*normal(),.46*t+s*normal(),s*normal(),rand()<.3?gold:blue,.04+.31*rand());
+    },
+    orion(i){
+      if(i%14===0){cluster(.28,-.19,-.06,.046,hot);return}
+      const x=rand()*2.4-1.2;
+      const t=i%9===1;
+      const y=x*.43+.43*x*x-.26+(t?.47:0)+normal()*(t?.13:.093);
+      dot(x,y,.11*normal()+x*.24,rand()<.17?gold:t?blue:ice,.09+rand()*.46,.86+rand()**12*5);
+    },
     galaxy() { galacticDisc(0,0,0,1.18,.47,.93); },
     andromeda() {
       if(rand()<.62) galacticDisc(.45,.24,.13,.69,-.38,1.22);
       else galacticDisc(-.56,-.33,-.15,.44,.7,.85);
+    },
+    virgo(i){
+      if(i%4===0){cluster(.11,.023,0,.37,hot);return}
+      const k=i%419,r=.18+.91*(k/420)**.87,angle=k*2.39996;
+      const h=.059*cos(k*17.24);
+      cluster(r*cos(angle),r*sin(angle)*.78,r*.63*sin(k*1.736),.019+abs(h),k%4===1?gold:k%3===1?ice:blue);
+    },
+    filament(i){
+      const t=rand(),s=t*2-1,k=i%7,theta=k*tau/7;
+      const scatter=.012+.058*rand()**3;
+      const a=1.21*t+.12*sin(k*31)*t*cos(4.*t);
+      const b=t*sin(7*t+theta)*.18+.081*sin(t*PI);
+      const knot=abs(sin(17*t+k*3.1))<.16;
+      const tint=knot?hot:i%3?ice:blue;
+      dot(a*cos(theta)-b*sin(theta)+normal()*scatter,.67*(a*sin(theta)+b*cos(theta))+normal()*scatter,
+        s*.41*cos(theta)+normal()*scatter,tint,knot?.54:.22*rand()+.035,knot?2.1:1.24);
     },
     horizon() {
       if (rand()<.12) {

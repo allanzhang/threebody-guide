@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import {pageUrl} from '../lib/data.mjs';
+import {artwork} from '../lib/editorial.mjs';
+import {defaults,duration,policies} from '../lib/network.mjs';
+import '../styles/network.css';
+const controls=[
+ ['count','文明数量','个',3,12],
+ ['distance','平均距离','光年',2,32],
+ ['growth','技术年增幅','%',0,12],
+ ['doubt','猜疑层数','层',0,5]
+];
+---
+<Base title="深空来信 · 文明网络推演 · 三体宇宙" art="galaxy" description="在一百二十年里推演十二个文明可能如何应对一次广播。查看消息的传播、技术差距和第三方介入。本站原创思想实验。">
+<section class="network" style={{'--space-image':'url("'+artwork('ice')+'")'}}>
+  <div class="net-wrap">
+    <header><a class="more" href={pageUrl('/lab/#choice')}><Icon name="left" size={16}/> 黑暗森林博弈</a>
+    <span>思想实验 · 自拟规则</span></header>
+    <div class="net-stage">
+      <div class="net-head">
+        <h1>深空来信</h1>
+        <p>清晨，澄海向黑夜发去一句问候。它说话的时候，知道有多少人能听见吗？</p>
+        <div class="net-policies">{policies.map((name,i)=><button data-policy={i} aria-pressed={i===defaults.policy}>{name}</button>)}</div>
+        {controls.map(([key,label,unit,min,max])=><label for={'set-'+key}>
+          {label}<output for={'set-'+key} data-setting={key}>{defaults[key]} {unit}</output>
+          <input type="range" min={min} max={max} value={defaults[key]} data-unit={unit} id={'set-'+key}/>
+        </label>)}
+        <div class="net-aids"><a class="more" href="#rules">计算规则 ↓</a><button id="net-reset">恢复初值 <Icon name="reset" size={15}/></button></div>
+      </div>
+      <div class="net-scope">
+        <div class="net-hud" id="net-values">
+          {['存续','孤立','双向联系','第三方转告','在途信号'].map((x,i)=><div><strong id={'net-v-'+i}>—</strong><span>{x}</span></div>)}
+        </div>
+        <div id="net-sky" aria-label="选择任一文明查看它收到的消息">
+           <svg viewBox="0 0 1000 620" id="net-chart" aria-hidden="true"></svg>
+           <div id="net-sites"></div>
+        </div>
+        <div class="net-legend"><span>问候</span><span>互联</span><span>打击</span><span>熄灭</span></div>
+      </div>
+      <div class="net-scrub">
+        <button id="net-play" aria-label="推进时间" aria-pressed="false">▶</button>
+        <output for="net-time" id="net-year" aria-live="off"></output>
+        <input id="net-time" type="range" min="0" max={duration} aria-label="推演年数" value="8"/>
+        <button id="net-back" aria-label="上一条变化"><Icon name="left" size={20}/></button>
+        <button id="net-forward" aria-label="下一条变化"><Icon name="right" size={20}/></button>
+        <button id="net-last">第 {duration} 年 →</button>
+      </div>
+    </div>
+    <article class="net-message">
+       <div><small id="net-title"></small><h2 id="net-reason"></h2>
+         <p id="net-reading"></p>
+         <button class="more" id="net-all">查看全部文明的来信</button>
+       </div>
+       <ol id="net-mail" aria-label="接收记录，最近消息在前"></ol>
+    </article>
+  </div>
+</section>
+<section class="wrap net-more">
+  <h2 class="display">如果当时换一种选择</h2>
+  <p id="net-observation"></p>
+  <div id="net-compare">{policies.map((name,i)=><button data-ending={i}><b>{name}</b><span></span><small></small></button>)}</div>
+  <p>三组推演共享星图、距离、增长速度和猜疑程度。孤立只说明没有仍然有效的双向联系。星点熄灭表示该文明在这个模型里停止活动。</p>
+  <details id="rules">
+    <summary>查看规则、参数和限制</summary>
+    <h3>传播</h3>
+    <p>本站假设文明静止在同一平面，重新缩放坐标让所有点对的平均距离等于滑杆值。每光年走一年，抵达时刻向上取整。定向消息能直达指定对象，公开广播的范围是平均距离的 1.04 倍，向上取整。保持静默时，没有其他发现机制。这里没有智子或超光速通信。</p>
+    <h3>猜疑</h3>
+    <p>接收方只处理第一次获知的坐标。每个文明按序号从零开始分配固定的谨慎值，取序号乘七加二除以十一的余数，再除以十。每多想一层“对方会怎样判断我”，就取上一层的 65%，加上 0.087 和谨慎值的 5.6%。从零起算。</p>
+    <p>最终疑虑值等于谨慎值的 32%、上面的猜疑累积值、对方旧技术与本地当前技术之比的 22% 三项之和。第三方转告只提供坐标，技术取初值 1，疑虑另加 0.19。达到 0.64 时发出打击，首次直接起疑的人还会转播目标坐标。低于 0.64 时定向回应。公开广播模式中，低于 0.48 且听到直接问候的文明也会公开自报坐标一次。</p>
+    <h3>技术增长</h3>
+    <p>初值为 1。滑杆按初值给出线性年增幅，再乘以各文明的增长系数。系数从 0.60 起，每个序号增加 0.23，五个一轮。每个文明在第 9 年加上序号乘十一除以三十三的余数时经历一次跃迁，额外获得 26 个基础年增量。</p>
+    <p>打击出发后无法撤回，沿途不再升级。若目标在抵达时的技术水平大于发射时打击方的 1.55 倍，则可以幸存。同年内先处理打击，再处理来信。双向联系从回信送达时建立，一端熄灭后终止。第三方转告引起的问候同样需要回信。推演在第 120 年截断，在途消息不提前结算。</p>
+    <p>这些值是为了比较不同假设而选取的，没有观测样本支持。模型没有考虑资源消耗、空间迁移和虚假信号，结果不能证明任何文明必然选择清理。</p>
+  </details>
+  <nav><a href={pageUrl('/readings/forest-conditions/')}>重读黑暗森林的前提 ↗</a><a href={pageUrl('/scenes/?scene=forest')}>回到 187J3X1 的星空 ↗</a></nav>
+</section>
+<script>import '../lib/network-view.js';</script>
+</Base>

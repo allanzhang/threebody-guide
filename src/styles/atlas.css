@@ -1,0 +1,151 @@
+.cosmos{background:#02060d;--rail:rgba(184,222,255,.24)}
+.cosmos::before{background:linear-gradient(90deg,#02060ee6 0,#050c1ad6 26%,transparent 68%),linear-gradient(0deg,#030912f5,transparent 43%,#030a1688 74%,#02060df5);opacity:1;z-index:-1}
+.deep-field{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:70% center;opacity:.38;filter:saturate(.82);transition:opacity .9s}
+.cosmos[data-lens="4"] .deep-field{opacity:.76}
+.cosmos[data-lens="5"] .deep-field,.cosmos[data-lens="3"] .deep-field{opacity:.15}
+.cosmos .flight{grid-template-columns:36% 64%;padding:calc(var(--mast) + 10px) 0 21px;max-width:1740px}
+.cosmos .flight-top{padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.cosmos h1{font-size:clamp(21px,1.9vw,34px)}
+#plan{font-size:14px;color:var(--ice);white-space:nowrap}
+#plan span{display:inline-block;font:18px var(--latin)}
+.cosmos .telescope{margin:0 -2.4vw 0 -1vw;min-height:452px;display:grid;grid-template-rows:1fr auto;isolation:isolate}
+.viewbox{position:relative;overflow:hidden}
+#model{mask-image:radial-gradient(ellipse closest-side,#000 70%,transparent 125%)}
+.lens-tools,#scope,#scale-note{position:absolute;color:#b5c8dc;font-size:12px;letter-spacing:.06em;text-shadow:0 1px 9px #030810;z-index:1}
+.lens-tools{right:2.4vw;top:16px;display:flex;gap:9px;align-items:center}
+.lens-tools button{border-bottom:1px solid var(--rail);padding:4px;min-height:34px}
+#reset{font-size:19px;border:1px solid var(--rail);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;line-height:1}
+#metric[aria-pressed=true]{color:var(--gold);border-color:currentColor}
+#scope,#scale-note{left:5%;pointer-events:none;font-variant-numeric:tabular-nums}
+#scope{top:21px;max-width:58%;color:#d0e3ef}
+#scale-note{bottom:2px;width:90%;text-align:center;color:#e5d3b4}
+.cosmos .ruler{position:relative;display:grid;width:92%;margin:auto;padding:7px 0 17px}
+.cosmos .depth{position:static;inset:auto;transform:none;justify-content:space-between;gap:4px;background:transparent;backdrop-filter:none;border:0;padding:0}
+.cosmos .depth button{color:#bfccdc;font-size:14px;letter-spacing:.06em;padding:5px 9px;position:relative}
+.cosmos .depth button[aria-pressed=true]{color:var(--gold);background:none}
+.cosmos #length{height:20px;width:100%;direction:ltr;background:linear-gradient(90deg,#b9dfff70,#edc18a9e) center / 100% 1px no-repeat}
+.cosmos #length::-webkit-slider-runnable-track{background:linear-gradient(90deg,transparent calc(100% - 1px),#8bb6dc4a 0) center / 2.5% 50% repeat-x;height:18px}
+.cosmos #length::-webkit-slider-thumb{margin-top:3px;box-shadow:0 0 12px #ffb776}
+.cosmos .brief{padding:28px 8px 20px 0}
+.cosmos .stamp{font-size:clamp(14px,1.08vw,20px);letter-spacing:.06em}
+.cosmos .brief h2{font-size:clamp(31px,2.88vw,54px);margin:12px 0 18px}
+.cosmos #dispatch{line-height:1.91;max-width:27em}
+.cosmos .enter{gap:10px 21px;margin:16px 0 18px}
+#signal{border-left:1px solid #edc48785;padding:2px 0 2px 12px;margin:18px 0 0;color:var(--gold);font-size:13px}
+#markers button{position:absolute;font-size:13px;color:var(--text);padding:8px;white-space:nowrap;transform:translate(-50%,-100%);pointer-events:auto}
+#markers button,#markers a{line-height:1.4;text-shadow:1px 1px 4px #000,0 0 6px #000,0 0 14px #000;letter-spacing:.05em;background:radial-gradient(ellipse at center,#02061096 22%,transparent 76%);font-weight:500}
+#markers button:focus-visible,#markers button:hover,#markers a:hover{color:var(--gold)}
+.cosmos #traces{gap:5px 16px;max-width:440px}
+.cosmos #traces>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.readout{display:flex;align-items:center;gap:24px;font-size:13px;color:var(--dim)}
+.readout label{flex:none}
+#timing{color:#c8daeb;flex:1}
+#compare{margin-left:auto;color:var(--ice);white-space:nowrap}
+.cosmos .clock{font-variant-numeric:tabular-nums;border-top:1px solid var(--rule);padding-top:8px}
+.cosmos .timebar{padding:5px 0}
+.track{position:relative;flex:1;height:34px;display:grid;align-items:center;min-width:0}
+#ticks{position:absolute;inset:0 6px;pointer-events:none}
+#ticks i{position:absolute;width:1px;height:10px;top:12px;background:#a9cde8a9}
+#time{position:relative;width:100%}
+.cosmos .dates{padding-bottom:15px}
+.cosmos .sky-note{padding-top:13px}
+.cosmos dialog{width:min(620px,92vw);max-height:88dvh;padding:clamp(16px,3vw,38px);margin:auto;border:1px solid #7c9ebe50;background:linear-gradient(135deg,#132539,#050d19 72%);color:var(--text);overscroll-behavior:contain}
+.cosmos dialog::backdrop{background:#000b;backdrop-filter:blur(12px)}
+.cosmos dialog h2{font:600 28px var(--serif);padding-right:40px}
+.cosmos .exit{position:absolute;right:15px;top:14px;padding:4px 12px;color:var(--ice);font-size:24px}
+.cosmos dialog p,#saved-route{display:block;color:var(--dim);font-size:13px;margin:12px 0 20px}
+.epoch-line{display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;gap:4px 14px;text-align:left;border-top:1px solid var(--rule);padding:10px 0}
+.epoch-line b{font:16px var(--editor);color:var(--gold)}
+.epoch-line small{grid-column:1/-1;color:var(--dim);font-size:13px}
+.pick,.cosmos .actions,#stops li{display:flex;align-items:center;gap:12px}
+.pick select{max-width:calc(100% - 80px);flex:1}
+#add-stop{color:var(--gold);margin-left:auto;font-size:14px}
+#stops{margin:18px 0 24px;max-height:37dvh;overflow:auto;list-style:none;overscroll-behavior:contain}
+#stops li{padding:6px 0;border-top:1px solid var(--rule);font:16px var(--serif);gap:4px}
+#stops span{margin-right:auto}
+#stops button{flex-shrink:0;padding:6px 9px;min-width:30px;color:var(--ice)}
+#stops button:last-child{color:var(--gold)}
+.cosmos .actions{flex-wrap:wrap}
+.actions .cta{font-size:14px;min-height:42px;padding-inline:16px}
+#manual-link{width:100%;font:13px var(--latin);color:var(--ice)}
+@media(max-width:1080px){
+ .cosmos .flight-top{gap:18px}
+ .cosmos .flight-top label{gap:6px}
+ .cosmos .enter{gap:10px 13px}
+ .cosmos .enter .more{font-size:13px;gap:3px}
+}
+@media(max-width:840px){
+ .cosmos .flight{grid-template-columns:100%;padding-top:calc(var(--mast) + 2px);gap:0}
+ .cosmos .flight-top{display:grid;grid-template-columns:1fr auto;gap:3px 8px;padding-bottom:6px}
+ .cosmos h1{font-size:20px}
+ .cosmos :is(#route,#eye){max-width:56vw;padding-top:5px;padding-bottom:5px}
+ .cosmos .flight-top label:last-of-type{justify-content:flex-end}
+ #plan{grid-area:1/2;text-align:right;font-size:13px}
+ .cosmos .telescope{height:clamp(325px,44svh,490px);min-height:0;margin:0 -4vw}
+ .cosmos .ruler{width:94%;padding:0 0 4px}
+ .cosmos .depth{gap:0}
+ .cosmos .depth button{font-size:12px;padding:5px 6px}
+ #scope{font-size:11px;left:4%;top:12px;line-height:1.4;max-width:54%}
+ .lens-tools{right:3.5%;top:5px;font-size:11px}
+ #scale-note{font-size:10px;left:3%;width:94%}
+ .cosmos .brief{padding:11px 0 16px}
+ .cosmos .stamp{font-size:13px}
+ .cosmos .brief h2{font-size:clamp(24px,6.7vw,36px);margin:7px 0}
+ .cosmos .enter{margin:10px 0 8px}
+ .cosmos #dispatch,.cosmos #traces{max-width:none}
+ #signal{margin-top:10px;font-size:12px}
+ .readout{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:12px}
+ #dial{font-size:13px;padding:3px 16px 3px 0}
+ #timing{grid-area:2/1/2/-1;font-size:12px}
+ .cosmos .sky-note,.cosmos .dates{padding-block:7px}
+ .cosmos .clock{padding-top:5px}
+ .cosmos .sky-note{font-size:12px}
+ .cosmos #markers>*{font-size:12px}
+ .deep-field{height:70svh;mask-image:linear-gradient(transparent,#000 25%,#000 65%,transparent)}
+ .cosmos:before{background:linear-gradient(0deg,#02060d,transparent 75%,#02060dc7)}
+ .epoch-line b{font-size:14px}
+}
+@media(max-width:365px){.cosmos .depth button{padding-inline:4px}.cosmos .enter .more{font-size:12px}.cosmos .enter{gap:7px}#stops li{font-size:14px}}
+
+#match-event[aria-pressed=true]{color:var(--gold)}
+#expand-sky{font-size:20px;width:34px;line-height:1;border:0}
+.cosmos[data-eye="1"]{--gold:#9bcffa}
+.cosmos[data-eye="2"]{--gold:#ffc387}
+.cosmos[data-eye="3"]{--gold:#77e1ce}
+.cosmos[data-eye="4"]{--gold:#e9b4fb}
+.cosmos[data-eye="5"]{--gold:#f4e7a6}
+.cosmos:not([data-eye="0"]) :is(#signal,#eye){color:var(--gold)}
+.cosmos:not([data-eye="0"]) .brief{border-left:1px solid color-mix(in srgb,var(--gold) 34%,transparent);padding-left:clamp(15px,1.6vw,30px)}
+#veil{display:none;position:absolute;right:2.5vw;top:70px;z-index:2;color:var(--text);font-size:13px;text-shadow:0 1px 5px black;min-height:38px;padding:0 9px}
+.cosmos .telescope:is(.windowed,:fullscreen){
+ position:fixed;inset:0;margin:0;grid-area:auto;z-index:110;width:100%;height:100dvh;min-height:0;
+ background:radial-gradient(ellipse at center,#07152859,#020610b0),#030810;
+ padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)
+}
+.telescope:is(.windowed,:fullscreen)::before{
+ content:"";position:absolute;inset:0;z-index:-1;background:var(--deep) center/cover;opacity:.42
+}
+.telescope:is(.windowed,:fullscreen) #veil{display:block}
+.telescope:is(.windowed,:fullscreen) #model{mask-image:none}
+.telescope:is(.windowed,:fullscreen) .ruler{max-width:1080px}
+body:has(.telescope.windowed){overflow:hidden}
+body:has(.telescope.windowed) .mast{visibility:hidden}
+.cosmos .telescope.quiet{grid-template-rows:1fr}
+.telescope.quiet :is(.ruler,.lens-tools,#scope,#scale-note,#markers){display:none}
+.telescope.quiet #veil{top:12px;opacity:0;transition:opacity .3s}
+.telescope.quiet #veil:is(:focus-visible,:hover),.telescope.quiet.awake #veil{opacity:1}
+@media(max-width:970px){
+ .cosmos .lens-tools{gap:6px}
+ .cosmos #scope{max-width:45%;font-size:11px;letter-spacing:0}
+}
+@media(max-width:510px){
+ .cosmos .lens-tools{gap:4px}
+ .cosmos #scope{max-width:calc(94% - 172px)}
+ .cosmos .lens-tools button{padding:2px}
+ .cosmos:not([data-eye="0"]) .brief{border:0;padding-left:0}
+ #veil{top:52px}
+}
+@media(max-width:350px){
+ .cosmos #scope{font-size:10px}
+ .cosmos .depth button{padding-inline:3px}
+}

@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import {pageUrl,events} from '../lib/data.mjs';
+import {intervals,lanes} from '../lib/eons.mjs';
+import {dossier} from '../lib/signals.mjs';
+import {milestones} from '../lib/clocks.mjs';
+import {fleetRoute} from '../lib/chronology.mjs';
+import '../styles/eons.css';
+const first=intervals[4];
+const visits=lanes.map(([name,eye,list])=>list.map(([when,how,id])=>{
+  const {seen,via,text,asset,task}=dossier(events,events.findIndex(e=>e.id===id),eye);
+  if(!seen)throw new Error(name+' 无观测 '+id);
+  return {when,how,name,id,eye,via,text,asset,task};
+}));
+---
+<Base title="时间深处 · 三体宇宙" art="blue" description="对照六组时间读数。蓝星过去一千八百多万年，亨特号只经历了十六天。沿五条历史回看不同世界实际收到的消息。">
+<section class="aeon" data-base={pageUrl('/')}>
+  <div class="eon-field">
+    <img id="eon-cover" src={pageUrl('/universe/blue.webp')} alt="" fetchpriority="high"/>
+    <canvas id="eon-film" aria-hidden="true"></canvas>
+    <canvas id="eon-art" aria-label="场景画面，拖动或用方向键改变视点" tabindex="0"></canvas>
+  </div>
+  <div class="eon-type wrap">
+    <header><h1>时间深处</h1>
+      <nav aria-label="选择时间对照">{intervals.map(({name,id},n)=><button data-interval={id} aria-pressed={id===first.id}><span>0{n+1}</span>{name}</button>)}</nav>
+    </header>
+    <div class="eon-story" aria-live="polite">
+      <h2 id="period-title">{first.title}</h2>
+      <p id="period-lead">{first.lead}</p>
+    </div>
+    <div class="dual-time">
+      {first.pair.map(([who,n,u],i)=><div>
+        <span data-clock={i}>{who}</span><strong data-value={i}>{n}</strong><small data-unit={i}>{u}</small>
+        <div class="duration" aria-hidden="true"><i></i></div>
+      </div>)}
+      <button aria-pressed="true" id="eon-unit">对数刻度 ⇄</button>
+    </div>
+    <div class="eon-axis">
+      <button id="flow" aria-label="播放时间片段" aria-pressed="false">▶</button>
+      <input aria-label="镜头进度" type="range" min="0" max="1000" id="passage"/>
+      <a id="eon-reel" class="more" href={pageUrl('/scenes/?scene=miss')}>完整场景 <Icon name="diagonal" size={16}/></a>
+      <div id="eon-cuts"></div>
+    </div>
+  </div>
+</section>
+<section class="eon-context wrap">
+  <div><h2 id="period-finding">{first.verdict}</h2>
+   <p id="period-note">{first.note}</p>
+   <p id="period-scale"></p>
+  </div>
+  <div class="eon-links">
+    <a id="eon-observer" href={pageUrl('/cosmos/?event=stone&eye=5')}>切换到当事人视角 <Icon name="diagonal" size={19}/></a>
+    <a id="eon-event" href={pageUrl('/timeline/#stone')}>展开事件记录 <Icon name="diagonal" size={19}/></a>
+    <a id="eon-lab" href={pageUrl('/voyage/')}>比较飞船和地球的钟 <Icon name="diagonal" size={19}/></a>
+  </div>
+</section>
+<section id="approach" class="eon-history approach wrap">
+  <div class="section-head"><h2>远征走到哪里了？</h2>
+    <a class="more" href={pageUrl('/cosmos/?route='+fleetRoute+'&follow=1')}>沿航线回看 <Icon name="diagonal" size={17}/></a>
+  </div>
+  <p>危机纪元第 3 年到第 20 年，舰队只接近了 0.06 光年。等到水滴撞穿第一艘人类战舰，三体第一舰队还在 2.10 光年之外。选择一个年份，在星图中对照当时的人类世界。</p>
+  <div class="fleet-table">
+    <header aria-hidden="true"><span>危机纪元</span><span>太阳系<i></i>第 3 年舰位</span><span>剩余光年</span><span>同期事件</span></header>
+    {milestones.map(({year,remaining,id,name})=>
+      <a href={pageUrl('/cosmos/?route='+fleetRoute+'&follow=1&event='+id)}>
+        <span>{year} 年</span>
+        <i aria-hidden="true" style={'--flight:'+remaining/milestones[0].remaining*100+'%'}><b></b></i>
+        <strong>{remaining.toFixed(2)}<small> 光年</small></strong>
+        <span>{name}<Icon name="diagonal" size={15}/></span>
+      </a>
+    )}
+  </div>
+  <small>距离取自《黑暗森林》六个纪年标题。横线只比较剩余距离，行距不表示时间。</small>
+</section>
+<section id="histories" class="eon-history wrap">
+  <div class="section-head"><h2>分岔的历史</h2><a class="more" href={pageUrl('/cosmos/')}>进入星图 <Icon name="diagonal" size={17}/></a></div>
+  <p>选择一处转折，查看当时能拿到的证据。每条线按自己的经历排序，纵向没有对齐年份。清理者的旧信号由同一次检索回看。</p>
+  <script type="application/json" id="history-data" set:html={JSON.stringify(visits.flat())}/>
+  {visits.map(list=><div class="history-row">
+   <h3>{list[0].name}</h3>
+   <div>{list.map(({when,how,id,eye})=><button data-history={eye+'-'+id} aria-pressed="false"><b>{when}</b><span>{how}</span></button>)}</div>
+  </div>)}
+  <dialog id="history-window" aria-labelledby="history-who">
+     <form method="dialog"><button type="submit" aria-label="关闭">×</button></form>
+     <small id="history-kind"></small><h3 id="history-who"></h3>
+     <p id="history-text"></p><p id="history-via"></p>
+     <a class="more" id="history-go">沿这条历史继续 <Icon name="diagonal" size={17}/></a>
+  </dialog>
+</section>
+<script>import '../lib/epochs.js';</script>
+</Base>

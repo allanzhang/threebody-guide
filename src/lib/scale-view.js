@@ -1,4 +1,6 @@
+import {replaceAddress} from './address.js';
 import { atOneCentimeter, formatLength, scales, logAt, logPercent, nearestIndex } from './scale.mjs';
+import {remember} from './journal.js';
 import { cloudRenderer } from './space/cloud.js';
 
 const $ = selector => document.querySelector(selector);
@@ -46,7 +48,7 @@ function tour(on) {
   request();
 }
 function present(index) {
-  const s=scales[index];
+  const s=scales[index];remember('scale:'+s.id);
   articles.forEach((article,i)=>article.hidden=i!==index);
   rows.forEach((row,i)=>row.classList.toggle('here',i===index));
   $('#smaller').disabled=!index;
@@ -54,9 +56,9 @@ function present(index) {
   canvas.setAttribute('aria-label',s.name+'的三维示意，可拖动旋转');
   slider.setAttribute('aria-valuetext',s.name+'，'+s.measure+s.label);
 }
-function remember() {
+function writeScaleHash() {
   const key='#'+scales[current].id;
-  if(location.hash!==key) history.replaceState(null,'',key);
+  if(location.hash!==key) replaceAddress(key);
 }
 function select(index,{animate=true,save=true,auto=false}={}) {
   if(!auto) tour(false);
@@ -66,7 +68,7 @@ function select(index,{animate=true,save=true,auto=false}={}) {
   elapsed=0;
   present(current);
   slider.value=String(next);
-  if(save) remember();
+  if(save) writeScaleHash();
   yaw=pitch=0;
   if(animate&&!motion.matches&&visible&&previous!==current&&renderer) {
     animation={previous,from:level,to:next,age:0,duration:Math.min(.94,.36+Math.abs(next-level)*.073)};
@@ -135,7 +137,7 @@ slider.oninput=()=>{
   animation=null;
   mark(log);
   if(current!==i) {
-    current=i; present(i); remember(); yaw=pitch=0; paint();
+    current=i; present(i); writeScaleHash(); yaw=pitch=0; paint();
   }
 };
 const snap = () => select(nearestIndex(slider.valueAsNumber),{animate:false});

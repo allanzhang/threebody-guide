@@ -13,7 +13,7 @@ export const characters = load('characters');
 export const archives = load('archives');
 export const chapters = load('chapters');
 export const links = load('links');
-export const categories={civilization:'文明',place:'地点',ship:'舰船'};
+export const categories={civilization:'文明',organization:'组织',place:'地点',ship:'舰船'};
 export const readings = load('readings');
 
 const index = (list) => new Map(list.map((x) => [x.id, x]));
@@ -93,6 +93,7 @@ const CHAR_GROUPS = [
   { key: 'face', title: '面壁与执剑' },
   { key: 'eto', title: '地球三体组织与异星文明' },
   { key: 'support', title: '星舰与远航' },
+  { key: 'story', title: '云天明童话中的人物' },
 ];
 export function characterGroups() {
   return CHAR_GROUPS.map((g) => ({

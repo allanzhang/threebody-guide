@@ -1,5 +1,8 @@
 import { searchEntries } from './search.mjs';
 import { setupReceiver } from './receiver.js';
+import { remember } from './journal.js';
+const entry=document.querySelector('.opening .utility [data-save],.dossier .lead [data-save]');
+if(entry)remember(entry.dataset.save);
 
 const mast = document.querySelector('#mast');
 const hamburger = mast.querySelector('.hamburger');

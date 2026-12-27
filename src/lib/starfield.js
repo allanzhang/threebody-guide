@@ -59,8 +59,9 @@ export function createStarfield(canvas, opts = {}) {
     H = Math.max(1, Math.round(rect.height));
     canvas.width = W * dpr;
     canvas.height = H * dpr;
-    canvas.style.width = `${W}px`;
-    canvas.style.height = `${H}px`;
+    // CSS 尺寸在容器布局更新时立即跟随，像素缓冲区按实际尺寸重建。
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const count = pickDensity(o.density, isMobile());
     stars = makeStars(W, H, count);
@@ -104,13 +105,15 @@ export function createStarfield(canvas, opts = {}) {
       }, { rootMargin: '120px' })
     : null;
 
+  const sizeObserver=typeof ResizeObserver==='undefined'?null:new ResizeObserver(resize);
   const onScroll = () => { scrollY = motion.matches ? 0 : window.scrollY; };
   const refresh = () => { if (motion.matches || document.hidden) stop(); else start(); };
   function mount() {
     resize();
     motion.addEventListener('change', refresh);
     document.addEventListener('visibilitychange', refresh);
-    window.addEventListener('resize', resize);
+    if(sizeObserver)sizeObserver.observe(canvas.parentElement);
+    else window.addEventListener('resize',resize);
     window.addEventListener('scroll', onScroll, { passive: true });
     if (io) io.observe(canvas);
     else { visible = true; start(); }
@@ -119,6 +122,7 @@ export function createStarfield(canvas, opts = {}) {
     stop();
     motion.removeEventListener('change', refresh);
     document.removeEventListener('visibilitychange', refresh);
+    sizeObserver?.disconnect();
     window.removeEventListener('resize', resize);
     window.removeEventListener('scroll', onScroll);
     if (io) io.disconnect();

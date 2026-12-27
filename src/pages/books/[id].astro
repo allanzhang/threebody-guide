@@ -1,5 +1,7 @@
 ---
-import { books, events, eventById, characterById, pageUrl } from '../../lib/data.mjs';
+import {sceneFor} from '../../lib/chronology.mjs';
+import {scenePath} from '../../lib/cues.mjs';
+import { books, chapters, events, eventById, characterById, pageUrl } from '../../lib/data.mjs';
 import { relatedReadings, romans, artwork } from '../../lib/editorial.mjs';
 import Feature from '../../components/Feature.astro';
 import Icon from '../../components/Icon.astro';
@@ -12,7 +14,9 @@ export function getStaticPaths() {
 }
 const { item, i } = Astro.props;
 const timeline = events.filter(e=>e.bookId===item.id);
-const toc = [['start','阅读线索'],['people','主要人物'],['events','本卷纪事'],['topics','核心概念'],['essays','延伸阅读']];
+const outline=chapters.map((p,index)=>({...p,index})).filter(p=>p.bookId===item.id);
+const description=['按 35 章与尾声的顺序排列。','原著分序章及上、中、下部。这里依照叙事转折细分为 25 段。','按全卷六部中的纪年与地点排列。开卷年表和摘引随相关段落对读。'][i];
+const toc = [['start','阅读线索'],['directory','分段目录'],['people','主要人物'],['events','本卷纪事'],['topics','核心概念'],['essays','延伸阅读']];
 const next = books[(i+1)%books.length];
 const coverPath = pageUrl('/books/'+next.id+'/');
 ---
@@ -20,6 +24,24 @@ const coverPath = pageUrl('/books/'+next.id+'/');
    meta={timeline.length+' 个事件'} saveId={'book:'+item.id} toc={toc}>
   <a slot="more" class="more" href={pageUrl('/graph/#book:'+item.id)}><Icon name="graph" size={17}/> 本卷图谱</a>
   <a class="jump" href={pageUrl("/reader/?book="+item.id)}><Icon name="book"/>按原著顺序阅读 · 可设置剧透进度</a><section class="passage" id="start"><h2>阅读线索</h2><p>{item.opener}</p></section>
+  <section id="directory" class="passage">
+    <h2>分段目录</h2>
+    <details class="volume-index"><summary>展开本卷 {outline.length} 段导读与关联场景</summary>
+      <p>{description} 下列标题为本站导读，含本卷剧透。</p>
+      {outline.map((part,n)=>{
+        const shots=new Map();
+        part.events.forEach(id=>{const shot=sceneFor(id);if(shot&&!shots.has(shot[0]))shots.set(shot[0],[id,shot[1]])});
+        return <div class="volume-part">
+          <a href={pageUrl('/reader/?part='+(part.index+1))}>
+            <span>{String(n+1).padStart(2,'0')}</span>
+            <div><small>{part.section} · {part.clue}</small><strong>{part.title}</strong></div>
+            <Icon name="arrow" size={16}/>
+          </a>
+          {!!shots.size&&<nav aria-label={part.title+'的场景'}>{[...shots].map(([key,[id,title]])=><a href={pageUrl(scenePath(key,id))}><Icon name="play" size={14}/>{title}</a>)}</nav>}
+        </div>
+      })}
+    </details>
+  </section>
   {item.guide.map(([h,p,event],n)=>
     <section class="passage">
       <h2><em>{romans[n]}</em>{h}</h2>
@@ -69,4 +91,18 @@ const coverPath = pageUrl('/books/'+next.id+'/');
     li :global(svg) { grid-area:1/2/3/3; }
     .chapter-link img { object-position:66% center; }
   }
+  .volume-index summary{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-block:1px solid var(--rule);color:var(--gold);font-size:16px}
+  .volume-index summary::after{content:'＋'}
+  .volume-index[open] summary::after{content:'−'}
+  .volume-index[open] p{color:var(--dim);font-size:14px;margin:17px 0}
+  .volume-part{border-bottom:1px solid var(--rule);padding:16px 0;line-height:1.65}
+  .volume-part>a{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:15px}
+  .volume-part>a:hover,.volume-part nav a:hover{color:var(--gold)}
+  .volume-part div{display:grid;gap:4px}
+  .volume-part span{font:17px var(--editor);color:var(--gold)}
+  .volume-part small{color:var(--dim);font-size:13px}
+  .volume-part strong{font:500 19px/1.5 var(--serif)}
+  .volume-part nav,.volume-part nav a{display:flex;gap:5px 13px;align-items:center;flex-wrap:wrap;font-size:14px}
+  .volume-part nav{padding:7px 0 0 39px;color:var(--ice)}
+  .volume-part nav a{gap:6px;min-height:31px}
 </style>
