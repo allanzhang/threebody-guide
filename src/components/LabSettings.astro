@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+const {model}=Astro.props;
+const {id,params}=model;
+const titles={signal:'改变回信的时间',choice:'换一组博弈条件'};
+const modal=id in titles;
+---
+{modal&&<button class="lab-btn tune" aria-haspopup="dialog" aria-controls={'set-'+id}>
+ <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+  <path d="M2 7h4m6 0h10M2 17h10m6 0h4"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/>
+ </svg>
+ {id==='signal'?'调整条件':'调整假设'}
+</button>}
+{modal?<dialog class="lab-settings" id={'set-'+id} aria-labelledby={'set-title-'+id}>
+  <form method="dialog">
+    <div class="lab-row"><h3 id={'set-title-'+id}>{titles[id]}</h3>
+      <button class="dismiss" aria-label="关闭设置"><Icon name="close" size={22}/></button>
+    </div>
+    <p>{id==='signal'?'电波每年走一光年。把两个世界拉远一点，或者让对方想一想再回答。':'如果交流能带来更多知识，你还会选择沉默吗？损失越低越好，负数代表净收益。'}</p>
+    <div class="calibrate">
+     {params.map(([name,unit,min,max,value])=><label>{name}<span><output>{value}</output> {unit}</span>
+       <input type="range" class="sky-range" min={min} max={max} value={value} aria-label={name}/></label>)}
+    </div>
+    <p class="preview" role="status"></p>
+    <div class="lab-row">
+      <button class="reset" type="button"><Icon name="reset" size={16}/>恢复初值</button>
+      <button class="lab-btn primary">完成</button>
+    </div>
+  </form>
+</dialog>:<div class="direct-settings">
+ <div class="calibrate">
+  {params.map(([name,unit,min,max,value])=><label>{name}<span><output>{value}</output> {unit}</span>
+    <input type="range" class="sky-range" min={min} max={max} value={value} aria-label={name}/></label>)}
+ </div>
+ <button class="reset" type="button"><Icon name="reset" size={16}/>恢复初值</button>
+</div>}

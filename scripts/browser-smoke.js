@@ -83,10 +83,13 @@ async page => {
     await visit('lab/');
     for(const id of ['signal','choice','domain','slice']){
       await click('#'+id);
+      const tune=at('[data-test="'+id+'"] .tune');
+      if(await tune.count())await tune.click();
       const loc=at('[data-test="'+id+'"] input').first();
       const val=await loc.inputValue();await loc.press('End');
       await click('[data-test="'+id+'"] .reset');
       check(await loc.inputValue()===val,'实验复位 '+id);
+      if(await tune.count())await page.keyboard.press('Escape');
     }
     await visit('archives/space/');
     await click('.toc .more');

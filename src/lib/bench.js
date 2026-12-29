@@ -1,58 +1,139 @@
-import {demoMonths,sunAt,echo,game,domain,rounds,moves,simulate,riddles,quorum,members} from './lab.mjs';
-const tabs=[...document.querySelectorAll('.tabs button')],panels=[...document.querySelectorAll('[data-test]')];
-function show(id){
- const active=tabs.find(b=>b.id===id)||tabs[0];
- tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===active)));
- panels.forEach(el=>el.hidden=el.dataset.test!==active.id);
-}
-for(const b of tabs)b.onclick=()=>{show(b.id);history.replaceState(null,'','#'+b.id)};
-show(location.hash.slice(1));
-window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
-for(const el of panels){
- const inputs=[...el.querySelectorAll('.calibrate input')],chart=el.querySelector('.chart');
- if(!chart)continue;
- const row=(name,value,pct)=>{
-   const div=document.createElement('div'),b=document.createElement('b');
-   b.textContent=value;div.append(name,b);div.style.setProperty('--value',Math.min(100,Math.max(0,pct))+'%');chart.append(div);
- };
- function update(){
-   chart.replaceChildren();
-   const [a,b,c,d]=inputs.map(x=>{
-     const v=+x.value;
-     x.style.setProperty('--fraction',100*(v-x.min)/(x.max-x.min)+'%');x.parentElement.querySelector('output').textContent=v;
-     return v;
-   });
-   switch(el.dataset.test){
-    case 'signal':{
-      const dates=echo(a,b);
-      dates.forEach((y,i)=>row(['地球发射','对方收到','对方回复','地球收到'][i],y+' 年',100*(y-1971)/(dates[3]-1971)));
-      chart.append('从发出到收到答复，共 '+(dates[3]-1971)+' 年。');break;
-    }
-    case 'choice':{
-      const points=game(a,b,c);points[1]-=d;
-      const options=['沉默','回应','清理'];
-      points.forEach((s,i)=>row(options[i],Number(s.toFixed(1))+' 点',Math.abs(s)/2));
-      chart.append('此组假设下，损失最低的选择为'+options.filter((_,i)=>points[i]===Math.min(...points)).join('、')+'。负数表示净收益。');break;
-    }
-    case 'domain':{
-      const {seconds,trapped}=domain(a,b);
-      row('局部光速',a+' km/s',a);row('逃逸速度',b+' km/s',b);
-      row('跨越 1 天文单位',(seconds/86400).toFixed(1)+' 天',0);
-      chart.append(trapped?'达到小说中的封闭条件，外界无法再收到离境信号。':'尚未达到封闭条件。尝试进一步降低局部光速。');break;
-    }
-    case 'slice':{
-      const r=Math.sqrt(Math.max(0,b*b-a*a)),disc=document.createElement('i');
-      disc.style.setProperty('--diameter',Math.abs(a)>b?'0px':Math.max(2,r*1.55)+'px');
-      chart.append(disc);row('三维截面半径',Math.abs(a)>b?'不相交':r.toFixed(2),r);break;
-    }
-   }
- }
- el.querySelector('.reset').onclick=()=>{inputs.forEach(x=>x.value=x.defaultValue);update();if(el.dataset.test==='choice')run()};
- el.querySelector('.calibrate').oninput=()=>{update();if(el.dataset.test==='choice')run()};update();
-}
+import {demoMonths,sunAt,echo,game,domain,rounds,moves,simulate,riddles,quorum,members,fronts} from './lab.mjs';
+import {radio,blackDomain,sphere} from './lab-motion.js';
+import {replaceAddress} from './address.js';
 
 const $=id=>document.getElementById(id);
 const all=q=>[...document.querySelectorAll(q)];
+const tabs=all('.lab-reel button');
+const reel=document.querySelector('.lab-reel');
+const signal=radio(),edge=blackDomain();
+const slice=sphere(()=>update($('lab-slice')));
+const stop=()=>{signal.stop();edge.stop();slice.stop()};
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const arrows=all('[data-pan]');
+function edges(){
+  arrows[0].hidden=reel.scrollLeft<2;
+  arrows[1].hidden=reel.scrollLeft+reel.clientWidth>=reel.scrollWidth-2;
+}
+arrows.forEach(button=>button.onclick=()=>{
+  reel.scrollBy({left:reel.clientWidth*.72*Number(button.dataset.pan),behavior:motion.matches?'instant':'smooth'});
+});
+reel.addEventListener('scroll',edges,{passive:true});
+new ResizeObserver(edges).observe(reel);
+function show(id,manual=false){
+  const active=tabs.find(b=>b.id===id)||tabs[0];
+  stop();
+  tabs.forEach(b=>b.setAttribute('aria-pressed',String(b===active)));
+  all('[data-test],[data-extra]').forEach(el=>el.hidden=(el.dataset.test||el.dataset.extra)!==active.id);
+  const label=active.textContent.trim();
+  document.title=label+' · 宇宙实验室 · 三体宇宙';
+  const dx=active.getBoundingClientRect().left+active.offsetWidth/2-reel.getBoundingClientRect().left-reel.clientWidth/2;
+  reel.scrollBy({left:dx,behavior:manual&&!motion.matches?'smooth':'instant'});
+  if(manual){
+    replaceAddress('#'+active.id);
+    window.scrollTo({top:0,behavior:'instant'});
+  }
+}
+tabs.forEach((b,i)=>{
+ b.onclick=()=>show(b.id,true);
+ b.onkeydown=e=>{
+   const index={ArrowLeft:(i-1+tabs.length)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1}[e.key];
+   if(index===undefined)return;
+   e.preventDefault();
+   const dest=tabs[index];dest.focus({preventScroll:true});show(dest.id,true);
+ };
+});
+// 在画面上左右扫动换幕。将滑块、对话框、浏览器边缘返回手势留给系统。
+for(const stage of all('.lab-stage')){
+  let touch;
+  stage.addEventListener('touchstart',e=>{
+    const first=e.touches[0];
+    const ignore=e.touches.length!==1||first.clientX<26||first.clientX>innerWidth-26||
+      e.target.closest('button,a,input,select,summary,dialog,label');
+    touch=ignore?null:first;
+  },{passive:true});
+  stage.addEventListener('touchend',e=>{
+    if(!touch)return;
+    const dx=e.changedTouches[0].clientX-touch.clientX;
+    const dy=e.changedTouches[0].clientY-touch.clientY;
+    touch=null;
+    if(Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy)*2)return;
+    const i=tabs.findIndex(t=>t.id===stage.dataset.test);
+    const next=tabs[i+(dx<0?1:-1)];
+    if(next)show(next.id,true);
+  },{passive:true});
+}
+show(location.hash.slice(1));
+window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+window.addEventListener('pagehide',stop);
+const decisions=all('[data-choice]');
+let scores,minimum;
+const options=['沉默','回应','清理'];
+function decide(n){
+  const value=scores[n];
+  const outcome=['你熄灭灯火，等待陌生人走远。','你举起灯，发出了问候。','你先一步消除了陌生人的威胁。'][n];
+  const result=value<0?'收益 '+(-value):'损失 '+value;
+  $('decision').replaceChildren(outcome,document.createElement('br'),result+' 点。按当前假设，'+minimum+'最有利。');
+  decisions.forEach((b,i)=>{
+    b.setAttribute('aria-pressed',String(n===i));
+    b.querySelector('small').hidden=false;
+  });
+}
+decisions.forEach((btn,i)=>btn.onclick=()=>decide(i));
+$('start-rounds').onclick=()=>{
+  const target=$('forecast');
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start'});
+};
+function update(el){
+ const [a,b,c,d]=[...el.querySelectorAll('.calibrate input')].map(x=>{
+   const v=Number(x.value);
+   x.style.setProperty('--fraction',100*(v-x.min)/(x.max-x.min)+'%');
+   x.parentElement.querySelector('output').textContent=v;
+   return v;
+ });
+ switch(el.dataset.test){
+  case 'signal':{
+    const dates=echo(a,b);
+    signal.set(dates);
+    el.querySelector('.preview').textContent=dates[3]+' 年收到回信，往返共 '+(dates[3]-dates[0])+' 年。';
+    break;
+  }
+  case 'choice':{
+    scores=game(a,b,c);scores[1]-=d;
+    scores=scores.map(s=>Number(s.toFixed(1)));
+    minimum=options.filter((_,i)=>scores[i]===Math.min(...scores)).join('、');
+    decisions.forEach((btn,i)=>btn.querySelector('small').textContent=(scores[i]<0?'收益 ':'损失 ')+Math.abs(scores[i])+' 点');
+    const selected=decisions.findIndex(btn=>btn.getAttribute('aria-pressed')==='true');
+    if(selected>=0)decide(selected);
+    el.querySelector('.preview').textContent='按这组假设，'+minimum+'最有利。';
+    break;
+  }
+  case 'domain':edge.set(domain(a,b),a,b);break;
+  case 'slice':slice.set(a,b);break;
+ }
+}
+for(const el of all('[data-test]')){
+ const controls=el.querySelector('.calibrate');
+ if(!controls)continue;
+ const dialog=el.querySelector('.lab-settings');
+ if(dialog){
+   el.querySelector('.tune').onclick=()=>{stop();dialog.showModal()};
+   dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+ }
+ function change(){
+   if(el.id==='lab-slice')slice.reset();
+   update(el);
+   if(el.id==='lab-choice')run();
+ }
+ el.querySelector('.reset').onclick=()=>{
+   for(const x of controls.querySelectorAll('input'))x.value=x.defaultValue;
+   change();
+ };
+ controls.oninput=change;
+ update(el);
+}
+
 let plan=[];
 const signed=n=>n>0?'+'+n:String(n);
 function run(){
@@ -157,10 +238,13 @@ function phase(n){
  all('[data-phase]').forEach((el,i)=>el.setAttribute('aria-pressed',String(n===i)));
  all('[data-window]').forEach((el,i)=>el.hidden=n!==i);
  $('vote-pane').hidden=n!==3;
+ $('minute-stamp').textContent=fronts[n].stamp;
+ $('minute-stamp').hidden=n===1;
 }
 all('[data-phase]').forEach((el,i)=>el.onclick=()=>phase(i));
 const ballot=$('ballot');
 function tally(value){
+ all('[data-vote]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.vote)===value)));
  ballot.value=value;ballot.style.setProperty('--fraction',value*100/members+'%');
  $('vote-count').textContent=value;
  $('vote-result').textContent=value>=quorum?'达到 '+quorum+' 票门槛，按规则可以广播。':'距广播门槛还差 '+(quorum-value)+' 票。';
@@ -191,6 +275,8 @@ const sunlight=()=>{
  }[state];
  $('sun-state').textContent=title;$('sun-report').textContent=text;
  $('sun-wait').textContent=interrupted&&months>=delay?'已接收 '+Math.round(received*100)+'%':'光程 '+distance+' 年';
+ all('[data-elapsed]').forEach((b,i)=>b.setAttribute('aria-pressed',String(months===[0,delay,duration][i])));
+ $('lab-sunlight').dataset.state=state;
  const end=480*received;
  let path='M0 14',y=14;
  for(let x=1;x<=end;x++){

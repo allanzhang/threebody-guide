@@ -4,12 +4,12 @@ import {pageUrl} from '../lib/data.mjs';
 import {artwork} from '../lib/editorial.mjs';
 import Icon from './Icon.astro';
 ---
-<div id="forecast">
+<div id="forecast" tabindex="-1">
   <div class="sim-heading">
-    <div><span class="experiment">交互推演 · 八轮通信</span><h3>你收到的，是几年前的回答？</h3></div>
+    <div><span class="experiment">黑暗森林 · 八轮通信</span><h3>你收到的，是几年前的回答？</h3></div>
     <div class="sim-changes"><button id="undo-turn" disabled>撤回一步</button><button id="fresh">重新开局 <Icon name="reset" size={15}/></button></div>
   </div>
-  <p class="preface">上一张图只比较一次选择。现在给两个文明十六年，每两年行动一次。你能看到自己的全部决策，关于对方的认识却始终滞后。改变任一假设，沿用已选行动重新推算。</p>
+  <p class="preface">你有八次机会，每两年做一次选择。试着先发出问候，再保持沉默，等一等来自另一颗星的答案。改动条件后，之前的选择会按新条件重新推演。</p>
   <div class="sim-setup">
     <label>两地距离<select id="apart">{[1,2,3,4,5,6].map(v=><option value={v} selected={v===4}>{v} 光年</option>)}</select></label>
     <label>对方的策略<select id="reply-type">{replies.map((r,i)=><option value={i}>{r}</option>)}</select></label>
@@ -27,7 +27,7 @@ import Icon from './Icon.astro';
   </div>
   <ol id="journal" reversed></ol>
   <details class="assumptions">
-   <summary>展开模型假设和计算方法</summary>
+   <summary>每一轮的得失怎么算？</summary>
    <p>这是本站自拟的思想实验，可以出现负储备。沿用上方的风险、清理代价、暴露损失和合作收益四个参数。初始储备 100 点，技术水平都是 1。对方技术每年线性增加选择的初值比例，旧读数只展示相隔一个单程光时的观测。</p>
    <p>沉默不支出。投入研究花费 8 点，技术增加 0.35。问候立即扣除暴露损失。设双方都能立即处理来信，一次往返后才看到结果。首次知识交换获得完整合作收益，之后每次取三分之一并四舍五入，每次技术增加 0.2。选择追查时，本方损失为风险乘以对方收到信号时的技术，再除以本方此刻的技术并四舍五入。</p>
    <p>清理立即扣除直接代价和六成暴露损失，后者四舍五入。这里假设它一定会终止联系，行动与结果按光速往返，收到确认时结束本局。第八轮后仍在途的结果不计入储备。对方策略由你指定，结局只能用来检验这些假设。</p>

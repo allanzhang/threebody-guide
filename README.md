@@ -81,6 +81,7 @@ npm run preview -- --host 127.0.0.1 --port 4322
 ```bash
 playwright-cli -s=threebody-qa open http://127.0.0.1:4322/threebody-guide/ --browser=chrome
 playwright-cli -s=threebody-qa run-code --filename=scripts/browser-smoke.js
+playwright-cli -s=threebody-qa run-code --filename=scripts/browser-lab.js
 playwright-cli -s=threebody-qa run-code --filename=scripts/browser-story.js
 playwright-cli -s=threebody-qa run-code --filename=scripts/browser-continuity.js
 playwright-cli -s=threebody-qa run-code --filename=scripts/browser-world.js
@@ -95,6 +96,7 @@ playwright-cli -s=threebody-first close
 ```
 
 - `browser-smoke` 检查阅读、收藏、检索、图谱、实验、航行和小屏导航。
+- `browser-lab` 核对七幕的画面与操作，覆盖信号收发、暂停、触屏尺寸、键盘切换、减少动态效果、成本假设、光速、截面、解谜和表决。
 - `browser-story` 检查全貌图、十问顺读、分步解读和完整事件往返、续读、并行纪年、防剧透提醒与七种宽度下的定位。
 - `browser-first-visit` 用独立会话从首页读完 95 段，检查防剧透图解、回看、跨卷、终章回顾与续读，再到主线核对双列图片、舰船去向与降维过程。
 - `browser-continuity` 遍历问题与纪元筛选，检查分步阅读、刷新与后退、术语弹窗的焦点恢复、按卷阅读和观察者可见内容。
