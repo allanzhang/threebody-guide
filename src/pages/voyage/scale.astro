@@ -4,9 +4,11 @@ import Base from '../../layouts/Base.astro';
 import StarField from '../../components/StarField.astro';
 import Icon from '../../components/Icon.astro';
 import { conceptById, pageUrl } from '../../lib/data.mjs';
-import { lightYear, limits, logAt, logPercent, ratio, scales, scientific } from '../../lib/scale.mjs';
+import { atOneCentimeter, formatLength, lightYear, limits, logAt, logPercent, ratio, scales, scientific } from '../../lib/scale.mjs';
 import '../../styles/scale.css';
 const start=scales.findIndex(d=>d.id==='galaxy');
+const comparison=[scales.find(s=>s.id==='earth'),scales[start]];
+const initial=formatLength(atOneCentimeter(comparison[0].metres,comparison[1].metres));
 const powers=Array.from({length:limits.max-limits.min+1},(_,i)=>limits.min+i);
 const code=i=>String(i+1).padStart(2,'0');
 const lyLabel=(lightYear/1e12).toLocaleString('zh-CN',{maximumSignificantDigits:4});
@@ -62,16 +64,16 @@ const lyLabel=(lightYear/1e12).toLocaleString('zh-CN',{maximumSignificantDigits:
         <canvas id="point-model" role="img" aria-label="银河系的三维示意"></canvas>
         <div class="view-commands">
           <span>拖动旋转</span>
-          <button type="button" class="circle" id="zoom-origin" title="复位视角" aria-label="复位视角"><Icon name="track" size={17}/></button>
+          <button type="button" class="circle" id="zoom-origin" disabled title="复位视角" aria-label="复位视角"><Icon name="track" size={17}/></button>
         </div>
       </div>
     </div>
     <div class="scale-strip js-only">
       <div class="stage-line">
         <div class="stage-controls">
-          <button class="circle" id="smaller" type="button" aria-label="上一个尺度"><Icon name="left" size={18}/></button>
-          <button id="start-tour" type="button" aria-pressed="false"><Icon name="play" size={16}/><Icon name="pause" size={16}/><span>自动漫游</span></button>
-          <button class="circle" id="larger" type="button" aria-label="下一个尺度"><Icon name="right" size={18}/></button>
+          <button class="circle" id="smaller" disabled type="button" aria-label="上一个尺度"><Icon name="left" size={18}/></button>
+          <button id="start-tour" disabled type="button" aria-pressed="false"><Icon name="play" size={16}/><Icon name="pause" size={16}/><span>自动漫游</span></button>
+          <button class="circle" id="larger" disabled type="button" aria-label="下一个尺度"><Icon name="right" size={18}/></button>
         </div>
         <span class="scale-tip">拖动标尺，每小格代表 10 倍</span>
         <a href="#scale-index" class="more">尺度表 <Icon name="down" size={16}/></a>
@@ -84,7 +86,7 @@ const lyLabel=(lightYear/1e12).toLocaleString('zh-CN',{maximumSignificantDigits:
           {scales.map((_,i)=><b style={'left:'+logPercent(logAt(i))+'%'}></b>)}
           <em></em>
         </div>
-        <input type="range" min={limits.min} max={limits.max} step=".001" value={logAt(start)} aria-label="从微观到宇宙的对数标尺"/>
+        <input disabled type="range" min={limits.min} max={limits.max} step=".001" value={logAt(start)} aria-label="从微观到宇宙的对数标尺"/>
       </div>
     </div>
     <noscript>下方尺度表可查阅全部数据。开启 JavaScript 后可以旋转模型，拖动标尺。</noscript>
@@ -98,9 +100,9 @@ const lyLabel=(lightYear/1e12).toLocaleString('zh-CN',{maximumSignificantDigits:
     </header>
     <div class="compare-scale js-only" role="group" aria-label="等比例换算">
       <div class="compare-controls">
-        {['earth','galaxy'].map((picked,k)=>
+        {comparison.map((picked,k)=>
           <Fragment>
-            {k===1&&<button type="button" id="swap-size" class="circle" aria-label="对调两个参照物" title="对调两个参照物">
+            {k===1&&<button type="button" id="swap-size" disabled class="circle" aria-label="对调两个参照物" title="对调两个参照物">
               <svg viewBox="0 0 24 24" width="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" aria-hidden="true">
                 <path d="M3 8H21l-4 -4M21 16H3l4 4"/>
               </svg>
@@ -108,19 +110,19 @@ const lyLabel=(lightYear/1e12).toLocaleString('zh-CN',{maximumSignificantDigits:
             <label>
               <span>{k===0?'假设以下长度是 1 厘米':'按相同比例换算'}</span>
               <div class="choose-size">
-                <select id={k===0?'length-from':'length-to'}>
-                  {scales.map((s,i)=><option value={i} selected={s.id===picked}>{s.name}</option>)}
+                <select disabled id={k===0?'length-from':'length-to'}>
+                  {scales.map((s,i)=><option value={i} selected={s.id===picked.id}>{s.name}</option>)}
                 </select>
                 <Icon name="down" size={15}/>
               </div>
-              <small data-measure={k}></small>
+              <small data-measure={k}>{picked.measure}</small>
             </label>
           </Fragment>
         )}
       </div>
       <output id="converted" for="length-from length-to">
         <span>换算后约为</span>
-        <strong></strong>
+        <strong>{initial.significand}{initial.exponent!==0&&<> × 10<sup>{initial.exponent}</sup></>} {initial.unit}</strong>
       </output>
     </div>
     <div class="scale-table-frame" tabindex="0" role="region" aria-label="参照长度与来源，可横向滚动">

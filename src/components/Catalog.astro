@@ -10,8 +10,8 @@ const type = people ? '人物' : '概念';
 <div class="catalog wrap">
   <div class:list={['catalog-tools','js-only',{illustrated:!people}]}>
     <div class="filters" role="group" aria-label={type+'分类'}>
-      <button type="button" data-filter="all" aria-pressed="true">全部 <small>{total}</small></button>
-      {groups.map(group=><button type="button" data-filter={group.key} aria-pressed="false">{group.title} <small>{group.items.length}</small></button>)}
+      <button type="button" disabled data-filter="all" aria-pressed="true">全部 <small>{total}</small></button>
+      {groups.map(group=><button type="button" disabled data-filter={group.key} aria-pressed="false">{group.title} <small>{group.items.length}</small></button>)}
     </div>
     <label><Icon name="search" size={18}/><input id="lookup" aria-label={'筛选'+type} type="search" placeholder={people?'姓名或身份':'概念或关键词'}/></label>
   </div>
@@ -72,7 +72,10 @@ const type = people ? '人物' : '概念';
     const top = document.querySelector('.catalog').getBoundingClientRect().top;
     if (remember && top<0) document.querySelector('.catalog').scrollIntoView({block:'start',behavior:'instant'});
   }
-  buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.filter)));
+  buttons.forEach(b=>{
+    b.addEventListener('click',()=>select(b.dataset.filter));
+    b.disabled=false;
+  });
   field.addEventListener('input',filter);
   document.querySelector('#clear-lookup').addEventListener('click',()=>{field.value='';select('all');field.focus();});
   window.addEventListener('hashchange',()=>select(location.hash.slice(1),false));

@@ -230,6 +230,8 @@ async page => {
     await click('#primary a[href$="/characters/"]');
     await show('#origin .persons');
     await at('#lookup').fill('程心');
+    // 允许在筛选脚本到达前输入，首次初始化后也必须应用已输入的关键词。
+    await show('[data-filter="all"]:enabled');
     check(await at('.record:visible').count()===1,'手机人物筛选');
     await click('.record:visible a');
     check(page.url()===base+'characters/cheng-xin/','手机档案入口');

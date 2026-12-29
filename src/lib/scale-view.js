@@ -213,9 +213,11 @@ $('#swap-size').onclick=()=>{
 };
 compare();
 window.addEventListener('pageshow',compare);
+from.disabled=to.disabled=$('#swap-size').disabled=false;
 
 initialize();
 resize();
+slider.disabled=play.disabled=$('#zoom-origin').disabled=false;
 locate();
 if(location.hash&&readStop()<0) select(current,{save:false,animate:false});
 new ResizeObserver(resize).observe(canvas);
