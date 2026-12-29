@@ -39,8 +39,8 @@ const companion={
     <canvas id="film-surface" aria-hidden="true"></canvas>
     <canvas id="optic" tabindex="0" aria-label="拖动或使用方向键旋转镜头，空格播放或暂停"></canvas>
     <header class="reel-head">
-      <h1><button id="open-reel" aria-haspopup="dialog" aria-controls="reel-menu" aria-label="史诗场景，选择场次"><Icon name="list" size={21}/>史诗场景 <span id="index-label">01 / {scenes.length}</span><Icon name="down" size={15}/></button></h1>
-      <div class="film-tools">
+      <h1><button id="open-reel" disabled aria-haspopup="dialog" aria-controls="reel-menu" aria-label="史诗场景，选择场次"><Icon name="list" size={21}/>史诗场景 <span id="index-label">01 / {scenes.length}</span><Icon name="down" size={15}/></button></h1>
+      <fieldset class="film-tools" disabled aria-label="画面设置">
         <button id="poster" title="查看剧照" aria-label="查看剧照" aria-pressed="false">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="9.5" r="1.7"/><path d="m3 17 5-4 4 3 5-6 5 6"/>
@@ -50,7 +50,7 @@ const companion={
         <button id="angle" title="切换机位" aria-pressed="false"><Icon name="orbit" size={20}/><span>切换机位</span></button>
         <button id="clean" title="隐藏界面" aria-label="隐藏界面"><Icon name="track" size={20}/><span>纯净观影</span></button>
         <button id="full" title="进入全屏" aria-label="进入全屏" aria-pressed="false"><Icon name="expand"/><Icon name="shrink"/></button>
-      </div>
+      </fieldset>
     </header>
     <button id="restore" hidden><Icon name="list" size={18}/>显示界面</button>
     <div id="projecting" role="status">正在布置镜头</div>
@@ -74,7 +74,7 @@ const companion={
       </div>
       <aside class="on-set"><span id="shot-mode" aria-live="polite"></span><span>拖动旋转 · 双击复位</span></aside>
       <footer class="film-clock">
-        <div class="deck">
+        <fieldset class="deck" disabled aria-label="播放控制">
           <button id="prev-film" title="上一幕" aria-label="上一幕"><Icon name="left" size={19}/></button>
           <button id="run" aria-label="播放场景" aria-pressed="false"><Icon name="play" size={19}/><Icon name="pause" size={19}/><span>播放本幕</span></button>
           <button id="next-film" title="下一幕" aria-label="下一幕"><Icon name="right" size={19}/></button>
@@ -82,19 +82,43 @@ const companion={
           <input id="scrub" type="range" aria-label="场景进度" min="0" max="1000" step="1" value="0"/>
           <output id="phase" for="scrub" aria-live="off">0%</output>
           <button id="sequence" aria-pressed="false" title="自动播放下一幕">连播<i></i></button>
-        </div>
+        </fieldset>
         <nav id="marks" aria-label="本幕关键瞬间"></nav>
       </footer>
     </div>
     <dialog id="reel-menu" aria-labelledby="reel-heading">
       <header><h2 id="reel-heading">选择场次</h2><button id="close-reel" aria-label="关闭选幕"><Icon name="close" size={25}/></button></header>
-      <div class="reel-list">
-        {scenes.map(([id,title],n)=><button type="button" data-film={n} data-art={cinemaPicture(id)} data-focus={stills[id][0]+'%'} data-alt={stills[id][1]} data-caption={stills[id][2]}>
+      <form class="reel-list" method="dialog">
+        {scenes.map(([id,title],n)=><button type="submit" value={id} data-film={n} data-art={cinemaPicture(id)} data-focus={stills[id][0]+'%'} data-alt={stills[id][1]} data-caption={stills[id][2]}>
           <img loading="lazy" width="528" height="297" src={cinemaPicture(id,true)} alt=""/>
           <span>{numbers[n]}</span><strong>{title}</strong>
         </button>)}
-      </div>
+      </form>
     </dialog>
+    <script is:inline>
+      // 让读者在播放器下载时就能选幕。原生对话框会记住这段时间内最后提交的场次。
+      {
+        const menu=document.getElementById('reel-menu');
+        const trigger=document.getElementById('open-reel');
+        const options=[...menu.querySelectorAll('[data-film]')];
+        const scene=new URLSearchParams(location.search).get('scene');
+        const mark=button=>{
+          for(const item of options)item.setAttribute('aria-pressed',String(item===button));
+          document.getElementById('index-label').textContent=button.querySelector('span').textContent+' / '+options.length;
+        };
+        mark(options.find(button=>button.value===scene)||options[0]);
+        menu.onsubmit=event=>mark(event.submitter);
+        trigger.onclick=()=>{
+          menu.showModal();
+          const current=menu.querySelector('[aria-pressed="true"]');
+          current.focus({preventScroll:true});
+          current.scrollIntoView({block:'nearest'});
+        };
+        document.getElementById('close-reel').onclick=()=>menu.close();
+        menu.addEventListener('click',event=>{if(event.target===menu)menu.close()});
+        trigger.disabled=false;
+      }
+    </script>
   </div>
 </section>
 <section class="wrap film-notes">

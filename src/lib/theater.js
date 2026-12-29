@@ -232,12 +232,7 @@ $('sequence').onclick=()=>{chain=!chain;$('sequence').setAttribute('aria-pressed
 $('prev-film').onclick=()=>choose(film-1);
 $('next-film').onclick=()=>choose(film+1);
 $('optic').ondblclick=()=>view.orient();
-$('open-reel').onclick=()=>{
- menu.showModal();buttons[film].focus({preventScroll:true});buttons[film].scrollIntoView({block:'nearest'});
-};
-$('close-reel').onclick=()=>menu.close();
-menu.addEventListener('click',e=>{if(e.target===menu)menu.close()});
-buttons.forEach((b,i)=>b.onclick=()=>{menu.close();choose(i)});
+menu.onsubmit=event=>choose(Number(event.submitter.dataset.film));
 const bare=on=>{
  theater.classList.toggle('bare',on);
  view.request();
@@ -275,7 +270,10 @@ screen.addEventListener('webglcontextlost',event=>{event.preventDefault();offlin
 window.addEventListener('pagehide',()=>{try{localStorage.setItem('threebody:reel',locationForFrame())}catch{}});
 const queryTime=params.get('t');
 const timestamp=queryTime&&/^\d{1,4}$/.test(queryTime)?Math.min(+queryTime,1000)/1000:undefined;
-choose(Math.max(0,scenes.findIndex(s=>s[0]===params.get('scene'))),timestamp,timestamp===undefined?!reduced.matches:false,params.get('angle')==='2',params.get('quiet')==='1');
+// 先选幕再加载播放器时，原链接的进度和机位已不再适用。
+if(menu.returnValue)choose(scenes.findIndex(([id])=>id===menu.returnValue));
+else choose(Math.max(0,scenes.findIndex(s=>s[0]===params.get('scene'))),timestamp,timestamp===undefined?!reduced.matches:false,params.get('angle')==='2',params.get('quiet')==='1');
+for(const controls of theater.querySelectorAll('fieldset[disabled]'))controls.disabled=false;
 let lighting=false;
 async function lightUp(){
  if(lighting||ready)return;

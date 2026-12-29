@@ -11,6 +11,29 @@ async page => {
   const go=path=>page.goto(base+path,{waitUntil:'load'});
   const at=s=>page.locator(s),click=s=>at(s).click(),on=s=>at(s).waitFor({state:'visible'});
   try{
+    // 延迟播放器脚本，验证读者能在播放器还未就绪时连续改选，并保留最后一次选择。
+    await page.setViewportSize({width:390,height:844});
+    let release;
+    const delayed=new Promise(resolve=>{release=resolve});
+    const player=/\/(?:scenes\.astro_astro_type_script[^/]*|theater)\.js(?:\?.*)?$/;
+    const holdPlayer=async route=>{await delayed;await route.continue()};
+    await page.route(player,holdPlayer);
+    try{
+      await page.goto(base+'scenes/?scene=end&t=983&angle=2',{waitUntil:'commit'});
+      await click('#open-reel');
+      await on('#reel-menu[open]');
+      check(await at('[data-film][value=end]').getAttribute('aria-pressed')==='true'&&await at('#angle').isDisabled(),'慢网首次选幕能识别原场次');
+      await click('[data-film][value=fleet]');
+      await click('#open-reel');
+      await click('[data-film][value=foil]');
+      check(!await at('#reel-menu').isVisible()&&await at('[data-film][value=foil]').getAttribute('aria-pressed')==='true','加载期间第二次选择生效');
+    }finally{
+      release();
+      try{await page.waitForLoadState('load')}
+      finally{await page.unroute(player,holdPlayer)}
+    }
+    await on('#theater[data-film="foil"]');
+    check(await at('#angle').isEnabled()&&await at('#angle').getAttribute('aria-pressed')==='false'&&await at('#scrub').inputValue()!=='983','启动后保持新场次并重置旧机位和进度');
     await page.setViewportSize({width:1120,height:762});
     await go('scenes/?scene=fleet&t=235');
     await on('#theater[data-film="fleet"]');

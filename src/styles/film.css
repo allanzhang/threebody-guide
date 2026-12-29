@@ -37,6 +37,8 @@
 #open-reel,.film-tools,.film-tools button,#restore,.film-links,.film-links a,.deck,.deck button{display:flex;align-items:center;justify-content:center}
 #open-reel,.film-tools button,#restore{gap:10px;min-height:42px;text-shadow:0 1px 12px #000}
 #index-label{font:500 13px/1.3 var(--latin);color:var(--gold);letter-spacing:.14em;margin-left:6px}
+.theater fieldset{border:0;min-inline-size:0}
+.theater fieldset:disabled :is(button,input){cursor:progress}
 .film-tools{gap:clamp(14px,2.2vw,39px);font-size:14px;color:#eef5fc}
 .film-tools [aria-pressed=true],#sequence[aria-pressed=true]{color:var(--gold)}
 #restore{position:absolute;right:var(--pad);top:calc(var(--mast) + 18px);z-index:2;border-radius:40px;color:#edf3ffcc;background:#08142785;padding:0 14px;font-size:13px;opacity:.46}
