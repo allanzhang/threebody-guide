@@ -85,6 +85,14 @@ async page=>{
   await click('#domain');
   await click('#escape-test');
   await page.waitForFunction(()=>document.getElementById('domain-story').textContent.includes('没能越过'));
+  check(await page.evaluate(()=>{
+    const center=selector=>{
+      const box=document.querySelector(selector).getBoundingClientRect();
+      return [box.left+box.width/2,box.top+box.height/2];
+    };
+    const [x,y]=center('.escape .photon'),[a,b]=center('.escape .barrier');
+    return Math.hypot(x-a,y-b)<.1;
+  }),'受阻的光点准确停在图上的边界');
   await input('#lab-domain input',60);await click('#escape-test');
   await page.waitForFunction(()=>document.getElementById('domain-story').textContent.includes('光越过'));
   checks.push('降低和提高光速，两种逃逸结果均能演示');

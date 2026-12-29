@@ -65,8 +65,7 @@
 .macro-paths a:hover{color:var(--gold);border-color:currentColor}
 .cinema-clips{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(9px,1.08vw,23px)}
 .cinema-clips a{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:start;justify-content:space-between;min-height:clamp(226px,20vw,340px);padding:clamp(12px,1.22vw,24px)}
-.cinema-clips img,.cinema-clips a:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% center;z-index:-2;transition:transform 1s var(--ease)}
-.cinema-clips a:nth-child(3) img{object-position:59% center}
+.cinema-clips img,.cinema-clips a:before{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1s var(--ease)}
 .cinema-clips a:before{content:"";z-index:-1;background:linear-gradient(180deg,#02081580,transparent 21% 47%,#020610ed)}
 .cinema-clips a:hover img{transform:scale(1.066)}
 .cinema-clips a:hover svg{color:var(--gold);fill:currentColor}

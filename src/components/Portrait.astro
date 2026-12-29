@@ -1,15 +1,20 @@
 ---
 import { artwork } from '../lib/editorial.mjs';
+import { thumbFor } from '../lib/plates.mjs';
 const { person, eager = false } = Astro.props;
+const standalone = ['ge-zhe','zhi-zi'].includes(person.id);
 const index = person.portraitIndex;
 const atlas = ['cast-a','cast-b','cast-c','cast-d','cast-e','cast-f','cast-g'][Math.floor(index / 9)];
 const x = -(index%3)*100/3, y = -(Math.floor(index / 3)%3)*100/3;
 ---
 <span class="portrait" aria-hidden="true">
-  {person.emblem ? <img class="emblem" src={artwork(person.emblem)} alt="" loading="lazy"/> : <img src={artwork(atlas)} width="1086" height="1448" alt="" loading={eager?'eager':'lazy'} decoding="async" style={`transform:translate(${x}%,${y}%)`}/>}
+  {standalone ? <img class="solo" src={thumbFor('character',person.id)} width="600" height="800" alt="" loading={eager?'eager':'lazy'} decoding="async"/>
+    : person.emblem ? <img class="emblem" src={artwork(person.emblem)} alt="" loading="lazy"/>
+    : <img src={artwork(atlas)} width="1086" height="1448" alt="" loading={eager?'eager':'lazy'} decoding="async" style={`transform:translate(${x}%,${y}%)`}/>}
 </span>
 <style>
   .portrait { display:block; position:relative; overflow:hidden; width:100%; aspect-ratio:3/4; background:#0e1822; }
-  .emblem { width:100%; height:100%; object-fit:cover; object-position:72% center; }
+  .emblem,.solo { inset:0; width:100%; height:100%; object-fit:cover; }
+  .emblem { object-position:72% center; }
   img { position:absolute; left:-.7%; top:-.7%; width:304.2%; height:304.2%; max-width:none; }
 </style>

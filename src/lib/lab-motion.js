@@ -82,10 +82,15 @@ export function radio(){
 export function blackDomain(){
   const stage=document.querySelector('.domain-stage');
   const photon=stage.querySelector('.photon');
+  // 图上标出的边界也是光点停下的位置，换图时只需在 SVG 上校准一次。
+  const ray=stage.querySelector('.escape line'),edge=stage.querySelector('.barrier');
+  const x=ray.x1.baseVal.value,y=ray.y1.baseVal.value;
+  const dx=ray.x2.baseVal.value-x,dy=ray.y2.baseVal.value-y;
+  const limit=(edge.cx.baseVal.value-x)/dx;
   let trapped,ready,verdict;
   const movie=player($('escape-test'),t=>{
-    const location=trapped?Math.min(1,t*1.8)*125/208:t;
-    photon.setAttribute('transform','translate('+(374-208*location)+' '+(70-49*location)+')');
+    const location=trapped?Math.min(1,t*1.8)*limit:t;
+    photon.setAttribute('transform','translate('+(x+dx*location)+' '+(y+dy*location)+')');
     photon.style.color=trapped&&t>.55?'#ff9c53':'#aeecff';
     stage.classList.toggle('stopped',trapped&&t>.55);
     if(t===0||t===1)$('domain-story').textContent=t?verdict:ready;

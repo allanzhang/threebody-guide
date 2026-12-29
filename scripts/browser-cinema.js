@@ -27,6 +27,7 @@ async page => {
     }else check(!await at('#ultra').isVisible(),'轻量投影隐藏超清');
     await click('#poster');await page.reload();await on('#theater.still');
     check(await at('#keyframe').evaluate(async img=>{await img.decode();return img.naturalWidth>=1600&&img.src.endsWith('/cinema/fleet.webp')}),'刷新恢复本幕宽幅剧照');
+    check((await at('.brief:not([hidden]) p').innerText()).includes('3.5 米'),'静帧说明水滴的实际尺度');
     await click('#next-film');await on('#theater.still[data-film="battle"]');
     check(await at('#keyframe').evaluate(async img=>{await img.decode();return img.src.endsWith('/cinema/battle.webp')}),'剧照连续切幕');
     await go('scenes/?scene=fleet&t=235&angle=2&poster=1');await on('#theater.still');
@@ -88,6 +89,12 @@ async page => {
     await page.reload();await on('#theater[data-film="end"]');
     check(await at('#scrub').inputValue()==='421','连续 422 次拖动后链接保留最后一帧');
     await page.setViewportSize({width:375,height:812});
+    await go('scenes/?scene=wake&poster=1');await on('#theater.still');
+    check(await at('#keyframe').evaluate(async im=>{
+      await im.decode();
+      const {width,height}=im.getBoundingClientRect();
+      return width/height >= .6*im.naturalWidth/im.naturalHeight;
+    }),'竖屏保留黑域边界与周围的星空');
     await go('scenes/');await on('#theater.still');
     await click('#run');await page.waitForFunction(()=>+document.querySelector('#scrub').value>0);
     check(!await at('#keyframe').isVisible()&&await at('#run').getAttribute('aria-pressed')==='true','竖屏从剧照进入播放');

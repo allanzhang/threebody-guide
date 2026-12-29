@@ -9,6 +9,7 @@ import PersonCard from '../components/PersonCard.astro';
 import Icon from '../components/Icon.astro';
 import ReadingGrid from '../components/ReadingGrid.astro';
 import { books, characters, concepts, pageUrl } from '../lib/data.mjs';
+import {stills} from '../lib/cinema/stills.mjs';
 import {scenes,journeys} from '../lib/chronology.mjs';
 import { artwork, cinemaPicture, readings, romans } from '../lib/editorial.mjs';
 import '../styles/home.css';
@@ -88,7 +89,7 @@ const people = characters.filter(c=>c.isCore).sort((a,b)=>a.portraitIndex-b.port
     <div class="cinema-clips">
       {screenings.map(([id,title])=>
         <a href={pageUrl('/scenes/?scene='+id+'&poster=1')}>
-          <img src={cinemaPicture(id,true)} srcset={cinemaPicture(id,true)+' 528w, '+cinemaPicture(id)+' 1672w'} sizes="(max-width:760px) 84vw, 30vw" width="1672" height="941" alt="" loading="lazy"/>
+          <img style={{objectPosition:stills[id][0]+'% center'}} src={cinemaPicture(id,true)} srcset={cinemaPicture(id,true)+' 528w, '+cinemaPicture(id)+' 1672w'} sizes="(max-width:760px) 84vw, 30vw" width="1672" height="941" alt="" loading="lazy"/>
           <Icon name="play" size={18}/>
           <div><small>第 {String(scenes.findIndex(row=>row[0]===id)+1).padStart(2,'0')} 幕</small><h3>{id==='miss'?'重返蓝星':title}</h3></div>
         </a>)}

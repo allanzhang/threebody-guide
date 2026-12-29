@@ -119,6 +119,7 @@ playwright-cli -s=threebody-first close
 - [地点分区与参照](src/lib/locations.mjs)区分地球、太阳系、远航、恒星、银河、维度变化和虚构场所。[档案与事件配图](public/plates/)包含 90 幅新绘制的场景与主体图、站内小图及人物缩略图。
 - 静态场景与人物图集在 [public/universe](public/universe/)，首屏预览为运行所需的小图。地球轮廓来自 Natural Earth 的公开地理数据，[数据许可](public/universe/land-license.txt) 随站发布。
 - [百科插图](public/glossary/)按词条 ID 保存为 3:2 的 WebP，[缩略图](public/glossary/small/)宽 300 像素。新增词条时需同时补齐两种尺寸并在[图注](content/concept-pictures.json)中说明读图要点。`capture` 和 `outer-paper` 两张现场图使用时间线事件 ID。
+- [故事主线的过程图](src/components/StoryLens.astro)依次呈现智子展开、水滴穿阵、二向箔和重返蓝星。更新宽幅图片时，同时检查[竖屏焦点和静帧解说](src/lib/cinema/stills.mjs)、选幕缩略图与首页内嵌预览。
 - [剧照](public/cinema/)由 imagegen 按幕绘制。选幕列表使用 528 像素宽的缩略图。链接附加 `&poster=1` 可直接进入剧照，纯净观影可查看完整构图。
 - [实时场景](src/lib/cinema/)使用 Three.js 与 GLSL 生成几何、镜头、光照和材质。默认在播放时按帧率调整清晰度，暂停后恢复高分辨率。超清模式提高像素预算，上限为 3840 × 2160 的像素总量。[Three.js 许可](public/three-license.txt)随站发布。
 - 场景与人物插图使用图像生成工具制作，保留运行时使用的 WebP。星系丝状结构、地下树城、木星掩体、月下童话与古城遗迹各自构图，人物画像统一使用暗色背景和侧向光。插图及镜头均为读者的视觉想象。

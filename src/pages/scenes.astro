@@ -89,7 +89,7 @@ const companion={
     <dialog id="reel-menu" aria-labelledby="reel-heading">
       <header><h2 id="reel-heading">选择场次</h2><button id="close-reel" aria-label="关闭选幕"><Icon name="close" size={25}/></button></header>
       <div class="reel-list">
-        {scenes.map(([id,title],n)=><button type="button" data-film={n} data-art={cinemaPicture(id)} data-focus={stills[id][0]+'%'} data-alt={stills[id][1]}>
+        {scenes.map(([id,title],n)=><button type="button" data-film={n} data-art={cinemaPicture(id)} data-focus={stills[id][0]+'%'} data-alt={stills[id][1]} data-caption={stills[id][2]}>
           <img loading="lazy" width="528" height="297" src={cinemaPicture(id,true)} alt=""/>
           <span>{numbers[n]}</span><strong>{title}</strong>
         </button>)}

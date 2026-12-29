@@ -81,7 +81,7 @@ function displayMode(still){
       keyframe.src=button.dataset.art;
       keyframe.classList.toggle('loading',!keyframe.complete);
     }
-    currentCaption().textContent=scenes[film][4];
+    currentCaption().textContent=button.dataset.caption||scenes[film][4];
     articles[film].querySelector('.film-date').textContent='第 '+String(film+1).padStart(2,'0')+' 幕 · 剧照';
     if(theater.dataset.film!==index())remember('scene:'+index());
     theater.dataset.film=index();

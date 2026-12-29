@@ -78,11 +78,11 @@ const views = [
   .scenery::after { content:""; background:linear-gradient(180deg,#01060ca8,transparent 21%,transparent 69%,#02080e33 81%,#030810ea 100%),linear-gradient(90deg,#01070ec9 0%,#01070e55 34%,transparent 58%); }
   /* 预览随首页样式到达。它与原图共用裁切焦点，慢网下也能立即切换。 */
   .scene { opacity:0; transition:opacity .75s ease-in-out; --focus:64% 53%; }
-  .scene[data-scene=trisolaris] { --preview:url('../assets/previews/cinema-suns.webp?inline'); --portrait:48%; }
+  .scene[data-scene=trisolaris] { --preview:url('../assets/previews/cinema-suns.webp?inline'); --portrait:55%; }
   .scene[data-scene=red-coast] { --preview:url('../assets/previews/cinema-echo.webp?inline'); --portrait:76%; }
-  .scene[data-scene=droplet] { --preview:url('../assets/previews/cinema-fleet.webp?inline'); --portrait:49%; --focus:37% 48%; }
-  .scene[data-scene=foil] { --preview:url('../assets/previews/cinema-foil.webp?inline'); --portrait:68%; }
-  .scene[data-scene=ecosphere] { --preview:url('../assets/previews/cinema-end.webp?inline'); --portrait:83%; }
+  .scene[data-scene=droplet] { --preview:url('../assets/previews/cinema-fleet.webp?inline'); --portrait:58%; --focus:47% 48%; }
+  .scene[data-scene=foil] { --preview:url('../assets/previews/cinema-foil.webp?inline'); --portrait:63%; }
+  .scene[data-scene=ecosphere] { --preview:url('../assets/previews/cinema-end.webp?inline'); --portrait:80%; }
   .scene picture::before { content:""; position:absolute; inset:0; background:var(--preview) var(--focus) / cover no-repeat; }
   .scene.current { opacity:1; }
   .scene img:not([src]) { visibility:hidden; }
@@ -176,6 +176,7 @@ const views = [
   }
   @media(max-aspect-ratio:2/3) {
     .scene picture { height:56%; }
+    .scene[data-scene=droplet] picture { height:min(54%,104vw); bottom:9%; }
     .intro { top:calc(10svh + 38px); }
     .intro :global(.title-art) { width:clamp(220px,min(61vw,31svh),345px); }
     .intro :global(.title-en) { font-size:clamp(9.1px,min(2.54vw,1.28svh),14px); }

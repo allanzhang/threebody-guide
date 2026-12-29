@@ -109,6 +109,18 @@ body:has(.theater.maxed){overflow:hidden}
  .brief{max-width:52vw}.reel-list{grid-template-columns:repeat(3,1fr)}
  .film-lower{row-gap:18px}.film-notes article{gap:5vw}.film-notes p{font-size:16px}
 }
+/* 竖屏为宽幅剧照保留足够的横向视野，人物与远景共同提供尺度。 */
+@media(max-aspect-ratio:4/5) {
+ .theater.still:not(.bare)::before{
+   display:block;
+   background:linear-gradient(#0208118c,#020811bc),var(--thumb) var(--focus) center/cover no-repeat;
+   filter:blur(26px);
+ }
+ .theater.still:not(.bare) #keyframe{
+   top:41%;height:min(60%,88vw);transform:translateY(-50%);
+   mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);
+ }
+}
 @media(max-width:760px){
  .theater{--pad:5vw;height:max(670px,100svh)}
  .theater::after{background:linear-gradient(0deg,#02080fff,#020810c9 22%,transparent 57%,transparent 72%,#02070ed9)}

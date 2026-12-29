@@ -70,11 +70,16 @@ async page=>{
    await show('#contact .lane');
    check(await page.locator('.story-diagram header .lane img').count()===20,'十问配有 20 个可放大的对照画面');
    await look('#contact .lane.right',/四光年/);
+   await look('#blockade .sequence button:nth-child(2)',/聚光镜/);
    await look('#wall .staircase button:first-child',/DX3906/);
    await look('#wall .staircase button:last-child',/云天明/);
+   await look('#split .sequence button:first-child',/3\.5 米/);
+   await look('#split .sequence button:last-child',/火光/);
    await look('#split .fleet button',/蓝色空间号/);
    await look('#handover .pursuit button:last-child',/万有引力号/);
    await look('#shelter .foil-sequence button:last-child',/地核/);
+   await look('#voyage .sequence button:nth-child(2)',/紫色/);
+   await look('#voyage .sequence button:last-child',/地下二三十米/);
    await click('#shelter .asks summary');
    check((await loc('#shelter details[open] p').innerText()).includes('星环号'),'掩体失效时可就地查看星环号的来历');
    const portrait=async (s,name,pattern)=>{
