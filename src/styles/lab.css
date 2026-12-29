@@ -116,3 +116,6 @@
  .sim-setup label{display:flex;flex-direction:column}
  .sim-setup select{margin-left:0}
 }
+.puzzle-img{float:right;margin:10px 0 8px 18px;max-width:33%;cursor:zoom-in}
+.puzzle-img img{border-radius:3px;height:auto}
+.answers{clear:both}

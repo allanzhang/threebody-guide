@@ -1,4 +1,5 @@
 ---
+import Linkify from '../components/Linkify.astro';
 import Base from '../layouts/Base.astro';
 import {pageUrl} from '../lib/data.mjs';
 import {artwork} from '../lib/editorial.mjs';
@@ -25,7 +26,7 @@ import Decode from '../components/Decode.astro';
   {x.params.map(([title,unit,min,max,start])=><label>{title}<span><output>{start}</output> {unit}</span>
    <input class="sky-range" type="range" aria-label={title} min={min} max={max} value={start}/></label>)}
   <button class="reset">恢复初值 ↺</button>
-  <p>{x.body}</p>
+  <p><Linkify text={x.body}/></p>
   <a href={pageUrl('/'+x.url)}>{x.link} ↗</a>
  </div>
  {x.id==='choice'&&<Forest/>}

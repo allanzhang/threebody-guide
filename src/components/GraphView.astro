@@ -1,4 +1,5 @@
 ---
+import {thumbFor} from '../lib/plates.mjs';
 import { graphPayload } from '../lib/knowledge-graph.mjs';
 import { artwork } from '../lib/editorial.mjs';
 import { graphKinds } from '../lib/constellation.mjs';
@@ -6,6 +7,7 @@ import StarField from './StarField.astro';
 import Icon from './Icon.astro';
 import '../styles/graph.css';
 const data = graphPayload();
+for(const node of data.nodes)node.thumb=thumbFor(...node.id.split(':'));
 ---
 <section class="atlas" id="kg-app">
   <img src={artwork('galaxy')} alt="" class="sky" width="1672" height="941" />
@@ -67,6 +69,7 @@ const data = graphPayload();
     <aside class="kg-panel" id="kg-panel" aria-label="节点档案">
       <div aria-live="polite" aria-atomic="true">
         <div class="kg-origin"><small></small><span></span></div>
+        <a id="kg-visual" aria-label="打开所选节点的详细图文"></a>
         <h2></h2>
         <p class="kg-detail"></p>
         <div class="kg-links">

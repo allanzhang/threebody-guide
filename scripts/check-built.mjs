@@ -34,7 +34,7 @@ for(const file of all.filter(name=>name.endsWith('index.html'))) {
       anchors.add(attrs.id);
     }
     if(attrs.rel==='canonical') canonical=attrs.href;
-    for(const key of ['src','href','data-file','data-art','data-detail','data-url']) add(file,attrs[key]);
+    for(const key of ['src','href','data-file','data-art','data-detail','data-url','data-zoom','data-story']) add(file,attrs[key]);
     if(attrs.srcset) for(const part of attrs.srcset.split(',')) add(file,part.trim().split(/\s+/)[0]);
     if(attrs.property==='og:image') add(file,attrs.content);
     if(attrs['data-save']) saveIds.add(attrs['data-save']);
@@ -53,7 +53,11 @@ for(const file of all.filter(name=>name.endsWith('index.html'))) {
 const search=JSON.parse(read('search.json'));
 const keys=new Set(search.map(entry=>entry.id));
 if(keys.size!==search.length) error('search.json','重复搜索标识');
-for(const row of search) add('search.json',row.url);
+for(const row of search) {
+  add('search.json',row.url);
+  if(!row.thumb)error('search.json','搜索结果缺图 '+row.id);
+  else add('search.json',row.thumb);
+}
 for(const key of saveIds) if(!keys.has(key)) error('search.json','收藏不可检索 '+key);
 const missing=new Set(pages.keys());
 const locations=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);

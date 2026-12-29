@@ -152,3 +152,6 @@ body:has(.telescope.windowed) .mast{visibility:hidden}
  .cosmos #scope{font-size:10px}
  .cosmos .depth button{padding-inline:3px}
 }
+#map-visual:not([hidden]){float:right;margin:5px 0 6px 12px;width:clamp(76px,24%,124px);cursor:zoom-in}
+#map-visual img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px}
+#map-visual:hover{outline:1px solid var(--gold)}

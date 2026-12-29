@@ -127,3 +127,6 @@ body:has(.atlas.maximized) { overflow:hidden; }
 }
 .kg-legend{flex-wrap:wrap;row-gap:0}
 @media(max-width:600px){.kg-legend{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-around}}
+#kg-visual{float:right;margin:12px 0 8px 15px;width:34%;max-width:132px}
+#kg-visual img{width:100%;aspect-ratio:1.35;object-fit:cover;object-position:50% 35%;border-radius:3px}
+.kg-panel .kg-links{clear:both}

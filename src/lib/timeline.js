@@ -1,3 +1,4 @@
+import {questionIndex} from './question-index.js';
 import {remember} from './journal.js';
 const events = [...document.querySelectorAll('details.event')];
 const sections = [...document.querySelectorAll('.epoch')];
@@ -22,20 +23,24 @@ expand.addEventListener('click', () => {
   updateExpand();
 });
 function syncHash() {
+  syncQuestion();
   const target = document.getElementById(location.hash.slice(1));
-  if (!target?.matches('.event,.epoch')) return;
+  if (!target?.matches('.event,.epoch,#questions')) return;
   if (target.matches('.event')) {
     if (target.hidden) filter(false);
     target.open = true;
     remember('event:'+target.id);
   }
-  requestAnimationFrame(() => target.scrollIntoView({behavior:'instant', block:'start'}));
+  const destination=location.href;
+  requestAnimationFrame(() => {
+    if(location.href===destination)target.scrollIntoView({behavior:'instant', block:'start'});
+  });
 }
 let activeIndex = -1;
 function syncIndex() {
   const top = document.querySelector('#mast').offsetHeight + nav.offsetHeight * (innerWidth<=920 ? 1 : 0) + 100;
-  const id = Math.max(0, sections.findLastIndex(s => s.getBoundingClientRect().top < top));
-  if (activeIndex === id) return;
+  const id = Math.max(sections.findIndex(s=>!s.hidden), sections.findLastIndex(s => !s.hidden&&s.getBoundingClientRect().top < top));
+  if (id<0 || activeIndex === id) return;
   activeIndex = id;
   links.forEach((el,i) => i === id ? el.setAttribute('aria-current','location') : el.removeAttribute('aria-current'));
   const active = links[id];
@@ -47,6 +52,7 @@ events.forEach(el => {
     if(!el.open)remember('event:'+el.id);
     const hash = el.open ? '#' + el.closest('.epoch').id : '#' + el.id;
     history.replaceState(history.state, '', hash);
+    syncQuestion();
   });
 });
 window.addEventListener('hashchange', syncHash);
@@ -58,5 +64,9 @@ window.addEventListener('scroll', syncIndex, {passive:true});
 window.addEventListener('resize', syncIndex);
 // 直接浏览先给出关键事件，外部链接和纪元目录保留完整上下文。
 filter(!location.hash);
+const syncQuestion=questionIndex(events,sections,()=>filter(false));
+document.querySelector('#line-pick').addEventListener('change',syncIndex);
+document.querySelector('#leave-line').addEventListener('click',syncIndex);
+window.addEventListener('popstate',syncHash);
 syncHash();
 syncIndex();

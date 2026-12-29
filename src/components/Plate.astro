@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+const {image,title,info,caption=image.caption,eager=false}=Astro.props;
+---
+<figure class="plate">
+  <button type="button" data-zoom={image.src} data-heading={title} data-note={caption} data-info={info} aria-label={'放大查看'+title} aria-haspopup="dialog">
+    <img src={image.src} alt={title+' · '+caption} loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} decoding="async"/>
+    <span><Icon name="expand" size={18}/></span>
+  </button>
+  <figcaption>{caption}</figcaption>
+</figure>
+<style>
+ .plate{max-width:600px}
+ button{width:100%;display:block;position:relative;cursor:zoom-in}
+ span{position:absolute;right:9px;bottom:9px;border:1px solid var(--rule);background:#02070cbc;width:34px;height:34px;border-radius:50%;display:grid;place-items:center}
+ img{width:100%;aspect-ratio:3/2;object-fit:contain;border-radius:4px;background:#030811}
+ figcaption{color:var(--copy);font-size:14px;line-height:1.8;letter-spacing:.02em;padding-top:9px}
+</style>

@@ -1,4 +1,6 @@
 ---
+import {eventPlate} from '../lib/plates.mjs';
+import Questions from '../components/Questions.astro';
 import Base from '../layouts/Base.astro';
 import Masthead from '../components/Masthead.astro';
 import EventBody from '../components/EventBody.astro';
@@ -33,6 +35,7 @@ const majorCount = events.filter(e=>e.isMajorEvent).length;
       <p>含全三卷剧透。按纪元查找事件，也可以从展开的事件回到故事主线。</p>
     </aside>
     <div class="chronicle-stream">
+      <Questions local/>
       <div class="timeline-tools js-only">
         <div>
           <button type="button" aria-pressed="true" data-major="true">关键事件 <span>{majorCount}</span></button>
@@ -53,7 +56,8 @@ const majorCount = events.filter(e=>e.isMajorEvent).length;
           {eraEvents(era.id).map(ev=>
             <details class:list={['event',{major:ev.isMajorEvent}]} id={ev.id}>
               <summary>
-                <span class="event-date">{ev.yearLabel}</span>
+                <img class="time-still" src={eventPlate(ev.id).thumb} alt="" width="96" height="64" loading="lazy"/>
+                <span class="event-date">{ev.yearLabel} · {eventPlate(ev.id).where}</span>
                 <h3>{ev.title}</h3>
                 <span class="volume">《{bookById.get(ev.bookId).title}》</span>
                 <Icon name="down" size={19}/>

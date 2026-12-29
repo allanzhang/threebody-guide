@@ -1,5 +1,7 @@
 ---
 import {fronts,clockText,windowSeconds,members,quorum,riddles} from '../lib/lab.mjs';
+import {plate} from '../lib/plates.mjs';
+const pictures=['snow-paper','spinning-umbrella','soap-boat','fixed-prince','magic-bubbles','!fable','coded-tales'].map(plate);
 import {pageUrl,eventById} from '../lib/data.mjs';
 import {artwork} from '../lib/editorial.mjs';
 import Icon from './Icon.astro';
@@ -19,6 +21,9 @@ import Icon from './Icon.astro';
     {riddles.map(({source,name,clue,choices,key,first,later},i)=>
     <article hidden={i!==0} data-puzzle={i}>
       <div class="experiment">{source} · 线索 {i+1}</div>
+      <button class="puzzle-img" data-zoom={pictures[i].src} data-note={clue} data-heading={name} aria-haspopup="dialog">
+        <img width="132" height="88" alt={name} src={pictures[i].thumb} loading="lazy"/>
+      </button>
       <h3>{name}</h3><p>{clue}</p>
       <div class="answers">{choices.map((label,n)=><button data-answer={n}><span>{'ABC'[n]}</span>{label}</button>)}</div>
       <div class="explain" role="status" aria-live="polite"></div>

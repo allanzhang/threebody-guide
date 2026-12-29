@@ -1,4 +1,7 @@
 ---
+import {storyFor} from '../lib/story.mjs';
+import {storyHref} from '../lib/reading-path.mjs';
+import {eventPlate} from '../lib/plates.mjs';
 import Base from '../layouts/Base.astro';
 import {pageUrl, eventById, chapters, bookById} from '../lib/data.mjs';
 import {scenes,sceneEvents} from '../lib/chronology.mjs';
@@ -17,6 +20,19 @@ const companion={
 };
 ---
 <Base title="史诗场景 · 三体宇宙" art="droplet" description="红岸回声、末日战役、四维墓地、太阳系二维化与宇宙尽头。沿着二十五幕立体场景，拖动时间，变换机位，回到三部曲。">
+<script slot="head" is:inline define:vars={{posters:scenes.map(([id])=>[id,cinemaPicture(id,true),cinemaPicture(id)])}}>
+  {
+    const params=new URLSearchParams(location.search);
+    if(params.get('poster')==='1'){
+      const [,small,full]=posters.find(row=>row[0]===params.get('scene'))||posters[0];
+      for(const href of [small,full]){
+        const preload=document.createElement('link');
+        preload.rel='preload';preload.as='image';preload.href=href;preload.fetchPriority='high';
+        document.head.append(preload);
+      }
+    }
+  }
+</script>
 <section class="screening">
   <div class="theater" id="theater" tabindex="-1" data-projection="loading">
     <img id="keyframe" data-file={cinemaPicture(scenes[0][0])} width="1672" height="941" alt="" fetchpriority="high" hidden/>
@@ -102,6 +118,7 @@ const companion={
         {id==='foil'&&<p>星体剖面、舱室和城市展开是依照小说设定创作的视觉比喻。读者看到的颜色、尺寸和顺序经过编排，无法用来推导真实天体的内部结构。</p>}
       </div>
       <nav aria-label="关联线索">
+        <a data-scene-story href={storyHref(key)}><span>{storyFor(key).question}</span> <Icon name="arrow" size={16}/></a>
         {part>=0&&<a data-book-link href={pageUrl('/reader/?part='+(part+1))}><span>回到原著顺序 · {chapters[part].section}</span> <Icon name="diagonal" size={16}/></a>}
         {['cycles','suns','computer','departure','sophon','strike'].includes(id)&&<a href={pageUrl('/trisolaris/?turn='+({suns:'suns',cycles:'night',computer:'row',departure:'bearing',sophon:'circuit',strike:'fall'}[id]))}>三体文明史 <Icon name="diagonal" size={16}/></a>}
         {id==='forest'&&<a href={pageUrl('/network/')}>比较三种选择下的文明网络 <Icon name="diagonal" size={16}/></a>}
@@ -110,6 +127,7 @@ const companion={
         {reelSegments(keys).map(({id,start})=>{
           const row=eventById.get(id),index=chapters.findIndex(p=>p.events.includes(id));
           return <a href={pageUrl('/timeline/#'+id)} data-clip={id} data-entry={entry[id]} data-from={start} data-chapter={index+1} data-section={chapters[index].section}
+            data-story={storyHref(id)} data-topic={storyFor(id).question} data-where={row.yearLabel+' · '+eventPlate(id).where}
             data-title={row.title} data-book={bookById.get(row.bookId).title} data-summary={row.summary} data-turn={row.turning}>{row.title}<Icon name="arrow" size={16}/></a>
         })}
       </nav>

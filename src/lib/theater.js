@@ -40,6 +40,9 @@ function syncEpisode(time){
  article.title='阅读事件 · '+data.title;sky.title='星图定位 · '+data.title;
  note.querySelector('.eye-name').textContent='第 '+String(film+1).padStart(2,'0')+' 幕 · '+data.book;
  note.querySelector('h2').textContent=data.title;
+ const thread=note.querySelector('[data-scene-story]');
+ thread.href=data.story;thread.querySelector('span').textContent='故事主线 · '+data.topic;
+ note.querySelector('.eye-name').textContent+=' · '+data.where;
  note.querySelector('[data-synopsis]').textContent=data.summary;
  note.querySelector('[data-turning]').textContent=data.turn;
  const book=note.querySelector('[data-book-link]');

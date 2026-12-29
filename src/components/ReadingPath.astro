@@ -1,0 +1,67 @@
+---
+import {threadFor} from '../lib/throughlines.mjs';
+import {archivePlate} from '../lib/plates.mjs';
+import {readingPath,storyHref} from '../lib/reading-path.mjs';
+import {pageUrl} from '../lib/data.mjs';
+import {eventPlate} from '../lib/plates.mjs';
+import {sceneFor} from '../lib/chronology.mjs';
+import {scenePath} from '../lib/cues.mjs';
+import Icon from './Icon.astro';
+const {item}=Astro.props;
+const {event,step,index,related,background}=readingPath(item);
+const shot=sceneFor(event.id);
+const image=eventPlate(event.id);
+const repeat=item.type?archivePlate(item.id).src===image.src:image.src.endsWith('/glossary/'+item.id+'.webp');
+const line=threadFor(event.id);
+---
+<section class="reading-path" aria-label="在故事中的位置" data-pivot={event.id}>
+  <a class="path-topic" href={pageUrl('/timeline/?line='+line.key)}>
+    <span>{background?'用这个概念读故事':'故事主线'} · {String(index+1).padStart(2,'0')}　{step.name}</span>
+    <b>{line.question} <Icon name="arrow" size={17}/></b>
+  </a>
+  <a class="pivot" href={pageUrl('/timeline/#'+event.id)}>
+    {!repeat&&<img src={image.thumb} alt="" loading="lazy" width="144" height="96"/>}
+    <div><small>{event.yearLabel} · {image.where}</small><strong>{event.title}</strong>
+    <span>{background||line.explain}</span></div>
+  </a>
+  <nav class="path-links" aria-label="定位这个转折">
+    <a href={pageUrl('/timeline/?line='+line.key)}>沿这条线读 {line.ids.length} 件事</a>
+    <a href={storyHref(event.id)}>回到主线</a>
+    <a href={pageUrl('/cosmos/?event='+event.id+'&follow=1')}>在星图定位</a>
+    {shot&&<a href={pageUrl(scenePath(shot[0],event.id))}>重演这一幕</a>}
+  </nav>
+  <details>
+    <summary>前因与后续 <Icon name="down" size={14}/></summary>
+    {related.map(({label,event:e})=>
+      <a class="path-next" href={pageUrl('/timeline/#'+e.id)}>
+        <em>{label}</em>
+        <img loading="lazy" src={eventPlate(e.id).thumb} width="84" height="56" alt=""/>
+        <div><small>{e.yearLabel} · {eventPlate(e.id).where}</small><strong>{e.title}</strong></div>
+      </a>)}
+  </details>
+</section>
+<style>
+ .reading-path{padding:24px 0 18px;margin:0 0 36px;border-block:1px solid var(--rule);font:400 15px/1.75 var(--sans);color:var(--copy)}
+ .path-topic{display:block;color:var(--gold);font-size:13px;letter-spacing:.04em}
+ b{display:block;color:var(--text);font:600 clamp(20px,1.63vw,25px)/1.5 var(--serif);margin:4px 0 14px}
+ b :global(.icon),summary :global(.icon){display:inline-block;vertical-align:middle}
+ .pivot,.path-next{display:flex;align-items:flex-start;gap:18px}
+ img{width:23%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:3px;margin-top:4px}
+ small{display:block;font-size:13px;color:var(--dim)}
+ strong{display:block;color:var(--text);font-weight:500;font-size:17px;margin:3px 0}
+ .pivot span{font-size:15px;letter-spacing:.012em}
+ .path-links{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px;font-size:14px;color:var(--ice)}
+ summary{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:14px;padding:12px 0 2px}
+ details[open] summary :global(.icon){transform:rotate(180deg)}
+ .path-next{margin:13px 0 6px;align-items:center}
+ .path-next img{width:80px;margin:0}
+ em{font-size:13px;flex:none;color:var(--gold);font-style:normal}
+ a:hover,a:hover :is(strong,b),summary:hover{color:var(--gold)}
+ @media(max-width:620px){
+   .pivot{display:block}
+   .pivot img{float:left;margin:3px 13px 10px 0;width:31%}
+   .pivot span{display:block;clear:left}
+   .path-next{gap:10px}.path-next img{width:58px}
+   .path-next strong{font-size:15px}
+ }
+</style>

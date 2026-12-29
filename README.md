@@ -42,6 +42,10 @@
 
 剧情中的证据、人物的推断与本站的假设分开处理。星图以叙事节点组织平行线，观察者只看到本端已经取得的信息。故事方位和摄影机的运动经过编排。距离换算以标尺为准，时间对照只采用有依据的端点。
 
+读者可以先顺着十个问题了解三卷的转折，再从首页或时间线挑选 39 条具体线索。问题里的图按讲解顺序排列，下方的 220 个事件按纪年排列。事件之间会分别标注前情、后续、两地对读和跨卷呼应。按卷阅读则跟随原著的揭示顺序，保留防剧透开关。
+
+插图是对小说设定的视觉解读。88 份档案分别展示地点、飞船、组织和文明的主体。读者能在正文点开术语，查看图片和图注后回到原句。人物、物件或场所再度出现时，可使用同一画面帮助辨认。科学词条中用作背景知识的内容另有对读提示。
+
 ## 本地运行
 
 使用 Node.js 22 和 npm。部署沿用 Astro 5 静态构建。
@@ -78,6 +82,7 @@ npm run preview -- --host 127.0.0.1 --port 4322
 playwright-cli -s=threebody-qa open http://127.0.0.1:4322/threebody-guide/ --browser=chrome
 playwright-cli -s=threebody-qa run-code --filename=scripts/browser-smoke.js
 playwright-cli -s=threebody-qa run-code --filename=scripts/browser-story.js
+playwright-cli -s=threebody-qa run-code --filename=scripts/browser-continuity.js
 playwright-cli -s=threebody-qa run-code --filename=scripts/browser-world.js
 playwright-cli -s=threebody-qa run-code --filename=scripts/browser-pictures.js
 playwright-cli -s=threebody-qa run-code --filename=scripts/browser-cinema.js
@@ -87,12 +92,15 @@ playwright-cli -s=threebody-qa close
 
 - `browser-smoke` 检查阅读、收藏、检索、图谱、实验、航行和小屏导航。
 - `browser-story` 检查全貌图、十问顺读、分步解读和完整事件往返、续读、并行纪年、防剧透提醒与七种宽度下的定位。
+- `browser-continuity` 遍历问题与纪元筛选，检查分步阅读、刷新与后退、术语弹窗的焦点恢复、按卷阅读和观察者可见内容。
 - `browser-world` 逐段检查导读，遍历事件、观察者、三体文明史与时间对照，验证信息隔离和链接落点。
 - `browser-pictures` 核对全部词条的图注、链接和分享图，解码大小两套插图，检查搜索、放大查看以及主线和时间线的入口。
 - `browser-cinema` 检查剧照切换、超清画布、分镜、重演、回读、双机位和全屏。在关闭 WebGL 的独立会话中还可验证轻量投影。
 - `browser-audit` 遍历站点地图。所有页面均检查窄屏和桌面，主要页面增加平板和宽屏检查。站外资料不在自动巡检范围内。
 
 ## 内容与实现
+
+- [问题与事件](src/lib/throughlines.mjs)、[阅读位置](src/lib/reading-path.mjs)、[分卷看图提示](src/lib/reader-notes.mjs)和[图像及地点说明](src/lib/plates.mjs)共同维护阅读路径。[术语索引](src/lib/terms.mjs)负责别名与复合词。新增内容以后运行 `npm run check` 核对图片、路径与站内链接。
 
 - 内容数据在 [content](content/) 中，书、纪元、事件、概念、人物之间使用稳定的 ID。专题按 ID 引用其他内容。编辑条目时需同时维护双向关系。
 - [故事主线](src/lib/story.mjs) 用事件 ID 关联时间图、导读和全知星图。`from` 表示在站内叙事顺序中的分段起点，`also` 单列插叙和伏笔。每行的 `note` 解释这一步的因果，`send` 指向下一行的接收端，`sync` 对照同一段时间。可用 `story/?event=four-d-fragment#handover` 直接打开第六问中的两地反击。
@@ -101,6 +109,7 @@ playwright-cli -s=threebody-qa close
 - [航行计算](src/lib/voyage.mjs) 使用直线匀速近似。天体位置与镜头动画为艺术示意，忽略加减速、引力、宇宙膨胀和天体相对运动。
 - [宇宙尺度](src/lib/scale.mjs) 给出每个参照的量纲、取值和来源。图形为独立构图的程序模型，实际倍率以对数标尺与表格为准。
 - 启用减少动态效果时，自动镜头和轨道演示保持静止，读者可主动操作。没有 WebGL 2 的浏览器使用航行静帧和二维点云投影。
+- [地点分区与参照](src/lib/locations.mjs)区分地球、太阳系、远航、恒星、银河、维度变化和虚构场所。[档案与事件配图](public/plates/)包含 81 幅新绘制的场景与主体图、站内小图及人物缩略图。
 - 静态场景与人物图集在 [public/universe](public/universe/)，首屏预览为运行所需的小图。地球轮廓来自 Natural Earth 的公开地理数据，[数据许可](public/universe/land-license.txt) 随站发布。
 - [百科插图](public/glossary/)按词条 ID 保存为 3:2 的 WebP，[缩略图](public/glossary/small/)宽 300 像素。新增词条时需同时补齐两种尺寸并在[图注](content/concept-pictures.json)中说明读图要点。`capture` 和 `outer-paper` 两张现场图使用时间线事件 ID。
 - [剧照](public/cinema/)由 imagegen 按幕绘制。选幕列表使用 528 像素宽的缩略图。链接附加 `&poster=1` 可直接进入剧照，纯净观影可查看完整构图。

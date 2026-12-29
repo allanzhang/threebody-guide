@@ -134,6 +134,15 @@ function show(){
  $('signal').textContent=who?[logbook.via,logbook.asset,logbook.task].join('  ·  '):'';
  if(who&&!logbook.seen&&s.i>=0)$('signal').textContent='沿用上一份记录 · '+logFor(who).get(s.sourceId).title+'  /  '+logbook.asset;
  const cut=sceneFor(ev.id);
+ const visual=$('map-visual');
+ visual.hidden=!!who;
+ visual.replaceChildren();
+ for(const key of ['zoom','heading','info','note'])delete visual.dataset[key];
+ if(!who){
+   const img=new Image();img.src=ev.picture.thumb;img.alt=ev.title;
+   visual.append(img);
+   Object.assign(visual.dataset,{zoom:ev.picture.src,heading:ev.title,info:ev.yearLabel+' · '+ev.picture.where,note:ev.picture.caption});
+ }
  $('map-story').hidden=$('read').hidden=$('guide').hidden=!!who;
  $('map-story').textContent=who?'':'故事主线 · '+ev.topic+' ↗';
  $('reveal').hidden=!who;

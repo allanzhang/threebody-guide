@@ -13,6 +13,16 @@ function ask(text,callback){
 }
 $('cancel').onclick=()=>dialog.close();
 $('ok').onclick=()=>{dialog.close();pending?.()};
+function prose(paragraph,text,parts){
+ if(safe){paragraph.textContent=text;return}
+ paragraph.replaceChildren(...parts.map(t=>{
+   if(typeof t==='string')return t;
+   const a=document.createElement('a');a.href=t.href;a.className='inline-link';a.textContent=t.word;
+   Object.assign(a.dataset,{zoom:t.image,heading:t.name,info:t.info,note:t.note});
+   a.setAttribute('aria-haspopup','dialog');
+   return a;
+ }));
+}
 function go(n,scroll=true){
  if(!rows[n])return;
  if(safe&&n>limit){
@@ -27,11 +37,16 @@ function go(n,scroll=true){
  const position=indices.indexOf(n)+1;
  const title=i=>safe&&i>limit?'第 '+(i+1)+' 段 · 尚未解锁':rows[i].section+'　'+rows[i].title;
  $('place').textContent=book.textContent+'　'+row.section+'　'+position+' / '+indices.length;
- $('part-title').textContent=row.title;$('part-text').textContent=row.text;
- $('part-detail').textContent=row.detail;
- $('part-reading').textContent=row.reading;$('ponder').textContent=row.question;
+ $('part-title').textContent=row.title;
+ ['text','detail','reading'].forEach((key,i)=>prose($('part-'+key),row[key],row.tokens[i]));
+ $('ponder').textContent=row.question;
  $('clue').textContent=row.clue;
- $('reader-art').src=base+'universe/'+row.art+'.webp';
+ $('reader-art').src=row.picture.src;
+ const photo=new Image();
+ photo.src=row.picture.src;photo.alt=row.clue+' · 本段想象图';
+ $('see-part').replaceChildren(photo);
+ Object.assign($('see-part').dataset,{zoom:row.picture.src,heading:row.title,info:row.clue,note:row.picture.note});
+ $('part-note').textContent=row.picture.note;
  visited.add(n);remember("part:"+n);
  $('read-bar').value=visited.size;
  $('read-count').textContent='读过 '+visited.size+' / '+rows.length+' 段';
@@ -64,9 +79,10 @@ function go(n,scroll=true){
    }
    return item;
  });
- $('part-threads').replaceChildren(...row.threads.map(([kind,name,href])=>{
+ $('part-threads').replaceChildren(...row.threads.filter(([,name])=>!safe||[row.title,row.text,row.detail,row.reading,row.clue].some(s=>s.includes(name))).map(([kind,name,href,thumb])=>{
    const node=anchor(name+' ↗',href),category=document.createElement('small');
-   category.textContent=kind;node.prepend(category);return node;
+   const img=new Image();img.src=thumb;img.alt='';img.loading='lazy';
+   category.textContent=kind;node.prepend(img,category);return node;
  }));
  $('part-links').replaceChildren(jump,...links);
  $('part-notes').replaceChildren(anchor('本段关系图 ↗','graph/#part:'+at),...row.notes.map(([id,name],i)=>anchor((safe?'关联专题 '+(i+1):name)+' ↗','readings/'+id+'/')));

@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog id="quick-view" aria-labelledby="quick-heading" aria-describedby="quick-note">
+  <div class="explanation">
+    <header><h2 id="quick-heading"></h2><form method="dialog"><button aria-label="关闭并回到正文" autofocus><Icon name="close" size={23}/></button></form></header>
+    <div class="illustration"></div>
+    <div class="words">
+      <strong id="quick-info"></strong>
+      <p id="quick-note"></p>
+      <div class="actions">
+        <form method="dialog"><button>继续阅读</button></form>
+        <a>读完整条目 <Icon name="arrow" size={17}/></a>
+      </div>
+    </div>
+  </div>
+</dialog>
+<script>
+ const viewer=document.querySelector('#quick-view');
+ const box=viewer.querySelector('.illustration');
+ const link=viewer.querySelector('a');
+ let trigger;
+ document.addEventListener('click',e=>{
+   const target=e.target.closest('[data-zoom]');
+   if(!target||!target.dataset.zoom||e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0)return;
+   e.preventDefault();
+   trigger=target;
+   // WebKit 的鼠标点击不一定会把焦点交给链接，显式登记返回位置。
+   trigger.focus({preventScroll:true});
+   const {zoom,heading,info,note,portrait}=target.dataset;
+   viewer.querySelector('h2').textContent=heading||target.textContent;
+   viewer.querySelector('strong').textContent=info||'';
+   viewer.querySelector('p').textContent=note||'';
+   link.hidden=!target.href;
+   if(target.href)link.href=target.href;
+   else link.removeAttribute('href');
+   const photo=new Image();
+   photo.alt=heading||'场景示意';
+   photo.onerror=()=>{if(box.contains(photo))box.textContent='图片暂时未能加载，可以先读下方说明。'};
+   box.classList.toggle('face',!!portrait);
+   box.replaceChildren(photo);
+   photo.src=zoom;
+   viewer.showModal();
+   viewer.scrollTop=0;
+ });
+ viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+ viewer.addEventListener('close',()=>{
+   if(viewer.open)return;
+   box.replaceChildren();
+   if(trigger?.isConnected)trigger.focus({preventScroll:true});
+   trigger=null;
+ });
+</script>
+<style>
+ #quick-view{width:min(590px,94vw);max-width:94vw;max-height:91dvh;overflow:auto;overscroll-behavior:contain;background:var(--surface);border:1px solid var(--rule);padding:0;color:var(--text);border-radius:6px;margin:auto}
+ #quick-view::backdrop{background:#010409ce}
+ header,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px}
+ header{padding:10px 14px 10px 23px;background:var(--surface);position:sticky;top:0}
+ h2{font:600 clamp(19px,3vw,24px)/1.5 var(--serif)}
+ header button{display:grid;place-items:center;width:44px;height:44px}
+ .illustration{display:grid;place-items:center;background:#02070c;color:var(--dim);min-height:90px;font-size:14px}
+ .illustration :global(img){width:100%;object-fit:contain;max-height:48dvh}
+ .illustration.face :global(img){width:auto;max-height:32dvh}
+ .words{padding:18px clamp(15px,4vw,26px) 15px}
+ strong{font-weight:500;color:var(--gold)}
+ p{font-size:15px;line-height:1.85;color:var(--copy);margin-top:5px}
+ .actions{border-top:1px solid var(--rule);margin-top:16px;padding-top:10px;font-size:14px}
+ .actions a:not([hidden]){display:flex;gap:4px;align-items:center;color:var(--ice)}
+ .actions button{min-height:44px}
+ button:hover,a:hover{color:var(--gold)}
+</style>

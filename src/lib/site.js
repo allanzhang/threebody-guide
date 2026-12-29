@@ -58,7 +58,7 @@ saveButtons.forEach(button => button.addEventListener('click', () => {
   catch { button.title = '浏览器禁止存储，收藏仅在当前页面有效'; }
 }));
 
-const suggestions = ['concept:three-body-problem','character:ye-wenjie','concept:dark-forest','character:luo-ji','concept:droplet','concept:two-dimensional-foil','page:simulation'];
+const suggestions = ['page:story','question:cleaner_home-front','concept:three-body-problem','character:ye-wenjie','concept:dark-forest','character:luo-ji','concept:droplet','concept:two-dimensional-foil','page:simulation'];
 let entries;
 let mode = 'all';
 let active = -1;
@@ -103,6 +103,11 @@ function render() {
       image.src = row.thumb;
       a.querySelector('small').className = 'sr-only';
       a.prepend(image);
+      const tag=document.createElement('span');
+      tag.textContent=row.kind+'　';
+      tag.setAttribute('aria-hidden','true');
+      tag.style.color='var(--ice)';
+      a.querySelector('em').prepend(tag);
     }
     a.addEventListener('click', () => finder.close());
     frag.append(a);

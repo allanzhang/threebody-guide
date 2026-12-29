@@ -1,6 +1,8 @@
 ---
 import { readings, bookById, pageUrl } from '../../lib/data.mjs';
 import OrbitLesson from '../../components/OrbitLesson.astro';
+import ReadingPath from '../../components/ReadingPath.astro';
+import Linkify from '../../components/Linkify.astro';
 import Feature from '../../components/Feature.astro';
 import Chips from '../../components/Chips.astro';
 import Icon from '../../components/Icon.astro';
@@ -37,7 +39,8 @@ const more = [1,2].map(n=>readings[(i+n)%readings.length]);
   {item.sections.map((s,i)=>
     <section id={'chapter-'+i} class="passage">
       <h2>{s.heading}</h2>
-      {s.paragraphs.map(p=><p>{p}</p>)}
+      {s.paragraphs.map(p=><p><Linkify text={p}/></p>)}
+      {i===0&&<ReadingPath item={item}/>}
       {item.id==='the-calendar' && i===2 && <OrbitLesson/>}
     </section>
   )}

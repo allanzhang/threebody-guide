@@ -1,4 +1,5 @@
 ---
+import {eventPlate} from '../lib/plates.mjs';
 import Base from '../layouts/Base.astro';
 import { events, chapters, eras, archives, links, pageUrl } from '../lib/data.mjs';
 import { observers, journeys } from '../lib/chronology.mjs';
@@ -11,7 +12,7 @@ import '../styles/sky.css';
 import '../styles/atlas.css';
 const data={base:pageUrl('/'),events:events.map(({id,title,yearLabel,summary,eraId})=>{
   const step=storyFor(id);
-  return {id,title,yearLabel,summary,eraId,story:step.id,topic:step.name,part:1+chapters.findIndex(p=>p.events.includes(id))};
+  return {id,title,yearLabel,summary,eraId,picture:eventPlate(id),story:step.id,topic:step.name,part:1+chapters.findIndex(p=>p.events.includes(id))};
 }),links,archives:archives.map(({id,name,events})=>({id,name,events}))};
 ---
 <Base title="宇宙星图 · 三体宇宙" art="web" footer={false} description="随 220 个时刻切换六个观察角度，沿星舰与信号的航线，追踪从质子到宇宙网的四十余个数量级。">
@@ -54,6 +55,7 @@ const data={base:pageUrl('/'),events:events.map(({id,title,yearLabel,summary,era
         <div class="stamp" id="stamp"></div>
         <a id="map-story" hidden></a>
       </div>
+      <button hidden type="button" id="map-visual" aria-haspopup="dialog" aria-label="查看此刻的场景图"></button>
       <h2 id="moment"></h2>
       <p id="dispatch" aria-live="polite"></p>
       <div id="signal" hidden></div>

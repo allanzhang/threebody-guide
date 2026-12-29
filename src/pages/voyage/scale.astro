@@ -1,4 +1,5 @@
 ---
+import {thumbFor} from '../../lib/plates.mjs';
 import Base from '../../layouts/Base.astro';
 import StarField from '../../components/StarField.astro';
 import Icon from '../../components/Icon.astro';
@@ -33,6 +34,9 @@ const lyLabel=(lightYear/1e12).toLocaleString('zh-CN',{maximumSignificantDigits:
                   <div class="quantity">{s.measure} <span>·</span> <span class="sci">{value.significand} × 10<sup>{value.exponent}</sup> m</span></div>
                 </div>
                 <div class="zoom-story">
+                  <a class="zoom-picture" href={pageUrl('/concepts/'+s.link+'/')} title={'对照图解 · '+conceptById.get(s.link).name}>
+                    <img src={thumbFor('scale',s.id)} width="108" height="72" loading="lazy" alt={s.name+'示意图'}/>
+                  </a>
                   <p>{s.body}</p>
                   <div class="story-links">
                     <a class="more" href={pageUrl('/concepts/'+s.link+'/')}>读懂「{conceptById.get(s.link).name}」 <Icon name="arrow" size={17}/></a>

@@ -1,4 +1,5 @@
 ---
+import Linkify from '../components/Linkify.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import StoryDiagram from '../components/StoryDiagram.astro';
@@ -47,8 +48,8 @@ const number = i => String(i+1).padStart(2,'0');
             <div class="narrative">
               <div class="dateline"><span>{number(i)} <i>/ {story.length}</i></span> {step.when}</div>
               <h2 id={'title-'+step.id}>{step.question.split(/(?<=，)/).map(part=><span>{part}</span>)}</h2>
-              {step.text.map(line=><p>{line}</p>)}
-              <p class="result">{step.result}</p>
+              {step.text.map(line=><p><Linkify text={line} figuresOnly/></p>)}
+              <p class="result"><Linkify text={step.result} figuresOnly/></p>
             </div>
             <StoryDiagram step={step}/>
             <a class="glimpse" href={pageUrl('/concepts/'+step.picture+'/')}>
@@ -57,7 +58,7 @@ const number = i => String(i+1).padStart(2,'0');
             </a>
             <details>
               <summary><Icon name="plus" size={18}/>{prompt}</summary>
-              <p>{answer}</p>
+              <p><Linkify text={answer} figuresOnly/></p>
               {step.id==='broadcast' && <ParallelYears/>}
               <a class="more" href={pageUrl(link)}>{action} <Icon name="diagonal" size={16}/></a>
             </details>
@@ -227,4 +228,6 @@ const number = i => String(i+1).padStart(2,'0');
     .next { width:100%; margin:0; gap:9px; font-size:17px; }
     .next :global(.icon) { margin-left:auto; }
   }
+  .chapter :global(.inline-link){color:inherit;text-decoration-style:dotted;text-decoration-color:#a4d2f4a1}
+  .chapter :global(.inline-link:hover){color:var(--ice)}
 </style>

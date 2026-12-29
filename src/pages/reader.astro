@@ -1,10 +1,13 @@
 ---
+import {readerNotes} from '../lib/reader-notes.mjs';
+import {partPlate,thumbFor} from '../lib/plates.mjs';
+import {tokenize} from '../lib/terms.mjs';
 import Base from '../layouts/Base.astro';
-import {chapters,books,pageUrl,eventById,eraById,characterById,conceptById,archives,categories} from '../lib/data.mjs';
+import {chapters,books,pageUrl,eventById,characterById,conceptById,archives,categories} from '../lib/data.mjs';
 import {sceneFor} from '../lib/chronology.mjs';
 import {scenePath} from '../lib/cues.mjs';
 import {storyFor} from '../lib/story.mjs';
-import {artwork,eventArt,relatedReadings} from '../lib/editorial.mjs';
+import {artwork,relatedReadings} from '../lib/editorial.mjs';
 import '../styles/sky.css';
 const subjects=new Map(archives.map(a=>[a.type+':'+a.id,[categories[a.type],a.name,'archives/'+a.id+'/']]));
 function thread(key){
@@ -16,10 +19,12 @@ function thread(key){
 }
 const rows=chapters.map((part,index)=>{
  const events=part.events.map(id=>eventById.get(id));
- const art=events.map(e=>eventArt[e.id]).find(Boolean) || eraById.get(events[0].eraId).art;
+ const {src,thumb}=partPlate(index);
+ const picture={src,thumb,note:readerNotes[index]};
+ const tokens=['text','detail','reading'].map(k=>tokenize(part[k],[],true));
  const notes=[...new Set(part.events.flatMap(id=>relatedReadings('events',id)))].filter(r=>r.bookId===part.bookId);
  const steps=[...new Set(part.events.map(storyFor))].map(({id,name})=>[id,name]);
- return {...part,steps,threads:part.threads.map(thread),art,events:events.map(e=>{const shot=sceneFor(e.id);return [e.id,e.title,shot&&scenePath(shot[0],e.id).slice(1)]}),notes:notes.map(r=>[r.id,r.title]),index};
+ return {...part,steps,threads:part.threads.map(key=>[...thread(key),thumbFor(...key.split(':'))]),tokens,picture,events:events.map(e=>{const shot=sceneFor(e.id);return [e.id,e.title,shot&&scenePath(shot[0],e.id).slice(1)]}),notes:notes.map(r=>[r.id,r.title]),index};
 });
 const sources=[['三卷合订目录','https://www.dedao.cn/ebook/detail?id=qPKdG1m9B8MaveyJdxRzNnKYlqgVZ3kQBml0o5pL7E4m1r26kQjXDAPObGkYgJ4p'],['《死神永生》分部目录','https://www.yuntaigo.com/book.action?recordid=bmtvbG9saGM5Nzg3MjI5MTY3NjE1']];
 ---
@@ -49,6 +54,10 @@ const sources=[['三卷合订目录','https://www.dedao.cn/ebook/detail?id=qPKdG
   <small id="place"></small>
   <small id="clue"></small>
   <h2 id="part-title"></h2>
+  <figure id="reading-shot">
+    <button id="see-part" aria-haspopup="dialog" aria-label="查看本段插图"></button>
+    <figcaption><strong>看图读这一段</strong><span id="part-note"></span></figcaption>
+  </figure>
   <p class="prose" id="part-text" aria-live="polite"></p>
   <p class="prose" id="part-detail"></p>
   <p class="prose" id="part-reading"></p>
@@ -124,4 +133,19 @@ section h3{font:600 23px var(--serif);margin:0 0 14px}
  #part-links :global(.source.with-scene strong){grid-column:1/-1}
  .prose{font-size:18px;line-height:1.95}#clue{font-size:13px}
 }
+ #reading-shot{display:flex;align-items:center;gap:20px;padding:8px 0 24px}
+ #reading-shot button{flex:0 0 42%;cursor:zoom-in}
+ #reading-shot :global(img){width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px}
+ #reading-shot figcaption{font:400 15px/1.9 var(--sans);color:var(--copy)}
+ #reading-shot strong{color:var(--gold);display:block;font-weight:500;margin-bottom:6px}
+ #part-threads :global(img){width:54px;aspect-ratio:3/2;border-radius:2px;object-fit:cover;object-position:50% 35%}
+ #part-threads :global(a){align-items:center}
+ @media(max-width:650px){
+   header{padding-top:calc(var(--mast) + 20px)}
+   header p{margin-bottom:22px}
+   #reading-shot{display:block}
+   #reading-shot button{width:100%}
+   #reading-shot figcaption{margin-top:8px;font-size:14px}
+   #reading-shot strong{display:inline;margin-right:10px}
+ }
 </style>

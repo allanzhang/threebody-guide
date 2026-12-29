@@ -3,6 +3,8 @@ import {sceneFor} from '../../lib/chronology.mjs';
 import {scenePath} from '../../lib/cues.mjs';
 import { books, chapters, events, eventById, characterById, pageUrl } from '../../lib/data.mjs';
 import { relatedReadings, romans, artwork } from '../../lib/editorial.mjs';
+import {eventPlate,partPlate} from '../../lib/plates.mjs';
+import ReadingPath from '../../components/ReadingPath.astro';
 import Feature from '../../components/Feature.astro';
 import Icon from '../../components/Icon.astro';
 import Chips from '../../components/Chips.astro';
@@ -23,7 +25,8 @@ const coverPath = pageUrl('/books/'+next.id+'/');
 <Feature title={item.title} lead={item.intro} label={'第'+['一','二','三'][i]+'卷'} art={item.art} crumb={['三部曲导读','/#books']}
    meta={timeline.length+' 个事件'} saveId={'book:'+item.id} toc={toc}>
   <a slot="more" class="more" href={pageUrl('/graph/#book:'+item.id)}><Icon name="graph" size={17}/> 本卷图谱</a>
-  <a class="jump" href={pageUrl("/reader/?book="+item.id)}><Icon name="book"/>按原著顺序阅读 · 可设置剧透进度</a><section class="passage" id="start"><h2>阅读线索</h2><p>{item.opener}</p></section>
+  <a class="jump" href={pageUrl("/reader/?book="+item.id)}><Icon name="book"/>按原著顺序阅读 · 可设置剧透进度</a><section class="passage" id="start"><h2>阅读线索</h2><p><Linkify text={item.opener}/></p></section>
+  <ReadingPath item={{events:item.guide.map(g=>g[2])}}/>
   <section id="directory" class="passage">
     <h2>分段目录</h2>
     <details class="volume-index"><summary>展开本卷 {outline.length} 段导读与关联场景</summary>
@@ -34,7 +37,7 @@ const coverPath = pageUrl('/books/'+next.id+'/');
         return <div class="volume-part">
           <a href={pageUrl('/reader/?part='+(part.index+1))}>
             <span>{String(n+1).padStart(2,'0')}</span>
-            <div><small>{part.section} · {part.clue}</small><strong>{part.title}</strong></div>
+            <div><img src={partPlate(part.index).thumb} loading="lazy" alt="" class="book-still"/><small>{part.section} · {part.clue}</small><strong>{part.title}</strong></div>
             <Icon name="arrow" size={16}/>
           </a>
           {!!shots.size&&<nav aria-label={part.title+'的场景'}>{[...shots].map(([key,[id,title]])=><a href={pageUrl(scenePath(key,id))}><Icon name="play" size={14}/>{title}</a>)}</nav>}
@@ -56,7 +59,7 @@ const coverPath = pageUrl('/books/'+next.id+'/');
   <section class="passage" id="events">
     <h2>本卷纪事</h2>
     <ol>{timeline.map(e=><li><a href={pageUrl('/timeline/#'+e.id)}>
-      <small>{e.yearLabel}</small><span>{e.title}</span><Icon name="diagonal" size={15}/>
+      <small>{e.yearLabel}</small><span><img class="book-still" loading="lazy" src={eventPlate(e.id).thumb} alt=""/>{e.title}</span><Icon name="diagonal" size={15}/>
     </a></li>)}</ol>
   </section>
   <section id="topics"><h2>核心概念</h2><Chips item={{concepts:item.concepts}}/></section>
@@ -105,4 +108,6 @@ const coverPath = pageUrl('/books/'+next.id+'/');
   .volume-part nav,.volume-part nav a{display:flex;gap:5px 13px;align-items:center;flex-wrap:wrap;font-size:14px}
   .volume-part nav{padding:7px 0 0 39px;color:var(--ice)}
   .volume-part nav a{gap:6px;min-height:31px}
+.book-still{width:70px;height:46px;border-radius:3px;float:left;object-fit:cover;margin:0 13px 4px 0}
+@media(max-width:600px){.book-still{width:50px;height:34px;margin-right:9px}}
 </style>

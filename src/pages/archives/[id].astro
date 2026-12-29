@@ -1,32 +1,56 @@
 ---
+import {bearings,regions} from '../../lib/locations.mjs';
 import {logFor} from '../../lib/signals.mjs';
+import {archivePlate,eventPlate} from '../../lib/plates.mjs';
+import ReadingPath from '../../components/ReadingPath.astro';
+import Linkify from '../../components/Linkify.astro';
 import Feature from '../../components/Feature.astro';
 import {archives,categories,pageUrl,eventById} from '../../lib/data.mjs';
 export function getStaticPaths(){return archives.map(item=>({params:{id:item.id},props:{item}}))}
 const {item}=Astro.props;
+const region=regions.find(r=>r.ids.includes(item.id));
+const pair=bearings[item.id];
+const contrasts=pair?[0,2].map(i=>({id:pair[i],label:pair[i+1],image:archivePlate(pair[i])})):[];
 const source=({earth:1,trisolaris:2,exiles:3,galactic:3,cleaners:4}[item.id]||0);
 const route=({trisolaris:11,exiles:3,galactic:3,zero:4,earth:1,return:9})[item.id];
 const landing=id=>source&&logFor(source).has(id)?source:0;
 const adjacent=archives.filter(a=>a!==item&&a.events.some(id=>item.events.includes(id)));
 ---
-<Feature title={item.name} label={categories[item.type]} lead={item.intro} art={item.art} crumb={['宇宙档案','/archives/#'+item.type]} meta={item.events.length+' 个节点'} saveId={item.type+':'+item.id}
+<Feature title={item.name} label={categories[item.type]} lead={item.intro} art={item.art} illustration={archivePlate(item.id)} crumb={['宇宙档案','/archives/#'+(region?.id||item.type)]} meta={item.events.length+' 个节点'} saveId={item.type+':'+item.id}
  toc={[[ 'what','原著线索'],['echo','再想一步'],['events','追踪事件'],['others','相遇的档案']]}>
+ {region&&<nav slot="context" class="bearings" aria-label="空间与故事对照">
+   {contrasts.map(({id,label,image})=><a href={pageUrl('/archives/'+id+'/')}>
+    <img src={image.thumb} alt="" width="84" height="56"/>
+    <span><small>{label}</small>{image.name} ↗</span>
+   </a>)}
+ </nav>}
  <a slot="more" class="more" href={pageUrl('/graph/#'+item.type+':'+item.id)}>查看关系图谱 ↗</a>
- <section id="what"><h2>原著线索</h2><p>{item.detail}</p>
+ <ReadingPath item={item}/>
+ <section id="what"><h2>原著线索</h2><p><Linkify text={item.detail} exclude={[item.name]}/></p>
  {['trisolaris','game','three','post','invasion'].includes(item.id)&&<div><a class="jump" href={pageUrl('/trisolaris/'+({post:'?turn=post',invasion:'?turn=bearing'}[item.id]||''))}>三日之下 · 从干仓到远征 ↗</a></div>}
  {route&&<a class="jump" href={pageUrl('/cosmos/?route='+route+'&eye='+source)}>沿文明航线继续探索 ↗</a>}
  </section>
- <section id="echo"><h2>再想一步</h2><p>{item.echo}</p></section>
+ <section id="echo"><h2>再想一步</h2><p><Linkify text={item.echo} exclude={[item.name]}/></p></section>
  <section id="events"><h2>追踪事件</h2>
- {item.events.map(id=><div class="entry"><a href={pageUrl('/timeline/#'+id)}>{eventById.get(id).title}</a><a href={pageUrl('/cosmos/?event='+id+'&eye='+landing(id))}>星图定位 ↗</a></div>)}</section>
+ {item.events.map(id=><div class="entry"><a href={pageUrl('/timeline/#'+id)}><img loading="lazy" src={eventPlate(id).thumb} alt=""/><span><small>{eventById.get(id).yearLabel}</small>{eventById.get(id).title}</span></a><a href={pageUrl('/cosmos/?event='+id+'&eye='+landing(id))}>星图定位 ↗</a></div>)}</section>
  <section id="others"><h2>相遇的档案</h2>
- {adjacent.map(a=><a class="neighbor" href={pageUrl('/archives/'+a.id+'/')}>{a.name}</a>)}
+ {adjacent.map(a=><a class="neighbor" href={pageUrl('/archives/'+a.id+'/')}><img loading="lazy" src={archivePlate(a.id).thumb} alt=""/>{a.name}</a>)}
  <a class="neighbor" href={pageUrl('/archives/')}>全部档案 ↗</a>
  </section>
 </Feature>
 <style>
+.bearings{margin-top:22px;display:grid;gap:14px}
+.bearings a{display:flex;align-items:center;gap:13px;font-size:15px;color:var(--text);line-height:1.5}
+.bearings img{width:74px;aspect-ratio:3/2;object-fit:cover;border-radius:3px}
+.bearings small{display:block;color:var(--dim);font-size:12px;margin-bottom:2px}
+.bearings a:hover{color:var(--gold)}
 .entry{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--rule);padding:14px 0}
 .entry a:last-child,.neighbor{font-size:14px;white-space:nowrap;color:var(--ice)}
-.neighbor{display:inline-block;margin:0 20px 14px 0}
+.entry a:first-child,.neighbor{display:inline-flex;gap:12px;align-items:center}
+.entry small{display:block;font-size:12px;color:var(--dim)}
+.entry img,.neighbor img{width:clamp(50px,7vw,92px);aspect-ratio:3/2;object-fit:cover;border-radius:2px}
+.neighbor{margin:0 20px 14px 0;white-space:normal;max-width:100%;vertical-align:middle}
+.neighbor img{width:56px}
+@media(max-width:480px){.entry{font-size:14px}.entry a:first-child{gap:8px}.entry a:last-child{font-size:12px}}
 .entry a:hover,.neighbor:hover{color:var(--gold)}
 </style>

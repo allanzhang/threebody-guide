@@ -63,6 +63,13 @@ export function createGraph(root,{nodes,edges,W,H,zones}) {
     $('.kg-origin small').textContent=kind;
     $('.kg-origin span').textContent=active.note;
     $('#kg-panel h2').textContent=active.name;
+    const photo=$('#kg-visual');
+    photo.href=active.url;
+    const view=new Image();
+    view.alt=active.name;
+    view.src=active.thumb;
+    photo.replaceChildren(view);
+    panel.scrollTop=0;
     $('.kg-detail').textContent=active.detail;
     $('.kg-links a').href=active.url;
     $('.kg-links span').textContent='查看'+link;

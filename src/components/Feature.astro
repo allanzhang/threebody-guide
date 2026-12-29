@@ -1,24 +1,32 @@
 ---
+import Plate from './Plate.astro';
 import Base from '../layouts/Base.astro';
 import Save from './Save.astro';
 import Icon from './Icon.astro';
 import { pageUrl } from '../lib/data.mjs';
 import { artwork } from '../lib/editorial.mjs';
-const { title, lead, art, label, crumb, saveId, toc, meta } = Astro.props;
+const { title, lead, art, illustration, label, crumb, saveId, toc, meta } = Astro.props;
 ---
-<Base title={title+' · '+crumb[0]+' · 三体宇宙'} description={lead} art={art}>
+<Base title={title+' · '+crumb[0]+' · 三体宇宙'} description={lead} art={art} shareImage={illustration?.src}>
   <article>
-    <header class="opening">
-      <img src={artwork(art)} fetchpriority="high" alt="" width="1672" height="941" />
-      <div class="wrap">
+    <header class:list={['opening',{exposed:illustration}]}>
+      {!illustration &&
+      <img src={artwork(art)} fetchpriority="high" alt="" width="1672" height="941" />}
+      <div class="wrap"><div>
         <nav aria-label="面包屑">
           <a href={pageUrl(crumb[1])}>{crumb[0]}</a><Icon name="right" size={14}/><span>{label}</span>
         </nav>
         <h1>{title}</h1>
         <p>{lead}</p>
+        <slot name="context"/>
         <div class="utility">
           <Save id={saveId}/><span>{meta} · 含剧透</span>
         </div>
+      </div>
+      {illustration&&<div class="archive-visual">
+        <Plate image={illustration} title={title} info={illustration.where} eager/>
+        <small>想象图 · {illustration.where}</small>
+      </div>}
       </div>
     </header>
     <div class="wrap feature-content">
@@ -71,5 +79,15 @@ const { title, lead, art, label, crumb, saveId, toc, meta } = Astro.props;
     .prose :global(h2) { margin-bottom:13px; }
     .prose :global(p) { font-size:16px; }
     .prose :global(p + p) { margin-top:14px; }
+  }
+  .exposed{padding:calc(var(--mast) + 50px) 0 42px;background:radial-gradient(ellipse at 72% 20%,#102337,transparent 68%)}
+  .exposed::after{content:none}
+  .exposed .wrap{display:grid;grid-template-columns:1fr 46%;gap:7%;align-items:center}
+  .archive-visual small{display:block;margin-top:8px;font-size:13px;color:var(--gold)}
+  @media(max-width:820px){
+    .exposed{padding:calc(var(--mast) + 30px) 0 0}
+    .exposed .wrap{grid-template-columns:1fr;gap:22px;max-width:570px}
+    .exposed p{max-width:100%}
+    .exposed .utility{margin-top:16px}
   }
 </style>

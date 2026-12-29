@@ -1,4 +1,6 @@
-import { books, eras, characters, concepts, events, pageUrl, archives, categories, chapters, pictureUrl, pictureCaptions } from '../lib/data.mjs';
+import {throughlines} from '../lib/throughlines.mjs';
+import {thumbFor} from '../lib/plates.mjs';
+import { books, eras, characters, concepts, events, pageUrl, archives, categories, chapters, pictureCaptions } from '../lib/data.mjs';
 import { days } from '../lib/trisolaris.mjs';
 import { scales } from '../lib/scale.mjs';
 import { readings } from '../lib/editorial.mjs';
@@ -23,6 +25,7 @@ export const GET = () => {
     ['page','lab','实验','宇宙实验室','通信延迟、文明博弈、黑域与高维空间。','/lab/','光速 实验'],
     ['page','archives','档案','宇宙档案','文明、组织、地点与舰船。','/archives/','图鉴'],
     ['page','concepts','百科','宇宙百科','看图认识器物、文明、天文和物理概念。','/concepts/','名词解释 插图 图鉴 词典'],
+    ...throughlines.map(l=>['question',l.key,'问题',l.question,l.explain,'/timeline/?line='+l.key,'前因 后果 线索']),
     ...archives.map(a=>[a.type,a.id,categories[a.type],a.name,a.intro,'/archives/'+a.id+'/',a.detail+' '+a.echo]),
     ...scenes.map(([id,name,,,text])=>['scene',id,'场景',name,text,'/scenes/?scene='+id]),
     ...chapters.map((r,i)=>['part',i,'导读',r.title,r.section+' · '+r.clue,'/reader/?part='+(i+1),[r.text,r.detail,r.reading,r.question,books.find(b=>b.id===r.bookId).title].join(' ')]),
@@ -38,5 +41,5 @@ export const GET = () => {
     ['page', 'graph', '图谱', '关系图谱', '找到三部曲中人物、事件与概念的联系。', '/graph/', '全景图谱'],
   ];
   return Response.json(rows.map(([type, id, kind, name, detail, route, keys]) =>
-    ({id:type + ':' + id, kind, name, detail, url:pageUrl(route), keys, thumb:type==='concept'?pictureUrl(id,true):undefined})));
+    ({id:type + ':' + id, kind, name, detail, url:pageUrl(route), keys, thumb:thumbFor(type,id)})));
 };

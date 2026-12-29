@@ -1,4 +1,5 @@
 ---
+import {eventPlate} from '../lib/plates.mjs';
 import Icon from './Icon.astro';
 import { pageUrl, eventById } from '../lib/data.mjs';
 const { step } = Astro.props;
@@ -45,6 +46,14 @@ const sides = ['left', 'right'];
         {step.rows.map((row,index) => (
           <div class="note" id={step.id+'-note-'+index} hidden>
             <span class="sr-only">第 {index+1} 步</span>
+            <div class="paired">
+              {sides.filter(side=>row[side]).map(side=>{
+                const id=row[side][0],img=eventPlate(id);
+                return <button type="button" data-zoom={img.src} data-note={img.caption} data-info={row[side][1]+' · '+img.where} data-heading={eventById.get(id).title} aria-haspopup="dialog">
+                  <img width="94" height="62" src={img.thumb} alt={row[side][2]} loading="lazy"/>
+                </button>
+              })}
+            </div>
             <p>{row.note}</p>
             <div class="full">
               <span>完整事件</span>
@@ -117,4 +126,9 @@ const sides = ['left', 'right'];
     li a { font-size:13px; }
     li a small { font-size:11.5px; }
   }
+  .paired{display:flex;float:left;gap:6px;margin:4px 12px 6px 0}
+  .paired button{cursor:zoom-in}
+  .paired img{width:clamp(70px,6.8vw,96px);height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:2px}
+  .full{clear:both}
+  @media(max-width:500px){.paired button:not(:only-child) img{width:57px}}
 </style>
