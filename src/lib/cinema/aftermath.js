@@ -2,6 +2,9 @@ import * as T from 'three';
 import {add,group,mesh,block,pipe,hoop,beam,lit,plated,batches,halo,glint,star,ship,cloud,glass,sphere,
         TAU,blue,pearl,amber,rng,step,pulse,sin,cos,color} from './props.js';
 import {grove,atmosphere} from './atmosphere.js';
+import {members} from './architecture.js';
+import {stone} from './surfaces.js';
+import {trunks} from './woodland.js';
 import {ridge,haze} from './landscape.js';
 
 export function clearing(parent){
@@ -11,9 +14,15 @@ export function clearing(parent){
  const layer=haze(root,0x5086b2,-.7,.21);
  ridge(root,0x0d1824,1.36);
  grove(root,363,(r,i)=>[(i%2?1:-1)*(2.78+r()*14),-2.72,2.2-r()*20,3.6+r()*7.91],0x101721);
+ trunks(root);
  const lamp=group(root,.11,-1.37,1.33);
  pipe(lamp,.085,.085,1,0x121826,0,-.54);
  pipe(lamp,.115,.15,.074,0x4f4432);
+ const brass=plated(0xa26936,0xecbe78,32);
+ pipe(lamp,.097,.17,.19,brass,0,-.87);
+ batches(lamp,new T.CylinderGeometry(.106,.114,.022,18),brass,7,(o,i)=>{
+   o.position.y=[-.87,-.81,-.22,-.12,-.04,.038,.307][i];
+ });
  const glasswork=pipe(lamp,.09,.11,.26,beam(0xffae46,3.8),0,.18);
  pipe(lamp,.047,.16,.123,0x3a261b,0,.36);
  hoop(lamp,.076,.013,0x523a25,0,.46);
@@ -97,6 +106,7 @@ export function memorial(parent){
 export function vault(parent){
  const dark=plated(0x17212b,0x536274),rail=plated(0x536273,0x798388),white=lit(0xbcc4cc,0xaeb9ca,19,0x313e51);
  const strip=beam(0xe8f6ff,2.3);
+ white.map=white.bumpMap=stone();white.bumpScale=.0019;
  const room=group(parent,0,-1.46,0);
  block(room,[16,.16,28],white,0,-.08,-4);
  block(room,[16,6,.23],white,0,3,-17);
@@ -120,7 +130,19 @@ export function vault(parent){
    o.position.set(n===0?0:n===1?-7.19:7.19,n===0?5.82:3.4,8-(i-n)*.45);
    o.scale.set(n===0?12:.064,n===0?.08:4.9,.19);
  });
+ const seams=members(room,rail);
+ for(let k=-6;k<=6;k++)seams(k*1.13,.002,-4,.006,.006,27.9);
+ for(const side of [-1,1]){
+   for(let i=0;i<24;i++)seams(side*2.211,.006,8.13-i*1.044,.134,.014,.036);
+   seams(2.44*side,2.13,-16.16,.062,4.24,.027);
+ }
+ seams.finish();
  const stand=group(parent,0,-.22,0);
+ pipe(stand,.39,.47,.072,rail,0,-1.191);
+ pipe(stand,.321,.35,.059,dark,0,-1.143);
+ batches(stand,new T.CylinderGeometry(.019,.019,.032,6),dark,16,(o,i)=>{
+   const a=TAU*i/16;o.position.set(.388*cos(a),-1.153,.388*sin(a));
+ });
  pipe(stand,.17,.26,1.01,dark,0,-.73);
  pipe(stand,.45,.31,.09,rail,0,-.21);
  const control=group(stand,0,0,.04);control.rotation.x=.24;
@@ -133,10 +155,25 @@ export function vault(parent){
      o.position.set(side*.262,-.046,.025+i*.029);
    });
  }
+ const bevel=members(control,rail);
+ for(const side of [-1,1]){
+   bevel(side*.229,.176,0,.012,.011,1.032);
+   bevel(0,.177,.489*side,.456,.012,.007);
+   for(let j=0;j<15;j++)bevel(.185*side,.1765,.188+.014*j,j%5?.03:.046,.004,.004);
+   bevel(.13*side,.216,-.375,.034,.062,.029);
+ }
+ bevel.finish();
+ batches(control,new T.CylinderGeometry(.012,.013,.005,6),rail,8,(o,i)=>{
+   o.position.set(i%2?.208:-.208,.177,-.456+.304*Math.floor(i/2));
+ });
  const mount=group(control,0,.19,-.177);
  pipe(mount,.185,.195,.043,rail);
+ batches(mount,new T.BoxGeometry(.006,.006,.015),dark,48,(o,i)=>{
+   const a=i*TAU/48;
+   o.position.set(.175*sin(a),.023,.175*cos(a));o.rotation.y=a;
+ });
  hoop(mount,.159,.014,beam(0xff6139,1.16),0,.031).rotation.x=1.571;
- const button=sphere(mount,.137,lit(0xd80301,0xffcdaa,48,0x910302),0,.041);button.scale.y=.56;
+ const button=sphere(mount,.137,lit(0xb80704,0xffdfb3,87,0x700501),0,.041);button.scale.y=.56;
  const lid=group(mount,0,.031,-.194);
  pipe(lid,.176,.194,.085,glass(0x8abac6,.46,1.7),0,.04,.19);
  hoop(lid,.188,.008,rail,0,.035,.19).rotation.x=1.571;

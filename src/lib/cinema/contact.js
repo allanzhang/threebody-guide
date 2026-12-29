@@ -4,6 +4,8 @@ import {V,add,mesh,group,pipe,hoop,beam,lit,plated,batches,line,orbit,halo,glint
 import {alignment,rend} from './tides.js';
 import {canal} from './canal.js';
 import {ridge,haze,ziggurat} from './landscape.js';
+import {relief,members} from './architecture.js';
+import {lowMist} from './woodland.js';
 import {stone,circuits as circuitry} from './surfaces.js';
 
 import {atmosphere,armillary,coast} from './atmosphere.js';
@@ -14,29 +16,49 @@ function radio(parent,x,y,z,scale){
  pipe(mount,.4,1.1,.34,base,0,.13);
  pipe(mount,.18,.48,.94,metal,0,.59);
  const dish=group(mount,0,1.14);
+ const frame=members(mount,base);
+ for(let k=0;k<34;k++){
+   const a=TAU*k/34;
+   frame(.814*cos(a),.371,.814*sin(a),.018,.204,.018);
+ }
+ for(let k=0;k<11;k++)frame(.427-.024*k,.308+.067*k,.09,.074,.012,.174);
+ for(const z of [0,.18])frame(.31,.65,z,.021,.79,.021,0,0,.357);
+ frame.finish();
+ for(const y of [.273,.465])hoop(mount,.814,.013,base,0,y).rotation.x=1.571;
  const profile=Array.from({length:20},(_,i)=>new T.Vector2(i/19*1.44,(i/19)**2*.48));
  mesh(dish,new T.LatheGeometry(profile,80),metal);
- const ribs=new T.LatheGeometry(profile.filter((_,i)=>i%3===0),36);
- const wires=beam(0x99c5e8,.56);wires.wireframe=true;
- mesh(dish,ribs,wires,0,.012);
- hoop(dish,1.44,.026,base,0,.48).rotation.x=1.571;
- batches(dish,new T.BoxGeometry(.022,.053,1.45),base,32,(o,i)=>{
-   const a=TAU*i/32;
-   o.position.set(.71*sin(a),.17,.71*cos(a));o.rotation.set(-.31,a,0,'YXZ');
- });
+ // Parabolic backing, with radial members following the surface, open trusses
+ // underneath and a receiver suspended on four struts.
+ const truss=members(dish,base);
+ for(let k=0;k<40;k++){
+   const a=TAU*k/40;
+   for(let j=0;j<5;j++){
+     const r=.288*(j+.5),slope=.463*r;
+     truss(r*sin(a),.2315*r*r-.036,r*cos(a),.012,.071,.298*Math.hypot(1,slope),-Math.atan(slope),a);
+     if(k%2===0&&j<4)truss(r*sin(a),.35*r-.135,r*cos(a),.011,.016,.348,j%2?-.81:.22,a);
+   }
+   if(k%2===0)truss(.713*sin(a),.106,.713*cos(a),.014,.025,1.533,-.36,a);
+ }
+ for(let k=0;k<4;k++){
+   const a=k*TAU/4;
+   truss(.644*sin(a),.86,.644*cos(a),.023,.026,1.596,.611,a);
+ }
+ truss.finish();
+ for(const r of [.36,.73,1.08,1.44]){
+   const rim=new T.TorusGeometry(r,r===1.44?.026:.016,5,80);
+   mesh(dish,rim,base,0,.2315*r*r-.017).rotation.x=1.571;
+ }
  batches(mount,new T.BoxGeometry(.061,.8,.061),base,12,(o,i)=>{
    const a=TAU*i/12;
    o.position.set(.55*sin(a),.65,.55*cos(a));o.rotation.set(-.56,a,0,'YXZ');
  });
- for(let i=0;i<4;i++){
-   const a=TAU*i/4;
-   line(dish,[[cos(a)*1.3,.42,sin(a)*1.3],[0,1.31,0]],0xe8dac7,.92);
- }
+
  pipe(dish,.055,.12,.29,base,0,1.31);halo(dish,amber,.73,1.12,0,1.49);
  mount.scale.setScalar(scale);return dish;
 }
 function echo({root:scene,key}){
  const root=group(scene),site=group(scene),ground=coast(site,radio);
+ add(site,new T.DirectionalLight(0x9bc3f1,.77),-3,1,4);
  const world=planet(root,3.1,1,blue,-2.24,-2.3,-.58,[1,.5,-.22]);
  const air=mesh(root,new T.SphereGeometry(3.154,90,58),glassLimb(blue),-2.24,-2.3,-.58);
  const near=star(root,.3,amber,4.44,2.06,-2.6);
@@ -49,10 +71,10 @@ function echo({root:scene,key}){
    const v=a.clone().lerp(b,rand()),amp=.044*rand();
    return [v.x+amp*cos(n),v.y+amp*sin(n),v.z,rand()>.4?pearl:blue,rand()];
  })(rng(918)),.78,.044);
- return {animate(p,alt){
+ return {animate(p,alt,aspect){
    site.visible=p<.18||p>=.942;root.visible=!site.visible;
    key.position.set(6,3,-7);key.color.setHex(p>.94?0xa6cff9:0xffc894);
-   if(site.visible)return ground(p,alt);
+   if(site.visible)return ground(p,alt,aspect);
    world.rotation.y=-.64+.53*p;world.rotation.z=-.17;
    const back=p>=.5,f=back?p*2-1:p*2,src=back?b:a,end=back?a:b;
    const dir=end.clone().sub(src).normalize();
@@ -102,8 +124,16 @@ function sunrise({root,key},cycles){
    const shade=mesh(spire,new T.PlaneGeometry(.215,1),new T.MeshBasicMaterial({color:0x050510,transparent:true,opacity:.63,depthWrite:false,side:T.DoubleSide}));
    return {obj,shade};
  });
- const masonry=lit(0xb29b83,0x473c38,15);
- masonry.map=stone();
+ const masonry=relief(0xb29b83);
+ const terrace=members(root,masonry);
+ terrace(0,-2.216,1.23,5.38,.19,1.86);
+ for(let i=0;i<8;i++){
+   const x=(i%2?1:-1)*(.87+Math.floor(i/2)*.485);
+   terrace(x,-1.983,.46,.462,.36,.236);
+   terrace(x,-1.774,.46,.501,.066,.283);
+ }
+ terrace.finish();
+ lowMist(root,cycles?0x83b6ef:0xff8d4a,.32,-1.55,-1.76);
  const buildings=batches(root,new T.BoxGeometry(),masonry,1530,(d,i)=>{
    const x=(rand()-.5)*25,z=-2.9-rand()*8.2,height=.14+rand()**5*1.43;
    d.scale.set(.095+rand()*.31,height,.11+rand()*.24);
@@ -188,33 +218,79 @@ function computer({root:universe,key}){
  ziggurat(root,0,-10.3,2.7);
  const sky=atmosphere(root,sun,0xff9957,0x6e4041,.92);
  const cols=100,rows=100,total=cols*rows;
- const positions=new Float32Array(total*2);
- const soldiers=batches(root,new T.CylinderGeometry(.021,.03,.131,4),lit(0x2b2733),total,(o,i)=>{
+ const positions=new Float32Array(total*2),guardCount=400;
+ // Armor plates are only resolved in the nearest ranks.
+ const armor=plated(0x604130,0x906840,31);
+ add(root,new T.DirectionalLight(0xffcb86,1.76),4,3,5);
+ batches(root,new T.CylinderGeometry(.024,.032,.109,4,1,true),lit(0x57453a,0x996645,14),total,(o,i)=>{
    const col=i%cols,row=Math.floor(i/cols);
    const x=(col-49.5)*.117+(Math.floor(col/10)-4.5)*.42,z=(row-49.5)*.14+(Math.floor(row/10)-4.5)*.39;
-   positions.set([x,z],2*i);o.position.set(x,.065,z);
+   positions.set([x,z],2*i);o.position.set(x,.077,z);
+   if(i<total-guardCount){o.scale.y=1.42;o.position.y=.056}
  });
- batches(root,new T.OctahedronGeometry(.024),lit(0x4d403a,0xc79452),total,(o,i)=>{
+ batches(root,new T.OctahedronGeometry(.023),lit(0x775743,0xd6ae72),total,(o,i)=>{
    o.position.set(positions[2*i],.146,positions[2*i+1]);
  });
- batches(root,new T.PlaneGeometry(.052,.22),beam(0x241917),total,(o,i)=>{
-   o.position.set(positions[2*i]+.021,-.016,positions[2*i+1]+.089);o.rotation.set(-1.571,0,.24);
+ batches(root,new T.PlaneGeometry(.043,.154),beam(0x241917),total,(o,i)=>{
+   o.position.set(positions[2*i]+.021,-.016,positions[2*i+1]+.068);o.rotation.set(-1.571,0,.24);
  });
- batches(root,new T.BoxGeometry(.006,.23,.006),lit(0x664533),total,(d,i)=>{
-   d.position.set(positions[2*i]-.014,.129,positions[2*i+1]);
+ batches(root,new T.PlaneGeometry(.005,.269),lit(0x664533),total,(d,i)=>{
+   d.position.set(positions[2*i]-.014,.143,positions[2*i+1]);
  });
  batches(root,new T.BoxGeometry(),lit(0x601709),180,(o,i)=>{
    const flag=i%3===0;
    o.position.set((i%2?1:-1)*8.19,flag?.91:.49,-8+Math.floor(i/6)*.55);
    o.scale.set(flag?.38:.022,flag?.22:1,.014);
  });
- const banners=batches(root,new T.BoxGeometry(.076,.062,.01),beam(0xffffff,1.12),total,(d,i)=>{
-   d.position.set(positions[2*i]+.022,.211,positions[2*i+1]);d.rotation.x=-.52;return blue;
+ const legs=lit(0x2f2320,0x6b4c39,11);
+ batches(root,new T.CylinderGeometry(.011,.009,.061,5,1,true),legs,guardCount*2,(o,i)=>{
+   const idx=(Math.floor(i/2)+total-guardCount)*2,d=i%2?1:-1;
+   o.position.set(positions[idx]+d*.013,.012,positions[idx+1]);o.rotation.z=.079*d;
  });
- banners.rotation.x=0;
+ batches(root,new T.CylinderGeometry(.012,.014,.067,5,1,true),armor,guardCount*2,(o,i)=>{
+   const idx=(Math.floor(i/2)+total-guardCount)*2,d=i%2?1:-1;
+   o.position.set(positions[idx]+d*.032,.102,positions[idx+1]);o.rotation.z=d*.106;
+ });
+ batches(root,new T.CylinderGeometry(.034,.027,.068,9),armor,guardCount,(o,i)=>{
+   const idx=(i+total-guardCount)*2;
+   o.position.set(positions[idx],.113,positions[idx+1]);o.scale.z=.73;
+ });
+ batches(root,new T.CylinderGeometry(.012,.023,.026,8),armor,guardCount,(o,i)=>{
+   const idx=(i+total-guardCount)*2;
+   o.position.set(positions[idx],.16,positions[idx+1]);
+ });
+ batches(root,new T.BoxGeometry(.011,.073,.016),armor,guardCount,(o,i)=>{
+   const idx=(i+total-guardCount)*2;
+   o.position.set(positions[idx]-.025,.142,positions[idx+1]);o.rotation.z=-.35;
+ });
+ // Pack the row and the two flag states once. A single uniform moves
+ // the instruction through the ranks, including when the reader seeks.
+ const front={value:0},cloth=lit(0xf4dcc1,0x49362a,12);
+ cloth.onBeforeCompile=s=>{
+   s.uniforms.front=front;
+   s.vertexShader='uniform float front;\n'+s.vertexShader
+     .replace('#include <color_vertex>',`
+       #include <color_vertex>
+       float offset=front-instanceColor.x;
+       float state=mix(instanceColor.y,instanceColor.z,step(0.,offset));
+       vColor.xyz=mix(vec3(.009,.01,.016),vec3(.91,.82,.71),state);
+       vColor.xyz+=vec3(2.9,2.5,2.1)*(1.-smoothstep(.008,.019,abs(offset)));
+     `)
+     .replace('#include <begin_vertex>',`
+       vec3 transformed=position;
+       float a=front*97.+instanceMatrix[3].x*5.+instanceMatrix[3].z;
+       transformed.z+=.01*uv.x*sin(a+uv.y*1.6);
+       transformed.y+=.004*uv.x*cos(a*.37);
+     `);
+ };
+ const flags=batches(root,new T.PlaneGeometry(.069,.058),cloth,total,(d,i)=>{
+   d.position.set(positions[2*i]+.019,.249,positions[2*i+1]);d.rotation.x=-.52+.066*sin(i*.56);d.rotation.y=.21*sin(i*2.41);
+   const col=i%cols,row=Math.floor(i/cols);
+   return new T.Color(row/rows,((col>>2)+(row>>2))%2,((col>>1)^(row>>1)^(col>>3))%2);
+ });
+ flags.userData.noShadow=true;
  const dust=cloud(root,4600,()=>[(rand()-.5)*21,rand()**4*1.78,(rand()-.58)*20,amber,rand()**3*2.6],.61,.051);
  const glow=glint(root,0,.66,0,amber,1.36);
- const colors=[color(0x05090e),color(0xffdca1),color(pearl,2.46)];
  key.position.set(-1,4,-4);
  return {animate(p,alt){
    const frame=lineUp((p-.655)/.345,alt);
@@ -224,16 +300,10 @@ function computer({root:universe,key}){
    const pos=1.24*p-.1;
    dust.position.set(p-1,.19,p*.69);
    fog.density=alt?.012:.029;
-   for(let i=0;i<total;i++){
-     const col=i%cols,row=Math.floor(i/cols),delta=pos-row/rows;
-     const state=((col>>1)^(row>>1)^(col>>3))%2;
-     const hot=abs(delta)<.014;
-     banners.setColorAt(i,colors[hot?2:delta<0?0:state]);
-   }
-   banners.instanceColor.needsUpdate=true;
+   front.value=pos;
    glow.position.set(0,.51,mix(-8,8,pos));
    glow.scale.setScalar(.5+sin(Math.PI*p));
-   soldiers.rotation.x=0;
+
    if(p<.245&&!alt)return {from:[1.36-p*3,.31+p*.85,9.34-1.71*p],at:[1.02-p*5,.42,6.85],fov:43+40*p};
    return alt?{from:[.3,18,.99],at:[0,0,0],roll:.1+p*.4,fov:59}:{from:[mix(2.7,-1.6,p),mix(1.57,7.65,step(0,.94,p)),mix(8.64,11,p)],at:[0,1.43,-1.66+p*3.2],roll:-.095+.1*p,fov:51};
  }};

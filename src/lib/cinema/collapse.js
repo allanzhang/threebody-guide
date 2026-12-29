@@ -5,20 +5,25 @@ import {ridge,haze,sea} from './landscape.js';
 import {instrument,web,darkDomain as wake} from './cosmos.js';
 import {gravityGarden,surge,chronometer} from './life.js';
 import {atmosphere} from './atmosphere.js';
-import {stone,scrollMap,weather} from './surfaces.js';
+import {grass,outcrop,lowMist,orchard} from './woodland.js';
+import {curtainWall,windows,members,relief,cottage} from './architecture.js';
+import {stone,scrollMap,weather,timber} from './surfaces.js';
 
 function fable({root,key}){
  const rand=rng(51);
  key.position.set(-1,4,5);key.intensity=3.12;
  const coast=ridge(root,0x334860,3);coast.position.z=-19;
  haze(root,teal,.44,.28);
- const water=sea(root,-1.19,0x09485b,0xffda99);
+ const water=sea(root,-1.19,0x063049,0xffc374);
  const moon=planet(root,2.37,4,0xffedc5,3.43,3.67,-14,[.31,.77,.61]);
  halo(root,0xffda98,12,.65,3.43,3.67,-14);
- const air=atmosphere(root,moon,0x618e9d,0x142238,.67);
+ const air=atmosphere(root,moon,0x7790ab,0x0f1d31,.49);
+ lowMist(root,0xffad65,.43,.17,-4.24);
+ halo(root,0xffba68,11.1,2.74,2.61,.45,-9,.41);
+ halo(root,0xffc775,23,.89,2.61,.164,-9,.04);
  const crest=surge(root);
  const boat=group(root,0,-1.23,0);
- const wood=lit(0x925132,0xe3be85,12);
+ const wood=relief(0x99532e,timber,.035);
  const hull=pipe(boat,1.15,.89,.46,wood,0,.14);hull.scale.z=.37;
  const deck=pipe(boat,1.16,1.17,.054,lit(0xe2b476),0,.37);deck.scale.z=.37;
  for(let i=0;i<3;i++){
@@ -33,6 +38,14 @@ function fable({root,key}){
  }
  sailGeo.computeVertexNormals();
  const sail=mesh(boat,sailGeo,lit(0xf2dea0,0xe2c492,22,0x4d310b));
+ sail.material.bumpMap=weather();sail.material.bumpScale=.017;
+ const rails=members(boat,wood);
+ for(let i=0;i<16;i++){
+   const a=TAU*i/16;
+   rails(1.097*cos(a),.451,.399*sin(a),.023,.19,.023);
+ }
+ rails(0,.618,0,2.38,.027,.031);
+ rails.finish();
  line(boat,[[-1.17,.46,0],[.225,2.62,0],[1.08,.38,0]],amber,.75);
  const lamp=glint(boat,-.57,.59,.37,amber,.43);
  const parasol=group(boat,.72,.45,.02);
@@ -85,18 +98,26 @@ function shelter({root,key}){
  const skin=plated(0x576e85,0xe8c283,35);
  const shell=mesh(colony,new T.CylinderGeometry(2.32,2.32,8.8,96,1,true),skin);
  shell.rotation.x=1.571;
- for(let i=0;i<=10;i++){
-   const z=i*.88-4.4;
-   hoop(colony,2.31,.079,skin,0,0,z);
-   hoop(colony,2.39,.016,beam(i%4===1?amber:blue,1.81),0,0,z);
-   hoop(colony,2.04,.009,beam(0xffdfaa,1.67),0,0,z);
- }
+ batches(colony,new T.TorusGeometry(2.31,.079,6,80),skin,11,(o,i)=>{o.position.z=i*.88-4.4});
+ batches(colony,new T.TorusGeometry(1,.005,4,72),beam(pearl,1.87),22,(o,i)=>{
+   o.position.z=Math.floor(i/2)*.88-4.4;o.scale.setScalar(i%2?2.39:2.045);
+   return i%2?i%8===3?amber:blue:0xffdfaa;
+ });
+ const rails=members(colony,skin);
  for(let i=0;i<24;i++){
    const a=i/24*TAU;
-   const rail=block(colony,[.079,.085,8.93],skin,2.32*cos(a),2.32*sin(a));rail.rotation.z=a;
-   const shaft=block(colony,[.113,.032,8.7],lit(i%2?0x1a3d47:0x17606b),2.18*cos(a),2.18*sin(a));shaft.rotation.z=a;
+   rails(2.32*cos(a),2.32*sin(a),0,.079,.085,8.93,0,0,a);
+   for(const s of [-1,1]){
+     const b=a+.045*s;
+     rails(2.18*cos(b),2.18*sin(b),0,.033,.032,8.75,0,0,b);
+   }
+   for(let j=0;j<10;j++){
+     const b=a+.13;
+     rails(2.077*cos(b),2.077*sin(b),.88*j-3.96,.026,.026,1.046,(i%2?.54:-.54),0,b);
+   }
  }
- const axis=pipe(colony,.045,.045,8.81,beam(0xffecc4,3.4));axis.rotation.x=1.571;
+ rails.finish();
+ const axis=pipe(colony,.013,.013,8.81,beam(0xffecc4,2.56));axis.rotation.x=1.571;
  glint(colony,0,0,-4.36,amber,.86);
  const core=group(colony,0,0,4.43);
  hoop(core,2.27,.132,skin);
@@ -105,31 +126,31 @@ function shelter({root,key}){
  for(let k=0;k<4;k++){
    const spoke=block(core,[1.83,.068,.087],skin,1.33*cos(k*1.571),1.33*sin(k*1.571));spoke.rotation.z=k*1.571;
  }
- const placements=Array.from({length:4610},()=>{
-   const a=rand()*TAU,z=(rand()-.5)*8.71,h=.067+rand()**3*.43;
-   return [a,z,h];
- });
- batches(colony,new T.BoxGeometry(),plated(0x95aec2),placements.length,(o,i)=>{
-   const [a,z,h]=placements[i];
-   o.rotation.z=a;o.position.set((2.28-h/2)*cos(a),(2.28-h/2)*sin(a),z);
-   o.scale.set(h,.043+rand()*.081,.062+rand()*.116);
+ // A regular grid reserves access roads between blocks, leaving gaps
+ // around the trusses. Local Y follows the centripetal direction.
+ const facades=windows(2.02);
+ batches(colony,curtainWall(new T.BoxGeometry(),4,8),facades,12*8*38,(o,i)=>{
+   const a=(Math.floor(i/8)%12+(i%8+.5)/10+.1)*TAU/12;
+   const z=(Math.floor(i/96)-18.5)*.224,h=.07+rand()**3*.44;
+   o.rotation.z=a+1.571;o.position.set((2.28-h/2)*cos(a),(2.28-h/2)*sin(a),z);
+   o.scale.set(.079+rand()*.035,h,.089+rand()*.092);
    return i%4?0x98bdd9:0xffcb8b;
  });
- batches(colony,new T.BoxGeometry(.017,.023,.047),beam(pearl,1.81),placements.length*3,(o,i)=>{
-   const [a,z,h]=placements[i%placements.length];
-   const r=2.27-h;
-   o.rotation.z=a;o.position.set(r*cos(a),r*sin(a),z+.039*(Math.floor(i/placements.length)-1));
-   return i%3?amber:blue;
+ batches(colony,new T.IcosahedronGeometry(.054),lit(0x699350,0x183623,16,0x0e2919),1080,(o,i)=>{
+   const a=TAU*(i%12)/12+rand()*.039-.019;
+   o.position.set(2.057*cos(a),2.057*sin(a),rand()*8.48-4.24);
+   o.scale.setScalar(.56+rand()*.81);
  });
  // Green belts, station platforms and a maintenance train along the rotating wall.
  batches(colony,new T.BoxGeometry(.042,.16,8.48),lit(0x397451,0x5aae81,14,0x0a2513),12,(o,i)=>{
    const a=TAU*i/12;o.rotation.z=a;o.position.set(2.096*cos(a),2.096*sin(a),0);
  });
- const train=batches(colony,new T.BoxGeometry(.084,.146,.214),plated(0xff9e3c),14,(o,i)=>{
+ block(colony,[.162,.065,8.77],skin,0,-1.813,0);
+ const train=batches(colony,new T.BoxGeometry(.129,.113,.214),plated(0xffb444),14,(o,i)=>{
    o.position.set(0,-1.72,1.56-.239*i);
  });
  batches(train,new T.BoxGeometry(.041,.012,.119),beam(pearl,2.43),14,(o,i)=>{
-   o.position.set(0,-1.642,1.56-.239*i);
+   o.position.set(0,-1.661,1.56-.239*i);
  });
  const ferry=ship(colony,-.77,-.33,4.92,.28);ferry.rotation.y=1.571;
  return {animate(p,alt){
@@ -455,42 +476,28 @@ function miss({root,sky,key}){
  });
  ridge(ground,0x483449,2.87);
  haze(ground,0xeb85b5,.29,.31);
- const starlet=star(ground,1.11,0xffb363,1.46,1.45,-9.73);
+ const starlet=star(ground,.91,0xffaf40,.26,1.34,-10.64);
+ const cove=sea(ground,-2.194,0x241636,0xff9568);
+ halo(ground,amber,9.43,1.31,.23,1.341,-9.96);
+ halo(ground,amber,14.6,1.21,.23,1.341,-9.96,.015);
  const air=atmosphere(ground,starlet,0xf5a76d,0x61276e,.56);
  const forest=[-1,1].map(side=>{
    const grove=group(ground);
-   const bases=Array.from({length:343},()=>{
-     const x=rand()*10,z=1.27-rand()*10;
-     const h=.43+rand()**2*2.42;
-     return [side*x,-2.42+h/2+.36*max(0,-z-6),z,h];
+   const sites=Array.from({length:148},()=>{
+     const z=1.27-rand()*9;
+     const x=rand()*9+.43;
+     return [x*side,-2.41+.33*max(0,-z-6),z,.53+rand()**2*2.32];
    });
-   batches(grove,new T.CylinderGeometry(.026,.081,1,5),lit(0x462842),bases.length,(o,i)=>{
-     const [x,y,z,h]=bases[i];
-     o.position.set(x,y,z);o.scale.y=h;o.rotation.z=.12*sin(i);
-   });
-   batches(grove,new T.IcosahedronGeometry(1,1),lit(0x795698,0x472344,23,0x19061d),bases.length*4,(o,i)=>{
-     const [x,y,z,h]=bases[i>>2];
-     const a=1.57*i;
-     o.position.set(x+.19*cos(a),y+h*.47+.13*sin(i*4.8),z+.17*sin(a));
-     o.scale.set(.064+h*.041,.33+h*.13,.089+h*.063);
-     o.rotation.z=.38*cos(a);
-     return i%5?0x8e46c2:0xffabd9;
-   });
-   batches(grove,new T.ConeGeometry(.043,1,5),lit(0x674267,0x684132,19),bases.length*11,(o,i)=>{
-     const [x,y,z,h]=bases[Math.floor(i/11)],a=i*2.4;
-     o.position.set(x+.18*cos(a),y-h*.33,z+.18*sin(a));
-     o.rotation.set(0,-a,.62,'YXZ');o.scale.y=.59+.25*h;
-   });
-   batches(grove,new T.OctahedronGeometry(1),lit(0x9c48be,0x723347,21,0x220728),bases.length*26,(o,i)=>{
-     const [x,y,z,h]=bases[Math.floor(i/26)],a=i*2.4;
-     const r=.31+rand()*.27;
-     o.position.set(x+r*cos(a),y+.47*h+.74*rand()-.21,z+r*sin(a));
-     o.rotation.set(.18,-a,rand()*1.89,'YXZ');
-     o.scale.set(.27,.041,.124);
-     return i%4?0xbb98f9:0xffbcff;
-   });
+   outcrop(grove,296,r=>[side*(.21+r()*5),-2.288,1.1-r()*9,.121+r()*.44],0x57414e,103+side);
+   orchard(grove,sites,true);
    return {grove,side};
  });
+ grass(ground,1840,r=>{
+   const x=r()*12-6,z=r()*2.17+1.28;
+   return [x,-2.19,z,.09+r()*.37,x<0?0xfa9ed0:0xf3bbff];
+ },0xb869aa);
+ lowMist(ground,0xf9bdaf,.18,-1.57,-2.56);
+ outcrop(ground,306,r=>[(r()-.5)*13,-2.23,r()*2+1.3,.04+r()**3*.28],0x825571);
  const light=add(ground,new T.PointLight(0xffc978,12,7),0,-.65,1);
  const soil=group(root,0,-10,0);
  const strata=batches(soil,new T.IcosahedronGeometry(1,1),lit(0x62544e,0x453829,16),490,(o,i)=>{
@@ -524,7 +531,7 @@ function miss({root,sky,key}){
  const dust=cloud(soil,2670,()=>[rand()*11-5.5,rand()*7-3.5,rand()*3.4,rand()<.7?amber:pearl,.36+rand()**3*1.37],.36,.04);
  return {animate(p,alt){
    const fall=step(.67,.773,p),dive=step(.823,.931,p),read=step(.908,.993,p);
-   dial(p);air.time.value=p;
+   dial(p);air.time.value=p;cove(p);
    sky.rotation.z=-.13*p;
    pilot.position.set(-3.44+4*p,.22+.36*p,2.17-.18*p);pilot.rotation.set(.22*p,-.56*p,.25);
    world.rotation.y=.38*p+step(.394,.594,p)*6.28;
@@ -571,44 +578,14 @@ function end({root,sky,key}){
  const field=group(root,0,-.38);
  const turf=lit(0x526c33,0xbd8235,9);turf.map=stone();
  block(field,[5.63,.14,4.34],turf,0,-.81);
- const furrows=batches(field,new T.ConeGeometry(.051,.063,4),lit(0xb7bf68,0xffcf71,18,0x18210c),12420,(o,i)=>{
-   const x=rand()*5.46-2.73,z=rand()*4.19-2.1;
-   const growth=.24+rand()*.69;
-   o.position.set(x,-.672,z);
-   o.scale.y=growth*7.46;o.rotation.z=.31*sin(x*7.+z*1.31);
-   return x<-.41?0x91d279:x>.73&&z>.05?0xc3ab65:0xf3dd83;
- });
- for(let r=0;r<=8;r++)block(field,[5.51,.029,.055],lit(0x916c3a),0,-.531,r*.49-1.96);
- block(field,[.093,.042,4.25],beam(0x6fb6d5,.83),-.41,-.536,0);
- const house=group(field,.84,-.491,-.73);
- block(house,[1.17,.55,.78],lit(0xe6c993,0xc99c56,22,0x533b24),0,.24);
- for(const sign of [-1,1]){
-   const pitch=block(house,[1.31,.085,.57],lit(0xad6639),0,.68,.221*sign);
-   pitch.rotation.x=.66*sign;
-   block(house,[.188,.21,.022],beam(0xffcb7e,2.65),.32*sign,.29,.402);
- }
- block(house,[.212,.417,.021],lit(0x461f0b),0,.179,.402);
- halo(house,amber,1.96,.79,0,.29,.42);
- const shingles=plated(0x8e5738,0x6d5146,16);
- block(house,[.14,.44,.14],shingles,.36,.81,-.11);
- batches(house,new T.BoxGeometry(.014,.022,.56),shingles,68,(o,i)=>{
-   const side=i%2?1:-1;
-   o.position.set((Math.floor(i/2)-16)*.039,.71,.24*side);o.rotation.x=side*.66;
- });
- batches(house,new T.BoxGeometry(.025,.48,.025),lit(0x7d5029),8,(o,i)=>{
-   o.position.set((i-3.5)*.16,.24,.396);
- });
- batches(field,new T.BoxGeometry(.021,.37,.021),lit(0x9b633d),120,(o,i)=>{
-   const a=i*TAU/120;
-   o.position.set(2.73*Math.sign(cos(a))*Math.pow(abs(cos(a)),.22),-.41,2.07*Math.sign(sin(a))*Math.pow(abs(sin(a)),.22));
- });
- batches(field,new T.CylinderGeometry(.026,.052,.57,5),lit(0x67452a),9,(o,i)=>{
-   o.position.set(-2.46+.34*i,-.38,-1.72);
- });
- batches(field,new T.IcosahedronGeometry(1,1),lit(0x476928,0xc8b78d,16),81,(o,i)=>{
-   o.position.set(-2.46+.34*Math.floor(i/9)+rand()*.18,-.034+rand()*.23,-1.72+.23*sin(i));
-   o.scale.set(.17,.27+.12*rand(),.15);return i%4?0x98ad4b:0xc9b42f;
- });
+ cottage(field);
+ orchard(field,Array.from({length:10},(_,i)=>[-2.38+.373*i,-.736,-1.68+.072*sin(i),.53+rand()*.456]));
+ grass(field,4350,r=>{
+   const x=5.44*r()-2.72,z=(Math.floor(15*r())-7)*.273+.14*r();
+   const path=abs(x-.83+.33*(z+.29))<.224||abs(x+.41)<.088;
+   const low=path||x>-.06&&x<1.84&&z<.13;
+   return [x,-.747,z,(.144+.245*r())*(low?.114:1),x<-.41?0xace575:x>.73&&z>.05?0xffcf71:0xf3df91];
+ },0xdab956);
  const gate=group(field,-1.76,.38,.53);gate.rotation.y=.56;
  for(const side of [-1,1]){
    block(gate,[.018,1.8,.027],beam(pearl,3),side*.397);
@@ -702,7 +679,7 @@ function end({root,sky,key}){
    field.visible=home>.001;field.rotation.y=-.86+.83*p;
    field.rotation.x=.17+.047*cos(p*8);
    field.scale.setScalar(.0002+home*1.17);
-   gate.rotation.y=.32+p*.36;furrows.rotation.z=.006*sin(p*48);
+   gate.rotation.y=.32+p*.36;
    const message=step(.597,.652,p)*(1-step(.719,.778,p));
    bands.forEach((o,i)=>{
      const a=(p*3.86+i*.094)%1;

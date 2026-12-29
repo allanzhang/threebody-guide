@@ -6,7 +6,9 @@ import {ridge,haze} from './landscape.js';
 import {hypercube} from '../space/tableaux.js';
 import {clearing,memorial,vault} from './aftermath.js';
 import {atmosphere,grove} from './atmosphere.js';
-import {stone} from './surfaces.js';
+import {curtainWall,windows,members} from './architecture.js';
+import {grass,outcrop,lowMist} from './woodland.js';
+import {stone,foliage} from './surfaces.js';
 
 function forest({root:scene,sky}){
  const root=group(scene),ground=clearing(scene);
@@ -69,39 +71,40 @@ function city({root}){
  const air=atmosphere(rock,sun,0xcc8154,0x5f413b,.76);
  const earth=mesh(town,new T.PlaneGeometry(80,70),lit(0x152632),0,-4,-10);earth.rotation.x=-1.571;
  const metal=plated(0x476176,0x9ac4ea);
- const trees=[];
- for(let i=0;i<39;i++){
+ const trees=Array.from({length:39},(_,i)=>{
    const x=i===0?1.54:(rand()-.5)*25,z=i===0?-.36:-1.6-rand()*22;
-   const h=i===0?6.18:3.25+rand()*5.64;
-   const tree=group(town,x,-4,z);
-   pipe(tree,.061,.34,h,metal,0,h/2);
-   trees.push(tree);
-   for(let k=0;k<4;k++){
-     const y=h*(.44+.162*k);
-     const r=h*.18*(1-.073*k);
-     pipe(tree,r,r*.26,.42,metal,0,y);
-     const ring=hoop(tree,r,.012,beam(k%3?blue:amber,1.98),0,y+.221);
-     ring.rotation.x=1.57;
-   }
-   halo(tree,blue,2.83,.53,0,h+.09);
- }
- // Residences hang below the canopies. Each window follows its own pod's latitude.
- const homes=Array.from({length:trees.length*32},(_,i)=>{
-   const t=trees[Math.floor(i/32)],h=t.children[0].geometry.parameters.height;
-   const k=Math.floor(i%32/8),a=i*TAU/8+k*.23,r=h*.149*(1-.073*k);
-   return {x:t.position.x+r*cos(a),y:t.position.y+h*(.44+.162*k)-.09,z:t.position.z+r*sin(a),size:.083+rand()*.077};
+   return {position:V(x,-4,z),height:i===0?6.18:3.25+rand()*5.64};
  });
- batches(town,new T.SphereGeometry(1,10,8),plated(0x344f61,0xeec788,52),homes.length,(o,i)=>{
-   const {x,y,z,size}=homes[i];o.position.set(x,y,z);o.scale.set(size,2.2*size,size);
+ const decks=trees.flatMap(({position,height})=>Array.from({length:4},(_,k)=>({
+   x:position.x,y:position.y+height*(.44+.162*k),z:position.z,r:height*.18*(1-.073*k)
+ })));
+ const windowMat=windows(1.37);
+ batches(town,new T.CylinderGeometry(.072,.32,1,14),metal,trees.length,(o,i)=>{
+   const t=trees[i];o.position.copy(t.position);o.position.y+=t.height/2;o.scale.y=t.height;
  });
- batches(town,new T.BoxGeometry(.026,.014,.018),beam(pearl,2.61),homes.length*13,(o,i)=>{
-   const {x,y,z,size}=homes[Math.floor(i/13)],a=i*2.39,v=(i%3-1)*.32;
-   const r=size*sqrt(1-v*v);
-   o.position.set(x+r*cos(a),y+v*2.2*size,z+r*sin(a));o.rotation.y=-a;
-   return (i%7<5)?0xffc069:0x7acdfb;
+ batches(town,new T.CylinderGeometry(1,.27,.36,32),metal,decks.length,(o,i)=>{
+   const {x,y,z,r}=decks[i];o.position.set(x,y,z);o.scale.set(r,1,r);
+ });
+ batches(town,curtainWall(new T.CylinderGeometry(.994,.99,.106,36,1,true),88,3),windowMat,decks.length,(o,i)=>{
+   const {x,y,z,r}=decks[i];o.position.set(x,y+.227,z);o.scale.set(r,1,r);
+ });
+ batches(town,new T.RingGeometry(.974,1.031,42),beam(pearl,2.65),decks.length*2,(o,i)=>{
+   const {x,y,z,r}=decks[i>>1];
+   o.position.set(x,y+.179+(i%2)*.098,z);o.rotation.x=1.571;o.scale.setScalar(r);
+   return (i>>1)%3?blue:amber;
+ });
+ const homes=decks.flatMap(({x,y,z,r},k)=>Array.from({length:8},(_,j)=>{
+   const a=j*TAU/8+k*.23;
+   return {x:x+.875*r*cos(a),y:y-.14,z:z+.875*r*sin(a),size:.081+rand()*.062};
+ }));
+ batches(town,curtainWall(new T.CylinderGeometry(.91,.69,2.53,10),18,5),windowMat,homes.length,(o,i)=>{
+   const {x,y,z,size}=homes[i];o.position.set(x,y,z);o.scale.setScalar(size);
+ });
+ batches(town,new T.CylinderGeometry(.79,.24,.63,9),metal,homes.length,(o,i)=>{
+   const {x,y,z,size}=homes[i];o.position.set(x,y-1.54*size,z);o.scale.setScalar(size);
  });
  // Suspended pods are tied back to the central trunk by structural branches.
- batches(town,new T.CylinderGeometry(.024,.052,1,6),metal,homes.length,(o,i)=>{
+ batches(town,new T.CylinderGeometry(.024,.052,1,5,1,true),metal,homes.length,(o,i)=>{
    const {x,y,z}=homes[i],center=trees[Math.floor(i/32)].position;
    const a=V(center.x,y-.69,center.z),end=V(x,y+.026,z);
    o.position.copy(a).lerp(end,.5);o.scale.y=end.distanceTo(a);
@@ -112,24 +115,62 @@ function city({root}){
    o.position.set(x,-2+lane*.47+.37*cos(x*.44+lane),-3.2-lane*1.23);o.rotation.z=-.14*sin(x*.44+lane);
    return i%5?blue:amber;
  });
- const windowMat=beam(pearl,1.64);
- const buildings=batches(town,new T.BoxGeometry(),metal,5200,(d,i)=>{
-   const t=trees[i%trees.length],a=rand()*TAU;
-   const h=t.children[0].scale.y*t.children[0].geometry.parameters.height;
-   const k=Math.floor(rand()*4),r=h*.18*(.41+rand()*.5)*(1-.073*k);
-   d.position.copy(t.position).add(V(r*cos(a),h*(.44+.162*k)+.31,r*sin(a)));
-   d.rotation.y=-a;d.scale.set(.105,.14+rand()**2*.63,.094);
+ batches(town,curtainWall(new T.BoxGeometry(),4,9),windowMat,decks.length*16,(d,i)=>{
+   const {x,y,z,r}=decks[i>>4],a=TAU*i/16;
+   const h=.064+rand()**2*.397;
+   d.position.set(x+.63*r*cos(a),y+.179+h*.5,z+.63*r*sin(a));
+   d.rotation.y=-a;d.scale.set(.13,h,.11+rand()*.074);
  });
- const windows=batches(town,new T.BoxGeometry(.04,.014,.027),windowMat,11360,(d,i)=>{
-   const coords=buildings.instanceMatrix.array,k=(i%5200)*16;
-   d.position.set(coords[k+12]+.048,coords[k+13]+.1*rand(),coords[k+14]+.047);
-   return rand()<.52?amber:blue;
+ const walk=new T.CatmullRomCurve3([V(-8,-1,0),V(-3,-.51,.18),V(-1.47,-.19,.37),V(.47,-.01,.04),V(1.54,-.01,-.36)]);
+ mesh(town,new T.TubeGeometry(walk,60,.061,10),metal);
+ const rails=members(town,metal);
+ for(let k=0;k<102;k++){
+   const {x,y,z}=walk.getPoint(k/101);
+   rails(x,y+.071,z+.053,.008,.071,.009);
+ }
+ rails.finish();
+ for(const side of [-1,1]){
+   const rail=mesh(town,new T.TubeGeometry(walk,60,.007,5),beam(side>0?amber:blue,2.46));
+   rail.position.set(0,.107,side*.052);
+ }
+ const car=mesh(town,curtainWall(new T.BoxGeometry(.31,.064,.099),8,2),windowMat);
+ const treesOnDeck=lit(0x8abb67,0x515130,8,0x0c2310);
+ treesOnDeck.map=foliage();treesOnDeck.alphaTest=.37;
+ batches(town,new T.PlaneGeometry(2.92,2.94),treesOnDeck,672,(o,i)=>{
+   const {x,y,z,r}=decks[i%4],a=i*2.41,size=.026+rand()*.055;
+   o.position.set(x+.861*r*cos(a),y+.308,z+.861*r*sin(a));
+   o.rotation.set(rand()-.5,a,rand()*.61-.3);o.scale.set(size,size*(.58+rand()),size);return i%2?0xfcee85:0x80e5be;
  });
  for(let j=0;j<11;j++){
    const pts=Array.from({length:65},(_,k)=>{const x=(k/64-.5)*38;return [x,-2+j*.47+.37*cos(k*.27+j),-4-j*1.3+sin(x*.66)]});
    line(town,pts,j%2?amber:pearl,.54);
  }
+ lowMist(town,0x529fc9,.28,-2.17,-1);
  const flood=haze(town,blue,-.16,.21);
+ halo(town,0xffc873,11,.94,-1.79,3.46,-4,.63);
+ halo(town,0x6bcfff,10,.67,4.72,.934,-3.8,.26);
+ // A lattice of radial ribs, lift shafts and light wells under each platform.
+ batches(town,new T.CylinderGeometry(.009,.021,1,5,1,true),metal,decks.length*12,(o,i)=>{
+   const {x,y,z,r}=decks[Math.floor(i/12)],a=i*TAU/12;
+   const p=V(x+.139*cos(a),y-.61,z+.139*sin(a)),q=V(x+r*.987*cos(a),y+.181,z+r*.987*sin(a));
+   o.position.copy(p).lerp(q,.5);o.scale.y=q.distanceTo(p);o.quaternion.setFromUnitVectors(V(0,1,0),q.sub(p).normalize());
+ });
+ batches(town,new T.CylinderGeometry(.114,.18,.594,16,1,true),windows(.64),decks.length,(o,i)=>{
+   const {x,y,z}=decks[i];o.position.set(x,y-.48,z);
+ });
+ batches(town,curtainWall(new T.BoxGeometry(),6,6),windows(.69),1806,(o,i)=>{
+   const x=rand()*36-18,z=2-rand()*26,h=.09+rand()**3*.87;
+   o.position.set(x,-4+h*.5,z);o.scale.set(.11+rand()*.22,h,.18+rand()*.19);
+ });
+ for(let k=0;k<4;k++){
+   const {x,y,z,r}=decks[k];
+   halo(town,k%2?0x65e9ff:amber,2.49,.51,x,y+.31,z+r,.22);
+   const skylight=mesh(town,new T.SphereGeometry(r*.851,32,12,0,TAU,0,1.52),glass(0xffdea1,.38,2),x,y+.241,z);
+   skylight.scale.y=.497;
+   batches(town,new T.TorusGeometry(r*.851,.007,5,36,Math.PI),metal,7,(o,i)=>{
+     o.position.set(x,y+.275,z);o.rotation.y=i*TAU/14;o.scale.y=.5;
+   });
+ }
  const roof=mesh(town,new T.PlaneGeometry(48,45),plated(0x243d57),0,5,-6);roof.rotation.x=1.57;
  cloud(town,8000,()=>{
    const x=rand()*30-15,z=-rand()*21;
@@ -144,9 +185,10 @@ function city({root}){
    sun.position.y=1.99+reveal*.96;hazeLayer.position.y=1.1;
    town.position.y=-7.39*(1-reveal);
    town.visible=reveal>.03;
-   windowMat.color.copy(color(pearl,.38+1.72*reveal));
+   windowMat.emissiveIntensity=.31+1.13*reveal;
    flood.position.x=p*2.5;hang.rotation.y=p*.054;
-   windows.frustumCulled=false;
+   car.position.copy(walk.getPoint(.26+p*.66));car.position.y+=.094;
+   car.quaternion.setFromUnitVectors(V(1,0,0),walk.getTangent(.26+p*.66));
    return alt?{from:[-6,1.64,3.27],at:[1.23,-.41,-2],roll:.03,fov:55}:
     {from:[mix(-1.41,.18,p),mix(.18,1.21,p),mix(7.77,3.29,p)],at:[.42,-.27,-2.79],roll:-.096+.15*p,fov:52};
  }};
@@ -381,8 +423,12 @@ function grave({root}){
  sign.rotation.y=-.16;
  sign.material.map=stone();sign.material.bumpMap=stone();sign.material.bumpScale=.015;
  block(field,[1.94,.35,.78],sign.material,0,-1.9,0).rotation.y=-.16;
- const mound=mesh(field,new T.SphereGeometry(1,32,12),lit(0x343433),.17,-2.24,1.13);
- mound.scale.set(.83,.47,1.63);mound.material.map=stone();
+ const mound=mesh(field,new T.SphereGeometry(1,48,18),lit(0x433735,0x23211c,7),.17,-2.24,1.13);
+ mound.scale.set(.83,.47,1.63);mound.material.map=mound.material.bumpMap=stone();mound.material.bumpScale=.052;
+ grass(field,486,r=>{
+   const angle=r()*TAU,d=sqrt(r())*.987;
+   return [.17+.83*d*cos(angle),-2.27+.47*sqrt(1-d*d),1.13+1.63*d*sin(angle),.037+r()*.166];
+ },0x74613a);
  grove(field,127,(r,i)=>[(i%2?1:-1)*(3+r()*11),-2.36,-3-r()*9,1.84+2.41*r()],0x162336);
  const track=Array.from({length:161},(_,i)=>{
   const x=i/160,t=(x*3)%1;
@@ -393,10 +439,19 @@ function grave({root}){
  const moon=planet(field,1.47,4,0xd1cbbb,-4.6,2.23,-11);
  ridge(field,0x29374b,.6);
  haze(field,blue,-1.64,.16);
- batches(field,new T.BoxGeometry(.032,1,.023),lit(0x425957),1080,(o,i)=>{
-   o.position.set((rand()-.5)*14,-2.13,-3.6+rand()*7);
-   o.scale.y=.22+rand()*.97;o.rotation.z=(rand()-.5)*1.15;
- });
+ const trim=lit(0x847e71,0xe2c398,38);
+ for(const side of [-1,1]){
+   block(sign,[.014,2.45,.014],trim,side*.683,0,.206);
+   block(sign,[1.38,.014,.014],trim,0,side*1.224,.206);
+ }
+ block(sign,[1.75,.087,.59],sign.material,0,-1.247);
+ block(sign,[1.73,.086,.53],sign.material,0,1.317);
+ grass(field,2980,r=>{
+   const x=r()*10-5,z=r()*8-5,h=.11+r()**2*.58;
+   return [x,-2.36,z,abs(x)<.93&&z>-.4?h*.5:h,r()>.6?0xe4bb7a:0x8fb98c];
+ },0x56877a);
+ outcrop(field,270,r=>[(r()-.5)*11,-2.33,r()*8-5,.055+r()**3*.36],0x404451);
+ lowMist(field,0x73abce,.26,-1.44,-1.38);
  const night=atmosphere(field,moon,0x507eaf,0x080e24,.32);
  const sol=star(system,1.2,amber,0,0,0);
  const earth=planet(system,.27,1,blue,3.93,.09,.09);

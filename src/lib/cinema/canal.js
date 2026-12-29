@@ -2,7 +2,9 @@ import * as T from 'three';
 import {V,add,group,mesh,block,pipe,lit,plated,beam,batches,line,halo,glint,star,texture,cloud,
   TAU,amber,pearl,rng,step,pulse,mix,sin,cos,abs,min,max} from './props.js';
 import {ridge,haze} from './landscape.js';
-import {stone} from './surfaces.js';
+import {outcrop,grass,lowMist} from './woodland.js';
+import {relief} from './architecture.js';
+import {bark,pine,foliage} from './surfaces.js';
 import {atmosphere} from './atmosphere.js';
 
 const waterline=-1.03;
@@ -182,42 +184,39 @@ function structures(plates,rand){
  halo(plates[27],pearl,.29,1.94,0,1.101,2.86);
 }
 
-function canopy(){
- const rand=rng(478);
- const map=texture((ctx,w,h)=>{
-   // 把光照与树叶分簇写入纹理。岩石、树心与外沿三层有各自的遮挡。
-   ctx.translate(w/2,h/2);
-   for(let j=0;j<128;j++){
-     const r=rand()**.7*.38,a=TAU*rand();
-     const x=w*r*cos(a),y=h*r*sin(a);
-     const f=.49+.35*rand()-.7*y/h;
-     for(let k=0;k<84;k++){
-       const t=rand()*TAU,q=rand()*.114;
-       const c=Math.floor(255*min(1,f*(.48+.68*rand())));
-       ctx.fillStyle='rgb('+c+','+c+','+c+')';
-       ctx.beginPath();
-       ctx.ellipse(x+q*w*cos(t),y+q*h*sin(t),w*(.006+.015*rand()),w*.007,t,0,TAU);
-       ctx.fill();
-     }
-   }
- },192,192);
- return new T.MeshLambertMaterial({map,side:T.DoubleSide,alphaTest:.39});
-}
-function banks(root,rand){
- const leaves=canopy();
+function banks(root,rand,small){
+ const leaves=new T.MeshLambertMaterial({map:foliage(),side:T.DoubleSide,alphaTest:.39});
  ridge(root,0x495547,1.55,true);
- const stonework=lit(0xffffff,0x242927,5);
- stonework.map=stonework.bumpMap=stone();stonework.bumpScale=.05;
+ lowMist(root,0xfcd19d,.18,.07,-4);
+ const palm=relief(0x7f5a3c,bark);
+ const frond=lit(0x7c9140,0x698236,8);frond.map=pine();frond.alphaTest=.36;
  for(const side of [-1,1]){
    const bank=block(root,[4.9,1.2,65],lit(0x504733,0x272820,9),5.6*side,-.78,-9);
    bank.rotation.z=side*.345;
-   batches(root,new T.DodecahedronGeometry(1,1),stonework,918,(d,i)=>{
-     const k=rand(),size=.07+rand()*.19;
-     d.position.set(side*(3.02+k*.7),-.84+k*.34,-26+rand()*42);
-     d.scale.set(size,.75*size,size*1.6);d.rotation.set(i,i*3,.04*i);
-     return [0x656354,0x605b4d,0x84705a,0x484638][i%4];
+   outcrop(root,836,(r,i)=>{
+     const k=r(),z=-22+r()*36,size=.064+r()**3*.23;
+     return [side*(3.04+k*.71),-.91+k*.45,z,size,[0x6e624d,0x554e45,0x8a7756,0x514f43][i%4]];
+   },0xffffff,side+63);
+   grass(root,918,r=>{
+     const k=r();
+     return [side*(3.14+.335*k),-.878+.24*k,r()*24-14,.117+r()*.43,0xb4c060];
+   },0xb8b458,side+662);
+   const palms=Array.from({length:23},()=>[side*(3.61+rand()*.56),rand()*24-18,.85+rand()*1.35]);
+   batches(root,new T.CylinderGeometry(.029,.084,1,7,1,true),palm,palms.length,(o,i)=>{
+     const [x,z,h]=palms[i];o.position.set(x,-.76+h/2,z);o.scale.y=h;
    });
-   const trees=Array.from({length:1322},()=>{
+   const blade=new T.PlaneGeometry(1,.32,8,2),pos=blade.attributes.position;
+   for(let i=0;i<pos.count;i++){
+     const t=pos.getX(i)+.5,w=pos.getY(i);
+     pos.setXYZ(i,t,.211*sin(t*3.8)-abs(w)*.57,w*sin(t*3.14));
+   }
+   blade.computeVertexNormals();
+   batches(root,blade,frond,palms.length*15,(o,i)=>{
+     const [x,z,h]=palms[Math.floor(i/15)];o.position.set(x,h-.79,z);
+     o.rotation.set(0,i*2.41,rand()*.96-.62,'YXZ');o.scale.setScalar(.41+rand()*.62);
+     return i%2?0xe9b551:0x93b26a;
+   });
+   const trees=Array.from({length:small?810:1322},()=>{
       const k=rand(),size=.174+k*.39+.184*rand(),z=-28+rand()*44;
       const y=-.51+k*.74+k*rand()*1.48+.21*k*sin(z*2.41);
       return {x:side*(3.57+k*6.6),y,z,size,hue:[0x586945,0x6a6b34,0x567252,0x867336,0x495a44,0x43543b][Math.floor(rand()*6)]};
@@ -243,12 +242,12 @@ function banks(root,rand){
  add(root,new T.LineSegments(strings,sheen));
  return sheen;
 }
-export function canal({root,key,sky}){
+export function canal({root,key,sky,small}){
  const rand=rng(811);
  sky.visible=false;
  root.background=new T.Color(0x745e4d);
  root.fog=new T.FogExp2(0x886653,.049);
- const water=channel(root),sheen=banks(root,rand);
+ const water=channel(root),sheen=banks(root,rng(811),small);
  const sun=star(root,1.22,amber,5.39,3.57,-27);
  const air=atmosphere(root,sun,0xffb878,0x5a7f93,.62);
  halo(root,0xffb467,46,1.3,5.39,3.49,-26);

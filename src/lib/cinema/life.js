@@ -6,31 +6,65 @@ import {weather} from './surfaces.js';
 export function surge(root){
  const g=group(root,-1,-1.27,-2.39);
  const rand=rng(5111);
- const geo=new T.PlaneGeometry(1,1,167,62),pos=geo.attributes.position;
- const colors=[];
+ const geo=new T.PlaneGeometry(1,1,183,64),pos=geo.attributes.position;
  function breaker(x,t){
-   const a=t*3.89,h=.49+1.81*Math.exp(-.26*(x+1.5)**2)+.4*sin(x*1.54)**2;
-   return [x,(1-cos(a))*h*.69+.04*sin(17*x+7*t),-sin(a)*1.04+.39*cos(x*1.81)-2*(1-t)**4];
+   const a=t*4.53,h=.38+2.01*Math.exp(-.44*(x+1.66)**2)+.23*sin(x*1.54)**2;
+   const ridge=.049*sin(17*x+7*t)+.043*cos(x*8-t*17)+.037*sin(x*47+sin(t*5));
+   const curl=step(.37,1,t);
+   return [x+curl*.63*h,(1-cos(a))*h*.67+ridge,
+     -sin(a)*1.11+.24*cos(x*1.81)-1.14*(1-t)**3+.072*sin(21*x+5*t)];
  }
  for(let i=0;i<pos.count;i++){
    const x=pos.getX(i)*11,t=pos.getY(i)+.5;
    pos.setXYZ(i,...breaker(x,t));
-   const foam=step(.58,.97,t+rand()*.057)*(rand()*.52+.38);
-   colors.push(.014+.47*foam,.17+.57*foam,.23+.56*foam);
  }
- geo.computeVertexNormals();geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
- const surf=lit(0xffffff,0xf2f8ff,64,0x01202d);surf.vertexColors=true;
- surf.bumpMap=weather();surf.bumpScale=.063;
+ geo.computeVertexNormals();
+ // The lip rolls over the dark face. Shade thin water and aerated foam
+ // independently so tangent discontinuities cannot turn into white stripes.
+ const current={value:0};
+ const surf=new T.ShaderMaterial({
+   side:T.DoubleSide,uniforms:{current,foam:{value:weather()}},
+   vertexShader:`
+    varying vec2 face;
+    varying vec3 eye,n;
+    void main(){
+      vec4 view=modelViewMatrix*vec4(position,1.);
+      n=normalMatrix*normal;eye=-view.xyz;face=uv;
+      gl_Position=projectionMatrix*view;
+    }`,
+   fragmentShader:`
+    varying vec2 face;
+    varying vec3 eye,n;
+    uniform float current;
+    uniform sampler2D foam;
+    void main(){
+      vec2 flow=vec2(4.1*face.x+.41*face.y,1.16*face.y)-vec2(.3,1.6)*current;
+      vec3 a=texture2D(foam,flow).rgb;
+      vec3 b=texture2D(foam,flow*3.8+.39*a.rg).rgb;
+      float spray=texture2D(foam,flow*11.+.37*b.gr).r;
+      float froth=.28*a.r+.37*b.g+.35*spray;
+      float roll=smoothstep(.44,.91,face.y+.36*(a.g-.26));
+      float lace=smoothstep(.23,.48,froth+.22*roll);
+      vec3 normal=normalize(n+(b-.31)*1.42);
+      float edge=1.-abs(dot(normalize(eye),normal));
+      vec3 sea=mix(vec3(.007,.044,.076),vec3(.03,.34,.4),roll+.25*a.g);
+      sea+=vec3(.52,.68,.85)*(.13*edge*edge+.23*spray+.41*froth*edge);
+      vec3 white=vec3(.62,.84,1.)*(.58+1.1*spray)+vec3(.65,.38,.22)*a.r;
+      float crest=clamp(roll*(.26+.87*lace)+.71*lace*(1.-smoothstep(0.,.24,face.y)),0.,1.);
+      gl_FragColor=vec4(mix(sea,white,crest),1.);
+    }`
+ });
  mesh(g,geo,surf);
- const white=cloud(g,13280,()=>{
+ const white=cloud(g,14680,()=>{
    const [x,y,z]=breaker(rand()*10-5,.56+rand()*.44);
-   return [x,y+rand()**4*.58,z+.34*rand(),pearl,rand()**2*1.72];
- },.88,.064);
+   return [x+.39*rand()**2,y+rand()**4*.59,z+.41*rand(),pearl,rand()**2*2.3];
+ },.89,.081);
  const bow=cloud(root,3820,()=>{
    const u=rand(),r=.13+sqrt(u)*.42;
    return [1.08-u*2.84,rand()**4*.18,((rand()<.5?-1:1)*r)+rand()*.19,pearl,rand()**2];
  },.73,.043);
  return (p,boat)=>{
+   current.value=p;
    const rise=step(.24,.51,p)*(1-step(.648,.883,p));
    g.scale.set(1,.07+rise,.96);g.position.x=-1.68+1.71*p;g.position.z=-3.56+p*2.16;
    white.position.y=.1*sin(92*p);white.position.z=.08*sin(p*43);

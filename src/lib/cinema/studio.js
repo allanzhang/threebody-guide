@@ -5,7 +5,7 @@ import {conflict} from './conflict.js';
 import {collapse} from './collapse.js';
 
 import { optics } from './optics.js';
-import { resolution } from './quality.mjs';
+import { resolution,handheld } from './quality.mjs';
 
 const makers={...contact,...conflict,...collapse};
 function free(scene){
@@ -32,12 +32,12 @@ export function director(canvas){
  const finish=optics(renderer), size=resolution();
  const limit=Math.min(renderer.capabilities.maxTextureSize,gl.getParameter(gl.MAX_RENDERBUFFER_SIZE));
  let shot,scene,act,sky,source,key,globes=[];
- let width=0,height=0;
+ let width=0,height=0,lightPass=false;
  let failed=false;
  renderer.debug.onShaderError=(gl,program,vs,fs)=>{
    failed=true;console.warn('3D',gl.getProgramInfoLog(program),gl.getShaderInfoLog(vs),gl.getShaderInfoLog(fs));
  };
- const pick=(id)=>{
+ const pick=(id,small)=>{
    if(id===shot)return;
    if(!makers[id])throw Error('missing scene '+id);
    if(scene){source?.dispose?.();free(scene);source=null;act=null}
@@ -47,8 +47,9 @@ export function director(canvas){
    add(scene,new T.DirectionalLight(0x91c4ff,1.56),5,2,-3);
    add(scene,new T.HemisphereLight(0xbad9ff,0x352333,.52));
    const cool=['forest','four','wake','miss','end','layers','sophon','cleaner'].includes(id);
-   sky=sunscape(scene,cool?blue:0xa8c5f1,id);
-   source=makers[id]({root:scene,key,sky});
+   const landscape=['echo','suns','cycles','computer','canal','forest','city','grave','handover','fable','miss','end'].includes(id);
+   sky=sunscape(scene,cool?blue:0xa8c5f1,id,small&&landscape?6800:12500);
+   source=makers[id]({root:scene,key,sky,small});
    act=source.animate;
    // Only finite, ground-level sets have a shared shadow volume. Planets
    // integrate their own lighting, and do not enter this extra render pass.
@@ -58,11 +59,11 @@ export function director(canvas){
      const shadow=key.shadow;
      Object.assign(shadow.camera,{left:-extent,right:extent,bottom:-extent,top:extent,near:.08,far:54});
      shadow.camera.updateProjectionMatrix();
-     shadow.mapSize.set(1024,1024);shadow.normalBias=.0024*extent;shadow.bias=-.00036;shadow.radius=1.36;
+     shadow.mapSize.setScalar(small?768:1024);shadow.normalBias=.0024*extent;shadow.bias=-.00036;shadow.radius=1.36;
      scene.traverse(o=>{
        if(!o.isMesh||!o.material?.isMeshPhongMaterial||o.material.transparent)return;
        o.receiveShadow=true;
-       o.castShadow=!o.userData.ceiling&&(o.geometry.type!=='PlaneGeometry'||o.geometry.attributes.position.count<2500);
+       o.castShadow=!o.userData.ceiling&&!o.userData.noShadow&&!(small&&o.isInstancedMesh&&o.count>480)&&(o.geometry.type!=='PlaneGeometry'||o.geometry.attributes.position.count<2500);
      });
    }
    globes=[];
@@ -73,11 +74,15 @@ export function director(canvas){
    render(id,p,alt,frame){
      const {width:w,height:h,yaw,pitch}=frame;
      if(!w||!h)return;
-     const [W,H]=size(id,frame,limit);
-     if(width!==W||height!==H){
-       width=W;height=H;renderer.setSize(W,H,false);finish.resize(W,H);
+     const profile={...frame,touch:navigator.maxTouchPoints>0};
+     const small=handheld(profile);
+     const [W,H]=size(id,profile,limit);
+     const compactPass=small&&!frame.ultra;
+     if(width!==W||height!==H||lightPass!==compactPass){
+       width=W;height=H;lightPass=compactPass;
+       renderer.setSize(W,H,false);finish.resize(W,H,compactPass);
      }
-     pick(id);
+     pick(id,small);
      const time=clamp(p);
      globes.forEach(slot=>slot.value=time);
      const {at=[0,0,0],from=[0,1,9],fov=42,roll=0,zoom=1,offset=.09}=act(time,alt,w/h,frame.silent);

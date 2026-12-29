@@ -65,6 +65,73 @@ function noiseField(w,h,seed,persistence){
  }
  return dest;
 }
+// Material tiles are generated once. Surface grain lives in the map rather
+// than in extra geometry or a per-pixel noise loop on low-power GPUs.
+export const brick=cached((ctx,w,h)=>{
+ const rand=rng(817);
+ ctx.fillStyle='#4c4842';ctx.fillRect(0,0,w,h);
+ for(let y=0;y<h;y+=37){
+   for(let x=-81*(Math.floor(y/37)%2);x<w;){
+     const width=62+Math.floor(105*rand()),v=139+rand()*87;
+     ctx.fillStyle='rgb('+v+','+(v*.98)+','+(v*.93)+')';ctx.fillRect(x+1,y+1,width-2,35);
+     ctx.fillStyle='#15121575';ctx.fillRect(x,y+33,width,4);
+     ctx.fillStyle='#f8f4dd6b';ctx.fillRect(x+2,y+1,width-4,2);
+     for(let i=0;i<19;i++){
+       ctx.fillStyle='#271e151a';ctx.fillRect(x+rand()*width,y+rand()*36,rand()*4,rand()*7);
+     }
+     x+=width;
+   }
+ }
+ tarnish(ctx,w,h,71);
+},768,444);
+
+function tarnish(ctx,w,h,seed){
+ const r=rng(seed);
+ for(let i=0;i<23000;i++){
+   ctx.fillStyle=r()>.4?'#100d0a15':'#ffefd92b';
+   ctx.fillRect(w*r(),h*r(),.53+r()*2.2,1+r()**6*37);
+ }
+}
+export const bark=cached((ctx,w,h)=>{
+ const r=rng(477);
+ ctx.fillStyle='#797267';ctx.fillRect(0,0,w,h);
+ for(let i=0;i<1450;i++){
+   let x=w*r(),y=h*r();
+   const v=Math.floor(67+172*r());
+   ctx.lineWidth=.55+r()**4*6;ctx.lineCap='round';
+   ctx.strokeStyle='rgba('+v+','+v+','+v+',.77)';
+   ctx.beginPath();ctx.moveTo(x,y);
+   for(let j=0;j<9;j++){x+=3*(r()-.5);y+=r()*14;ctx.lineTo(x,y)}
+   ctx.stroke();
+ }
+ tarnish(ctx,w,h,631);
+},384,640);
+export const timber=cached((ctx,w,h)=>{
+ const r=rng(446);
+ for(let i=0;i<h;i+=32){
+   const v=Math.floor(158+r()*83);
+   ctx.fillStyle='rgb('+v+','+v+','+v+')';ctx.fillRect(0,i,w,32);
+   for(let k=0;k<180;k++){
+     ctx.fillStyle=k%3?'#180b031b':'#f5e4b636';ctx.fillRect(w*r(),i+30*r(),w*.31*r(),1);
+   }
+   ctx.fillStyle='#170f09';ctx.fillRect(0,i,w,2);ctx.fillStyle='#fff5';ctx.fillRect(0,i+2,w,1);
+ }
+},512,320);
+
+export const offices=cached((ctx,w,h)=>{
+ const r=rng(66);
+ ctx.fillStyle='#1b2432';ctx.fillRect(0,0,w,h);
+ for(let y=0;y<h;y+=32)for(let x=0;x<w;x+=24){
+   const on=r()>.31;
+   ctx.fillStyle=on?(r()>.23?'#ffe5b1':'#a6d8ff'):'#40556f';
+   ctx.globalAlpha=on?.58+.42*r():.66;
+   ctx.fillRect(x+2,y+4,20,24);
+   ctx.globalAlpha=1;ctx.fillStyle='#10152476';
+   ctx.fillRect(x+2,y+4,20,5);ctx.fillRect(x+11,y+4,2,24);
+   if(on)ctx.fillRect(x+2,y+21,20,7*r());
+   ctx.fillStyle='#8a91a7';ctx.fillRect(x,y,24,1);
+ }
+},384,256);
 export const stone=cached((ctx,w,h)=>{
  const f=noiseField(w,h,318,.82),pixels=ctx.createImageData(w,h);
  for(let i=0;i<f.length;i++){
@@ -107,6 +174,24 @@ export const weather=cached((ctx,w,h)=>{
  ctx.putImageData(pixels,0,0);
 },768,512);
 
+// Soft interior occlusion, individual leaf tips and small sunlit clusters.
+export const foliage=cached((ctx,w,h)=>{
+ const r=rng(135);
+ ctx.translate(.5*w,.5*h);
+ for(let i=0;i<164;i++){
+   const a=r()*Math.PI*2,d=r()**.73*.377,x=d*Math.cos(a),y=d*Math.sin(a);
+   const value=.47+.38*r()-.59*y;
+   for(let j=0;j<52;j++){
+     const b=r()*Math.PI*2,f=r()*.097;
+     const v=Math.min(255,Math.floor(255*value*(.56+.73*r())));
+     ctx.fillStyle='rgb('+v+','+v+','+v+')';
+     ctx.beginPath();
+     ctx.ellipse(w*(x+f*Math.cos(b)),h*(y+f*Math.sin(b)),w*(.008+r()*.017),h*.008,b,0,Math.PI*2);
+     ctx.fill();
+   }
+ }
+},384);
+
 export const pine=cached((ctx,w,h)=>{
  const rand=rng(673);
  ctx.strokeStyle='#fff';ctx.lineCap='round';
@@ -114,13 +199,13 @@ export const pine=cached((ctx,w,h)=>{
    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.lineWidth=width;ctx.stroke();
  }
  twig(0,h/2,w,h/2,8);
- for(let j=0;j<85;j++){
+ for(let j=0;j<51;j++){
    const x=rand()*w,d=j%2?1:-1;
-   const dx=rand()*52+24,dy=d*(.41+rand()*.59)*h*.46;
-   twig(x,h/2,x+dx,h/2+dy,4);
+   const dx=rand()*71+21,dy=d*(.28+rand()*.72)*h*.43*(1-.6*x/w);
+   twig(x,h/2,x+dx,h/2+dy,2.76);
    for(let i=0;i<29;i++){
      const u=i/29,sign=i%2?1:-1;
-     twig(x+dx*u,h/2+dy*u,x+dx*u+sign*(5+rand()*11),h/2+dy*u+d*(6+rand()*12),1.82);
+     twig(x+dx*u,h/2+dy*u,x+dx*u+sign*(5+rand()*11),h/2+dy*u+d*(6+rand()*12),1.33);
    }
  }
 },256,128);

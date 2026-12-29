@@ -36,6 +36,7 @@ const grade = `
   }
   uniform vec2 px;
   uniform float amount;
+  uniform int taps;
   void main(){
     vec3 c=texture2D(image,v).rgb;
     vec2 d=px*vec2(1.,-1.);
@@ -45,14 +46,21 @@ const grade = `
     float occlusion=0.;
     if(z>.00016){
       for(int i=0;i<5;i++){
-        float a=1.25663706*float(i);
+        if(i>=taps)break;
+        float a=6.28318531*float(i)/float(taps);
         vec2 dir=vec2(cos(a),sin(a))*px*mix(3.,14.,smoothstep(.001,.011,z));
         float near=relativeDepth(v+dir,z),far=relativeDepth(v-dir,z);
         occlusion+=.21*min(near,far)+.038*(near+far);
       }
     }
-    c*=1.-min(.49,occlusion);
-    c+=clamp((c-local)*.136,-.084*c,.11*c);
+    c*=1.-min(.49,occlusion*5./float(taps));
+    // In the single-sample mobile pass, soften just high-contrast
+    // subpixel edges (thin rails and foliage) using the existing taps.
+    vec3 delta=c-local;
+    float contrast=dot(abs(delta),vec3(.24,.63,.13));
+    float edge=taps<5?smoothstep(.12,.54,contrast):0.;
+    c+=clamp(delta*.136,-.084*c,.11*c)*(1.-edge);
+    c-=edge*.132*clamp(delta,-.56,.56);
     c+=amount*(texture2D(glow,v).rgb*.158+texture2D(veil,v).rgb*.092);
     vec2 q=2.*v-1.;
     c*=1.06-.195*dot(q,q);
@@ -81,7 +89,7 @@ export function optics(renderer) {
   const plane=new T.PlaneGeometry(2,2);
   const camera=new T.OrthographicCamera(-1,1,1,-1,0,1);
   const px=new T.Vector2(), axis=new T.Vector2();
-  const uniforms={depth:{value:image.depthTexture},image:{value:image.texture},glow:{value:glow.texture},veil:{value:veil.texture},
+  const uniforms={taps:{value:5},depth:{value:image.depthTexture},image:{value:image.texture},glow:{value:glow.texture},veil:{value:veil.texture},
     px:{value:px},axis:{value:axis},amount:{value:hdr?1:1.68}};
   const pass=fragmentShader=>new T.Mesh(plane,new T.ShaderMaterial({
     uniforms,vertexShader,fragmentShader,depthTest:false,depthWrite:false
@@ -94,8 +102,11 @@ export function optics(renderer) {
     renderer.render(quad,camera);
   }
   return {
-    resize(w,h){
-      image.samples=msaa && w*h<3000000 ? Math.min(2,renderer.capabilities.maxSamples) : 0;
+    resize(w,h,small){
+      uniforms.taps.value=small?3:5;
+      const samples=!small && msaa && w*h<3000000 ? Math.min(2,renderer.capabilities.maxSamples) : 0;
+      if(samples!==image.samples&&image.width===w&&image.height===h)image.dispose();
+      image.samples=samples;
       image.setSize(w,h);px.set(1/w,1/h);
       for(const t of [glow,bufferX])t.setSize(Math.ceil(w/4),Math.ceil(h/4));
       for(const t of [hazeX,veil])t.setSize(Math.ceil(w/12),Math.ceil(h/12));

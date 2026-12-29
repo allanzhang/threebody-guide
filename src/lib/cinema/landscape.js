@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {relief,members} from './architecture.js';
 import {stone as rockMap} from './surfaces.js';
 import {rng,color,mesh,halo,sin,cos,exp,min,max,abs,TAU,lit,batches,beam,block,group,amber,pearl} from './props.js';
 
@@ -12,7 +13,7 @@ function interp(x,z){
  return (1-v)*(noise(a,b)*(1-u)+noise(a+1,b)*u)+v*(noise(a,b+1)*(1-u)+noise(a+1,b+1)*u);
 }
 export function ridge(root,tone=0x4e4140,crest=1,river=false){
- const geo=new T.PlaneGeometry(60,55,306,211);
+ const geo=new T.PlaneGeometry(60,55,216,110);
  geo.rotateX(-Math.PI*.5);geo.translate(0,0,-14);
  const p=geo.attributes.position,colors=[];
  for(let n=0;n<p.count;n++){
@@ -23,7 +24,7 @@ export function ridge(root,tone=0x4e4140,crest=1,river=false){
      f*=2.07;gain*=.49;
    }
    const border=river?Math.max(0,Math.min(1,(abs(x)-3.2)*.94)):Math.min(1,(max(0,-z-4.2)+max(0,abs(x)-2.8)*.81)/8.73);
-   const height=-2.27+(h-.26+.065*noise(x,z))*crest*border**2-.14*abs(sin(x*1.4+z*.23));
+   const height=-2.27+(h-.26+.084*noise(x,z))*crest*border**2*min(1,(z+41.5)*.22)-.14*abs(sin(x*1.4+z*.23));
    p.setY(n,height);
    const hue=color(tone,.27+.42*h+.21*noise(x,z));
    if(height>1.67)hue.lerp(color(0xb5b9b4),min(.62,(height-1.67)*.43));
@@ -32,7 +33,7 @@ export function ridge(root,tone=0x4e4140,crest=1,river=false){
  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
  geo.computeVertexNormals();
  const mat=lit(0xffffff,0x252a32,14);mat.vertexColors=true;
- mat.map=mat.bumpMap=rockMap();mat.bumpScale=.18;
+ mat.map=mat.bumpMap=rockMap();mat.bumpScale=.09;
  return mesh(root,geo,mat);
 }
 export function haze(root,shade,y=-1.39,density=.28,width=61){
@@ -44,8 +45,20 @@ export function haze(root,shade,y=-1.39,density=.28,width=61){
  return g;
 }
 export function ziggurat(parent,x,z,k=1,bright=amber){
- const g=group(parent,x,-2.2,z),stone=lit(0x554841,0x584630,28);
- stone.map=rockMap();
+ const g=group(parent,x,-2.2,z),stone=relief(0x988272);
+ const steps=members(g,stone);
+ for(let i=0;i<48;i++){
+   const d=1.333-i*.0226;
+   steps(0,i*.04,d,.257,.055,.219);
+   for(const side of [-1,1])steps(side*.163,i*.04+.048,d,.061,.121,.155);
+ }
+ for(let k=0;k<4;k++){
+   for(let i=0;i<12;i++){
+     const u=(i-5.5)*.204;
+     steps(k%2?(k-2)*1.178:u,.125,k%2?u:(k-1)*1.178,.089,.198,.089);
+   }
+ }
+ steps.finish();
  const levels=16;
  batches(g,new T.BoxGeometry(1,1,1),stone,levels,(d,i)=>{
    const edge=.29+2.15*(1-i/levels);d.scale.set(edge,.129,edge);
@@ -58,7 +71,7 @@ export function ziggurat(parent,x,z,k=1,bright=amber){
  const lamps=batches(g,new T.BoxGeometry(.049,.035,.035),beam(amber,1.65),54,(d,i)=>{
    const row=Math.floor(i/18);
    const r=1.23-row*.268;
-   d.position.set((i%18-8.5)*r*.103,.12+row*.48,r-.057);
+   d.position.set((i%18-8.5)*r*.103,.12+row*.48,r-.057);if(i%18===8||i%18===9)d.scale.setScalar(0);
  });
  g.scale.setScalar(k);return {g,lamps};
 }
