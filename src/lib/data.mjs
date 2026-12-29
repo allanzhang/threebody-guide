@@ -9,6 +9,7 @@ export const books = load('books');
 export const eras = load('eras');
 export const events = load('events');
 export const concepts = load('concepts');
+export const pictureCaptions = load('concept-pictures');
 export const characters = load('characters');
 export const archives = load('archives');
 export const chapters = load('chapters');
@@ -33,6 +34,10 @@ export function pageUrl(path) {
 /** 静态资源路径加 base 前缀 */
 export function imageUrl(path) {
   return `${BASE()}${path}`;
+}
+
+export function pictureUrl(id, thumb = false) {
+  return imageUrl('/glossary/' + (thumb ? 'small/' : '') + id + '.webp');
 }
 
 /** 银河纪元与广播、掩体纪元并行。站内分组按叙事顺序进入各分支。 */

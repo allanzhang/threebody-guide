@@ -96,6 +96,14 @@ function render() {
     a.querySelector('small').textContent = row.kind;
     a.querySelector('strong').textContent = row.name;
     a.querySelector('em').textContent = row.detail;
+    if (row.thumb) {
+      const image = document.createElement('img');
+      image.alt = '';
+      image.loading = 'lazy';
+      image.src = row.thumb;
+      a.querySelector('small').className = 'sr-only';
+      a.prepend(image);
+    }
     a.addEventListener('click', () => finder.close());
     frag.append(a);
   });

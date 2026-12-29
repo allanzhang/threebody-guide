@@ -4,11 +4,15 @@ import { events, chapters, eras, archives, links, pageUrl } from '../lib/data.mj
 import { observers, journeys } from '../lib/chronology.mjs';
 import { depths, ruler, toRail } from '../lib/atlas.mjs';
 import { calendars, clockModes } from '../lib/clocks.mjs';
+import { storyFor } from '../lib/story.mjs';
 import Icon from '../components/Icon.astro';
 import StarField from '../components/StarField.astro';
 import '../styles/sky.css';
 import '../styles/atlas.css';
-const data={base:pageUrl('/'),events:events.map(({id,title,yearLabel,summary,eraId})=>({id,title,yearLabel,summary,eraId,part:1+chapters.findIndex(p=>p.events.includes(id))})),links,archives:archives.map(({id,name,events})=>({id,name,events}))};
+const data={base:pageUrl('/'),events:events.map(({id,title,yearLabel,summary,eraId})=>{
+  const step=storyFor(id);
+  return {id,title,yearLabel,summary,eraId,story:step.id,topic:step.name,part:1+chapters.findIndex(p=>p.events.includes(id))};
+}),links,archives:archives.map(({id,name,events})=>({id,name,events}))};
 ---
 <Base title="宇宙星图 · 三体宇宙" art="web" footer={false} description="随 220 个时刻切换六个观察角度，沿星舰与信号的航线，追踪从质子到宇宙网的四十余个数量级。">
 <section class="sky cosmos" data-sky style={{'--deep':'url("'+pageUrl('/universe/web.webp')+'")'}}>
@@ -46,7 +50,10 @@ const data={base:pageUrl('/'),events:events.map(({id,title,yearLabel,summary,era
       </div>
     </div>
     <article class="brief">
-      <div class="stamp" id="stamp"></div>
+      <div class="event-locator">
+        <div class="stamp" id="stamp"></div>
+        <a id="map-story" hidden></a>
+      </div>
       <h2 id="moment"></h2>
       <p id="dispatch" aria-live="polite"></p>
       <div id="signal" hidden></div>

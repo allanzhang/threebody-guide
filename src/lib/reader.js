@@ -49,6 +49,9 @@ function go(n,scroll=true){
  $('forward').textContent=n===rows.length-1?'回到卷首':safe&&n===limit?'解锁下一段 →':'下一段 →';
  const anchor=(text,href)=>{const a=document.createElement('a');a.textContent=text;a.href=base+href;return a};
  const jump=anchor('本卷导读 ↗','books/'+row.bookId+'/');
+ $('part-story').replaceChildren(...(safe?row.steps.slice(0,1):row.steps).map(([id,name])=>
+   anchor(safe?'对照故事主线（含剧透） ↗':'故事主线 · '+name+' ↗','story/#'+id)
+ ));
  const links=row.events.map(([id,name,scene],i)=>{
    const item=document.createElement('div');item.className='source';
    const label=document.createElement('strong');label.textContent=safe?'本段线索 '+(i+1):name;
@@ -84,7 +87,7 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('a[href]'),search=e.target.closest('[data-search]');
  if(search){e.preventDefault();e.stopImmediatePropagation();ask('全站搜索会展示尚未读到的故事。关闭防剧透后打开搜索？',()=>{safe=false;go(at,false);search.click()});return}
  if(a&&a.origin===location.origin&&a.pathname!==location.pathname){
-  e.preventDefault();ask('即将离开防剧透阅读页。星图、时间线和档案可能包含后续情节。',()=>location.assign(a.href));
+  e.preventDefault();ask('即将离开防剧透阅读页。其他页面可能包含后续情节。',()=>location.assign(a.href));
  }
 },true);
 document.addEventListener('keydown',e=>{

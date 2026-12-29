@@ -30,6 +30,8 @@ async page => {
           if(!a.pathname.endsWith('/'+href)||!a.textContent.includes(name)||a.querySelector('small')?.textContent!==kind)throw Error('细读关联错位 '+row.title);
         }
         const entries=all('#part-links .source');
+        const questions=all('#part-story a');
+        if(!questions.length||questions.length!==row.steps.length||questions.some((a,i)=>a.hash!=='#'+row.steps[i][0]))throw Error('主线错位 '+row.title);
         if(entries.length!==row.events.length)throw Error('关联缺失 '+row.title);
         for(const [i,div] of entries.entries()){
           const [a,b,c]=div.querySelectorAll('a'),id=row.events[i][0];
@@ -53,6 +55,7 @@ async page => {
         for(let i=start;i<Math.min(rows.length,start+80);i++){
           const e=rows[i];s.value=i;s.dispatchEvent(new Event('input'));
           if(by('moment').textContent!==e.title||by('read').hash!=='#'+e.id)throw Error('错位 '+e.id);
+          if(by('map-story').hidden||by('map-story').hash!=='#'+e.story)throw Error('主线错位 '+e.id);
           const epoch=document.querySelector('[data-era][aria-current="step"]')?.dataset.era;
           if(epoch!==e.eraId)throw Error('纪元高亮不符 '+e.id);
           if(new URL(by('guide').href).searchParams.get('part')!==String(e.part))throw Error('阅读段错位 '+e.id);
@@ -81,7 +84,7 @@ async page => {
         const by=id=>document.getElementById(id),s=by('time'),rows=new Set();
         for(let j=0;j<=+s.max;j++){
           s.value=j;s.dispatchEvent(new Event('input'));
-          for(const el of ['read','guide','replay'])if(!by(el).hidden||by(el).hasAttribute('href'))throw Error('局部视角泄露全知入口');
+          for(const el of ['read','guide','replay','map-story'])if(!by(el).hidden||by(el).hasAttribute('href'))throw Error('局部视角泄露全知入口');
           if(by('markers').querySelector('a')||!by('signal').textContent||!by('dispatch').textContent)throw Error('观测内容缺失');
           rows.add(by('dispatch').textContent);
         }

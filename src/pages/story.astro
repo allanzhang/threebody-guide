@@ -1,0 +1,230 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import StoryDiagram from '../components/StoryDiagram.astro';
+import StoryMap from '../components/StoryMap.astro';
+import ParallelYears from '../components/ParallelYears.astro';
+import ConceptPicture from '../components/ConceptPicture.astro';
+import { pageUrl, conceptById, pictureCaptions } from '../lib/data.mjs';
+import { story } from '../lib/story.mjs';
+import { artwork } from '../lib/editorial.mjs';
+const number = i => String(i+1).padStart(2,'0');
+---
+<Base title="故事主线 · 三体宇宙" art="red-coast" description="从叶文洁的回信读到最后一颗生态球。沿十个问题对照地球、三体和远航者的时间，读懂《三体》三部曲的前因后果。">
+  <div class="story">
+    <header class="progress">
+      <div class="wrap">
+        <h1>故事主线</h1>
+        <button class="map-trigger js-only" aria-haspopup="dialog" aria-controls="story-map"><Icon name="graph" size={18}/>看全貌</button>
+        <nav aria-label="故事主线目录">
+          <button class="move" data-move="-1" aria-label="上一问"><Icon name="left" size={19}/></button>
+          {story.map((step,i)=>
+            <a href={'#'+step.id} title={step.question} aria-current={i===0?'step':undefined}>
+              <small>{number(i)} / {story.length}</small>{step.name}
+            </a>
+          )}
+          <button class="move" data-move="1" aria-label="下一问"><Icon name="right" size={19}/></button>
+        </nav>
+      </div>
+    </header>
+    <dialog id="story-map" aria-labelledby="map-title">
+      <div class="map-header">
+        <h2 id="map-title">故事全貌</h2>
+        <form method="dialog"><button aria-label="关闭故事全貌"><Icon name="close" size={23}/></button></form>
+      </div>
+      <div class="map-body">
+        <p class="map-current"></p>
+        <StoryMap local/>
+      </div>
+    </dialog>
+    {story.map((step,i) => {
+      const next = story[i+1];
+      const [prompt,answer,link,action] = step.more;
+      return (
+        <section id={step.id} class="chapter" aria-labelledby={'title-'+step.id}>
+          <img class="backdrop" src={artwork(step.art)} alt="" loading={i===0?'eager':'lazy'} width="1672" height="941"/>
+          <div class="spread wrap">
+            <div class="narrative">
+              <div class="dateline"><span>{number(i)} <i>/ {story.length}</i></span> {step.when}</div>
+              <h2 id={'title-'+step.id}>{step.question.split(/(?<=，)/).map(part=><span>{part}</span>)}</h2>
+              {step.text.map(line=><p>{line}</p>)}
+              <p class="result">{step.result}</p>
+            </div>
+            <StoryDiagram step={step}/>
+            <a class="glimpse" href={pageUrl('/concepts/'+step.picture+'/')}>
+              <ConceptPicture id={step.picture} thumb decorative/>
+              <span><strong>{conceptById.get(step.picture).name} <Icon name="diagonal" size={14}/></strong>{pictureCaptions[step.picture]}</span>
+            </a>
+            <details>
+              <summary><Icon name="plus" size={18}/>{prompt}</summary>
+              <p>{answer}</p>
+              {step.id==='broadcast' && <ParallelYears/>}
+              <a class="more" href={pageUrl(link)}>{action} <Icon name="diagonal" size={16}/></a>
+            </details>
+            <div class="advance">
+              {i===0 && <a class="warning" href={pageUrl('/reader/')}>含全三卷剧透，切换到防剧透阅读</a>}
+              {next ? <a class="next" href={'#'+next.id}>
+                <small>下一问</small><span>{next.question}</span><Icon name="down" size={18}/>
+              </a> : <a class="next" href={pageUrl('/timeline/')}>
+                <span>在纪元时间线里细读</span><Icon name="arrow" size={20}/>
+              </a>}
+            </div>
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</Base>
+<script>
+  import { replaceAddress } from '../lib/address.js';
+  import { remember } from '../lib/journal.js';
+  import { setupDiagram } from '../lib/story-reader.js';
+  const nav = document.querySelector('.progress nav');
+  const links = [...nav.querySelectorAll('a')];
+  const sections = [...document.querySelectorAll('.chapter')];
+  const moves = [...nav.querySelectorAll('[data-move]')];
+  for (const button of moves) button.onclick = () => links[active+Number(button.dataset.move)]?.click();
+  const map = document.querySelector('#story-map');
+  document.querySelector('.map-trigger').addEventListener('click', () => {
+    const index = Math.max(active,0);
+    const id = sections[index].id;
+    map.querySelector('.map-current').textContent = '第 '+(index+1)+' 问 · '+links[index].title;
+    for (const a of map.querySelectorAll('[data-stage]')) {
+      if (a.dataset.stage === id) a.setAttribute('aria-current','step');
+      else a.removeAttribute('aria-current');
+    }
+    map.showModal();
+    map.scrollTop = 0;
+    const node = map.querySelector('[aria-current]');
+    if (node.getBoundingClientRect().bottom > map.getBoundingClientRect().bottom) {
+      map.scrollTop = node.getBoundingClientRect().top - map.getBoundingClientRect().top - map.clientHeight/2;
+    }
+  });
+  map.addEventListener('click',e => {
+    if (e.target === map || e.target.closest('[data-stage]')) map.close();
+  });
+  let active = -1;
+  let saveTimer;
+  function address(index) {
+    const id = sections[index].dataset.focusEvent;
+    const params = new URLSearchParams(location.search);
+    if (id) params.set('event',id);
+    else params.delete('event');
+    const query = params.size ? '?'+params : '';
+    if (location.hash || id || index > 0) replaceAddress(query+links[index].hash, {dropSearch:true});
+  }
+  const eventId = new URLSearchParams(location.search).get('event');
+  const diagrams = sections.map((section,index) => setupDiagram(section, () => address(index)));
+  const start = sections.findIndex(s => '#'+s.id === location.hash);
+  if (eventId && start >= 0) diagrams[start].open(eventId);
+  function savePosition() {
+    clearTimeout(saveTimer);
+    if (active >= 0) remember('story:'+sections[active].id);
+  }
+  function locate(resize = false) {
+    const edge = nav.getBoundingClientRect().bottom + Math.min(innerHeight * .28, 220);
+    const index = Math.max(0, sections.findLastIndex(s => s.getBoundingClientRect().top < edge));
+    if (index === active && !resize) return;
+    if (index !== active) {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(savePosition, 450);
+    }
+    active = index;
+    for (const button of moves) button.disabled = !links[index+Number(button.dataset.move)];
+    links.forEach((a,i) => {
+      if (i === index) a.setAttribute('aria-current','step');
+      else a.removeAttribute('aria-current');
+    });
+    const selected = links[index];
+    nav.scrollLeft = selected.offsetLeft + (selected.offsetWidth - nav.clientWidth)/2;
+    address(index);
+  }
+  // 首次进入和刷新时由浏览器完成锚点定位，之后再跟随滚动。
+  window.addEventListener('pageshow', e => requestAnimationFrame(() => {
+    if (!e.persisted && start >= 0 && eventId) requestAnimationFrame(() => diagrams[start].reveal());
+    locate(true);
+  }));
+  window.addEventListener('pagehide',savePosition);
+  window.addEventListener('scroll', () => locate(), {passive:true});
+  window.addEventListener('resize', () => locate(true));
+</script>
+<style>
+  :global(html:has(.story)) { scroll-behavior:auto; }
+  .story { --bar:66px; padding-top:var(--mast); }
+  .progress { position:sticky; top:var(--mast); z-index:3; background:var(--night); border-block:1px solid var(--rule); }
+  .progress .wrap { display:flex; align-items:center; gap:clamp(18px,2vw,36px); height:var(--bar); }
+  h1 { font:600 clamp(20px,1.65vw,30px) var(--serif); white-space:nowrap; letter-spacing:.06em; }
+  .map-trigger { display:flex; align-items:center; gap:7px; min-height:44px; font-size:14px; color:var(--ice); white-space:nowrap; }
+  #story-map { margin:auto; padding:0; width:min(95vw,1460px); max-width:none; max-height:92svh; overscroll-behavior:contain; border:1px solid var(--rule); background:#060d16; color:inherit; }
+  #story-map::backdrop { background:#02070dc9; backdrop-filter:blur(8px); }
+  .map-header { position:sticky; top:0; z-index:1; display:flex; align-items:center; justify-content:space-between; background:#060d16; padding:clamp(12px,2vw,34px) 3.5vw 12px; }
+  .map-header h2 { margin:0; font-size:clamp(23px,2.1vw,36px); }
+  .map-header button { display:grid; place-items:center; width:44px; height:44px; }
+  .map-body { padding:0 3.5vw 36px; }
+  .map-current { color:var(--gold); font-size:clamp(15px,1.3vw,21px); }
+  nav { position:relative; flex:1; display:flex; gap:14px; justify-content:space-between; align-items:center; overflow:auto; scrollbar-width:none; }
+  nav a { position:relative; white-space:nowrap; display:flex; align-items:center; height:var(--bar); color:var(--dim); font-size:clamp(13px,1.02vw,17px); letter-spacing:.025em; outline-offset:-2px; }
+  nav a[aria-current],nav a:hover { color:var(--gold); }
+  nav small,.move { display:none; }
+  nav a[aria-current]::after { position:absolute; inset:auto 0 0; content:""; background:var(--gold); height:2px; }
+  .chapter { position:relative; isolation:isolate; display:grid; align-items:center; min-height:calc(100svh - var(--mast) - var(--bar)); scroll-margin-top:calc(var(--bar) - 18px); padding-block:clamp(45px,6.5vh,110px); }
+  .backdrop,.chapter::before { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:64% center; z-index:-2; }
+  .chapter::before { content:""; z-index:-1; background:linear-gradient(0deg,var(--night),transparent 25% 79%,var(--night)),linear-gradient(90deg,var(--night) 3%,#040910e8 35%,#04091085 68%,#040910b8); }
+  .spread { display:grid; grid-template-columns:48% 44%; justify-content:space-between; align-items:start; row-gap:18px; }
+  .dateline { display:flex; gap:20px; align-items:center; color:var(--gold); font-size:clamp(13px,1.02vw,17px); letter-spacing:.06em; }
+  .dateline span { flex:none; font:400 clamp(22px,1.78vw,31px) var(--editor); letter-spacing:.02em; }
+  .dateline i { font:400 14px var(--latin); color:var(--dim); }
+  h2 { margin:16px 0 23px; font:600 clamp(30px,2.8vw,50px)/1.42 var(--serif); letter-spacing:.025em; }
+  h2 span { display:inline-block; max-width:100%; }
+  .narrative p { color:#d9e1e9; font-size:clamp(16px,1.21vw,21px); line-height:1.98; text-wrap:pretty; letter-spacing:.025em; }
+  p+p { margin-top:1em; }
+  .narrative .result { color:var(--gold); font:600 clamp(18px,1.4vw,25px)/1.8 var(--serif); margin-top:1.16em; }
+  .glimpse { grid-area:2/2; display:grid; grid-template-columns:29% 1fr; align-items:center; gap:16px; color:var(--copy); font-size:14px; line-height:1.7; text-wrap:pretty; text-shadow:0 1px 5px var(--night); }
+  .glimpse strong { display:flex; align-items:center; gap:6px; margin-bottom:4px; font-size:16px; font-weight:500; color:var(--text); }
+  .glimpse:hover strong { color:var(--gold); }
+  .glimpse :global(.concept-picture) { border-radius:3px; }
+  details { grid-column:1; font-size:15px; }
+  summary { display:flex; gap:10px; align-items:center; color:var(--ice); padding-block:9px; width:fit-content; }
+  summary:hover { color:var(--text); }
+  details[open] summary :global(.icon) { transform:rotate(45deg); }
+  details p { margin:4px 0 10px; color:var(--copy); line-height:1.95; }
+  details .more { color:var(--ice); }
+  details :global(.parallel-years) { margin-block:18px; }
+  .advance { display:flex; grid-column:1/-1; justify-content:space-between; align-items:center; gap:14px; padding-top:20px; margin-top:8px; border-top:1px solid var(--rule); }
+  .next { margin-left:auto; display:flex; gap:12px; align-items:center; font:600 clamp(17px,1.34vw,24px)/1.52 var(--serif); }
+  .warning,.next small { color:var(--dim); font:400 13px/1.65 var(--sans); white-space:nowrap; }
+  .next :global(.icon),.next:hover,.warning:hover { color:var(--gold); }
+  @media(max-width:1020px) {
+    .progress .wrap { gap:26px; }
+    .spread { grid-template-columns:50% 46%; }
+    .next { font-size:16px; }
+    :global(.has-js) nav { margin-left:auto; gap:0; max-width:380px; }
+    :global(.has-js) nav a:not([aria-current]) { display:none; }
+    :global(.has-js) nav small { display:inline-block; margin-right:10px; color:var(--dim); font:400 12px var(--latin); }
+    :global(.has-js) .dateline span { display:none; }
+    :global(.has-js) .move { display:grid; place-items:center; width:42px; height:44px; flex-shrink:0; }
+  }
+  @media(max-width:800px) {
+    .story { --bar:48px; }
+    .progress .wrap { gap:6px; }
+    :global(.has-js) h1 { position:absolute; width:1px; overflow:hidden; clip-path:inset(50%); }
+    h1 { font-size:17px; }
+    .map-trigger { font-size:13px; }
+    #story-map { width:100%; max-height:95svh; }
+    .map-body,.map-header { padding-inline:5vw; }
+    :global(.has-js) nav { margin-right:-9px; }
+    .spread { grid-template-columns:minmax(0,1fr); gap:23px; max-width:580px; }
+    .glimpse { grid-area:2/1; grid-template-columns:34% 1fr; gap:12px; }
+    .chapter { padding-block:36px 60px; }
+    .chapter::before { background:linear-gradient(0deg,var(--night),#04091099 36%,#040910dc 64%,var(--night)); }
+    .backdrop { object-position:70% 50%; }
+    h2 { font-size:clamp(26px,6vw,35px); margin:12px 0 18px; }
+    .dateline { font-size:12px; gap:12px; }
+    .dateline span { font-size:20px; }
+    .narrative p { line-height:1.9; font-size:16px; }
+    .narrative .result { font-size:18px; }
+    .advance { margin:0; flex-direction:column-reverse; align-items:flex-start; gap:16px; }
+    .next { width:100%; margin:0; gap:9px; font-size:17px; }
+    .next :global(.icon) { margin-left:auto; }
+  }
+</style>

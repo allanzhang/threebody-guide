@@ -1,7 +1,8 @@
 import * as T from 'three';
-import {V,add,group,mesh,block,sphere,pipe,hoop,beam,lit,batches,orbit,halo,glint,planet,star,ship,cloud,glass,
+import {V,add,group,mesh,block,sphere,pipe,hoop,beam,lit,plated,batches,orbit,halo,glint,planet,star,ship,cloud,glass,
  TAU,blue,pearl,amber,teal,rng,step,pulse,mix,sin,cos,min,max,abs,sqrt,color,line,replaceLine} from './props.js';
 import {ridge,haze,sea} from './landscape.js';
+import {stone} from './surfaces.js';
 import {hypercube} from '../space/tableaux.js';
 
 function fable({root,key}){
@@ -79,7 +80,7 @@ function shelter({root,key}){
  const sun=glint(root,1.15,4.4,-11.4,amber,1.92);
  key.position.set(1,3,-2);
  const colony=group(root,1.21,.12,0);
- const skin=lit(0x455467,0xe8c283,35);
+ const skin=plated(0x576e85,0xe8c283,35);
  const shell=mesh(colony,new T.CylinderGeometry(2.32,2.32,8.8,96,1,true),skin);
  shell.rotation.x=1.571;
  for(let i=0;i<=10;i++){
@@ -106,13 +107,13 @@ function shelter({root,key}){
    const a=rand()*TAU,z=(rand()-.5)*8.71,h=.067+rand()**3*.43;
    return [a,z,h];
  });
- batches(colony,new T.BoxGeometry(),lit(0x7790a1),placements.length,(o,i)=>{
+ batches(colony,new T.BoxGeometry(),plated(0x95aec2),placements.length,(o,i)=>{
    const [a,z,h]=placements[i];
    o.rotation.z=a;o.position.set((2.28-h/2)*cos(a),(2.28-h/2)*sin(a),z);
    o.scale.set(h,.043+rand()*.081,.062+rand()*.116);
    return i%4?0x98bdd9:0xffcb8b;
  });
- batches(colony,new T.BoxGeometry(.017,.035,.065),beam(pearl,2.44),placements.length*3,(o,i)=>{
+ batches(colony,new T.BoxGeometry(.017,.023,.047),beam(pearl,1.81),placements.length*3,(o,i)=>{
    const [a,z,h]=placements[i%placements.length];
    const r=2.27-h;
    o.rotation.z=a;o.position.set(r*cos(a),r*sin(a),z+.039*(Math.floor(i/placements.length)-1));
@@ -151,7 +152,7 @@ function cleaner({root}){
  const rand=rng(905);
  const chart=strands(root,21860);
  const screen=group(root);
- const bronze=lit(0x59483d,0xf0a36d,42);
+ const bronze=plated(0x745d4e,0xf0a36d,42);
  for(let i=0;i<7;i++){
    const r=3.56+.085*i;
    const base=hoop(screen,r,i%3===0?.079:.019,i%2?bronze:beam(amber,1.08));
@@ -223,7 +224,8 @@ function imprint(parent,r,tone,kind){
      vec2 p=(uv0-.5)*2.;
      float a=atan(p.y,p.x);
      float d=length(p);
-     float t=d+.01*sin(13.*a+52.*d)+.014*sin(5.*a+27.*d);
+     float turbulence=sin(39.*a+74.*d+cos(16.*a))+sin(257.*d+17.*a);
+     float t=d+.01*sin(13.*a+52.*d)+.014*sin(5.*a+27.*d)+.003*turbulence;
      float band=.13+.28*pow(.5+.5*cos(85.*t),2.)+.32*pow(.5+.5*cos(165.*t),6.);
      float coral=pow(.5+.5*cos(6.*a+cos(a*24.)*.31),4.);
      float r=.82+.17*coral+.052*sin(a*36.)+.037*sin(a*108.);
@@ -233,7 +235,13 @@ function imprint(parent,r,tone,kind){
      c=mix(c,tint*band,smoothstep(.28,.6,t));
      c+=vec3(.95,.62,.28)*band*peak(t-.46,18.);
      c+=tint*(band+.89*peak(d-bound,67.)+.32*peak(t-.77,31.));
-     if(ocean>.5)c+=vec3(.53,.96,1.12)*smoothstep(.63,.94,t)*(coral+.52+band);
+     if(ocean>.5){
+       float oceanBand=smoothstep(.51,.85,t);
+       float surf=pow(.5+.5*sin(67.*a+81.*t+turbulence),5.);
+       c*=.69+.14*turbulence+.11*sin(t*379.);
+       c+=vec3(.24,.57,.86)*oceanBand*(coral+.39+band)+vec3(.81,.93,1.)*surf*oceanBand;
+       c+=vec3(2.1,.47,.061)*peak(t-.38,29.)*(1.+.31*turbulence);
+     }
      if(body<.5){
        float jet=sin(77.*a+1.9*cos(9.*a)+32.*d+sin(7.*d+19.*a));
        float conv=pow(.5+.5*sin(49.*t+.92*jet+11.*cos(6.*a)),3.);
@@ -260,7 +268,26 @@ function imprint(parent,r,tone,kind){
 function foil({root}){
  const rand=rng(2717),system=group(root);
  const sheet=group(system,.57,-.33,.42);
- const card=mesh(system,new T.PlaneGeometry(.73,.98),beam(pearl,2.53),.57,-.23,.42);
+ // The viewing angle exposes the edge of a zero-thickness, translucent film.
+ const card=mesh(system,new T.PlaneGeometry(1.56,.97),new T.ShaderMaterial({
+   transparent:true,depthWrite:false,side:T.DoubleSide,
+   vertexShader:`
+     varying vec2 coord;
+     void main(){
+       coord=uv;
+       gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
+     }`,
+   fragmentShader:`
+     varying vec2 coord;
+     void main(){
+       vec2 dist=min(coord,1.-coord)*vec2(1.61,1.);
+       float d=min(dist.x,dist.y);
+       float edge=1.-smoothstep(.002,.002+fwidth(d)*1.5,d);
+       float shine=pow(max(0.,1.-abs(coord.x-coord.y*.72-.21)),9.);
+       vec3 c=mix(vec3(.52,.72,1.),vec3(1.1,1.32,1.48),shine);
+       gl_FragColor=vec4(c+edge,clamp(.14+.11*shine+.75*edge+.31*exp(-39.*d),0.,1.));
+     }`
+ }),.57,-.23,.42);
  const gleam=glint(system,.57,-.31,.42,blue,1.25);
  const bodies=[
   [-.44,1.08,1.42,.92,1,blue,.24],
@@ -296,7 +323,7 @@ function foil({root}){
  },.74,.039);
  const cities=group(system,1.99,.72,1.79);
  const blueprints=group(system,1.99,-.247,1.79);
- const cladding=lit(0x7b8892,0xe0d2be,47);
+ const cladding=plated(0x8d99a6,0xe0d2be,47);
  const torus=pipe(cities,.32,.32,1.47,cladding);
  torus.rotation.z=1.571;
  const stations=group(blueprints);
@@ -332,8 +359,11 @@ function foil({root}){
  const glimmer=glint(ark,-1.24,0,.06,pearl,2.59);
  return {animate(p,alt){
    const q=step(.11,.95,p),expand=.018+q*8.4;
-   card.rotation.set(p*1.3,.69-p*.6,-.35+.36*p);card.scale.setScalar(max(.001,1-step(.14,.23,p)));
-   gleam.scale.setScalar(1-step(.25,.49,p)+pulse(p,.19,.037));
+   const approach=1-step(.048,.192,p);
+   card.position.set(.57+1.11*approach,-.23+.94*approach,.42+4.49*approach);
+   card.rotation.set(.16+p*1.3,.21-p*1.68,.04+.21*approach);
+   card.scale.setScalar(max(.001,1-step(.14,.23,p)));
+   gleam.scale.setScalar(.13*approach+(1-approach)*(.61*(1-step(.25,.49,p))+pulse(p,.19,.037)));
    tide.scale.setScalar(expand);horizon.scale.setScalar(expand);
    waves.forEach((l,i)=>{l.scale.setScalar(expand*(1-.014*i));l.material.opacity=.62*(1-i/18)});
    bodies.forEach(({globe,disc,rim,y,r,at,kind})=>{
@@ -465,8 +495,9 @@ function miss({root,sky,key}){
  const chasms=Array.from({length:5},(_,i)=>{
    const route=new T.CatmullRomCurve3(Array.from({length:17},(_,j)=>V(-9+j*1.13,2.4*sin(j*.16+.73*i)+.35*i-.8,.08*i+.79+cos(.17*j))));
    const g=group(planetSide);
-   mesh(g,new T.TubeGeometry(route,98,1,10,false),beam(0x000002));
-   mesh(g,new T.TubeGeometry(route,98,1.035,10,false),glass(blue,.87,1.97));
+   const radius=.034+i*.009;
+   mesh(g,new T.TubeGeometry(route,128,radius,12,false),beam(0x000002));
+   mesh(g,new T.TubeGeometry(route,128,radius+.013,12,false),glass(blue,.64,2.7));
    return g;
  });
  const trails=batches(planetSide,new T.BoxGeometry(.008,.008,1),beam(pearl,2.52,.78),470,(o,i)=>{
@@ -574,12 +605,13 @@ function end({root,sky,key}){
  const suns=points.slice(0,16).map(([x,y,z,r],i)=>halo(root,i%3?blue:amber,r*3.21,.55,x,y,z));
  const baseline=sky.children.map(o=>o.material.opacity);
  const field=group(root,0,-.38);
- const fieldFloor=block(field,[5.63,.14,4.34],lit(0x3f572b,0xbd8235,9),0,-.81);
- const furrows=batches(field,new T.BoxGeometry(.073,.038,.19),lit(0x93a14e,0xffcf71,18,0x3d2c0f),4940,(o,i)=>{
+ const turf=lit(0x526c33,0xbd8235,9);turf.map=stone();
+ block(field,[5.63,.14,4.34],turf,0,-.81);
+ const furrows=batches(field,new T.ConeGeometry(.051,.063,4),lit(0xb7bf68,0xffcf71,18,0x18210c),12420,(o,i)=>{
    const x=rand()*5.46-2.73,z=rand()*4.19-2.1;
    const growth=.24+rand()*.69;
    o.position.set(x,-.672,z);
-   o.scale.y=growth*6.44;
+   o.scale.y=growth*7.46;o.rotation.z=.31*sin(x*7.+z*1.31);
    return x<-.41?0x91d279:x>.73&&z>.05?0xc3ab65:0xf3dd83;
  });
  for(let r=0;r<=8;r++)block(field,[5.51,.029,.055],lit(0x916c3a),0,-.531,r*.49-1.96);
@@ -621,19 +653,19 @@ function end({root,sky,key}){
  stars.rotation.x=.74;stars.rotation.z=.24;
  const sun=glint(root,0,0,0,amber,1.96);
  const seed=group(root);
- const dome=mesh(seed,new T.SphereGeometry(2.12,101,75),glass(0x95edf5,.92,2.91));
- const water=mesh(seed,new T.SphereGeometry(2.063,76,62,0,TAU,1.09,2.05),glass(0x36ccbe,.36,1.24));
- const top=mesh(seed,new T.CircleGeometry(1.83,92),beam(0x70eed5,.51,.25),0,.95,0);top.rotation.x=-1.571;
+ const dome=mesh(seed,new T.SphereGeometry(2.12,101,75),glass(0xb4dbff,.76,6.57));
+ const water=mesh(seed,new T.SphereGeometry(2.063,76,62,0,TAU,1.09,2.05),glass(0x36ccbe,.21,2.21));
+ const top=mesh(seed,new T.CircleGeometry(1.83,92),beam(0x70eed5,.47,.17),0,.95,0);top.rotation.x=-1.571;
  const tide=orbit(seed,1.831,0x96ffe9,.99);tide.position.y=.95;
  const shine=glint(seed,1.24,1.62,.63,0xffdc8b,.87);
  const moss=group(seed);
  const leaves=[];
- for(let i=0;i<51;i++){
+ for(let i=0;i<86;i++){
    const radius=.86*sqrt(rand()),theta=rand()*TAU;
    const base=V(cos(theta)*radius,-1.93+radius*.19,sin(theta)*radius);
-   const h=.34+rand()*1.99,lean=.17+rand()*.84;
+   const h=.35+rand()*2.17,lean=.17+rand()*.76;
    const geo=new T.PlaneGeometry(.15,1,2,18),pos=geo.attributes.position;
-   const hue=rand()<.35?0x7fd279:0x32ae84;
+   const hue=rand()<.39?0xa9dd4a:0x279456;
    for(let k=0;k<pos.count;k++){
      const u=pos.getY(k)+.5;
      const x=pos.getX(k)*sin(u*3.14)+u*u*lean+.13*sin(5.1*u);

@@ -2,8 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import {pageUrl,eventById,chapters} from '../lib/data.mjs';
-import {scenes} from '../lib/chronology.mjs';
-import {artwork} from '../lib/editorial.mjs';
+import {cinemaPicture} from '../lib/editorial.mjs';
 import {days,phases} from '../lib/trisolaris.mjs';
 import '../styles/almanac.css';
 const number=n=>String(n+1).padStart(2,'0');
@@ -13,12 +12,11 @@ const reference=e=>{
  if(i<0)throw Error('未收录的事件 '+e);
  return ['/reader/?part='+(i+1),['卷一','卷二','卷三'][['threebody','dark-forest','deaths-end'].indexOf(chapters[i].bookId)]+' · '+chapters[i].section];
 };
-const images=new Map(scenes.map(([key,,,file])=>[key,artwork(file)]));
 ---
 <Base title="三日之下 · 三体文明史" description="从干仓前的湖水到宇宙归还质量的请求，沿三颗太阳下的十五个时刻，分清游戏、通信记录与后人所知。">
 <section class="almanac" data-almanac data-eye="2">
   <div class="sunset">
-    <img id="calendar-art" src={artwork('trisolaris')} alt="" fetchpriority="high"/>
+    <img id="calendar-art" src={cinemaPicture(days[0].scene)} alt="" fetchpriority="high"/>
     <canvas id="calendar-film" aria-hidden="true"></canvas>
     <canvas id="turn-view" tabindex="0" aria-label="拖动或按方向键旋转，双击复位"></canvas>
   </div>
@@ -36,7 +34,7 @@ const images=new Map(scenes.map(([key,,,file])=>[key,artwork(file)]));
       <div id="passages" aria-live="polite">
        {days.map(({id,stamp,title,voice,record,event,scene,start,end},i)=>{
          const [href,label]=reference(event);
-         return <article data-age-label={days[i].group} data-day={id} data-still={images.get(scene)} data-scene-id={scene} data-start={start} data-end={end} hidden={i!==0}>
+         return <article data-age-label={days[i].group} data-day={id} data-still={cinemaPicture(scene)} data-scene-id={scene} data-start={start} data-end={end} hidden={i!==0}>
           <h2>{title}</h2>
           <small>{caption(i)}　/　{stamp}</small>
           <p class="experience">{voice}</p><p class="evidence">{record}</p>

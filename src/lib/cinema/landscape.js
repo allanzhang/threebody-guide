@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {stone as rockMap} from './surfaces.js';
 import {rng,color,mesh,halo,sin,cos,exp,min,max,abs,TAU,lit,batches,beam,block,group,amber,pearl} from './props.js';
 
 function noise(x,z){
@@ -30,7 +31,8 @@ export function ridge(root,tone=0x4e4140,crest=1,river=false){
  }
  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
  geo.computeVertexNormals();
- const mat=lit(0xffffff,0x272a33,16);mat.vertexColors=true;mat.flatShading=true;
+ const mat=lit(0xffffff,0x252a32,14);mat.vertexColors=true;
+ mat.map=mat.bumpMap=rockMap();mat.bumpScale=.18;
  return mesh(root,geo,mat);
 }
 export function haze(root,shade,y=-1.39,density=.28,width=61){
@@ -43,6 +45,7 @@ export function haze(root,shade,y=-1.39,density=.28,width=61){
 }
 export function ziggurat(parent,x,z,k=1,bright=amber){
  const g=group(parent,x,-2.2,z),stone=lit(0x554841,0x584630,28);
+ stone.map=rockMap();
  const levels=16;
  batches(g,new T.BoxGeometry(1,1,1),stone,levels,(d,i)=>{
    const edge=.29+2.15*(1-i/levels);d.scale.set(edge,.129,edge);
@@ -85,15 +88,16 @@ export function sea(root,height,tone=0x092a43,sunset=0xffaa50){
     vec2 p=vPoint.xz;
     vec2 u=vec2(p.x*1.46,p.y*5.31);
     float r=ripple(u+clock*6.)*.48+.3*ripple(2.72*u-7.*clock)+.15*ripple(7.04*u);
-    vec3 n=normalize(vec3(.075*(r-.45),1.,.46*(r-.42)));
+    float chop=ripple(13.*u+1.3*r+clock*3.)-.5;
+    vec3 n=normalize(vec3(.12*(r-.45)+.08*chop,1.,.61*(r-.42)+.21*chop));
     vec3 eye=normalize(cameraPosition-vPoint);
     vec3 ref=reflect(-eye,n);
     float shine=max(dot(ref,normalize(vec3(.28,.21,-1.))),0.);
     float angle=1.-abs(dot(eye,n));
     float path=abs(p.x-wake);
     float foam=pow(max(0.,.64+r-path*.57),7.);
-    vec3 col=mix(deep,vec3(.052,.116,.17),angle)*(.42+1.08*r);
-    col+=fire*(1.6*pow(shine,300.)+.24*pow(shine,9.));
+    vec3 col=mix(deep,vec3(.052,.116,.17),angle)*(.22+1.32*r+.23*chop);
+    col+=fire*(2.75*pow(shine,390.)+.21*pow(shine,12.));
     col+=.38*foam*vec3(.56,.83,1.)+.05*vec3(r);
     gl_FragColor=vec4(col,1.);
    }`});

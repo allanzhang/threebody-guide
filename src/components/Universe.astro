@@ -2,24 +2,27 @@
 import TitleArt from './TitleArt.astro';
 import Icon from './Icon.astro';
 import StarField from './StarField.astro';
-import { imageUrl, pageUrl, chapters } from '../lib/data.mjs';
+import ConceptPicture from './ConceptPicture.astro';
+import { pageUrl, chapters } from '../lib/data.mjs';
+import { cinemaPicture } from '../lib/editorial.mjs';
+import { stills } from '../lib/cinema/stills.mjs';
+import { story } from '../lib/story.mjs';
 
 const films=['suns','echo','fleet','foil','end'];
 const views = [
-  ['trisolaris','三体星系','距地球约 4 光年','/concepts/trisolaran-civilization/','三轮恒星在群峰中升起，一名观测者立于巨行星的阴影下。'],
-  ['red-coast','红岸基地','地球 · 大兴安岭','/concepts/red-coast/','暮色中的雪岭上，红岸基地的天线指向星空。'],
-  ['droplet','水滴','太阳系 · 联合舰队','/concepts/droplet/','一枚镜面探测器与列阵的太空舰队。'],
-  ['foil','二向箔','太阳系 · 掩体纪元','/concepts/two-dimensional-foil/','太阳系的行星在扩张的二维平面上铺开。'],
-  ['ecosphere','小宇宙','647 号宇宙','/concepts/mini-universe/','最后一颗生态球，保留着一小片生命。'],
+  ['trisolaris','三体星系','距地球约 4 光年','/concepts/trisolaran-civilization/'],
+  ['red-coast','红岸基地','地球 · 大兴安岭','/concepts/red-coast/'],
+  ['droplet','水滴','太阳系 · 联合舰队','/concepts/droplet/'],
+  ['foil','二向箔','查看近景','/concepts/two-dimensional-foil/'],
+  ['ecosphere','小宇宙','647 号宇宙','/concepts/mini-universe/'],
 ];
 ---
 <section class="universe" aria-label="宇宙巡游" aria-roledescription="幻灯片">
   <div class="scenery">
-    {views.map(([id,name,place,url,alt],i) => (
+    {views.map(([id,name,place,url],i) => (
       <div class:list={['scene',{current:!i}]} aria-hidden={i!==0?'true':'false'} data-scene={id} data-place={place} data-label={name} data-detail={pageUrl(url)} data-projection={pageUrl("/scenes/?scene="+films[i])}>
         <picture>
-          {i===0 && <source media="(max-aspect-ratio: 2/3)" srcset={imageUrl('/universe/trisolaris-portrait.webp')}/>}
-          <img src={i===0 ? imageUrl('/universe/'+id+'.webp') : undefined} data-file={imageUrl('/universe/'+id+'.webp')} alt={alt} fetchpriority="high" decoding="async" width="1672" height="941" />
+          <img src={i===0 ? cinemaPicture(films[i]) : undefined} data-file={cinemaPicture(films[i])} alt={stills[films[i]][1]} fetchpriority="high" decoding="async" width="1672" height="941" />
         </picture>
       </div>
     ))}
@@ -27,10 +30,15 @@ const views = [
   </div>
   <div class="intro">
     <TitleArt />
-    <p>从红岸的一束电波，到宇宙的尽头。</p>
+    <p>一封回信，如何改变了两个世界的命运？</p>
     <div class="intro-actions">
-      <a class="cta" href={pageUrl("/cosmos/")} id="home-map"><span data-text>开始探索</span> <Icon name="arrow" size={21}/></a>
-      <a class="cta glass" href={pageUrl('/reader/')} id="home-reader" data-total={chapters.length}><Icon name="book" size={22}/><span data-text>按卷阅读</span></a>
+      <a class="cta" href={pageUrl('/story/')} id="home-story" data-order={story.map(s=>s.id).join(' ')} aria-describedby="story-notice"><span>读懂故事主线</span> <Icon name="arrow" size={21}/></a>
+      <a class="cta glass" href={pageUrl('/reader/')} id="home-reader" data-total={chapters.length}><Icon name="book" size={22}/><span data-text>防剧透阅读</span></a>
+    </div>
+    <div class="intro-note">
+      <span id="story-notice">主线含剧透</span>
+      <a href="#overview">看故事全貌 <Icon name="down" size={15}/></a>
+      <a href={pageUrl('/cosmos/')} id="home-map"><span data-text>自由探索星图</span> <Icon name="diagonal" size={15}/></a>
     </div>
   </div>
   <div class="viewport-bar">
@@ -43,7 +51,7 @@ const views = [
       </div>
       <span class="total" aria-hidden="true">{String(views.length).padStart(2,'0')}</span>
     </div>
-    <a class="scroll-guide" href="#books" aria-label="向下浏览三部曲">
+    <a class="scroll-guide" href="#overview" aria-label="向下看故事全貌">
       <svg viewBox="0 0 24 36" width="20" height="30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
         <rect x="3" y="2" width="18" height="29" rx="9"/><path d="M12 9v5" stroke-width="2" stroke-linecap="round"/>
       </svg>
@@ -52,6 +60,7 @@ const views = [
     <div class="view-links">
     <a class="enter-film" href={pageUrl('/scenes/?scene=suns')} title="观看三日凌空" aria-label="观看三日凌空"><Icon name="play" size={19}/></a>
     <a class="view-info" href={pageUrl(views[0][3])} aria-live="polite" aria-atomic="true">
+      <ConceptPicture id="two-dimensional-foil" thumb decorative/>
       <span><strong>{views[0][1]}</strong><small>{views[0][2]}</small></span>
       <Icon name="diagonal" size={16}/>
     </a>
@@ -65,27 +74,31 @@ const views = [
 <style>
   .universe { height:100vh; height:100svh; min-height:620px; max-height:max(1200px,64vw); position:relative; isolation:isolate; display:flex; align-items:center; overflow:hidden; background:#030a12; }
   .scenery,.scenery::after,.scene,.scene picture,.star-haze { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-  .scenery { z-index:-1; --sky:url('../assets/previews/trisolaris-portrait.webp?inline'); }
-  .scenery::after { content:""; background:linear-gradient(180deg,rgba(1,6,12,.57),transparent 19%,transparent 69%,rgba(2,8,14,.17) 81%,#030810d9 100%),linear-gradient(90deg,rgba(1,7,14,.38) 0%,rgba(1,7,14,.16) 35%,transparent 62%); }
+  .scenery { z-index:-1; }
+  .scenery::after { content:""; background:linear-gradient(180deg,#01060ca8,transparent 21%,transparent 69%,#02080e33 81%,#030810ea 100%),linear-gradient(90deg,#01070ec9 0%,#01070e55 34%,transparent 58%); }
   /* 预览随首页样式到达。它与原图共用裁切焦点，慢网下也能立即切换。 */
   .scene { opacity:0; transition:opacity .75s ease-in-out; --focus:64% 53%; }
-  .scene[data-scene=trisolaris] { --preview:url('../assets/previews/trisolaris.webp?inline'); }
-  .scene[data-scene=red-coast] { --preview:url('../assets/previews/red-coast.webp?inline'); }
-  .scene[data-scene=droplet] { --preview:url('../assets/previews/droplet.webp?inline'); }
-  .scene[data-scene=foil] { --preview:url('../assets/previews/foil.webp?inline'); }
-  .scene[data-scene=ecosphere] { --preview:url('../assets/previews/ecosphere.webp?inline'); }
-  .scene picture::before { content:""; position:absolute; inset:0; background:var(--preview) var(--focus) / cover no-repeat; filter:blur(clamp(1px,.17vw,4px)); }
+  .scene[data-scene=trisolaris] { --preview:url('../assets/previews/cinema-suns.webp?inline'); --portrait:48%; }
+  .scene[data-scene=red-coast] { --preview:url('../assets/previews/cinema-echo.webp?inline'); --portrait:76%; }
+  .scene[data-scene=droplet] { --preview:url('../assets/previews/cinema-fleet.webp?inline'); --portrait:49%; --focus:37% 48%; }
+  .scene[data-scene=foil] { --preview:url('../assets/previews/cinema-foil.webp?inline'); --portrait:68%; }
+  .scene[data-scene=ecosphere] { --preview:url('../assets/previews/cinema-end.webp?inline'); --portrait:83%; }
+  .scene picture::before { content:""; position:absolute; inset:0; background:var(--preview) var(--focus) / cover no-repeat; }
   .scene.current { opacity:1; }
   .scene img:not([src]) { visibility:hidden; }
   .scene img { position:relative; width:100%; height:100%; object-fit:cover; object-position:var(--focus); transition:opacity .45s ease-out; }
   .scene img[data-pending] { opacity:0; }
-  .star-haze { opacity:.63; mask-image:linear-gradient(180deg,#000 0% 46%,transparent 72%); }
+  .star-haze { opacity:.34; mask-image:linear-gradient(180deg,#000 0% 35%,transparent 72%); }
   .intro { width:var(--wrap); margin:0 auto; padding:1.1vh 0 0 1.2vw; }
   .intro :global(.title-art) { width:clamp(315px,min(29vw,52vh),570px); filter:drop-shadow(0 5px 20px #07112252); }
   .intro :global(.title-art svg) { width:100%; height:auto; overflow:visible; }
   .intro :global(.title-en) { display:block; width:100%; margin-top:clamp(18px,1.58vw,32px); margin-right:-.4em; font:400 clamp(13px,min(1.2vw,2.15vh),23.5px)/1.4 var(--latin); letter-spacing:.48em; white-space:nowrap; color:#eef2f6; text-align:center; }
   .intro p { margin-top:clamp(28px,4.5vh,53px); font-size:clamp(15px,1.14vw,20px); letter-spacing:.1em; color:#e1e7ee; text-shadow:0 1px 6px #030810; }
   .intro-actions { display:flex; align-items:center; gap:18px; margin-top:clamp(30px,4.7vh,61px); }
+  .intro-note { display:flex; gap:18px; align-items:center; margin-top:12px; color:#c4ced8; font-size:13px; letter-spacing:.06em; text-shadow:0 1px 6px #000; }
+  .intro-note a { display:inline-flex; gap:5px; align-items:center; padding-block:5px; color:var(--text); }
+  .intro-note a::before { content:""; height:12px; width:1px; background:#d8e5f469; margin-right:13px; }
+  .intro-note a:hover { color:var(--gold); }
   .intro .cta { min-width:clamp(165px,11.8vw,215px); min-height:clamp(52px,3.65vw,68px); font-size:clamp(15px,1.04vw,18px); }
   .viewport-bar { position:absolute; inset:auto var(--gutter) clamp(32px,5.2vh,72px); display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
   .scene-select { gap:12px; font:400 13px var(--latin); font-variant-numeric:tabular-nums; letter-spacing:.09em; }
@@ -100,6 +113,9 @@ const views = [
   .enter-film{display:grid;place-items:center;width:42px;height:42px;border:1px solid #f7e7cb8a;border-radius:50%;color:var(--gold);background:#090c1138}
   .enter-film:hover{background:var(--gold);color:var(--night)}
   .view-info { display:flex; align-items:center; gap:15px; justify-self:end; line-height:1.55; }
+  .view-info :global(.concept-picture) { display:none; width:96px; border-radius:3px; }
+  .universe:has(.scene.current[data-scene=foil]) .view-info :global(.concept-picture) { display:block; }
+  @media(max-width:760px) { .view-info :global(.concept-picture) { width:54px; } }
   .view-info :global(svg:first-child) { color:var(--gold); }
   .view-info :global(svg:last-child) { opacity:.65; }
   .view-info strong { font-size:15px; font-weight:500; letter-spacing:.13em; }
@@ -107,6 +123,10 @@ const views = [
   .view-info:hover,.scroll-guide:hover { color:var(--gold); }
   .scroll-guide { grid-column:2; display:grid; justify-items:center; gap:4px; color:#ecf0f4c2; padding-inline:24px; }
   .scroll-guide path { animation:scroll 2.6s ease-in-out infinite; }
+  @media(min-aspect-ratio:6/5) and (min-width:761px) {
+    .scene[data-scene=trisolaris] { --focus:12% 50%; }
+    .scene[data-scene=trisolaris] picture { left:10%; mask-image:linear-gradient(90deg,transparent,#000 18%); }
+  }
   @keyframes scroll { 0%,100%{opacity:.35; transform:translateY(0);} 48%{opacity:1; transform:translateY(5px);} }
   @media(min-aspect-ratio:2/1) {
     .scene { --focus:65% 67%; }
@@ -126,17 +146,19 @@ const views = [
     .intro p { max-width:24em; }
   }
   @media(max-width:760px) and (orientation:portrait),(max-aspect-ratio:4/5) {
-    .universe { min-height:680px; }
+    .universe { min-height:580px; }
     .scenery { background:#020b15; }
-    .scene { --focus:75% 50%; }
-    .scene picture { height:73%; inset:auto 0 5%; mask-image:linear-gradient(180deg,transparent,#000 25%,#000 87%,transparent 100%); }
-    .scenery::before { content:""; position:absolute; inset:0 0 56%; background:var(--sky) center top / 100% auto; opacity:.75; }
+    .scene[data-scene] { --focus:var(--portrait) center; }
+    .scene picture { height:61%; inset:auto 0 5%; mask-image:linear-gradient(180deg,transparent,#000 21%,#000 87%,transparent 100%); }
+    .scenery::before { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 50% 55%,#3e434f,transparent 75%); }
     .scenery::after { background:linear-gradient(180deg,#01060c73,transparent 25%,#040a1430 39%,transparent 60%,transparent 80%,#02070f 98%); }
     .intro { padding:0; position:absolute; top:calc(10svh + 32px); left:50%; transform:translateX(-50%); text-align:center; display:flex; flex-direction:column; align-items:center; }
     .intro :global(.title-art) { width:clamp(220px,min(58vw,31svh),345px); }
     .intro :global(.title-en) { margin-top:16px; font-size:clamp(9.1px,min(2.4vw,1.28svh),14px); }
     .intro p { margin-top:22px; line-height:1.85; max-width:28em; letter-spacing:.035em; font-size:clamp(12px,3.25vw,16px); text-shadow:0 1px 8px #000,0 1px 3px #000; }
     .intro-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:min(100%,336px); margin-top:25px; gap:12px; }
+    .intro-note { font-size:12px; margin-top:8px; gap:10px; letter-spacing:0; }
+    .intro-note a::before { margin-right:5px; }
     .intro .cta { font-size:14px; min-width:0; min-height:45px; padding-inline:8px; gap:8px; white-space:nowrap; letter-spacing:.055em; }
     .intro .glass { background:#08152661; }
     .viewport-bar { bottom:max(22px, env(safe-area-inset-bottom)); display:flex; justify-content:space-between; }
@@ -153,13 +175,13 @@ const views = [
     .view-info :global(svg:last-child) { display:none; }
   }
   @media(max-aspect-ratio:2/3) {
-    .scene[data-scene=trisolaris] { --preview:var(--sky); --focus:50% 60%; }
-    .scene[data-scene=trisolaris] picture { inset:0; height:100%; mask-image:none; }
-    .scene:not([data-scene=trisolaris]) { --focus:79% 50%; }
-    .scene:not([data-scene=trisolaris]) picture { height:64%; }
+    .scene picture { height:56%; }
     .intro { top:calc(10svh + 38px); }
     .intro :global(.title-art) { width:clamp(220px,min(61vw,31svh),345px); }
     .intro :global(.title-en) { font-size:clamp(9.1px,min(2.54vw,1.28svh),14px); }
+  }
+  @media(max-width:430px) {
+    .universe:has(.scene.current[data-scene=foil]) .total { display:none; }
   }
   @media(max-width:380px) {
     .view-info small,.scene-select .total {display:none}

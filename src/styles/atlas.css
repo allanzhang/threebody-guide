@@ -27,6 +27,9 @@
 .cosmos #length::-webkit-slider-runnable-track{background:linear-gradient(90deg,transparent calc(100% - 1px),#8bb6dc4a 0) center / 2.5% 50% repeat-x;height:18px}
 .cosmos #length::-webkit-slider-thumb{margin-top:3px;box-shadow:0 0 12px #ffb776}
 .cosmos .brief{padding:28px 8px 20px 0}
+.event-locator{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 17px}
+#map-story{color:var(--copy);font-size:13px}
+#map-story:hover{color:var(--gold)}
 .cosmos .stamp{font-size:clamp(14px,1.08vw,20px);letter-spacing:.06em}
 .cosmos .brief h2{font-size:clamp(31px,2.88vw,54px);margin:12px 0 18px}
 .cosmos #dispatch{line-height:1.91;max-width:27em}

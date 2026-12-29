@@ -2,14 +2,13 @@
 import PersonCard from './PersonCard.astro';
 import Icon from './Icon.astro';
 import { pageUrl } from '../lib/data.mjs';
-import { artwork, conceptArt } from '../lib/editorial.mjs';
+import ConceptPicture from './ConceptPicture.astro';
 const { groups, people=false } = Astro.props;
 const total = groups.reduce((n,g)=>n+g.items.length,0);
 const type = people ? '人物' : '概念';
-const featured = ['three-body-problem','dark-forest','sophon','droplet','two-dimensional-foil','mini-universe'];
 ---
 <div class="catalog wrap">
-  <div class="catalog-tools js-only">
+  <div class:list={['catalog-tools','js-only',{illustrated:!people}]}>
     <div class="filters" role="group" aria-label={type+'分类'}>
       <button type="button" data-filter="all" aria-pressed="true">全部 <small>{total}</small></button>
       {groups.map(group=><button type="button" data-filter={group.key} aria-pressed="false">{group.title} <small>{group.items.length}</small></button>)}
@@ -24,10 +23,10 @@ const featured = ['three-body-problem','dark-forest','sophon','droplet','two-dim
         {group.items.map(c=>
           <div class="record" data-record={c.name+' '+c.tagline+' '+(c.alias||'')}>
             {people ? <PersonCard person={c}/> :
-              <a class:list={['word',{featured:featured.includes(c.id)}]} href={pageUrl('/concepts/'+c.id+'/')}>
-                {featured.includes(c.id) && <img src={artwork(conceptArt(c))} loading="lazy" alt="" width="1672" height="941" />}
-                <div><h3>{c.name}</h3><p>{c.tagline}</p></div>
-                <Icon name="diagonal" size={16}/>
+              <a class="word" href={pageUrl('/concepts/'+c.id+'/')}>
+                <ConceptPicture id={c.id} decorative thumb/>
+                <div><h3>{c.name}</h3><Icon name="diagonal" size={16}/></div>
+                <p>{c.tagline}</p>
               </a>
             }
           </div>
@@ -96,24 +95,22 @@ const featured = ['three-body-problem','dark-forest','sophon','droplet','two-dim
   .catalog-group { margin:56px 0; scroll-margin-top:84px; }
   .catalog-group h2 { font:600 clamp(24px,1.88vw,34px)/1.5 var(--serif); letter-spacing:.065em; margin-bottom:23px; }
   .persons,.dictionary { display:grid; gap:22px; grid-template-columns:repeat(5,minmax(0,1fr)); }
-  .dictionary { grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+  .dictionary { grid-template-columns:repeat(4,minmax(0,1fr)); gap:36px clamp(15px,1.5vw,27px); }
   .record { min-width:0; }
-  .word { min-height:126px; height:100%; display:flex; align-items:center; justify-content:space-between; padding:24px; gap:14px; border:1px solid var(--rule); background:#0a121ce6; position:relative; overflow:hidden; isolation:isolate; border-radius:4px; }
-  .word :global(.icon) { color:#8293a7; align-self:flex-start; }
-  .word:hover { background-color:#101e2c; border-color:#adcce865; }
+  .word { display:block; }
+  .word :global(.concept-picture) { border-radius:4px; transition:filter .25s; }
+  .word div { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin-top:14px; }
+  .word :global(.icon) { color:#8293a7; }
+  .word:hover :global(.concept-picture) { filter:brightness(1.15); }
   .word:hover h3,.word:hover :global(.icon) { color:var(--gold); }
   .word h3 { font-size:clamp(18px,1.36vw,23px); letter-spacing:.05em; font-weight:500; overflow-wrap:anywhere; }
   .word p { font-size:14px; margin-top:7px; color:var(--dim); line-height:1.67; }
-  .word img,.featured::after { position:absolute; width:100%; height:100%; object-fit:cover; object-position:70% center; inset:0; z-index:-2; }
-  .featured::after { content:""; z-index:-1; background:linear-gradient(90deg,#07111b 4%,#07111bd4 40%,#0410201a); }
-  .featured p { color:var(--copy); }
-  .featured :global(.icon) { color:white; }
   .save { margin-top:22px; }
   @media(max-width:1150px) {
     .persons { grid-template-columns:repeat(4,minmax(0,1fr)); gap:17px; }
     .filters { gap:19px; }
     .filters small { display:none; }
-    .word { padding:19px; }
+    .dictionary { grid-template-columns:repeat(3,minmax(0,1fr)); }
   }
   @media(max-width:920px) {
     .catalog-tools { display:grid; grid-template-columns:100%; padding:10px 0 5px; gap:12px; }
@@ -122,16 +119,24 @@ const featured = ['three-body-problem','dark-forest','sophon','droplet','two-dim
     label { grid-row:1; width:100%; }
     input { font-size:16px; }
     .persons { grid-template-columns:repeat(3,minmax(0,1fr)); }
-    .dictionary { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  @media(max-width:680px) {
+    .dictionary { grid-template-columns:repeat(2,minmax(0,1fr)); gap:27px 14px; }
   }
   @media(max-width:560px) {
     .catalog { margin-top:0; }
     .catalog-tools { box-shadow:0 0 0 9px var(--night); }
+    .illustrated { gap:6px; }
+    .illustrated .filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 6px; }
+    .illustrated .filters button { align-items:center; justify-content:center; font-size:13px; letter-spacing:.025em; }
+    .illustrated .filters button[aria-pressed=true] { background:#d2af7412; border-radius:3px; }
+    .illustrated ~ .catalog-group { scroll-margin-top:141px; }
     .catalog-group { margin-bottom:41px; }
     .catalog-group h2 { font-size:22px; margin-bottom:17px; }
     .persons { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
-    .dictionary { grid-template-columns:1fr; gap:9px; }
-    .word { min-height:99px; padding:17px 19px; }
-    .word p { font-size:13px; }
+    .word div { margin-top:10px; gap:5px; }
+    .word h3 { font-size:16px; letter-spacing:.02em; }
+    .word :global(.icon) { display:none; }
+    .word p { margin-top:4px; font-size:13px; text-wrap:pretty; }
   }
 </style>

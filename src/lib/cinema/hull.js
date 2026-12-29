@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {V,add,group,mesh,block,pipe,hoop,beam,lit,batches,halo,glint,blue,amber,pearl,TAU,sin,cos,rng,step,pulse,clamp} from './props.js';
+import {V,add,group,mesh,block,pipe,hoop,beam,lit,plated,batches,halo,glint,blue,amber,pearl,TAU,sin,cos,rng,step,pulse,clamp} from './props.js';
 
 function cylinder(parent,r1,r2,length,m,x,y=0,z=0,sides=16){
  const tube=mesh(parent,new T.CylinderGeometry(r1,r2,length,sides),m,x,y,z);
@@ -9,7 +9,7 @@ function cylinder(parent,r1,r2,length,m,x,y=0,z=0,sides=16){
 export function cruiser(root){
  const rand=rng(4508);
  const hull=group(root),outer=group(hull),inside=group(hull),engines=group(hull);
- const steel=lit(0x485663,0xe1dcce,26),panels=lit(0x9aabb5,0xd4e6f0,44);
+ const steel=plated(0x607487,0xe1dcce,33),panels=plated(0xb2c5d3,0xd4e6f0,54);
  const seam=lit(0x212633,0xffbf7c,32),copper=lit(0xc3834a,0xffe0a8,51);
  const cerulean=beam(0x75cdf9,2.12),light=beam(0xffc679,2.43);
  // 不同口径的舱段、隔热环、观察窗与散热片。
@@ -82,7 +82,7 @@ export function cruiser(root){
 
 // 将同一个三维场景从水滴处渲染到六张纹理。定格在检视段的一次取景，不对整个舰阵每帧重画六次。
 export function probeReflection(probe,group,sky){
- const cube=new T.WebGLCubeRenderTarget(256,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
+ const cube=new T.WebGLCubeRenderTarget(512,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
  const reflection=new T.CubeCamera(.009,165,cube);
  let saved=false;
  probe.material.uniforms.reflector.value=cube.texture;

@@ -1,11 +1,30 @@
-import {resume} from './journal.js';
+import {readLog,resume} from './journal.js';
 const hero = document.querySelector('.universe');
 const scenes = [...hero.querySelectorAll('.scene')];
 const links = [...hero.querySelectorAll('[data-go]')];
 const info = hero.querySelector('.view-info');
 const reel=hero.querySelector('.enter-film');
 const filmLabels=['三日凌空','红岸回声','末日战役','太阳系二维化','宇宙尽头'];
-resume(document.getElementById('home-reader'),document.getElementById('home-map'),document.getElementById('home-film'));
+const readerLink = document.getElementById('home-reader');
+const storyLink = document.getElementById('home-story');
+const order = storyLink.dataset.order.split(' ');
+const startLabel = storyLink.querySelector('span').textContent;
+function resumeReading(){
+  resume(readerLink,document.getElementById('home-map'),document.getElementById('home-film'));
+  const id = readLog().find(key=>key.startsWith('story:') && order.includes(key.slice(6)))?.slice(6);
+  const index = order.indexOf(id);
+  storyLink.hash = index > 0 ? id : '';
+  storyLink.querySelector('span').textContent = index > 0 ? '主线 · 第 '+(index+1)+' 问' : startLabel;
+  if(index > 0) storyLink.setAttribute('aria-label','继续阅读故事主线第 '+(index+1)+' 问');
+  else storyLink.removeAttribute('aria-label');
+  for(const link of document.querySelectorAll('#overview [data-stage]')){
+    if(index > 0 && link.dataset.stage === id) link.setAttribute('aria-current','step');
+    else link.removeAttribute('aria-current');
+  }
+}
+resumeReading();
+window.addEventListener('pageshow',resumeReading);
+window.addEventListener('storage',resumeReading);
 let current = 0;
 // 图片慢或断网时保留内嵌预览。重新选择同一场景会再次请求原图。
 for (const scene of scenes) {

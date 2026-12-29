@@ -56,5 +56,7 @@ document.addEventListener('click', e => {
 });
 window.addEventListener('scroll', syncIndex, {passive:true});
 window.addEventListener('resize', syncIndex);
+// 直接浏览先给出关键事件，外部链接和纪元目录保留完整上下文。
+filter(!location.hash);
 syncHash();
 syncIndex();

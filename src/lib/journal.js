@@ -22,10 +22,10 @@ export function resume(reader,space,cinema){
    const event=JSON.parse(localStorage.getItem('cosmic-state')||'{}')?.event;
    const reel=localStorage.getItem('threebody:reel');
    if(reader&&Number.isInteger(at)&&at>=0&&at<Number(reader.dataset.total)){
-     reader.querySelector('[data-text]').textContent='续读第 '+(at+1)+' 段';
+     reader.querySelector('[data-text]').textContent=(reader.id==='home-reader'?'按卷 · 第 ':'续读第 ')+(at+1)+' 段';
    }
    if(space&&event)space.querySelector('[data-text]').textContent='回到星图';
-   if(cinema&&/^\?scene=[a-z]+(?:&t=\d{1,4})?(?:&angle=2)?(?:&quiet=1)?$/.test(reel)){
+   if(cinema&&/^\?scene=[a-z]+(?:&t=\d{1,4})?(?:&angle=2)?(?:&quiet=1)?(?:&poster=1)?$/.test(reel)){
      cinema.search=reel;cinema.querySelector('[data-text]').textContent='继续上次观影';
    }
  }catch{}

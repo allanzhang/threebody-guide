@@ -1,0 +1,120 @@
+---
+import Icon from './Icon.astro';
+import { pageUrl, eventById } from '../lib/data.mjs';
+const { step } = Astro.props;
+const sides = ['left', 'right'];
+---
+<figure class="story-diagram" aria-label={step.lanes.join('与') + '的时间对照'}>
+  <header>
+    <strong class="left">{step.lanes[0]}</strong>
+    <strong class="right">{step.lanes[1]}</strong>
+  </header>
+  <ol>
+    {step.rows.map((row,index) => (
+      <li>
+        {sides.map((side,i) => {
+          if (!row[side]) return null;
+          const [id,when,what] = row[side];
+          return <a class={side} data-moment={id} aria-controls={step.id+"-note-"+index} href={pageUrl('/timeline/#'+id)} title={'展开事件 · '+eventById.get(id).title}>
+            <span class="sr-only">{step.lanes[i]}，</span>
+            <small>{when}</small>
+            <span class="action">{what}</span>
+          </a>
+        })}
+        {row.send && <svg class:list={['transit',{'to-left':row.send==='left'}]} viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 0 100 70" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke"/>
+          <path d="M57 40 45 37 49 31 Z" fill="currentColor"/>
+        </svg>}
+        {row.sync && <span class="sync" aria-hidden="true"></span>}
+      </li>
+    ))}
+  </ol>
+  <figcaption>
+    <div class="caption">
+      {step.caption}
+      <button class="walk js-only" type="button"><Icon name="list" size={15}/>逐步看</button>
+    </div>
+    <div class="walkthrough" hidden>
+      <div class="controls">
+        <button type="button" data-prev><Icon name="left" size={18}/>上一步</button>
+        <span class="counter"></span>
+        <button type="button" data-next>下一步<Icon name="right" size={18}/></button>
+        <button type="button" data-dismiss aria-label="收起分步解读"><Icon name="close" size={19}/></button>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        {step.rows.map((row,index) => (
+          <div class="note" id={step.id+'-note-'+index} hidden>
+            <span class="sr-only">第 {index+1} 步</span>
+            <p>{row.note}</p>
+            <div class="full">
+              <span>完整事件</span>
+              {sides.map(side => {
+                const point = row[side];
+                if (!point) return null;
+                return <a href={pageUrl('/timeline/#'+point[0])} title={eventById.get(point[0]).title}>
+                  {point[2]}<Icon name="diagonal" size={14}/>
+                </a>;
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </figcaption>
+</figure>
+
+<style>
+  figure { --gap:clamp(88px,9.3vw,160px); --row:clamp(68px,5.55vw,94px); --pad:clamp(12px,1.32vw,24px); text-shadow:0 2px 7px #030912,0 1px 3px #030912; }
+  header,li { display:grid; grid-template-columns:minmax(0,1fr) var(--gap) minmax(0,1fr); align-items:center; }
+  header { padding-bottom:12px; }
+  strong { font:600 clamp(17px,1.45vw,24px)/1.5 var(--serif); color:var(--side); letter-spacing:.035em; }
+  .left { grid-area:1/1; text-align:right; padding-right:var(--pad); --side:var(--gold); }
+  .right { grid-area:1/3; text-align:left; padding-left:var(--pad); --side:var(--ice); }
+  ol,li,li a { position:relative; }
+  ol::before { content:""; position:absolute; top:0; bottom:0; left:calc(50% - var(--gap)/2); width:var(--gap); box-sizing:border-box; border-inline:1px solid #a4d2f463; border-left-color:#f1cf9d70; }
+  li { height:var(--row); }
+  li a { padding-block:5px; line-height:1.52; color:white; font-size:clamp(15px,1.17vw,20px); z-index:1; }
+  li a small { color:#d5deea; display:block; font:400 clamp(12px,.96vw,16px)/1.65 var(--sans); }
+  li a::before { content:""; position:absolute; top:calc(50% - 4px); width:8px; height:8px; border-radius:50%; background:var(--side); box-shadow:0 0 0 4px #030b1491,0 0 12px var(--side); }
+  a.left::before { right:-4.5px; }
+  a.right::before { left:-4.5px; }
+  .action { text-decoration:underline; text-decoration-color:#cedfee59; text-underline-offset:.25em; }
+  li a:is(:hover,:focus-visible,[aria-expanded=true]) { color:var(--side); }
+  a:is(:hover,:focus-visible,[aria-expanded=true]) .action { text-decoration-color:currentColor; }
+  li a:hover::before { box-shadow:0 0 0 4px #030b1491,0 0 22px 3px var(--side); }
+  .transit,.sync { grid-area:1/2; color:var(--gold); width:100%; }
+  .transit { align-self:start; height:var(--row); transform:translateY(50%); }
+  .to-left { transform:translateY(50%) scaleX(-1); color:var(--ice); }
+  .sync { border-top:1px dashed #d6e5f39e; }
+  figcaption { max-width:29em; margin:22px auto 0; color:#c8d6e4; font-size:clamp(14px,1.04vw,18px); line-height:1.9; text-wrap:pretty; }
+  .walk { display:inline-flex; align-items:center; gap:5px; padding:5px 0; color:var(--ice); font-size:14px; white-space:nowrap; }
+  .controls,.controls button,.full,.full a { display:flex; align-items:center; }
+  .controls { gap:clamp(16px,2.4vw,38px); margin-bottom:4px; border-top:1px solid #d0e5fd40; }
+  .controls button { gap:3px; min-height:42px; color:var(--ice); font-size:14px; }
+  .controls [data-dismiss] { margin-left:auto; justify-content:center; min-width:38px; color:var(--copy); }
+  .counter { font:400 14px var(--latin); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .full { gap:0 14px; flex-wrap:wrap; color:var(--dim); font-size:13px; }
+  .full a { gap:3px; color:var(--ice); min-height:36px; }
+  .full a:hover,.controls button:enabled:hover { color:var(--gold); }
+  .note p { color:#eef3f9; }
+  li a[aria-expanded=true]::before { box-shadow:0 0 0 4px #030b14,0 0 0 5px var(--side),0 0 16px var(--side); }
+  .chosen .sync { border-color:var(--text); }
+  .chosen .transit { filter:drop-shadow(0 0 3px currentColor); }
+  .walkthrough { scroll-margin-bottom:16px; }
+  @media(max-width:980px) {
+    figure { --gap:80px; --pad:12px; }
+    strong { font-size:16px; }
+    li a { font-size:14px; }
+  }
+  @media(max-width:800px) {
+    figure { --gap:clamp(64px,21vw,145px); --row:64px; width:100%; max-width:510px; margin-inline:auto; }
+    strong { font-size:17px; }
+    figcaption { margin-top:15px; font-size:14px; }
+  }
+  @media(max-width:400px) {
+    figure { --gap:19vw; --pad:10px; }
+    strong { font-size:15px; }
+    li a { font-size:13px; }
+    li a small { font-size:11.5px; }
+  }
+</style>

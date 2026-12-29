@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import StoryMap from '../components/StoryMap.astro';
+import ConceptShelf from '../components/ConceptShelf.astro';
 import Universe from '../components/Universe.astro';
 import EraExplorer from '../components/EraExplorer.astro';
 import PersonCard from '../components/PersonCard.astro';
@@ -7,7 +9,7 @@ import Icon from '../components/Icon.astro';
 import ReadingGrid from '../components/ReadingGrid.astro';
 import { books, characters, concepts, pageUrl } from '../lib/data.mjs';
 import {scenes,journeys} from '../lib/chronology.mjs';
-import { artwork, readings, romans } from '../lib/editorial.mjs';
+import { artwork, cinemaPicture, readings, romans } from '../lib/editorial.mjs';
 import '../styles/home.css';
 const stations=journeys[12][1].split(' ');
 const screenings=['sophon','fleet','four','foil','miss','end'].map(id=>scenes.find(s=>s[0]===id));
@@ -25,17 +27,16 @@ const people = characters.filter(c=>c.isCore).sort((a,b)=>a.portraitIndex-b.port
     }
   </script>
   <Universe/>
-  <nav class="launches wrap" aria-label="选择探索路线">
-    {[
-      ['两个世界的来信','跟随红岸信号','/cosmos/?route=1&follow=1&eye=0&event=solar-amplifier-launch'],
-      ['威慑的代价','重走罗辑的推演','/cosmos/?route=2&eye=0&event=luo-ji-ye-wenjie'],
-      ['没有地球的人类','从舰桥眺望银河','/cosmos/?route=3&eye=3&event=zhang-beihai-escape'],
-      ['三日之下','重返三体文明的黎明','/trisolaris/']
-    ].map(([name,action,path])=><a href={pageUrl(path)}><strong>{name}</strong><span>{action} ↗</span></a>)}
-  </nav>
+  <section id="overview" class="wrap section">
+    <div class="section-head">
+      <h2>故事的来龙去脉</h2>
+      <a class="more" href={pageUrl('/story/')}>从头读 <Icon name="arrow" size={17}/></a>
+    </div>
+    <StoryMap/>
+  </section>
   <section class="wrap section trilogy" id="books">
     <div class="section-head">
-      <h2>地球往事三部曲</h2>
+      <h2>按原著分卷读</h2>
       <span class="spoiler"><Icon name="book" size={17}/> 含全三卷剧透</span>
     </div>
     <div class="volumes">
@@ -63,8 +64,8 @@ const people = characters.filter(c=>c.isCore).sort((a,b)=>a.portraitIndex-b.port
       </div>
       <div class="macro-paths">
         {[
-          ['第一次读','从汪淼的调查开始','/reader/?part=1'],
-          ['重读原著','把两只钟放在一起','/epochs/'],
+          ['原著顺序','从汪淼的调查开始','/reader/?part=1'],
+          ['对照时间','把两只钟放在一起','/epochs/'],
           ['科学与想象','推演文明如何相遇','/network/'],
           ['我的旅程','重访停留过的世界','/log/']
         ].map(([who,action,url])=><a href={pageUrl(url)}><small>{who}</small><strong>{action}</strong><Icon name="diagonal" size={17}/></a>)}
@@ -77,9 +78,9 @@ const people = characters.filter(c=>c.isCore).sort((a,b)=>a.portraitIndex-b.port
       <a class="more" id="home-film" href={pageUrl('/scenes/')}><span data-text>观看全部 {scenes.length} 幕</span><Icon name="arrow" size={17}/></a>
     </div>
     <div class="cinema-clips">
-      {screenings.map(([id,title,,art])=>
-        <a href={pageUrl('/scenes/?scene='+id)}>
-          <img src={artwork(art)} width="1672" height="941" alt="" loading="lazy"/>
+      {screenings.map(([id,title])=>
+        <a href={pageUrl('/scenes/?scene='+id+'&poster=1')}>
+          <img src={cinemaPicture(id,true)} srcset={cinemaPicture(id,true)+' 528w, '+cinemaPicture(id)+' 1672w'} sizes="(max-width:760px) 84vw, 30vw" width="1672" height="941" alt="" loading="lazy"/>
           <Icon name="play" size={18}/>
           <div><small>第 {String(scenes.findIndex(row=>row[0]===id)+1).padStart(2,'0')} 幕</small><h3>{id==='miss'?'重返蓝星':title}</h3></div>
         </a>)}
@@ -95,13 +96,16 @@ const people = characters.filter(c=>c.isCore).sort((a,b)=>a.portraitIndex-b.port
   </section>
   <section class="observatory">
     <img src={artwork('galaxy')} alt="" loading="lazy" width="1672" height="941"/>
-    <div class="wrap">
-      <h2 class="display">宇宙百科</h2>
-      <p>一个质子如何锁住人类的未来？<br />从微观粒子到宇宙尺度，读懂 {concepts.length} 个概念。</p>
-      <div class="entry-points">
-        <a class="cta" href={pageUrl('/concepts/')}>进入百科 <Icon name="arrow" size={19}/></a>
-        <a class="cta glass" href={pageUrl('/voyage/scale/')}><Icon name="track" size={18}/>宇宙尺度</a>
+    <div class="wrap glossary">
+      <div>
+        <h2 class="display">宇宙百科</h2>
+        <p>二向箔有多小？水滴的表面能映出什么？<br />从一张近景图开始，认识 {concepts.length} 个概念。</p>
+        <div class="entry-points">
+          <a class="cta" href={pageUrl('/concepts/')}>进入百科 <Icon name="arrow" size={19}/></a>
+          <a class="cta glass" href={pageUrl('/voyage/scale/')}><Icon name="track" size={18}/>宇宙尺度</a>
+        </div>
       </div>
+      <ConceptShelf/>
     </div>
   </section>
   <section class="wrap section">

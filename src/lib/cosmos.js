@@ -134,12 +134,14 @@ function show(){
  $('signal').textContent=who?[logbook.via,logbook.asset,logbook.task].join('  ·  '):'';
  if(who&&!logbook.seen&&s.i>=0)$('signal').textContent='沿用上一份记录 · '+logFor(who).get(s.sourceId).title+'  /  '+logbook.asset;
  const cut=sceneFor(ev.id);
- $('read').hidden=$('guide').hidden=!!who;
+ $('map-story').hidden=$('read').hidden=$('guide').hidden=!!who;
+ $('map-story').textContent=who?'':'故事主线 · '+ev.topic+' ↗';
  $('reveal').hidden=!who;
  $('replay').hidden=!!who||!cut;
- for(const node of [$('read'),$('guide'),$('replay')])node.removeAttribute('href');
+ for(const node of [$('read'),$('guide'),$('replay'),$('map-story')])node.removeAttribute('href');
  if(!who){
    remember("event:"+ev.id);
+   $('map-story').href=base+'story/#'+ev.story;
    $('read').href=base+'timeline/#'+ev.id;
    $('guide').href=base+'reader/?part='+ev.part;
    if(cut)$('replay').href=base+scenePath(cut[0],ev.id).slice(1);

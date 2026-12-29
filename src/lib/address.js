@@ -20,9 +20,9 @@ function write(){
    budget=0;timer=setTimeout(write,1000);
  }
 }
-export function replaceAddress(target){
+export function replaceAddress(target,{dropSearch=false}={}){
  if(!target.startsWith('?')&&!target.startsWith('#'))throw new TypeError('仅更新页内位置');
- const url=new URL(target,location.href).href;
+ const url=new URL(target,dropSearch ? location.origin+location.pathname : location.href).href;
  if(url===location.href){pending=null;clearTimeout(timer);return}
  pending=url;
  write();

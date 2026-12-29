@@ -1,14 +1,34 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Masthead from '../../components/Masthead.astro';
+import ConceptShelf from '../../components/ConceptShelf.astro';
 import Catalog from '../../components/Catalog.astro';
 import Icon from '../../components/Icon.astro';
-import { conceptGroups, pageUrl } from '../../lib/data.mjs';
+import { concepts, conceptGroups, pageUrl } from '../../lib/data.mjs';
 ---
-<Base title="宇宙百科 · 三体宇宙" art="galaxy" description="三体三部曲的法则、科技、文明与天文物理词典。对照原著设定和现实科学，追踪伏笔与概念的联系。">
-  <Masthead art="galaxy" heading="宇宙百科" lead="追踪设定在小说中的来龙去脉，对照现实科学与虚构的边界。">
-    <a class="more" href={pageUrl('/voyage/scale/')}><Icon name="track" size={18}/> 探索宇宙尺度 <Icon name="arrow" size={17}/></a>
-  </Masthead>
+<Base title="宇宙百科 · 三体宇宙" art="galaxy" description="从二向箔、水滴到智子，用插图认识《三体》里的器物、文明和宇宙法则。对照原著设定和现实科学。">
+  <header class="wrap">
+    <div>
+      <h1>宇宙百科</h1>
+      <p>从一张二向箔，到整个太阳系。<br/>看图认识《三体》里的 {concepts.length} 个概念。</p>
+      <a class="more" href={pageUrl('/voyage/scale/')}><Icon name="track" size={18}/> 探索宇宙尺度 <Icon name="arrow" size={17}/></a>
+    </div>
+    <div>
+      <ConceptShelf/>
+      <small>AI 绘制的想象图与原理示意图，尺度和比例经过调整。</small>
+    </div>
+  </header>
   <Catalog groups={conceptGroups()}/>
 </Base>
-<style>.more { margin-top:19px; color:var(--gold); }</style>
+<style>
+  header { display:grid; grid-template-columns:38% 57%; gap:5%; align-items:center; padding:calc(var(--mast) + clamp(42px,4vw,75px)) 0 25px; }
+  h1 { font:600 clamp(40px,4vw,72px)/1.3 var(--serif); letter-spacing:.08em; }
+  p { margin-top:15px; color:var(--copy); font-size:clamp(15px,1.18vw,19px); letter-spacing:.045em; }
+  .more { margin-top:14px; color:var(--gold); }
+  small { display:block; font-size:13px; color:var(--dim); margin-top:15px; }
+  @media(max-width:800px) {
+    header { grid-template-columns:100%; gap:22px; padding:calc(var(--mast) + 26px) 0 20px; }
+    h1 { font-size:34px; }
+    p,.more { margin-top:8px; }
+    small { margin-top:10px; font-size:12px; }
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+import { pageUrl, eventById } from '../lib/data.mjs';
+import { calendars } from '../lib/clocks.mjs';
+import Icon from './Icon.astro';
+
+const periods = ['广播纪元','掩体纪元','银河纪元'].map(title => {
+  const [, years, , event] = calendars.find(([name]) => name === title);
+  return { title, years:years.replace(' — 未知',' 年起'), era:eventById.get(event).eraId };
+});
+---
+<nav class="parallel-years" aria-label="两支人类的并行纪年，按公元年份对照">
+  <span>太阳系</span>
+  {periods.map(({title, years, era},i)=>
+    <>
+      {i===2 && <span>远航者</span>}
+      <a class:list={[{ongoing:i===2}]} href={pageUrl('/timeline/#era-'+era)}>
+        <strong>{title}</strong><small>{years}</small>
+        {i===2 && <Icon name="arrow" size={18}/>}
+      </a>
+    </>
+  )}
+</nav>
+<style>
+  .parallel-years { display:grid; align-items:center; grid-template-columns:auto 1fr 1.12fr; gap:14px 4px; font-size:14px; text-shadow:0 1px 3px var(--night); }
+  span { margin-right:12px; color:var(--copy); }
+  a { display:flex; flex-wrap:wrap; align-items:center; column-gap:10px; padding:8px 12px; line-height:1.65; background:#142431d9; color:var(--gold); border-top:2px solid currentColor; }
+  small { font:400 13px/1.75 var(--latin); white-space:nowrap; }
+  strong { font-weight:500; }
+  .ongoing { grid-column:2/-1; margin-left:.8%; color:var(--ice); background:linear-gradient(90deg,#142838fa,#142431a6); }
+  .ongoing :global(svg) { margin-left:auto; }
+  a:hover { color:white; background-color:#203448; }
+  @media(max-width:560px){
+    .parallel-years { font-size:13px; gap:11px 3px; }
+    a { padding:6px 8px; column-gap:6px; }
+    a:not(.ongoing) { flex-direction:column; align-items:start; }
+    small { font-size:12px; }
+    span { margin-right:7px; }
+  }
+</style>

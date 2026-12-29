@@ -5,18 +5,42 @@ import Chips from './Chips.astro';
 import Linkify from './Linkify.astro';
 import Save from './Save.astro';
 import Icon from './Icon.astro';
-import { bookById, pageUrl, archives, links, eventById, chapters, eraById } from '../lib/data.mjs';
+import ConceptPicture from './ConceptPicture.astro';
+import { bookById, pageUrl, archives, links, eventById, chapters, eraById, conceptById, pictureCaptions } from '../lib/data.mjs';
 import { artwork, eventArt, relatedReadings } from '../lib/editorial.mjs';
+import { storyFor } from '../lib/story.mjs';
 const { ev } = Astro.props;
+const step = storyFor(ev.id);
+const inDiagram = step.rows.some(row=>row.left?.[0]===ev.id || row.right?.[0]===ev.id);
+const storyPath = '/story/' + (inDiagram ? '?event='+ev.id : '') + '#'+step.id;
+const threads = new Map();
+for (const [a,b,kind] of links) {
+  if (a!==ev.id && b!==ev.id) continue;
+  const label = kind==='parallel'?'对照纪年':kind==='echo'?'前后呼应':a===ev.id?'后续':'前情';
+  if (!threads.has(label)) threads.set(label, []);
+  threads.get(label).push(eventById.get(a===ev.id?b:a));
+}
+for (const group of threads.values()) group.sort((a,b) => a.order-b.order);
 const book = bookById.get(ev.bookId);
 const film=sceneFor(ev.id);
 const records=archives.filter(a=>a.events.includes(ev.id));
 const art = eventArt[ev.id] || records.find(a=>a.type!=='civilization')?.art || eraById.get(ev.eraId).art;
+const exhibit = {
+  'outer-paper':'two-dimensional-foil', 'paper-test':'foil-field', capture:'droplet',
+}[ev.id];
+const illustration = ev.id==='paper-test' ? exhibit : ev.id;
 const parts=chapters.map((c,i)=>({...c,i})).filter(c=>c.events.includes(ev.id));
 const related = relatedReadings('events', ev.id);
 ---
 <div class="event-content">
-  {art && <img src={artwork(art)} alt="" width="1672" height="941" loading="lazy"/>}
+  <a class="story-link" href={pageUrl(storyPath)}>
+    <span>故事主线</span>{ev.id==='magic-in-constantinople' ? step.more[0] : step.question}<Icon name="diagonal" size={16}/>
+  </a>
+  {exhibit ? <a class="encounter" href={pageUrl('/concepts/'+exhibit+'/')}>
+    <ConceptPicture id={illustration} decorative/>
+    <span>{pictureCaptions[illustration]}</span>
+    <span class="more">看近景 · {conceptById.get(exhibit).name} <Icon name="diagonal" size={15}/></span>
+  </a> : art && <img src={artwork(art)} alt="" width="1672" height="941" loading="lazy"/>}
   <p><Linkify text={ev.summary} exclude={[ev.title]}/></p>
   <div class="turning">
     <h4>关键转折</h4>
@@ -27,18 +51,24 @@ const related = relatedReadings('events', ev.id);
     {ev.details.split('\n').map(line=><p><Linkify text={line} exclude={[ev.title]}/></p>)}
   </div>}
   {ev.note && <small>{ev.note}</small>}
-  <nav class="thread">
+  <nav class="thread" aria-label="相关事件">
+    {['前情','后续','对照纪年','前后呼应'].filter(label=>threads.has(label)).map(label=>
+      <div><span>{label}</span><div>
+        {threads.get(label).map(other=><a href={'#'+other.id}>{other.title}</a>)}
+      </div></div>
+    )}
+  </nav>
+  <nav class="sources" aria-label="事件在星图与原著中的位置">
     <a href={pageUrl('/cosmos/?event='+ev.id)}>定位宇宙星图</a>
     {film&&<a href={pageUrl(scenePath(film[0],ev.id))}>观看 · {film[1]} ↗</a>}
     {parts.map(p=><a href={pageUrl('/reader/?part='+(p.i+1))}>导读 · {p.section} · {p.clue}</a>)}
-    {records.map(r=><a href={pageUrl('/archives/'+r.id+'/')}>{r.name}</a>)}
-    {links.filter(pair=>pair.includes(ev.id)).map(([a,b,kind])=>{
-      const other=eventById.get(a===ev.id?b:a);
-      return <a href={'#'+other.id}>{kind==='parallel'?'对照纪年':kind==='echo'?'呼应':a===ev.id?'后续':'前情'} · {other.title}</a>
-    })}
   </nav>
-  <Chips item={ev}/>
-  {related.map(r=><a class="more" href={pageUrl('/readings/'+r.id+'/')}>{r.title} <Icon name="arrow" size={18}/></a>)}
+  <details class="more-info">
+    <summary>人物、概念与延伸阅读 <Icon name="down" size={16}/></summary>
+    <nav class="sources">{records.map(r=><a href={pageUrl('/archives/'+r.id+'/')}>{r.name}</a>)}</nav>
+    <Chips item={ev}/>
+    {related.map(r=><a class="more" href={pageUrl('/readings/'+r.id+'/')}>{r.title} <Icon name="arrow" size={18}/></a>)}
+  </details>
   <footer>
     <a href={pageUrl('/books/'+book.id+'/')}><Icon name="book" size={16}/> 《{book.title}》导读</a>
     <a href={pageUrl('/graph/#event:'+ev.id)}><Icon name="graph" size={16}/> 查看关系</a>
@@ -47,14 +77,30 @@ const related = relatedReadings('events', ev.id);
 </div>
 <style>
   .event-content { display:grid; gap:24px; color:var(--copy); font-size:16px; letter-spacing:.025em; line-height:2; padding:0 24px 38px 0; }
-  img { width:100%; height:clamp(190px,23vw,378px); object-fit:cover; object-position:64% 58%; border-radius:3px; }
+  .event-content > img { width:100%; height:clamp(190px,23vw,378px); object-fit:cover; object-position:64% 58%; border-radius:3px; }
+  .encounter { display:grid; gap:9px; font-size:14px; color:var(--copy); line-height:1.7; }
+  .encounter :global(.concept-picture) { border-radius:3px; }
+  .encounter:hover .more { color:var(--gold); }
   h4 { font-size:15px; color:var(--text); margin-bottom:8px; letter-spacing:.12em; }
   .turning { border-left:2px solid var(--gold); padding:3px 0 3px 22px; }
   .turning h4 { color:var(--gold); }
   .echo { margin-bottom:4px; }
   small { color:var(--dim); }
   .more { color:var(--ice); justify-self:start; }
-  .thread{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--gold)} .thread a:hover{text-decoration:underline}
+  .story-link,.more-info summary,.sources,.thread>div>div { display:flex; align-items:center; gap:6px 16px; font-size:14px; color:var(--ice); }
+  .story-link { width:fit-content; gap:10px; }
+  .story-link span,.thread span { color:var(--dim); font-size:13px; white-space:nowrap; }
+  .story-link span { padding-right:10px; line-height:1; border-right:1px solid var(--rule); }
+  .thread>div { display:grid; grid-template-columns:4em 1fr; gap:12px; align-items:baseline; }
+  .thread>div+div { margin-top:6px; }
+  .thread>div>div,.sources { flex-wrap:wrap; }
+  .thread>div>div { color:var(--gold); }
+  .thread a:hover,.sources a:hover,.story-link:hover { text-decoration:underline; text-underline-offset:4px; }
+  .more-info { border-block:1px solid var(--rule); padding:12px 0; }
+  .more-info summary { justify-content:space-between; color:var(--copy); }
+  .more-info[open] summary :global(.icon) { transform:rotate(180deg); }
+  .more-info .sources { margin-block:15px; }
+  .more-info .more { margin:14px 14px 0 0; }
   footer { display:flex; align-items:center; flex-wrap:wrap; gap:16px 20px; font-size:13px; color:var(--dim); }
   footer a { display:flex; align-items:center; gap:5px; }
   footer a:hover { color:var(--gold); }

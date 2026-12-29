@@ -2,13 +2,15 @@
 import Base from '../layouts/Base.astro';
 import {pageUrl, eventById, chapters, bookById} from '../lib/data.mjs';
 import {scenes,sceneEvents} from '../lib/chronology.mjs';
-import {artwork} from '../lib/editorial.mjs';
+import {cinemaPicture} from '../lib/editorial.mjs';
+import {stills} from '../lib/cinema/stills.mjs';
 import Icon from '../components/Icon.astro';
 import Save from '../components/Save.astro';
 import '../styles/film.css';
 import {cues,entry,reelSegments} from '../lib/cues.mjs';
 const numbers=scenes.map((_,i)=>String(i+1).padStart(2,'0'));
 const companion={
+  foil:['看二向箔的近景','/concepts/two-dimensional-foil/'],fleet:['近看水滴的镜面外壳','/concepts/droplet/'],
   grave:['切换到远方观测','/lab/#sunlight'],echo:['测算信号往返','/lab/#signal'],forest:['试一场文明博弈','/lab/#choice'],four:['观察四维截面','/lab/#slice'],
   wake:['推演黑域','/lab/#domain'],fable:['解开童话密码','/lab/#cipher'],handover:['对照两条战线','/lab/#minutes'],
   rend:['从游戏到三体文明史','/trisolaris/?turn=tear'],computer:['参观人列计算机','/concepts/human-column-computer/'],suns:['改变三日轨道','/simulation/'],cycles:['改变三日轨道','/simulation/'],miss:['比较蓝星与船钟','/epochs/'],end:['门内与门外的时间','/epochs/?clock=pocket'],city:['冬眠期间的地球','/epochs/?clock=sleep']
@@ -16,12 +18,19 @@ const companion={
 ---
 <Base title="史诗场景 · 三体宇宙" art="droplet" description="红岸回声、末日战役、四维墓地、太阳系二维化与宇宙尽头。沿着二十五幕立体场景，拖动时间，变换机位，回到三部曲。">
 <section class="screening">
-  <div class="theater" id="theater" data-projection="loading" style={{'--still':'url("'+artwork('red-coast')+'")'}}>
+  <div class="theater" id="theater" tabindex="-1" data-projection="loading">
+    <img id="keyframe" data-file={cinemaPicture(scenes[0][0])} width="1672" height="941" alt="" fetchpriority="high" hidden/>
     <canvas id="film-surface" aria-hidden="true"></canvas>
     <canvas id="optic" tabindex="0" aria-label="拖动或使用方向键旋转镜头，空格播放或暂停"></canvas>
     <header class="reel-head">
       <h1><button id="open-reel" aria-haspopup="dialog" aria-controls="reel-menu" aria-label="史诗场景，选择场次"><Icon name="list" size={21}/>史诗场景 <span id="index-label">01 / {scenes.length}</span><Icon name="down" size={15}/></button></h1>
       <div class="film-tools">
+        <button id="poster" title="查看剧照" aria-label="查看剧照" aria-pressed="false">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="9.5" r="1.7"/><path d="m3 17 5-4 4 3 5-6 5 6"/>
+          </svg><span>剧照</span>
+        </button>
+        <button id="ultra" title="超清渲染，可能降低帧率" aria-label="超清渲染" aria-pressed="false" hidden>超清</button>
         <button id="angle" title="切换机位" aria-pressed="false"><Icon name="orbit" size={20}/><span>切换机位</span></button>
         <button id="clean" title="隐藏界面" aria-label="隐藏界面"><Icon name="track" size={20}/><span>纯净观影</span></button>
         <button id="full" title="进入全屏" aria-label="进入全屏" aria-pressed="false"><Icon name="expand"/><Icon name="shrink"/></button>
@@ -51,7 +60,7 @@ const companion={
       <footer class="film-clock">
         <div class="deck">
           <button id="prev-film" title="上一幕" aria-label="上一幕"><Icon name="left" size={19}/></button>
-          <button id="run" aria-label="播放场景" aria-pressed="false"><Icon name="play" size={19}/><Icon name="pause" size={19}/></button>
+          <button id="run" aria-label="播放场景" aria-pressed="false"><Icon name="play" size={19}/><Icon name="pause" size={19}/><span>播放本幕</span></button>
           <button id="next-film" title="下一幕" aria-label="下一幕"><Icon name="right" size={19}/></button>
           <button id="again" aria-label="重新播放" title="重新播放"><Icon name="reset" size={19}/></button>
           <input id="scrub" type="range" aria-label="场景进度" min="0" max="1000" step="1" value="0"/>
@@ -64,8 +73,8 @@ const companion={
     <dialog id="reel-menu" aria-labelledby="reel-heading">
       <header><h2 id="reel-heading">选择场次</h2><button id="close-reel" aria-label="关闭选幕"><Icon name="close" size={25}/></button></header>
       <div class="reel-list">
-        {scenes.map(([id,title,key,art],n)=><button type="button" data-film={n} data-art={artwork(art)}>
-          <img loading="lazy" width="300" height="164" src={artwork(art)} alt=""/>
+        {scenes.map(([id,title],n)=><button type="button" data-film={n} data-art={cinemaPicture(id)} data-focus={stills[id][0]+'%'} data-alt={stills[id][1]}>
+          <img loading="lazy" width="528" height="297" src={cinemaPicture(id,true)} alt=""/>
           <span>{numbers[n]}</span><strong>{title}</strong>
         </button>)}
       </div>
@@ -106,7 +115,7 @@ const companion={
       </nav>
     </article>
   })}
-  <small>场景为读者创作的空间示意。镜头间距、时间压缩、物体大小与高维投影只服务于叙事。人物推断与实际发生的事件可在时间线中对读。</small>
+  <small>剧照由 AI 根据小说情节绘制。实时三维场景为读者创作的空间示意。镜头间距、时间压缩、物体大小与高维投影只服务于叙事。人物推断与实际发生的事件可在时间线中对读。</small>
 </section>
 </Base>
 <script>import '../lib/theater.js'</script>

@@ -1,0 +1,12 @@
+---
+import { pictureUrl, conceptById, eventById } from '../lib/data.mjs';
+const { id, eager = false, decorative = false, thumb = false } = Astro.props;
+const name = conceptById.get(id)?.name ?? eventById.get(id)?.title;
+---
+<img class="concept-picture" data-picture={id} src={pictureUrl(id,thumb)}
+  alt={decorative ? '' : name+'示意图'}
+  loading={eager?'eager':'lazy'} fetchpriority={eager?'high':'auto'} decoding="async"
+  width={thumb?300:492} height={thumb?200:328}/>
+<style>
+  .concept-picture { display:block; width:100%; height:auto; aspect-ratio:3/2; background:#0c141d; }
+</style>

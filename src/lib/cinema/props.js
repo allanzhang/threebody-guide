@@ -1,6 +1,8 @@
 import * as T from 'three';
 import {isLand} from '../space/models.mjs';
 import globeFragment from './globe.frag.glsl?raw';
+import {rng,texture,panels,galaxy} from './surfaces.js';
+export {rng,texture};
 
 export const TAU=Math.PI*2;
 export const {sin,cos,exp,sqrt,pow,abs,max,min}=Math;
@@ -12,7 +14,6 @@ export function step(a,b,x){
 export const pulse=(p,at,span=.04)=>exp(-(((p-at)/span)**2));
 export const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 export const blue=0x69caff,amber=0xffab50,pearl=0xe0f5ff,teal=0x59eac7;
-export function rng(seed=32567){return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)}
 export const color=(tone,strength=1)=>new T.Color(tone).multiplyScalar(strength);
 export function add(parent,item,x=0,y=0,z=0){
  item.position.set(x,y,z);parent.add(item);return item;
@@ -20,6 +21,11 @@ export function add(parent,item,x=0,y=0,z=0){
 export const group=(root,...position)=>add(root,new T.Group(),...position);
 export function lit(tone=0x415261,spec=0xb7d4ed,shine=35,light=0x000000){
  return new T.MeshPhongMaterial({color:tone,specular:spec,shininess:shine,emissive:light,side:T.DoubleSide});
+}
+export function plated(...args){
+ const mat=lit(...args);
+ mat.map=mat.specularMap=panels();
+ return mat;
 }
 export function beam(tone=pearl,power=1,opacity=1){
  return new T.MeshBasicMaterial({color:color(tone,power),side:T.DoubleSide,depthWrite:opacity>=1,transparent:opacity<1,opacity,blending:opacity<1?T.AdditiveBlending:T.NormalBlending});
@@ -56,11 +62,6 @@ export function replaceLine(item,points){
 export function orbit(parent,r,tone=blue,opacity=.42,tilt=0){
  const object=line(parent,Array.from({length:150},(_,i)=>[r*cos(i*TAU/150),0,r*sin(i*TAU/150)]),tone,opacity,true);
  object.rotation.z=tilt;return object;
-}
-export function texture(paint,w=256,h=w){
- const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;
- const ctx=canvas.getContext('2d');paint(ctx,w,h);
- const map=new T.CanvasTexture(canvas);map.colorSpace=T.SRGBColorSpace;return map;
 }
 let glow,streak,mask;
 function optics(horizontal){
@@ -117,12 +118,42 @@ export function planet(root,r,kind,tone,x=0,y=0,z=0,sun=[-.78,.55,.26]){
  body.userData.uniforms=uniforms;
  return body;
 }
+// Solar prominences anchored to the photosphere. Fine strands share one draw.
+function corona(globe,r,tone){
+ const pos=[],hues=[],rand=rng(273+Math.floor(177*r));
+ for(let i=0;i<62;i++){
+   const n=V().setFromSphericalCoords(1,Math.acos(2*rand()-1),TAU*rand());
+   const u=V(0,1,0).cross(n).normalize().applyAxisAngle(n,rand()*TAU);
+   const v=n.clone().cross(u);
+   const height=.016+.18*rand()**3,span=height*(.25+.68*rand());
+   for(let k=0;k<8;k++){
+     const tilt=(rand()-.5)*span*.36,scale=height*(1+rand()*.26);
+     const c=color(tone,.35+1.2*rand());
+     let last;
+     for(let j=0;j<=20;j++){
+       const a=Math.PI*j/20;
+       const point=n.clone().multiplyScalar(.982+scale*sin(a))
+        .addScaledVector(u,span*cos(a)+.29*height*sin(2*a))
+        .addScaledVector(v,tilt+.02*span*sin(9*a+k)).multiplyScalar(r);
+       if(last){pos.push(...last,...point.toArray());hues.push(c.r,c.g,c.b,c.r,c.g,c.b)}
+       last=point.toArray();
+     }
+   }
+ }
+ const geo=new T.BufferGeometry();
+ geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+ geo.setAttribute('color',new T.Float32BufferAttribute(hues,3));
+ add(globe,new T.LineSegments(geo,new T.LineBasicMaterial({
+   vertexColors:true,transparent:true,opacity:.19,depthWrite:false,blending:T.AdditiveBlending
+ })));
+}
 export function star(root,r,tone,x,y,z){
  const g=group(root,x,y,z);
  const globe=planet(g,r,0,tone);
- halo(g,tone,r*12,1.45);halo(g,tone,r*4.8,1.7);
- halo(g,tone,r*22,1.25,0,0,0,.018);
- halo(g,pearl,r*11,.74,0,0,0,.007);
+ if(r>.53)corona(globe,r,tone);
+ halo(g,tone,r*10,.68);halo(g,tone,r*3.61,.91);
+ halo(g,tone,r*17,.48,0,0,0,.012);
+ halo(g,pearl,r*9,.42,0,0,0,.005);
  g.userData.globe=globe;
  return g;
 }
@@ -154,7 +185,7 @@ export function cloud(root,n,fill,brightness=.8,size=.028){
  return add(root,new T.Points(geo,new T.PointsMaterial({size,transparent:true,opacity:brightness,
    depthWrite:false,vertexColors:true,blending:T.AdditiveBlending,map:optics(false)})));
 }
-export function sunscape(root,tone=blue,stars=12500){
+export function sunscape(root,tone=blue,id='',stars=12500){
  const rand=rng(259868);
  const sky=group(root);
  // A perspective star volume, with a separate, tilted galactic dust band.
@@ -167,15 +198,20 @@ export function sunscape(root,tone=blue,stars=12500){
    const a=rand()*TAU,r=28+rand()*48,j=(rand()+rand()+rand()-1.5);
    return [r*cos(a),r*.13*j,r*sin(a),rand()<.28?amber:tone,rand()**3*1.47];
  },.7,.43);
- dust.rotation.set(.13,.51,.38);
+ const tilt=(id.charCodeAt(1)||0)%2===0?.43:-.37;
+ const band=mesh(sky,new T.SphereGeometry(118,80,24,0,TAU,1.17,.80),
+  new T.MeshBasicMaterial({map:galaxy(),transparent:true,depthWrite:false,fog:false,
+    side:T.BackSide,blending:T.AdditiveBlending,opacity:['suns','canal','city','computer'].includes(id)?.045:.33}));
+ band.renderOrder=-2;
+ dust.rotation.set(.12,(id.length+1)*.54,tilt,'ZXY');
+ band.rotation.copy(dust.rotation);
  const spray=cloud(sky,780,()=>{
    const a=rand()*TAU,r=(.33+rand())*45;return [r*cos(a),r*(rand()-.5)*.22,r*sin(a),rand()<.3?amber:tone,rand()**4];
- },.054,8);
+ },.017,8);
  spray.rotation.copy(dust.rotation);
  starsIn.rotation.z=-.12;
- halo(sky,tone,118,.078,26,2,-68);
- halo(sky,amber,95,.04,-16,-7,-57);
- halo(sky,tone,91,.055,-23,-8,-44);
+ halo(sky,tone,118,.026,26,2,-68);
+ halo(sky,amber,95,.014,-16,-7,-57);
  return sky;
 }
 export function starsAbove(parent,count=94){
@@ -187,7 +223,7 @@ export function starsAbove(parent,count=94){
 }
 export function ship(root,x=0,y=0,z=0,k=1,tone=blue){
  const g=group(root,x,y,z);
- const hull=lit(0x8d9bab,0xa2c1db,55),ink=lit(0x233544),exhaust=beam(tone,2.8);
+ const hull=plated(0xb1bdca,0xa2c1db,55),ink=plated(0x344758),exhaust=beam(tone,2.8);
  const spine=pipe(g,.064,.13,1.96,hull);spine.rotation.z=-Math.PI/2;
  const nose=pipe(g,.006,.068,.5,hull,1.22);nose.rotation.z=-Math.PI/2;
  for(const side of [-1,1]){
@@ -195,10 +231,17 @@ export function ship(root,x=0,y=0,z=0,k=1,tone=blue){
    block(g,[.55,.138,.165],ink,-.7,0,side*.16);
    const engine=pipe(g,.083,.069,.46,hull,-.95,0,side*.17);engine.rotation.z=Math.PI*.5;
    block(g,[.026,.117,.134],exhaust,-1.19,0,side*.17);
-   halo(g,tone,.72,1.9,-1.24,0,side*.17);
+   halo(g,tone,.72,1.42,-1.24,0,side*.17);
+   halo(g,tone,1.14,.78,-1.39,0,side*.17,.08);
  }
  batches(g,new T.BoxGeometry(.075,.25,.36),ink,8,(o,i)=>{o.position.x=-.55+i*.128});
  batches(g,new T.BoxGeometry(.02,.027,.39),exhaust,5,(o,i)=>{o.position.set(i*.101+.23,.046,0)});
+ batches(g,new T.BoxGeometry(.043,.028,.374),hull,13,(o,i)=>{
+   o.position.set(-.81+i*.103,.11+.024*sin(i*2),0);o.rotation.y=i%2?.07:-.07;
+ });
+ batches(g,new T.BoxGeometry(.017,.008,.464),beam(amber,2.4),22,(o,i)=>{
+   o.position.set(-.97+i*.069,-.019,0);
+ });
  g.scale.setScalar(k);return g;
 }
 export function tear(root,x=0,y=0,z=0){
@@ -212,21 +255,20 @@ export function tear(root,x=0,y=0,z=0){
    varying vec3 worldNormal;
    void main(){
      vec3 N=normalize(worldNormal);
-     vec3 R=reflect(normalize(worldPoint-cameraPosition),N);
-     float h=R.y+.24*R.x+.08*sin(8.*R.x+5.*R.z);
-     float horizon=exp(-abs(h)*25.);
-     float rib=pow(max(.0,cos(38.*R.x-21.*R.z)),12.);
-     vec3 c=mix(vec3(.028,.038,.06),vec3(.15,.22,.33),smoothstep(-.35,-.01,h));
-     c=mix(c,vec3(.012,.021,.04),smoothstep(.0,.43,h));
-     c+=vec3(.85,.56,.32)*pow(max(0.,-R.y),3.);
-     c+=vec3(3.,3.2,3.4)*horizon+vec3(.38,.65,.9)*rib*.54;
-     c+=pow(max(.0,dot(R,normalize(vec3(.38,.57,-.68)))),19.)*vec3(4.);
-     c+=pow(max(.0,1.+dot(normalize(worldPoint-cameraPosition),N)),3.)*vec3(.43,.8,1.2);
-     vec3 ships=textureCube(reflector,R).rgb;
-     c=c*.54+ships*1.38;
+     vec3 eye=normalize(worldPoint-cameraPosition);
+     vec3 R=reflect(eye,N);
+     float h=dot(R,normalize(vec3(.15,1.,-.17)))+.16;
+     float grazing=pow(clamp(1.+dot(eye,N),0.,1.),3.);
+     vec3 c=vec3(.006,.012,.024)+.13*vec3(.63,.81,1.)*smoothstep(.12,1.,R.y);
+     c+=vec3(.18,.29,.48)*exp(-abs(h)*6.)*(1.-smoothstep(-.04,.004,h));
+     c+=vec3(1.8,2.5,3.)*exp(-abs(h)*117.);
+     c+=vec3(.52,.27,.12)*pow(max(0.,-R.y),5.);
+     float sun=max(.0,dot(R,normalize(vec3(.38,.57,-.68))));
+     c+=vec3(1.,.91,.7)*(.8*pow(sun,36.)+8.*pow(sun,490.));
+     c+=textureCube(reflector,R).rgb*1.21+grazing*vec3(.64,.82,1.);
      gl_FragColor=vec4(c,1.);
    }`});
- const body=mesh(root,new T.LatheGeometry(profile,64),material,x,y,z);
+ const body=mesh(root,new T.LatheGeometry(profile,112),material,x,y,z);
  body.rotation.z=Math.PI*.5;
  return body;
 }

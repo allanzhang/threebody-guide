@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {V,add,group,mesh,block,pipe,hoop,beam,lit,batches,orbit,halo,glint,planet,star,ship,tear,cloud,glass,
+import {V,add,group,mesh,block,pipe,hoop,beam,lit,plated,batches,orbit,halo,glint,planet,star,ship,tear,cloud,glass,
         TAU,blue,pearl,amber,teal,rng,step,pulse,mix,clamp,sin,cos,min,max,abs,sqrt,color,line,replaceLine} from './props.js';
 import {cruiser,probeReflection,microLens} from './hull.js';
 import {ridge,haze} from './landscape.js';
@@ -53,7 +53,7 @@ function city({root}){
  const hazeLayer=haze(rock,amber,.06,.22);
  const sun=star(rock,.95,amber,1.05,2.14,-11);
  const earth=mesh(town,new T.PlaneGeometry(80,70),lit(0x152632),0,-4,-10);earth.rotation.x=-1.571;
- const metal=lit(0x395063,0x9ac4ea);
+ const metal=plated(0x476176,0x9ac4ea);
  const trees=[];
  for(let i=0;i<39;i++){
    const x=i===0?1.54:(rand()-.5)*25,z=i===0?-.36:-1.6-rand()*22;
@@ -65,11 +65,26 @@ function city({root}){
      const y=h*(.44+.162*k);
      const r=h*.18*(1-.073*k);
      pipe(tree,r,r*.26,.42,metal,0,y);
-     const ring=hoop(tree,r,.018,beam(k%3?blue:amber,2.43),0,y+.221);
+     const ring=hoop(tree,r,.012,beam(k%3?blue:amber,1.98),0,y+.221);
      ring.rotation.x=1.57;
    }
-   halo(tree,blue,2.83,1.16,0,h+.09);
+   halo(tree,blue,2.83,.53,0,h+.09);
  }
+ // Residences hang below the canopies. Each window follows its own pod's latitude.
+ const homes=Array.from({length:trees.length*32},(_,i)=>{
+   const t=trees[Math.floor(i/32)],h=t.children[0].geometry.parameters.height;
+   const k=Math.floor(i%32/8),a=i*TAU/8+k*.23,r=h*.149*(1-.073*k);
+   return {x:t.position.x+r*cos(a),y:t.position.y+h*(.44+.162*k)-.09,z:t.position.z+r*sin(a),size:.083+rand()*.077};
+ });
+ batches(town,new T.SphereGeometry(1,10,8),plated(0x344f61,0xeec788,52),homes.length,(o,i)=>{
+   const {x,y,z,size}=homes[i];o.position.set(x,y,z);o.scale.set(size,2.2*size,size);
+ });
+ batches(town,new T.BoxGeometry(.026,.014,.018),beam(pearl,2.61),homes.length*13,(o,i)=>{
+   const {x,y,z,size}=homes[Math.floor(i/13)],a=i*2.39,v=(i%3-1)*.32;
+   const r=size*sqrt(1-v*v);
+   o.position.set(x+r*cos(a),y+v*2.2*size,z+r*sin(a));o.rotation.y=-a;
+   return (i%7<5)?0xffc069:0x7acdfb;
+ });
  const windowMat=beam(pearl,1.64);
  const buildings=batches(town,new T.BoxGeometry(),metal,5200,(d,i)=>{
    const t=trees[i%trees.length],a=rand()*TAU;
@@ -88,7 +103,11 @@ function city({root}){
    line(town,pts,j%2?amber:pearl,.54);
  }
  const flood=haze(town,blue,-.16,.21);
- const roof=mesh(town,new T.PlaneGeometry(48,45),beam(0x3269a1,.44),0,5,-6);roof.rotation.x=1.57;
+ const roof=mesh(town,new T.PlaneGeometry(48,45),plated(0x243d57),0,5,-6);roof.rotation.x=1.57;
+ cloud(town,8000,()=>{
+   const x=rand()*30-15,z=-rand()*21;
+   return [x,-3.91+.03*sin(x*2),z,rand()<.7?blue:amber,rand()**2*3];
+ },.68,.08);
  const hang=cloud(town,6000,()=>[(rand()-.5)*35,4.5+rand()*.47,-rand()*22,pearl,rand()],.64,.057);
  return {animate(p,alt){
    const reveal=step(.04,.45,p);
@@ -101,7 +120,7 @@ function city({root}){
    flood.position.x=p*2.5;hang.rotation.y=p*.054;
    windows.frustumCulled=false;
    return alt?{from:[-6,1.64,3.27],at:[1.23,-.41,-2],roll:.03,fov:55}:
-    {from:[mix(-1.41,.18,p),mix(.18,.77,p),mix(7.77,4.51,p)],at:[.42,-.02,-2.79],roll:-.096+.15*p,fov:52};
+    {from:[mix(-1.41,.18,p),mix(.18,1.21,p),mix(7.77,3.29,p)],at:[.42,-.27,-2.79],roll:-.096+.15*p,fov:52};
  }};
 }
 // 40 × 50 艘实例分为八条可追踪的折返带。动画压缩了接触次数和航行时长。
@@ -110,7 +129,7 @@ function fleet({root,sky,key}){
  const formations=[],formation=group(root),n=2000;
  // 单个矩形平面，二十列，每列一百艘。最后两艘单独绘制以保留逃逸航迹。
  const dummies=n-3; // 其余三艘由首舰特写和两艘幸存舰分别绘制
- const hull=lit(0xb4c2cf,0xdee8ff,45);
+ const hull=plated(0xc8dae9,0xdee8ff,45);
  const skin=new T.CylinderGeometry(.025,.049,.252,8);
  const wall=batches(formation,skin,hull,dummies,(d,i)=>{
    const row=Math.floor((i+1)/100),col=(i+1)%100;
@@ -148,11 +167,15 @@ function fleet({root,sky,key}){
  }
  star(root,.33,pearl,-4.65,4.4,-9);
  const wreck=group(root,-1.45,.05,2.37);
+ const spray=cloud(wreck,6800,i=>{
+   const a=i*2.4,r=.22+rand()**1.21*2.87,t=rand();
+   return [-r*1.45,(.12+.48*t)*r*cos(a),(.19+.46*t)*r*sin(a),t<.42?0xff6130:amber,.57+rand()**5*5.6];
+ },.97,.078);
  const parts=Array.from({length:774},()=>{
    const a=TAU*rand(),b=(rand()-.5)*2,r=1.08+rand()**2*5.78;
    return [V((rand()-.34)*4.17,rand()*.64-.32,rand()*.64-.32),V(r*sin(a),r*b,r*cos(a)),rand()**2];
  });
- const armor=batches(wreck,new T.BoxGeometry(),lit(0x818691,0xb5c8d2,45),parts.length,(o,i)=>{
+ const armor=batches(wreck,new T.BoxGeometry(),plated(0xabb0c1,0xb5c8d2,45),parts.length,(o,i)=>{
    o.position.copy(parts[i][0]);return i%5?pearl:amber;
  });
  armor.frustumCulled=false;
@@ -184,7 +207,7 @@ function fleet({root,sky,key}){
    spear.rotation.y=chase>.5?0:-.62+.16*close;
    flare.position.copy(spear.position);flare.position.x+=chase>.5?(row%2?-.15:.15):.19;
    flare.scale.setScalar(.035+.22*launch+.077*chase);
-   impact.scale.setScalar(.007+glow*4.52);spill.intensity=glow*39;
+   impact.scale.setScalar(.007+glow*2.27);spill.intensity=glow*26;
    iceGiant.rotation.y=-.25+p*.09;
    vessel.visible=fracture<.81;
    vessel.scale.setScalar(1-.82*fracture);
@@ -193,6 +216,7 @@ function fleet({root,sky,key}){
    wreck.visible=p>.405;
    if(wreck.visible){
      const age=(p-.405)*5.16;
+     spray.scale.setScalar(.06+age*4.68);spray.material.opacity=.91*(1-step(.418,.507,p));
      parts.forEach(([start,v,size],i)=>{
        dummy.position.copy(start).addScaledVector(v,age);
        dummy.rotation.set(i*.69+age*2.43,i*.277+age*size,age+i);
@@ -387,7 +411,7 @@ function four({root,sky}){
  const shipLayer=cruiser(passage),shipOrigin=shipLayer.hull;
  shipOrigin.position.set(.05,.18,.07);
  const chamber=group(passage,-.16,.23,.67);
- const wallMaterial=lit(0x697d88,0xcccfd5,47);
+ const wallMaterial=plated(0x879fac,0xcccfd5,47);
  const cell=block(chamber,[1.54,1.17,1.21],wallMaterial);
  add(chamber,new T.LineSegments(new T.EdgesGeometry(cell.geometry),new T.LineBasicMaterial({color:blue})));
  const ribs=group(chamber);
@@ -427,7 +451,7 @@ function four({root,sky}){
  const paths=Array.from({length:7},(_,i)=>line(probe,[[.37,.11,0],[1.21,.8,.75]],teal,.81));
  const shellCut=new T.MeshBasicMaterial({color:blue,wireframe:true,transparent:true,opacity:.15,depthWrite:false});
  const xray=mesh(probe,shell.geometry,shellCut);xray.rotation.copy(shell.rotation);
- const metal=lit(0x344352,0xb2baed,14);
+ const metal=plated(0x516576,0xb2baed,24);
  hoop(burial,2.73,.29,metal);
  for(const side of [-1,1]){
    hoop(burial,2.49,.026,beam(teal,1.85),0,0,.15*side);
@@ -527,12 +551,22 @@ function strike({root}){
    return [cos(a)*d*r,s*d,sin(a)*d*r,rand()<.54?0xff6f35:amber,.54+rand()**4*4.8];
  },.88,.089);
  ejecta.position.copy(target.position);
+ // The luminous plume emerges opposite the incoming particle, then disperses.
+ const plume=cloud(root,18400,()=>{
+   const d=rand()**1.4,a=rand()*TAU,r=(.18+rand()*.82)*(.14+d*1.34);
+   const v=d*5.7;
+   return [-v,cos(a)*r-.51*v+.21*sin(d*11.),r*sin(a),rand()<.55?0xff5326:amber,.52+rand()**3*3.24];
+ },.97,.098);
+ plume.position.copy(target.position);
  const fire=halo(root,0xff491d,7,.89,-1.93,-.84,1.28);
  return {animate(p,alt){
    const q=step(.05,.385,p),burst=step(.38,.91,p),flash=pulse(p,.393,.05),spent=step(.79,.99,p);
    impact.position.set(6.4-q*5.62,3.77-q*3.18,-1.1);
    replaceLine(trail,[[6.4,3.77,-1.12],impact.position.toArray()]);trail.material.opacity=(1-step(.38,.44,p))*.66;
-   impact.scale.setScalar(.92*(1-burst));storm.scale.setScalar(.06+flash*2.25+burst*.32);
+   impact.scale.setScalar(.92*(1-burst));storm.scale.setScalar(.06+flash*1.21+burst*.32);
+   plume.visible=p>.38&&p<.85;
+   plume.scale.setScalar(.01+1.34*step(.38,.59,p));
+   plume.material.opacity=1-step(.493,.85,p);
    target.scale.setScalar(1-.83*burst+.13*flash);world.rotation.y=p*.79;
    world.userData.uniforms.exposure.value=.73+step(.55,.64,p)*1.59-spent*2.17;
    const r=.042+burst*7.55;
@@ -541,7 +575,7 @@ function strike({root}){
    shock.material.opacity=.75*(1-spent);fire.material.opacity=pulse(p,.7,.17);
    ejecta.material.opacity=.88-.63*spent;
    return alt?{from:[-4.17,3.4,8.66],at:[.32,0,0],roll:.24}:
-    {from:[.56+p*2.4,.27,8.34+p*4.74],at:[.06,0,0],fov:45,roll:-.062+.15*p};
+    {from:[.56+p*2.4,.27,7.41+p*4.25],at:[.06,0,0],fov:45,roll:-.062+.15*p};
  }};
 }
 export const conflict={forest,city,fleet,battle,grave,handover,four,strike};

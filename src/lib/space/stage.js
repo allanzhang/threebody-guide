@@ -29,7 +29,7 @@ export function stage(canvas,draw,wheel,manual=false){
    function ring(pos,r,hue,squash=1,angle=0){
      c.beginPath();c.ellipse(pos[0],pos[1],r,Math.max(.2,r*squash),angle,0,tau);c.strokeStyle=hue;c.lineWidth=1;c.stroke();
    }
-   draw({width,height,dpr,unit,c,project,line,star,ring,time,dt,yaw,pitch,static:reduce.matches});
+   draw({width,height,dpr,pixelRatio:devicePixelRatio,running,unit,c,project,line,star,ring,time,dt,yaw,pitch,static:reduce.matches});
    if((!manual&&!reduce.matches)||running)request();
  };
  function request(){if(!raf)raf=requestAnimationFrame(frame)}

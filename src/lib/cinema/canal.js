@@ -1,7 +1,8 @@
 import * as T from 'three';
-import {V,add,group,mesh,block,pipe,lit,beam,batches,line,halo,glint,star,texture,cloud,
+import {V,add,group,mesh,block,pipe,lit,plated,beam,batches,line,halo,glint,star,texture,cloud,
   TAU,amber,pearl,rng,step,pulse,mix,sin,cos,abs,min,max} from './props.js';
 import {ridge,haze} from './landscape.js';
+import {stone} from './surfaces.js';
 
 const waterline=-1.03;
 const length=3.58;
@@ -90,7 +91,7 @@ function channel(root){
 }
 
 function structures(plates,rand){
- const steel=lit(0x536170,0x96b8bb,37);
+ const steel=plated(0x717f90,0x96b8bb,37);
  const enamel=lit(0xdde2db,0x797775,18,0x171714);
  const ochre=lit(0xc28349,0x8a7761,18);
  const red=lit(0xa23923),glass=lit(0x192f43,0xbad8df,74,0x15161d);
@@ -203,12 +204,13 @@ function canopy(){
 }
 function banks(root,rand){
  const leaves=canopy();
- const ridgeMesh=ridge(root,0x495547,1.55,true);
- ridgeMesh.material.flatShading=false;
+ ridge(root,0x495547,1.55,true);
+ const stonework=lit(0xffffff,0x242927,5);
+ stonework.map=stonework.bumpMap=stone();stonework.bumpScale=.05;
  for(const side of [-1,1]){
    const bank=block(root,[4.9,1.2,65],lit(0x504733,0x272820,9),5.6*side,-.78,-9);
    bank.rotation.z=side*.345;
-   batches(root,new T.DodecahedronGeometry(1),lit(0xffffff,0x242927,5),918,(d,i)=>{
+   batches(root,new T.DodecahedronGeometry(1,1),stonework,918,(d,i)=>{
      const k=rand(),size=.07+rand()*.19;
      d.position.set(side*(3.02+k*.7),-.84+k*.34,-26+rand()*42);
      d.scale.set(size,.75*size,size*1.6);d.rotation.set(i,i*3,.04*i);
@@ -295,7 +297,7 @@ export function canal({root,key,sky}){
    water(p,x,z,tilt,crash);
    const aerial=step(.536,.876,p),skim=pulse(p,.31,.21),near=aspect<1?0:.86;
    if(alt)return {from:[x+5.61-4.66*aerial,6.82+1.32*aerial,z+.96-4.74*aerial],at:[x,-.71,z+.12+.46*crash],fov:52,zoom:aspect<.7?.78:1,roll:.058,offset:.043};
-   const from=V(-2.64+.486*skim,.88-.876*skim,z+6.21+near).lerp(V(-4.1,3.54,z+5.6),aerial);
+   const from=V(-2.43+.486*skim,.69-1.14*skim,z+5.85+near).lerp(V(-4.1,3.54,z+5.6),aerial);
    return {from:from.toArray(),at:[x-.008,-.336,z+.57+.45*skim+crash*.47],fov:43.8,offset:.056,roll:-.021*skim+.034*aerial};
  }};
 }

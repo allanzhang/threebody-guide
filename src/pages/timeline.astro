@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Masthead from '../components/Masthead.astro';
 import EventBody from '../components/EventBody.astro';
+import ParallelYears from '../components/ParallelYears.astro';
 import Icon from '../components/Icon.astro';
 import { sortedEras, eraEvents, events, pageUrl, bookById } from '../lib/data.mjs';
 import { romans, artwork, eraNames } from '../lib/editorial.mjs';
@@ -9,8 +10,16 @@ import '../styles/timeline.css';
 const eras = sortedEras();
 const majorCount = events.filter(e=>e.isMajorEvent).length;
 ---
-<Base title="纪元时间线 · 三体宇宙" art="lightsail" description="按故事发生的顺序读完三部曲，追踪红岸发射、智子封锁、黑暗森林威慑，直到时间之外的回归运动。">
-  <Masthead heading="纪元时间线" art="lightsail" position="center 53%" lead="把三卷交错的故事，放回从红岸到时间之外的同一条时间线。"/>
+<Base title="纪元时间线 · 三体宇宙" art="lightsail" description="按纪元查阅三卷事件，从 1453 年的伏笔、红岸发射到远航者的独立纪年。">
+  <Masthead heading="纪元时间线" art="lightsail" position="center 53%">
+    <div class="epoch-overview">
+      <div>
+        <p>1453 年的密室之谜是第三卷的伏笔。两个世界从红岸开始联系。到了 2273 年，太阳系和远航者各有了自己的纪年。</p>
+        <a class="more overview-link" href={pageUrl('/story/')}>从红岸读懂故事主线 <Icon name="arrow" size={17}/></a>
+      </div>
+      <ParallelYears/>
+    </div>
+  </Masthead>
   <div class="chronicle wrap">
     <aside class="epoch-index">
       <div class="index-legend"><a class="text-link" href={pageUrl("/reader/")}>切换到原著顺序</a></div>
@@ -21,13 +30,13 @@ const majorCount = events.filter(e=>e.isMajorEvent).length;
           </a>
         )}
       </nav>
-      <p>含全三卷剧透。按故事年代分为八段，交错发生的事件按主要情节所在的时间排列。</p>
+      <p>含全三卷剧透。按纪元查找事件，也可以从展开的事件回到故事主线。</p>
     </aside>
     <div class="chronicle-stream">
       <div class="timeline-tools js-only">
         <div>
-          <button type="button" aria-pressed="true" data-major="false">全部事件 <span>{events.length}</span></button>
-          <button type="button" aria-pressed="false" data-major="true">关键事件 <span>{majorCount}</span></button>
+          <button type="button" aria-pressed="true" data-major="true">关键事件 <span>{majorCount}</span></button>
+          <button type="button" aria-pressed="false" data-major="false">全部事件 <span>{events.length}</span></button>
         </div>
         <button type="button" id="expand-timeline" aria-expanded="false"><Icon name="list" size={17}/> <span>全部展开</span></button>
       </div>

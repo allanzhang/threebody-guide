@@ -75,7 +75,7 @@ summary::-webkit-details-marker { display:none; }
 .mast-inner { width:calc(100% - 2 * var(--gutter)); height:100%; margin:auto; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
 .brand { display:inline-flex; align-items:center; justify-self:start; gap:12px; color:var(--text); white-space:nowrap; font-size:clamp(18px,1.4vw,24px); font-weight:600; letter-spacing:.135em; }
 .brand svg { width:clamp(36px,2.85vw,48px); height:auto; }
-.mast nav { display:flex; align-items:center; gap:clamp(23px,2.65vw,56px); }
+.mast nav { display:flex; align-items:center; gap:clamp(18px,1.65vw,36px); }
 .mast nav a { position:relative; padding:12px 0; white-space:nowrap; font-size:clamp(14px,1vw,17px); letter-spacing:.1em; color:#e8edf2d9; text-shadow:0 1px 8px #0009; }
 .mast nav a:hover,.mast nav [aria-current] { color:white; }
 .mast nav a::after { content:""; position:absolute; height:2px; background:var(--gold); border-radius:2px; bottom:2px; left:50%; width:0; transform:translateX(-50%); transition:width .3s var(--ease); }
@@ -114,6 +114,7 @@ dialog::backdrop { background:rgba(1,5,11,.74); backdrop-filter:blur(7px); }
 .found-item { display:grid; grid-template-columns:3.9em minmax(0,1fr) auto; align-items:center; gap:14px; padding:14px 12px; border-radius:4px; }
 .found-item:hover,.found-item.chosen { background:#20334795; color:var(--gold); }
 .found-item small { font-size:12px; color:var(--ice); }
+.found-item img { width:100%; aspect-ratio:3/2; border-radius:3px; }
 .found-item span { display:block; min-width:0; }
 .found-item strong,.found-item em { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
 .found-item strong { font-weight:500; }
@@ -124,7 +125,7 @@ dialog::backdrop { background:rgba(1,5,11,.74); backdrop-filter:blur(7px); }
 
 @media(max-width:1120px){
   :root { --gutter:3vw; --wrap:89vw; }
-  .mast nav { gap:21px; }
+  .mast nav { gap:clamp(13px,calc(8vw - 61px),23px); }
   .mast-inner { display:flex; justify-content:space-between; }
   .brand { gap:8px; }
   .tools { gap:7px; }
@@ -176,7 +177,7 @@ dialog::backdrop { background:rgba(1,5,11,.74); backdrop-filter:blur(7px); }
   :root { --text:#000; --copy:#222; --dim:#444; --ice:#222; --gold:#222; --rule:#ccc; --wrap:100%; }
 }
 .read-mode:hover{color:var(--gold)}
-@media(min-width:921px) and (max-width:1060px){.mast nav{gap:15px}.mast .tools{gap:0}.mast nav a{letter-spacing:.015em}.mast-inner{width:95%}}
+@media(min-width:921px) and (max-width:1060px){.mast nav{gap:clamp(10px,calc(7vw - 53px),17px)}.mast .tools{gap:0}.mast nav a{letter-spacing:.015em}.mast-inner{width:95%}}
 @media(max-width:355px){.read-mode{display:none}}
 .log-mode:hover{color:var(--gold)}
 @media(min-width:921px) and (max-width:1190px){.mast .tools{gap:0}.mast .tool{width:34px}}

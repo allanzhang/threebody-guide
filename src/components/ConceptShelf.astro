@@ -1,0 +1,27 @@
+---
+import { conceptById, pageUrl } from '../lib/data.mjs';
+import ConceptPicture from './ConceptPicture.astro';
+import Icon from './Icon.astro';
+const { ids=['two-dimensional-foil','droplet','sophon'], names=[], label='认识三件器物' } = Astro.props;
+---
+<nav class="shelf" aria-label={label}>
+  {ids.map((id,i) =>
+    <a href={pageUrl('/concepts/'+id+'/')}>
+      <ConceptPicture id={id} thumb decorative/>
+      <span>{names[i] ?? conceptById.get(id).name} <Icon name="diagonal" size={15}/></span>
+    </a>
+  )}
+</nav>
+<style>
+  .shelf { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(10px,1.3vw,24px); }
+  a { color:var(--text); font-size:clamp(14px,1.17vw,19px); letter-spacing:.04em; }
+  a:hover { color:var(--gold); }
+  a :global(.concept-picture) { border-radius:3px; outline:1px solid var(--rule); outline-offset:-1px; }
+  a:hover :global(.concept-picture) { outline-color:var(--gold); }
+  a > span { display:flex; align-items:center; justify-content:space-between; margin-top:8px; text-wrap:balance; }
+  a :global(.icon) { color:var(--dim); }
+  @media (max-width:420px) {
+    a { font-size:13px; letter-spacing:0; }
+    a :global(.icon) { display:none; }
+  }
+</style>

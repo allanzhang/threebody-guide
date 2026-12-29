@@ -7,12 +7,14 @@ import {artwork} from '../lib/editorial.mjs';
 import {scenes} from '../lib/chronology.mjs';
 import {days} from '../lib/trisolaris.mjs';
 import {scales} from '../lib/scale.mjs';
+import {story} from '../lib/story.mjs';
 const empires=archives.filter(a=>a.type==='civilization');
 const series=[
  ['part','导读',chapters.map((p,i)=>[i,p.title,'/reader/?part='+(i+1)])],
  ['event','事件',events.map(e=>[e.id,e.title,'/timeline/#'+e.id])],
  ['scene','场景',scenes.map(([id,title])=>[id,title,'/scenes/?scene='+id])],
  ['scale','尺度',scales.map(s=>[s.id,s.name,'/voyage/scale/#'+s.id])],
+ ['story','主线',story.map(s=>[s.id,s.question,'/story/#'+s.id])],
  ['day','文明史',days.map(d=>[d.id,d.title,'/trisolaris/?turn='+d.id])],
  ['character','人物',characters.map(p=>[p.id,p.name,'/characters/'+p.id+'/'])],
  ['concept','百科',concepts.map(p=>[p.id,p.name,'/concepts/'+p.id+'/'])],

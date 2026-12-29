@@ -18,6 +18,20 @@ async page => {
     check(mode==='3D'||mode==='diagram','场景初始化 '+mode);
     await click('#angle');await page.reload();await on('#theater[data-film="fleet"]');
     check(await at('#angle').getAttribute('aria-pressed')==='true'&&await at('#scrub').inputValue()==='235','深链接恢复第二机位与进度');
+    if(mode==='3D'){
+      const original=await at('#film-surface').evaluate(c=>c.width);
+      await click('#ultra');
+      await page.waitForFunction(w=>document.querySelector('#film-surface').width>w,original);
+      check(await at('#ultra').getAttribute('aria-pressed')==='true','超清模式增加实际渲染像素');
+      await click('#ultra');
+    }else check(!await at('#ultra').isVisible(),'轻量投影隐藏超清');
+    await click('#poster');await page.reload();await on('#theater.still');
+    check(await at('#keyframe').evaluate(async img=>{await img.decode();return img.naturalWidth>=1600&&img.src.endsWith('/cinema/fleet.webp')}),'刷新恢复本幕宽幅剧照');
+    await click('#next-film');await on('#theater.still[data-film="battle"]');
+    check(await at('#keyframe').evaluate(async img=>{await img.decode();return img.src.endsWith('/cinema/battle.webp')}),'剧照连续切幕');
+    await go('scenes/?scene=fleet&t=235&angle=2&poster=1');await on('#theater.still');
+    await click('#poster');await on('#theater:not(.still) #scrub');
+    check(await at('#angle').getAttribute('aria-pressed')==='true'&&await at('#scrub').inputValue()==='235','返回场景保留机位和进度');
     await click('#full');await on('#full[aria-pressed="true"]');await click('#clean');
     check(!await at('#open-reel').isVisible()&&!await at('#run').isVisible(),'全屏纯净观影');
     await click('#restore');await click('#full');await on('#full[aria-pressed="false"]');
@@ -74,6 +88,9 @@ async page => {
     await page.reload();await on('#theater[data-film="end"]');
     check(await at('#scrub').inputValue()==='421','连续 422 次拖动后链接保留最后一帧');
     await page.setViewportSize({width:375,height:812});
+    await go('scenes/');await on('#theater.still');
+    await click('#run');await page.waitForFunction(()=>+document.querySelector('#scrub').value>0);
+    check(!await at('#keyframe').isVisible()&&await at('#run').getAttribute('aria-pressed')==='true','竖屏从剧照进入播放');
     await go('scenes/?scene=forest&t=149');await on('[data-film="forest"]');
     await click('#silent-film');await click('#run');await at('#scrub').press('End');
     await page.reload();await on('[data-film="forest"]');
