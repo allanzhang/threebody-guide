@@ -1504,7 +1504,11 @@
       "tidal-force"
     ],
     "chilling": "一张照片能告诉你哪几颗星重叠，却还缺少哪些信息才能算出地面的引力？",
-    "details": "比较一颗近而轻的天体和一颗远而重的天体，先看它们的距离比只数天上排成一行的亮点更有意义。游戏里的来客是恒星，不能照搬到太阳系的行星身上。"
+    "details": "比较一颗近而轻的天体和一颗远而重的天体，先看它们的距离比只数天上排成一行的亮点更有意义。游戏里的来客是恒星，不能照搬到太阳系的行星身上。",
+    "source": [
+      "NASA · 从地球看到的行星排列",
+      "https://science.nasa.gov/solar-system/planetary-alignments-and-planet-parades/"
+    ]
   },
   {
     "id": "tidal-force",
@@ -1847,6 +1851,12 @@
     "source": [
       "NASA · 脉冲星的灯塔效应",
       "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-pulsars/"
+    ],
+    "furtherSources": [
+      [
+        "剑桥大学 · 贝尔如何发现第一颗脉冲星",
+        "https://www.cam.ac.uk/stories/journeysofdiscovery-pulsars"
+      ]
     ]
   },
   {
@@ -2358,7 +2368,11 @@
       "curvature-drive"
     ],
     "chilling": "如果想证明飞船附近的几何确实改变，观察哪些距离和钟的读数会比画一张弯曲的图更有用？",
-    "details": "常见的橡皮膜凹陷图只是一种帮助想象的类比。光帆、肥皂船和曲率驱动分别诉诸光的动量、表面张力差和虚构的时空工程，三者不可互换。"
+    "details": "常见的橡皮膜凹陷图只是一种帮助想象的类比。光帆、肥皂船和曲率驱动分别诉诸光的动量、表面张力差和虚构的时空工程，三者不可互换。",
+    "source": [
+      "NASA · 哈勃望远镜与引力透镜",
+      "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-gravitational-lenses/"
+    ]
   },
   {
     "id": "dimensions",
@@ -2389,7 +2403,11 @@
       "pocket-geometry"
     ],
     "chilling": "一道边界的强度可以无限提高，却能不能防住一个原本不存在的方向？",
-    "details": "纸面上一条闭合圆周能困住只会在纸上爬的生物。你却可以把手指从纸面上方伸到圆内。把这种关系再提升一维，就接近书中人绕过三维外壳的经验。"
+    "details": "纸面上一条闭合圆周能困住只会在纸上爬的生物。你却可以把手指从纸面上方伸到圆内。把这种关系再提升一维，就接近书中人绕过三维外壳的经验。",
+    "source": [
+      "欧洲核子研究中心 · 额外维度的假说",
+      "https://home.cern/science/physics/extra-dimensions-gravitons-and-tiny-black-holes/"
+    ]
   },
   {
     "id": "antimatter-annihilation",
@@ -2483,7 +2501,11 @@
       "big-bang"
     ],
     "chilling": "如果所有东西都处在相同温度，手里还有很多热量，靠什么让机器持续工作？",
-    "details": "归还质量的请求关注大宇宙能否重新坍缩。热寂讨论能量还能否用于做功。两件事受不同条件约束，从一个生态球能否继续运转也推不出整个宇宙的宿命。"
+    "details": "归还质量的请求关注大宇宙能否重新坍缩。热寂讨论能量还能否用于做功。两件事受不同条件约束，从一个生态球能否继续运转也推不出整个宇宙的宿命。",
+    "source": [
+      "麻省理工学院 · 熵、能量和热平衡",
+      "https://live.ocw.mit.edu/courses/2-43-advanced-thermodynamics-spring-2024/mit2_43_s24_lec03.pdf#page=7"
+    ]
   },
   {
     "id": "trisolaran-fleet",
@@ -3656,7 +3678,7 @@
       "death-line",
       "neural-computer"
     ],
-    "details": "慢雾、死线和黑域分别强调低速环境、极端狭窄的痕迹与封闭后的整体效果。歌者对太阳系使用的是二向箔，涉及空间维度，原理与这三者不同。",
+    "details": "慢雾、死线和黑域分别强调低速环境、极端狭窄的痕迹与封闭后的整体效果。太阳系遭遇的二向箔，涉及空间维度，原理与这三者不同。",
     "chilling": "同一条航迹既能暴露出发者，也可能帮留下的人关上大门。谁会愿意承担第一次试验的风险？"
   },
   {
@@ -4022,7 +4044,11 @@
       "fixed-prince"
     ],
     "details": "歌者从远处读星际来波时，对发讯者每一天过着怎样的生活几乎一无所知。",
-    "chilling": "哪一位观察者能给出完整的墓碑？"
+    "chilling": "哪一位观察者能给出完整的墓碑？",
+    "source": [
+      "NASA · 哈勃望远镜与角分辨率",
+      "https://science.nasa.gov/mission/hubble/science/citizen-science/"
+    ]
   },
   {
     "id": "space-command",

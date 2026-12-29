@@ -2,6 +2,7 @@
 // 三体图鉴内容校验器：引用完整性 + 必填/唯一性 + 双向链接对称 + self-test
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import {loadArticles} from '../src/lib/data.mjs';
 
 const ROOT = process.cwd();
 const load = (name) => JSON.parse(readFileSync(join(ROOT, 'content', `${name}.json`), 'utf8'));
@@ -119,9 +120,9 @@ function validate(data) {
 }
 
 // 新版导读、专题、场景与肖像的完整性校验独立于基础数据，便于用小型样本自检。
-function validateEditorial({ books, readings, eras, events, concepts, characters }) {
+function validateEditorial({ books, readings, eras, events, concepts, characters, archives=[] }) {
   const errors = [];
-  const known = Object.fromEntries(Object.entries({ books, events, concepts, characters })
+  const known = Object.fromEntries(Object.entries({ books, events, concepts, characters, archives, seeAlso:readings })
     .map(([key,list])=>[key,new Set(list.map(x=>x.id))]));
   const fields = (row, keys) => {
     for (const field of keys) {
@@ -153,7 +154,8 @@ function validateEditorial({ books, readings, eras, events, concepts, characters
     if (seen.has(r.id)) errors.push('重复专题 '+r.id);
     seen.add(r.id);
     if (!known.books.has(r.bookId)) errors.push(r.id+' 卷次不存在');
-    refs(r,['characters','concepts','events']);
+    refs(r,['characters','concepts','events','archives','seeAlso']);
+    if (r.seeAlso?.includes(r.id)) errors.push(r.id+' 延伸阅读指向自己');
     if (!r.sections?.length) errors.push(r.id+' 缺少正文');
     for (const part of r.sections||[]) {
       if (!part.heading || !part.paragraphs?.length || part.paragraphs.some(p=>typeof p!=='string'||!p.trim())) errors.push(r.id+' 正文段落为空');
@@ -170,15 +172,40 @@ function validateEditorial({ books, readings, eras, events, concepts, characters
   }
   for (const c of concepts) {
     fields(c,['details','chilling']);
-    if (c.source && (!c.source[0] || !URL.canParse(c.source[1]) || !c.source[1].startsWith('https://'))) errors.push(c.id+' 资料地址无效');
+    for(const link of [c.source,...(c.furtherSources||[])].filter(Boolean)) {
+      if (!link[0] || !URL.canParse(link[1]) || !link[1].startsWith('https://')) errors.push(c.id+' 资料地址无效');
+    }
   }
   for (const e of events) fields(e,['details','turning','yearLabel']);
   return errors;
 }
 
+// 独立文章和图鉴摘要共用 id。不能缺稿时回退成一行介绍和链接。
+function validateArticles(family, items, articles, count) {
+  const issues=[];
+  const ids=new Set(items.map(x=>x.id));
+  for(const id of articles.keys()) if(!ids.has(id)) issues.push(family+' 孤立长文 '+id);
+  for(const id of ids) {
+    const article=articles.get(id);
+    const label=family+'/'+id;
+    if(!article){issues.push(label+' 缺少长文');continue}
+    const {lead,sections,parts}=article;
+    const nonempty=value=>typeof value==='string' && value.trim().length>0;
+    if(!nonempty(lead)) issues.push(label+' 缺少导语');
+    if(!Array.isArray(sections)||sections.length<3||sections.some(s=>!nonempty(s?.title)||
+       !Array.isArray(s.paragraphs)||!s.paragraphs.length||!s.paragraphs.every(nonempty))) {
+      issues.push(label+' 正文分节缺失或为空');
+    } else if(new Set(sections.map(s=>s.title)).size!==sections.length) issues.push(label+' 小标题重复');
+    if(!Array.isArray(parts)||!parts.length||parts.some((n,i)=>!Number.isInteger(n)||n<1||n>count||(i>0&&n<=parts[i-1]))) {
+      issues.push(label+' 对读段号应存在并按书中顺序排列');
+    }
+  }
+  return issues;
+}
+
 const data = {
   books: load('books'), eras: load('eras'), events: load('events'),
-  concepts: load('concepts'), characters: load('characters'), readings:load('readings'),
+  concepts: load('concepts'), characters: load('characters'), readings:load('readings'), archives:load('archives'), chapters:load('chapters'),
 };
 
 if (process.argv.includes('--self-test')) {
@@ -228,14 +255,19 @@ if (process.argv.includes('--self-test')) {
   if (!issues.some(e=>e.includes('场景图缺失')) || !issues.some(e=>e.includes('ghost')) || !issues.some(e=>e.includes('卷次不存在'))) {
     console.error('✗ self-test 失败：专题资料缺失未被捕获'); process.exit(1);
   }
-  console.log('✓ self-test 通过，已覆盖引用、双向关联、图像和专题资料');
+  const empty=new Map([['empty',{lead:' ',sections:[],parts:[2,1]}]]);
+  const badArticles=validateArticles('concepts',[{id:'empty'},{id:'missing'}],empty,2);
+  if(badArticles.length!==4) throw Error('长文缺稿、空段或段号错误未检出');
+  console.log('✓ self-test 通过，已覆盖引用、双向关联、图像、专题与百科正文');
   process.exit(0);
 }
 
-const errors = [...validate(data),...validateEditorial(data)];
+const families=['concepts','characters','archives'];
+const errors = [...validate(data),...validateEditorial(data),
+  ...families.flatMap(key=>validateArticles(key,data[key],loadArticles(key),data.chapters.length))];
 if (errors.length > 0) {
   console.error('✗ 校验失败:');
   for (const e of errors) console.error('  - ' + e);
   process.exit(1);
 }
-console.log(`✓ 校验通过，${data.books.length} 卷 / ${data.eras.length} 段纪元 / ${data.events.length} 事件 / ${data.concepts.length} 概念 / ${data.characters.length} 人物 / ${data.readings.length} 专题`);
+console.log(`✓ 校验通过，${data.books.length} 卷 / ${data.eras.length} 段纪元 / ${data.events.length} 事件 / ${data.concepts.length} 概念 / ${data.characters.length} 人物 / ${data.readings.length} 专题 / ${families.reduce((n,k)=>n+data[k].length,0)} 篇长文`);

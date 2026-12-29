@@ -1,5 +1,5 @@
 // 共享数据入口：全站唯一数据读取点 + 路径 helper（base 前缀集中处理）
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = process.cwd();
@@ -16,6 +16,21 @@ export const chapters = load('chapters');
 export const links = load('links');
 export const categories={civilization:'文明',organization:'组织',place:'地点',ship:'舰船'};
 export const readings = load('readings');
+export const companionEntries = load('encyclopedia/companions');
+
+// Long articles are kept outside the small records used by the atlas and reader.
+export function loadArticles(family) {
+  const directory = join(ROOT, 'content', 'encyclopedia', family);
+  const records = new Map();
+  for (const file of readdirSync(directory).filter(name => name.endsWith('.json'))) {
+    const articles = load('encyclopedia/' + family + '/' + file.slice(0,-5));
+    for (const [id, article] of Object.entries(articles)) {
+      if (records.has(id)) throw new Error('重复长文 ' + family + '/' + id);
+      records.set(id,article);
+    }
+  }
+  return records;
+}
 
 const index = (list) => new Map(list.map((x) => [x.id, x]));
 export const bookById = index(books);
@@ -23,6 +38,8 @@ export const eraById = index(eras);
 export const eventById = index(events);
 export const conceptById = index(concepts);
 export const characterById = index(characters);
+export const archiveById = index(archives);
+export const readingById = index(readings);
 
 const BASE = () => (import.meta.env?.BASE_URL || '/').replace(/\/+$/, '');
 

@@ -1,5 +1,5 @@
 ---
-import { readings, bookById, pageUrl } from '../../lib/data.mjs';
+import { readings, readingById, bookById, pageUrl } from '../../lib/data.mjs';
 import OrbitLesson from '../../components/OrbitLesson.astro';
 import ReadingPath from '../../components/ReadingPath.astro';
 import Linkify from '../../components/Linkify.astro';
@@ -8,9 +8,9 @@ import Chips from '../../components/Chips.astro';
 import Icon from '../../components/Icon.astro';
 import ReadingLinks from '../../components/ReadingLinks.astro';
 export function getStaticPaths() {
-  return readings.map((item,i)=>({params:{id:item.id},props:{item,i}}));
+  return readings.map(item=>({params:{id:item.id},props:{item}}));
 }
-const { item, i } = Astro.props;
+const { item } = Astro.props;
 const book = bookById.get(item.bookId);
 const experience=({
   'the-cipher':['lab/#cipher','从七个谜面亲手解读'],'the-stories':['readings/the-cipher/','逐条解读三个童话'],
@@ -30,22 +30,23 @@ const experience=({
 const toc = item.sections.map((s,i)=>['chapter-'+i,s.heading]);
 toc.push(['related','回到原著']);
 const length = item.sections.flatMap(s=>s.paragraphs).join('').length;
-const more = [1,2].map(n=>readings[(i+n)%readings.length]);
+const more = item.seeAlso.map(id=>readingById.get(id));
 ---
 <Feature title={item.title} lead={item.lead} label={item.theme} art={item.art}
   crumb={['深度解读','/readings/']} meta={'约 '+Math.ceil(length/300)+' 分钟阅读'} saveId={'reading:'+item.id} toc={toc}>
   <a class="more" slot="more" href={pageUrl('/books/'+book.id+'/')}>《{book.title}》导读 <Icon name="arrow" size={17}/></a>
-  {experience && <a class="jump" href={pageUrl("/"+experience[0])}>{experience[1]} ↗</a>}
+
   {item.sections.map((s,i)=>
     <section id={'chapter-'+i} class="passage">
       <h2>{s.heading}</h2>
       {s.paragraphs.map(p=><p><Linkify text={p}/></p>)}
-      {i===0&&<ReadingPath item={item}/>}
       {item.id==='the-calendar' && i===2 && <OrbitLesson/>}
     </section>
   )}
   <section id="related">
     <h2>回到原著</h2>
+    <ReadingPath item={item}/>
+    {experience && <a class="jump" href={pageUrl("/"+experience[0])}>{experience[1]} ↗</a>}
     <Chips item={item}/>
     <a class="jump" href={pageUrl('/books/'+book.id+'/')}><Icon name="book" size={17}/>《{book.title}》导读 <Icon name="arrow" size={17}/></a>
   </section>

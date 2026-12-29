@@ -1,4 +1,4 @@
-import { searchEntries } from './search.mjs';
+import { searchEntries, searchPreview } from './search.mjs';
 import { setupReceiver } from './receiver.js';
 import { remember } from './journal.js';
 const entry=document.querySelector('.opening .utility [data-save],.dossier .lead [data-save]');
@@ -91,11 +91,19 @@ function render() {
   list.forEach(row => {
     const a = document.createElement('a');
     a.className = 'found-item';
-    a.href = row.url;
+    const preview = searchPreview(row,term);
+    a.href = preview.url;
     a.innerHTML = '<small></small><span><strong></strong><em></em></span><span aria-hidden="true">↗</span>';
     a.querySelector('small').textContent = row.kind;
     a.querySelector('strong').textContent = row.name;
-    a.querySelector('em').textContent = row.detail;
+    const snippet = a.querySelector('em');
+    if (preview.hit) {
+      const [from,to]=preview.hit;
+      const mark=document.createElement('mark');
+      mark.textContent=preview.detail.slice(from,to);
+      snippet.classList.add('excerpt');
+      snippet.append(preview.detail.slice(0,from),mark,preview.detail.slice(to));
+    } else snippet.textContent = preview.detail;
     if (row.thumb) {
       const image = document.createElement('img');
       image.alt = '';

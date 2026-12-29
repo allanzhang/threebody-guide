@@ -11,7 +11,7 @@ const background = {
  spectroscopy:['curse-light','从星光读出恒星状态，还要问这束光在路上走了多久。'],
  supernova:['light-hit','比较恒星自身的演化与小说中的光粒袭击，两者都可能造成突然增亮，原因不同。'],
  'white-dwarf-neutron-star':['capture','从致密天体的物质想到水滴外壳，留意小说在哪一步引入了虚构技术。'],
- pulsar:['two-clocks','稳定的脉冲可以充当时钟。对照小宇宙，想想两地如何比较时间。'],
+ pulsar:['listener-warning','对照红岸的监听记录，想想一个来自太空的信号，除了规律还需要什么，才算一封回信？'],
  singularity:['light-two','光速二号的事故发生在黑洞附近，远方的人究竟能看见什么？'],
  'dark-matter-energy':['returner-return','宇宙如何演化还涉及暗能量。把现实里的未知和广播提出的假设分开读。'],
  'mass-energy':['engine-choice','同样的质量能提供多少能量？这关系到远航飞船选择哪种推进方式。'],
@@ -21,7 +21,22 @@ const background = {
  'red-giant':['shelter-era-begins','恒星自然老去和突然遇袭的时间尺度不同。掩体计划是为哪一种准备的？'],
  'vacuum-decay':['zero-path','把真空衰变假说和小说里的降维设想分别理解，不要把二者等同。']
 };
+// 多个事件都出现过某人或某件器物时，优先选直接解释该条目的场面。
 const highlights={
+ 'three-body-problem':'three-body-game','human-column-computer':'human-computer',eto:'eto-gathering',
+ 'shelter-plan':'shelter-era-begins','curvature-drive':'decode','exodus-thought':'escape-law',
+ transit:'triple-sun','tidal-force':'great-tear',cmb:'universe-flicker','light-speed':'cheng-xin-escape',
+ 'time-dilation':'star-voyage','trisolaran-fleet':'first-departure','stellar-hydrogen-bomb':'mercury',
+ 'gene-missile':'flu','shooter-hypothesis':'billiard','do-not-answer':'listener-warning',
+ 'ghost-countdown':'wang-miao-countdown','arrival-faction':'three-branches','salvation-faction':'three-branches',
+ 'survivor-faction':'three-branches','space-elevator':'elevator','human-fleet':'droplet-arrival',
+ 'infrasound-h-bomb':'ultimate','slow-mist':'wake-ban','black-domain-plan':'three-paths',
+ 'sophon-gap':'cabin','fixed-prince':'deep-prince','memory-bottle':'bottle','ship-vote':'ballot',
+ 'rey-diaz':'mercury','ai-aa':'stone','guan-yifan':'galaxy-era-meeting','chu-yan':'vacuum',
+ 'yamamoto-keiko':'hines-sign','zhi-zi':'lost-world','sha-ruishan':'station-check','cao-bin':'asia-one',
+ 'gao-way':'light-two',cleaners:'home-front',pluto:'roji-final-stand',invasion:'first-departure',
+ bunker:'shelter-era-begins',sealed:'third-world',unknown:'gray-planet',solar:'outer-paper',treecity:'tree-city',
+ nh:'cygnus',sword:'handover-clock',hub:'lagrange-farewell',shuttle:'coming-home',
  'two-dimensional-foil':'outer-paper',droplet:'capture',sophon:'sophon-workshop','dark-forest':'ice-lake',
  'dark-forest-strike':'light-hit','singer':'cleaner','gravity-broadcast':'broadcast-of-coordinates',
  'sword-holder':'handover-clock','dimensional-reduction':'singer-two-dimensional','trisolaran-civilization':'listener-room',

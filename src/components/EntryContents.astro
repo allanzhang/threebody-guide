@@ -1,0 +1,80 @@
+---
+import Icon from './Icon.astro';
+const {toc}=Astro.props;
+---
+<aside class="contents" aria-label="本页目录">
+  <details open data-directory>
+    <summary><span>本页目录</span><strong></strong><Icon name="down" size={15}/></summary>
+    <nav aria-label="跳至段落">
+      {toc.map(([id,title],i)=><a href={'#'+id}><span>{String(i+1).padStart(2,'0')}</span><b>{title}</b></a>)}
+    </nav>
+  </details>
+</aside>
+<script>
+ const menu=document.querySelector('[data-directory]');
+ if(menu instanceof HTMLDetailsElement){
+   const showEvents=()=>{
+     const events=document.getElementById('events');
+     if(location.hash==='#events' && events instanceof HTMLDetailsElement) events.open=true;
+   };
+   showEvents();
+   window.addEventListener('hashchange',showEvents);
+   const links=Array.from(menu.querySelectorAll('a'));
+   const headings=links.map(a=>document.getElementById(a.hash.slice(1)));
+   const summary=menu.querySelector('summary');
+   const mobile=matchMedia('(max-width:900px)');
+   const fit=()=>{menu.open=!mobile.matches};
+   fit();
+   mobile.addEventListener('change',fit);
+   let active=-1;
+   function locate(){
+     const line=menu.getBoundingClientRect().top+summary.offsetHeight+26;
+     const i=Math.max(0,headings.findLastIndex(h=>h&&h.getBoundingClientRect().top<=line));
+     if(active===i)return;
+     if(active!==-1)links[active].removeAttribute('aria-current');
+     active=i;
+     links[i].setAttribute('aria-current','location');
+     summary.querySelector('strong').textContent=headings[i].querySelector('h2')?.textContent||links[i].textContent.slice(2);
+   }
+   let pending=false;
+   const schedule=()=>{
+     if(pending)return;
+     pending=true;requestAnimationFrame(()=>{pending=false;locate()});
+   };
+   window.addEventListener('scroll',schedule,{passive:true});
+   window.addEventListener('resize',schedule);
+   window.addEventListener('pageshow',schedule);
+   menu.addEventListener('click',e=>{
+     if(e.target.closest('a')&&mobile.matches)menu.open=false;
+     if(e.target.closest('summary')&&!mobile.matches)e.preventDefault();
+   });
+   document.addEventListener('click',e=>{
+     if(mobile.matches&&menu.open&&!menu.contains(e.target))menu.open=false;
+   });
+   menu.addEventListener('keydown',e=>{
+     if(e.key==='Escape'&&mobile.matches){menu.open=false;summary.focus()}
+   });
+   locate();
+ }
+</script>
+<style>
+  .contents{position:sticky;top:calc(var(--mast) + 26px);align-self:start;z-index:2;max-height:calc(100dvh - var(--mast) - 55px);overflow:auto;scrollbar-width:thin}
+  summary{display:flex;align-items:center;color:var(--gold);font-size:13px;letter-spacing:.12em;padding:0 0 14px;cursor:default}
+  summary strong,summary :global(svg){display:none}
+  nav{display:grid;gap:3px}
+  nav a{display:flex;gap:12px;font-size:14px;line-height:1.65;padding:7px 0;color:var(--dim)}
+  nav b{font-weight:inherit;text-wrap:balance}
+  nav span{flex:none;font:12px/1.9 var(--latin);font-variant-numeric:tabular-nums;opacity:.73}
+  nav a[aria-current],nav a:hover{color:var(--gold)}
+  @media(max-width:900px){
+    :global(html:not(.has-js)) .contents{position:static;max-height:none}
+    .contents{top:var(--mast);background:var(--night);margin:0 0 27px;max-height:62dvh;border-bottom:1px solid var(--rule)}
+    summary{cursor:pointer;gap:12px;min-height:49px;padding:0;letter-spacing:.05em}
+    summary strong{display:block;min-width:0;flex:1;color:var(--copy);text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-weight:400}
+    summary :global(svg){display:block}
+    [open] summary :global(svg){transform:rotate(180deg)}
+    nav{border-top:1px solid var(--rule);padding:8px 0 13px}
+    nav a{min-height:42px;align-items:center;font-size:15px}
+    :global(.dossier [data-entry-section]){scroll-margin-top:50px}
+  }
+</style>

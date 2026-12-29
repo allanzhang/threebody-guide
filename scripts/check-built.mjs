@@ -9,7 +9,7 @@ const root=join(process.cwd(),'dist');
 const read=file=>readFileSync(join(root,file),'utf8');
 const all=readdirSync(root,{recursive:true}).filter(file=>statSync(join(root,file)).isFile());
 const files=new Set(all);
-const pages=new Map(),saveIds=new Set(),titles=new Set();
+const pages=new Map(),saveIds=new Set(),titles=new Set(),articles=new Map();
 const links=[],errors=[];
 const error=(file,msg)=>errors.push(file+' — '+msg);
 const add=(file,url)=>{if (url!=null) links.push([file,url]);};
@@ -33,6 +33,8 @@ for(const file of all.filter(name=>name.endsWith('index.html'))) {
       if(anchors.has(attrs.id)) error(file,'重复 id '+attrs.id);
       anchors.add(attrs.id);
     }
+    if(attrs.id==='entry' && tag==='article') articles.set(path,[]);
+    if(articles.has(path) && attrs.class?.split(' ').includes('paragraph')) articles.get(path).push(attrs.id);
     if(attrs.rel==='canonical') canonical=attrs.href;
     for(const key of ['src','href','data-file','data-art','data-detail','data-url','data-zoom','data-story']) add(file,attrs[key]);
     if(attrs.srcset) for(const part of attrs.srcset.split(',')) add(file,part.trim().split(/\s+/)[0]);
@@ -55,9 +57,20 @@ const keys=new Set(search.map(entry=>entry.id));
 if(keys.size!==search.length) error('search.json','重复搜索标识');
 for(const row of search) {
   add('search.json',row.url);
+  if (articles.has(row.url) || row.sections) {
+    const anchors=articles.get(row.url);
+    if (!anchors || anchors.length<3 || !row.sections || row.sections.length!==anchors.length+1 ||
+        row.sections.some(([id,body],i)=>!body.trim()||id!==(i?anchors[i-1]:''))) {
+      error('search.json','搜索无法定位正文段落 '+row.url);
+    } else {
+      for (const [id] of row.sections) if(id) add('search.json',row.url+'#'+id);
+    }
+    articles.delete(row.url);
+  }
   if(!row.thumb)error('search.json','搜索结果缺图 '+row.id);
   else add('search.json',row.thumb);
 }
+for(const url of articles.keys())error('search.json','未收录长文 '+url);
 for(const key of saveIds) if(!keys.has(key)) error('search.json','收藏不可检索 '+key);
 const missing=new Set(pages.keys());
 const locations=[...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);

@@ -1,0 +1,8 @@
+---
+const {parts}=Astro.props;
+---
+{parts.map(t=>typeof t==='string'?t:<a class="entry-link" href={t.href} title={t.name!==t.word?t.name:undefined}>{t.word}</a>)}
+<style>
+  .entry-link { color:#a9d4ee; text-decoration:underline; text-underline-offset:.23em; text-decoration-thickness:1px; text-decoration-color:#8cc8ee55; }
+  .entry-link:hover,.entry-link:focus-visible{ color:var(--gold); text-decoration-color:currentColor; }
+</style>

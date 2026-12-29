@@ -1,11 +1,14 @@
 ---
-import { characterById, conceptById, eventById, pageUrl } from '../lib/data.mjs';
+import { archiveById, characterById, conceptById, eventById, pageUrl } from '../lib/data.mjs';
 import {thumbFor} from '../lib/plates.mjs';
 const { item } = Astro.props;
+const names=new Set(item.concepts?.map(id=>conceptById.get(id).name));
+const places=item.archives?.filter(id=>!names.has(archiveById.get(id).name));
 const sets = [
   { label:'相关人物', ids:item.characters, map:characterById, url:id=>'/characters/'+id+'/' },
   { label:'相关概念', ids:item.concepts, map:conceptById, url:id=>'/concepts/'+id+'/' },
   { label:'延伸概念', ids:item.related, map:conceptById, url:id=>'/concepts/'+id+'/' },
+  { label:'宇宙档案', ids:places, map:archiveById, url:id=>'/archives/'+id+'/' },
   { label:'相关事件', ids:item.events, map:eventById, url:id=>'/timeline/#'+id },
 ].filter(s => s.ids?.length);
 ---
@@ -16,7 +19,7 @@ const sets = [
       <div>
         {set.ids.map(id=>{
           const ref=set.map.get(id);
-          const kind=set.map===conceptById?'concept':set.map===eventById?'event':'character';
+          const kind=set.map===archiveById?ref.type:set.map===conceptById?'concept':set.map===eventById?'event':'character';
           return <a class="chip illustrated" href={pageUrl(set.url(id))}>
             <img class="concept-picture" src={thumbFor(kind,id)} alt="" loading="lazy"/>
             {ref.name || ref.title}

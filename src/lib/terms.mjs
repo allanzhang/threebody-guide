@@ -14,7 +14,7 @@ const aliases = {
   '三体第一舰队':'trisolaran-fleet','三颗太阳':'three-body-problem','拉格朗日点':'lagrange-point',
   '泡泡树':'magic-bubbles','雪浪纸':'snow-paper','肥皂船':'soap-boat','旋转的伞':'spinning-umbrella',
   '针眼画师':'snow-paper','慢雾':'slow-mist','光墓':'light-tomb','漂流瓶':'memory-bottle','二维化':'dimensional-reduction',
-  '光速航行':'lightspeed-ship','曲率飞船':'lightspeed-ship','广播坐标':'gravity-broadcast','口袋宇宙':'mini-universe'
+  '光速航行':'lightspeed-ship','曲率飞船':'lightspeed-ship','口袋宇宙':'mini-universe'
 };
 const locations={'DX3906':'dx','187J3X1':'curse','NH558J2':'nh','奥尔特云':'cloud','无故事王国':'fable','饕餮海':'fable','墓地里的魔戒':'ring-grave','光速一号':'light-one','光速二号':'light-two','澳大利亚':'australia','冥王星':'pluto','木星背后':'jupiter','银河系':'milky','灰星':'gray','三号世界':'third','1379号监听站':'post','雷达峰':'coast','647号小宇宙':'pocket','密云':'station'};
 const entries=new Map();
@@ -34,7 +34,13 @@ for(const c of concepts){
  entries.set(c.name,entry);
  for(const [name,id] of Object.entries(aliases))if(id===c.id)entries.set(name,entry);
 }
-for(const c of characters)entries.set(c.name,{name:c.name,href:pageUrl('/characters/'+c.id+'/'),image:thumbFor('character',c.id),info:'人物 · '+c.tagline,note:c.who.split('。')[0]+'。',person:true});
+const personNames = new Set(['大史','瓦季姆','斯科特','史耐德','亨特','高 Way','白 Ice']);
+for(const c of characters){
+ const entry={name:c.name,href:pageUrl('/characters/'+c.id+'/'),image:thumbFor('character',c.id),info:'人物 · '+c.tagline,note:c.who.split('。')[0]+'。',person:true};
+ entries.set(c.name,entry);
+ if(personNames.has(c.alias))entries.set(c.alias,entry);
+ if(c.id==='wade')entries.set('维德',entry);
+}
 const terms = [...entries.keys()].filter(Boolean).sort((a,b)=>b.length-a.length);
 const pattern=new RegExp(terms.map(name=>name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gu');
 // 只高亮每段的首次出现，保持原文可读，复合词优先。

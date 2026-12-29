@@ -92,7 +92,7 @@ async page => {
       if(await tune.count())await page.keyboard.press('Escape');
     }
     await visit('archives/space/');
-    await click('.toc .more');
+    await click('#others a[href$="/graph/#ship:space"]');
     await show('.kg-star.sun');
     check(await text('#kg-panel h2')==='蓝色空间号','舰船图谱');
     await visit('#books');
@@ -120,7 +120,7 @@ async page => {
     await page.keyboard.press('ArrowUp');
     await page.keyboard.press('Enter');
     await page.waitForURL(base+'characters/ye-wenjie/');
-    await click('.tools-line .more');
+    await click('#others a[href$="/graph/#character:ye-wenjie"]');
     await show('.kg-star.sun');
     check(await text('#kg-panel h2')==='叶文洁','通过人物定位');
     const transform=await at('.kg-world').getAttribute('transform');

@@ -20,7 +20,7 @@
 | [史诗场景](https://allanzhang.github.io/threebody-guide/scenes/?scene=fleet&poster=1) | 25 幕宽幅剧照与实时三维，可切换机位、拖动、全屏和连播。144 个分镜，85 个有对应镜头的事件可以双向定位。 |
 | [纪元时间线](https://allanzhang.github.io/threebody-guide/timeline/) | 直接进入先看 50 个关键事件，可切换到全部 220 个事件。事件详情区分前情、后续、纪年对照和伏笔呼应，可回到对应的主线问题。 |
 | [关系图谱](https://allanzhang.github.io/threebody-guide/graph/) | 从人物、场景、分段或概念查看相邻内容。全图 740 个节点、4,570 对去重关系，支持检索、平移、缩放和全屏。 |
-| [宇宙百科](https://allanzhang.github.io/threebody-guide/concepts/) | 187 个图文词条。看二向箔的外形和大小，再对照它的封装、行星展开与太阳系二维化。点击插图可放大。 |
+| [宇宙百科](https://allanzhang.github.io/threebody-guide/concepts/) | 187 篇图文词条。以[二向箔](https://allanzhang.github.io/threebody-guide/concepts/two-dimensional-foil/)为例，先看外形与大小，再看为什么人类选择掩体、手套如何穿过薄片、行星怎样展开。插图可放大。 |
 | [宇宙档案](https://allanzhang.github.io/threebody-guide/archives/) | 13 组文明及群体、10 个组织、44 个地点和 21 艘舰船或舰队。另有 69 个人物条目和 45 篇专题。 |
 | [实验室](https://allanzhang.github.io/threebody-guide/lab/) | 对照信号往返、日光编码、两地十分钟、两舰表决、七道童话谜题、黑域与四维截面。 |
 | [文明网络](https://allanzhang.github.io/threebody-guide/network/) | 调节 3 至 12 个文明的通信选择与技术变化，比较 120 年的推演记录。只用于比较模型假设。 |
@@ -28,7 +28,7 @@
 | [尺度换算](https://allanzhang.github.io/threebody-guide/voyage/scale/) | 从质子到可观测宇宙共 20 个长度参照，可选取任意两个比较倍率。 |
 | [三体模拟器](https://allanzhang.github.io/threebody-guide/simulation/) | 比较三组初值的运动轨迹，可拖动天体、调节偏移和分享采样时刻。 |
 
-按 `/`、`⌘ K` 或 `Ctrl K` 打开全站搜索。收藏、阅读进度、航线、片段与探索记录仅存于当前浏览器。[探索记录](https://allanzhang.github.io/threebody-guide/log/)可以清除足迹，保留收藏和阅读进度。环境声默认关闭，由浏览器在点击后合成，随观察者变化。
+按 `/`、`⌘ K` 或 `Ctrl K` 打开全站搜索。输入词条名、别名或一段正文。只在文章中出现的短句会带你直接到相关小节。收藏、阅读进度、航线、片段与探索记录仅存于当前浏览器。[探索记录](https://allanzhang.github.io/threebody-guide/log/)可以清除足迹，保留收藏和阅读进度。环境声默认关闭，由浏览器在点击后合成，随观察者变化。
 
 ## 内容编排
 
@@ -44,7 +44,9 @@
 
 读者可以先顺着十个问题了解三卷的转折，再从首页或时间线挑选 39 条具体线索。问题里的图按讲解顺序排列，下方的 220 个事件按纪年排列。事件之间会分别标注前情、后续、两地对读和跨卷呼应。按卷阅读则跟随原著的揭示顺序，保留防剧透开关。
 
-插图是对小说设定的视觉解读。88 份档案分别展示地点、飞船、组织和文明的主体。读者能在正文点开术语，查看图片和图注后回到原句。人物、物件或场所再度出现时，可使用同一画面帮助辨认。科学词条中用作背景知识的内容另有对读提示。
+在百科、人物和宇宙档案中，每篇文章都可以独立读完。正文里的名字和术语可以直接点开，返回时继续读原段。桌面目录跟随阅读位置，手机上点「本页目录」展开。文末列出相关卷册的本站导读、科学资料、分类标签和有具体内容的延伸阅读。原著没有说明的事会保留疑问。
+
+插图是对小说设定的视觉解读。88 份档案分别展示地点、飞船、组织和文明的主体。在按卷阅读、故事主线等页面可以点开术语原地看图。人物、物件或场所再度出现时，可使用同一画面帮助辨认。科学词条中用作背景知识的内容另有对读提示。
 
 ## 本地运行
 
@@ -86,6 +88,7 @@ playwright-cli -s=threebody-qa run-code --filename=scripts/browser-story.js
 playwright-cli -s=threebody-qa run-code --filename=scripts/browser-continuity.js
 playwright-cli -s=threebody-qa run-code --filename=scripts/browser-world.js
 playwright-cli -s=threebody-qa run-code --filename=scripts/browser-pictures.js
+playwright-cli -s=threebody-qa run-code --filename=scripts/browser-encyclopedia.js
 playwright-cli -s=threebody-qa run-code --filename=scripts/browser-cinema.js
 playwright-cli -s=threebody-qa run-code --filename=scripts/browser-audit.js
 playwright-cli -s=threebody-qa close
@@ -102,6 +105,7 @@ playwright-cli -s=threebody-first close
 - `browser-continuity` 遍历问题与纪元筛选，检查分步阅读、刷新与后退、术语弹窗的焦点恢复、按卷阅读和观察者可见内容。
 - `browser-world` 逐段检查导读，遍历事件、观察者、三体文明史与时间对照，验证点击星体时的信息隔离和档案落点。
 - `browser-pictures` 核对全部词条的图注、链接和分享图，解码大小两套插图，检查搜索、放大查看以及主线和时间线的入口。
+- `browser-encyclopedia` 检查章节目录、正文链接、返回位置、分类标签、收藏、档案旧书签、同名条目的双向说明、科学资料与全文搜索落点。
 - `browser-cinema` 检查剧照切换、超清画布、分镜、重演、回读、双机位和全屏。在关闭 WebGL 的独立会话中还可验证轻量投影。
 - `browser-audit` 遍历站点地图。所有页面均检查窄屏和桌面，主要页面增加平板和宽屏检查。站外资料不在自动巡检范围内。
 
@@ -109,6 +113,8 @@ playwright-cli -s=threebody-first close
 
 - [问题与事件](src/lib/throughlines.mjs)、[阅读位置](src/lib/reading-path.mjs)、[分卷看图提示](src/lib/reader-notes.mjs)和[图像及地点说明](src/lib/plates.mjs)共同维护阅读路径。[术语索引](src/lib/terms.mjs)负责别名与复合词。新增内容以后运行 `npm run check` 核对图片、路径与站内链接。
 
+- [长文数据](content/encyclopedia/)按栏目和分类保存，与图鉴的简短摘要共用 ID。`lead` 是导语，`sections` 是分节正文，`parts` 是按讲述顺序列出的[导读](content/chapters.json)段号，从 1 开始。调整导读顺序时应同时检查对应关系。文末的 `source` 和 `furtherSources` 存在[概念索引](content/concepts.json)中。
+- [正文与标签](src/lib/encyclopedia.mjs)使用同一份术语表。每个对象只在文中链接一次，标签从正文实际提及的对象中选，按人物、概念、宇宙档案分类。同一对象有两篇文章时，用[对照说明](content/encyclopedia/companions.json)注明各自的阅读角度。专题的 `seeAlso` 和 `archives` 分别指定延伸阅读和相关档案。一个条目涉及多篇专题时，可用 `essays` 从直接相关的专题中选出最贴题的三篇。
 - 内容数据在 [content](content/) 中，书、纪元、事件、概念、人物之间使用稳定的 ID。专题按 ID 引用其他内容。编辑条目时需同时维护双向关系。
 - [故事主线](src/lib/story.mjs) 用事件 ID 关联时间图、导读和全知星图。`from` 表示在站内叙事顺序中的分段起点，`also` 单列插叙和伏笔。每行的 `note` 解释这一步的因果，`send` 指向下一行的接收端，`sync` 对照同一段时间。可用 `story/?event=four-d-fragment#handover` 直接打开第六问中的两地反击。
 - 交互图谱、搜索和站点地图按内容生成。所有内部地址由 `pageUrl`、`imageUrl` 处理部署前缀。
