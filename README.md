@@ -12,8 +12,8 @@
 
 | 入口 | 阅读和操作 |
 | --- | --- |
-| [故事主线](https://allanzhang.github.io/threebody-guide/story/) | 十个问题贯穿三卷。点时间图上的事件或“逐步看”，留在原处读解说。斜线标示跨越两地的传递，虚线对照同一段经历，行距不表示实际历时。顶部可随时查看全貌，首页可继续上次读到的那一问。 |
-| [按卷阅读](https://allanzhang.github.io/threebody-guide/reader/) | 三卷 95 段原创导读，每段含梗概、细节、解读、问题和资料入口。可按段解锁，支持本地续读。 |
+| [故事主线](https://allanzhang.github.io/threebody-guide/story/) | 十个问题贯穿三卷。用两列画面对照同一时刻的两地，看两组幸存舰船的去向和二向箔的三个阶段。点时间图上的事件或“逐步看”，留在原处读解说。斜线标示跨越两地的传递，虚线对照同一段经历，行距不表示实际历时。顶部可随时查看全貌，首页可继续上次读到的那一问。 |
+| [按卷阅读](https://allanzhang.github.io/threebody-guide/reader/) | 三卷 95 段原创导读，每段标出时间、地点和人物。在防剧透模式下点击正文里的名字或术语可以原地看图，解释随故事进度变化。支持回看前情、按段解锁和本地续读。 |
 | [三日之下](https://allanzhang.github.io/threebody-guide/trisolaris/) | 沿三体游戏、通信和文明遗迹走过 15 个时刻。切换处境想象与原著依据，查看同一场景的两个机位。 |
 | [宇宙星图](https://allanzhang.github.io/threebody-guide/cosmos/) | 在全知和五种局部视角间切换。八纪元全程、14 条主题航线、最多 36 站的自编航线。切换事件顺序、公元纪年、信号光程和船内时间。 |
 | [时间深处](https://allanzhang.github.io/threebody-guide/epochs/) | 比较六组时钟，沿第一舰队的六次测距回看地球历史，追踪五种观察者的 38 次重要转折。 |
@@ -88,10 +88,15 @@ playwright-cli -s=threebody-qa run-code --filename=scripts/browser-pictures.js
 playwright-cli -s=threebody-qa run-code --filename=scripts/browser-cinema.js
 playwright-cli -s=threebody-qa run-code --filename=scripts/browser-audit.js
 playwright-cli -s=threebody-qa close
+
+playwright-cli -s=threebody-first open http://127.0.0.1:4322/threebody-guide/ --browser=chrome
+playwright-cli -s=threebody-first run-code --filename=scripts/browser-first-visit.js
+playwright-cli -s=threebody-first close
 ```
 
 - `browser-smoke` 检查阅读、收藏、检索、图谱、实验、航行和小屏导航。
 - `browser-story` 检查全貌图、十问顺读、分步解读和完整事件往返、续读、并行纪年、防剧透提醒与七种宽度下的定位。
+- `browser-first-visit` 用独立会话从首页读完 95 段，检查防剧透图解、回看、跨卷、终章回顾与续读，再到主线核对双列图片、舰船去向与降维过程。
 - `browser-continuity` 遍历问题与纪元筛选，检查分步阅读、刷新与后退、术语弹窗的焦点恢复、按卷阅读和观察者可见内容。
 - `browser-world` 逐段检查导读，遍历事件、观察者、三体文明史与时间对照，验证信息隔离和链接落点。
 - `browser-pictures` 核对全部词条的图注、链接和分享图，解码大小两套插图，检查搜索、放大查看以及主线和时间线的入口。
@@ -109,7 +114,7 @@ playwright-cli -s=threebody-qa close
 - [航行计算](src/lib/voyage.mjs) 使用直线匀速近似。天体位置与镜头动画为艺术示意，忽略加减速、引力、宇宙膨胀和天体相对运动。
 - [宇宙尺度](src/lib/scale.mjs) 给出每个参照的量纲、取值和来源。图形为独立构图的程序模型，实际倍率以对数标尺与表格为准。
 - 启用减少动态效果时，自动镜头和轨道演示保持静止，读者可主动操作。没有 WebGL 2 的浏览器使用航行静帧和二维点云投影。
-- [地点分区与参照](src/lib/locations.mjs)区分地球、太阳系、远航、恒星、银河、维度变化和虚构场所。[档案与事件配图](public/plates/)包含 81 幅新绘制的场景与主体图、站内小图及人物缩略图。
+- [地点分区与参照](src/lib/locations.mjs)区分地球、太阳系、远航、恒星、银河、维度变化和虚构场所。[档案与事件配图](public/plates/)包含 90 幅新绘制的场景与主体图、站内小图及人物缩略图。
 - 静态场景与人物图集在 [public/universe](public/universe/)，首屏预览为运行所需的小图。地球轮廓来自 Natural Earth 的公开地理数据，[数据许可](public/universe/land-license.txt) 随站发布。
 - [百科插图](public/glossary/)按词条 ID 保存为 3:2 的 WebP，[缩略图](public/glossary/small/)宽 300 像素。新增词条时需同时补齐两种尺寸并在[图注](content/concept-pictures.json)中说明读图要点。`capture` 和 `outer-paper` 两张现场图使用时间线事件 ID。
 - [剧照](public/cinema/)由 imagegen 按幕绘制。选幕列表使用 528 像素宽的缩略图。链接附加 `&poster=1` 可直接进入剧照，纯净观影可查看完整构图。

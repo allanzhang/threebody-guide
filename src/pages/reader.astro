@@ -1,4 +1,6 @@
 ---
+import {scenes as readingScenes} from '../lib/reader-scenes.mjs';
+import {guides,readerTokens} from '../lib/reader-glossary.mjs';
 import {readerNotes} from '../lib/reader-notes.mjs';
 import {partPlate,thumbFor} from '../lib/plates.mjs';
 import {tokenize} from '../lib/terms.mjs';
@@ -21,21 +23,25 @@ const rows=chapters.map((part,index)=>{
  const events=part.events.map(id=>eventById.get(id));
  const {src,thumb}=partPlate(index);
  const picture={src,thumb,note:readerNotes[index]};
- const tokens=['text','detail','reading'].map(k=>tokenize(part[k],[],true));
+ const fields=['text','detail','reading'];
+ const tokens=fields.map(k=>tokenize(part[k],[],true));
+ const seen=new Set();
+ const local=fields.map(k=>readerTokens(part[k],index+1,seen));
  const notes=[...new Set(part.events.flatMap(id=>relatedReadings('events',id)))].filter(r=>r.bookId===part.bookId);
  const steps=[...new Set(part.events.map(storyFor))].map(({id,name})=>[id,name]);
- return {...part,steps,threads:part.threads.map(key=>[...thread(key),thumbFor(...key.split(':'))]),tokens,picture,events:events.map(e=>{const shot=sceneFor(e.id);return [e.id,e.title,shot&&scenePath(shot[0],e.id).slice(1)]}),notes:notes.map(r=>[r.id,r.title]),index};
+ return {...part,...readingScenes[index],local,steps,threads:part.threads.map(key=>[...thread(key),thumbFor(...key.split(':'))]),tokens,picture,events:events.map(e=>{const shot=sceneFor(e.id);return [e.id,e.title,shot&&scenePath(shot[0],e.id).slice(1)]}),notes:notes.map(r=>[r.id,r.title]),index};
 });
 const sources=[['三卷合订目录','https://www.dedao.cn/ebook/detail?id=qPKdG1m9B8MaveyJdxRzNnKYlqgVZ3kQBml0o5pL7E4m1r26kQjXDAPObGkYgJ4p'],['《死神永生》分部目录','https://www.yuntaigo.com/book.action?recordid=bmtvbG9saGM5Nzg3MjI5MTY3NjE1']];
 ---
 <Base title="按卷阅读 · 地球往事三部曲" art="red-coast">
 <article class="reader" data-base={pageUrl('/')}>
+<script id="reader-cards" type="application/json" set:html={JSON.stringify(guides.map(({name,note,image,portrait})=>({name,note,image,portrait})))}/>
 <script id="parts" type="application/json" set:html={JSON.stringify(rows)}/>
 <header>
-  <img id="reader-art" src={artwork('observatory')} alt="" />
+  <img src={artwork('galaxy')} alt="" />
   <div class="wrap">
     <h1>地球往事三部曲</h1>
-    <p>从汪淼的调查读起。这里按原著的讲述顺序，保留回忆和插叙。</p>
+    <p>从一桩调查读起。点带下划线的词，就能看图解。</p>
     <nav>{books.map(b=><button data-novel={b.id}>{b.title}</button>)}</nav>
   </div>
 </header>
@@ -51,9 +57,15 @@ const sources=[['三卷合订目录','https://www.dedao.cn/ebook/detail?id=qPKdG
   <div class="references">{sources.map(([name,url])=><a href={url} target="_blank" rel="noopener noreferrer">{name} ↗</a>)}</div></details>
 </aside>
 <section>
-  <small id="place"></small>
-  <small id="clue"></small>
+  <div class="locator">
+    <small id="place" tabindex="-1"></small>
+    <small id="clue"></small>
+  </div>
   <h2 id="part-title"></h2>
+  <div class="read-scene">
+    <span id="where-now"></span>
+    <button id="recall" type="button" aria-haspopup="dialog" hidden></button>
+  </div>
   <figure id="reading-shot">
     <button id="see-part" aria-haspopup="dialog" aria-label="查看本段插图"></button>
     <figcaption><strong>看图读这一段</strong><span id="part-note"></span></figcaption>
@@ -63,6 +75,11 @@ const sources=[['三卷合订目录','https://www.dedao.cn/ebook/detail?id=qPKdG
   <p class="prose" id="part-reading"></p>
   <blockquote id="ponder"></blockquote>
   <div class="turn"><button id="back">← 上一段</button><button id="forward" class="cta"></button></div>
+  <section id="finished" hidden aria-label="三卷回顾">
+    <h3>从一封信到一颗生态球</h3>
+    <p>叶文洁盼着另一个世界改变人类。罗辑让三体人相信，只要发起攻击，他就会把坐标发向宇宙。最后，程心和关一帆收到了另一封信，请他们为后来者留下一个重生的机会。</p>
+    <div id="revisit"></div>
+  </section>
   <nav id="part-story" aria-label="本段在故事主线中的位置"></nav>
   <nav id="part-threads" aria-label="本段人物、设定和地点"></nav>
   <div id="part-links" aria-label="本段相关事件"></div>
@@ -90,6 +107,7 @@ nav [aria-current]{border-bottom:2px solid var(--gold);color:var(--gold)}
 aside{font-size:14px;color:var(--dim)}
 aside p{margin:14px 0}
 aside label{display:grid;gap:6px;grid-template-columns:100%}
+#part{min-width:0;text-overflow:ellipsis}
 #guard{margin-top:20px;color:var(--ice)}
 .references{font-size:13px;gap:10px 15px;flex-wrap:wrap}
 .turn{justify-content:space-between;margin-top:24px}
@@ -109,7 +127,7 @@ h2{font:600 clamp(25px,2.5vw,42px) var(--serif);margin:14px 0 22px}
 .contents :global([aria-current]){color:var(--gold)}
 dialog{margin:auto;padding:28px;width:min(88vw,450px);background:#0a1522;border:1px solid var(--rule);color:white}
 dialog::backdrop{background:#030713c9;backdrop-filter:blur(18px)}
-@media(max-width:760px){.bookspread{grid-template-columns:100%;gap:22px;padding-top:8px}aside{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}aside label{width:57%}aside p{margin:5px 0;font-size:12px}.method{margin-top:3px}.references{display:flex}nav button{font-size:16px}header{padding-top:calc(var(--mast) + 36px)}header p{margin:12px 0 23px;font-size:14px}}
+@media(max-width:760px){.bookspread{grid-template-columns:100%;gap:22px;padding-top:8px}aside{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}aside label{width:calc(100% - 100px);min-width:0}aside p{margin:5px 0;font-size:12px}.method{margin-top:3px}.references{display:flex}nav button{font-size:16px}header{padding-top:calc(var(--mast) + 36px)}header p{margin:12px 0 23px;font-size:14px}}
 .read-meter{display:grid;gap:7px;width:100%;font:13px var(--latin);color:var(--gold);margin:16px 0}
 .read-meter progress{width:100%;height:4px;accent-color:var(--gold)}
 .method summary{cursor:pointer;color:var(--ice);padding:6px 0}
@@ -126,13 +144,35 @@ dialog::backdrop{background:#030713c9;backdrop-filter:blur(18px)}
 section h3{font:600 23px var(--serif);margin:0 0 14px}
 @media(min-width:761px){aside{align-self:start;position:sticky;top:calc(var(--mast) + 35px)}}
 @media(max-width:760px){
- .read-meter{margin:8px 0;gap:3px}.method{width:100%}
+ .read-meter{gap:3px}
  #part-links :global(.source){font-size:13px;gap:10px}
  #part-links :global(strong){font-size:15px}
  #part-links :global(.source.with-scene){grid-template-columns:repeat(3,1fr)}
  #part-links :global(.source.with-scene strong){grid-column:1/-1}
  .prose{font-size:18px;line-height:1.95}#clue{font-size:13px}
 }
+ .locator{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px}
+ #place:focus{outline:none}
+ .read-scene{display:flex;gap:5px 18px;align-items:center;flex-wrap:wrap;justify-content:space-between;line-height:1.65;font-size:14px;color:var(--copy);margin:0 0 10px}
+ .read-scene span{border-left:2px solid var(--gold);padding-left:10px}
+ #recall{color:var(--ice);font-size:14px;min-height:36px}
+ #recall:hover{color:var(--gold)}
+ #part-title{margin-bottom:10px}
+ .prose :global(button.inline-link){display:inline;color:inherit;font:inherit;letter-spacing:inherit;line-height:inherit;text-decoration:underline dotted #9fc7dcbd;text-underline-offset:.28em}
+ .prose :global(button.inline-link:hover),.prose :global(button.inline-link:focus-visible){color:var(--ice)}
+ #finished{border-top:1px solid var(--rule);padding:26px 0 0;margin-top:32px}
+ #finished p{font-size:16px;line-height:1.9;color:var(--copy)}
+ #revisit{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+ #revisit :global(button){display:grid;gap:7px;place-content:start;text-align:left;font-size:14px;color:var(--ice)}
+ #revisit :global(img){width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px}
+ #part-threads:empty,#part-notes:empty{display:none}
+ .read-scene button:focus-visible,.prose :global(button.inline-link:focus-visible){outline:2px solid var(--ice);outline-offset:3px}
+ @media(max-width:760px){header::before{background:linear-gradient(0deg,var(--night),transparent 80%),linear-gradient(90deg,#030912df,#03091260)}}
+ @media(max-width:390px){.read-scene span{font-size:12px}}
+ #part-links :global(details){margin-top:10px}
+ #part-links :global(details>a){display:inline-block;margin:12px 15px 6px 0}
+ #part-links :global(details>summary){cursor:pointer}
+ #part-links :global(summary){font-size:14px;line-height:1.7;padding:10px 0;color:var(--dim)}
  #reading-shot{display:flex;align-items:center;gap:20px;padding:8px 0 24px}
  #reading-shot button{flex:0 0 42%;cursor:zoom-in}
  #reading-shot :global(img){width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:3px}
@@ -140,11 +180,25 @@ section h3{font:600 23px var(--serif);margin:0 0 14px}
  #reading-shot strong{color:var(--gold);display:block;font-weight:500;margin-bottom:6px}
  #part-threads :global(img){width:54px;aspect-ratio:3/2;border-radius:2px;object-fit:cover;object-position:50% 35%}
  #part-threads :global(a){align-items:center}
+ @media(max-width:760px){
+   #protection{width:100%}
+   .read-meter{flex:1 1 55%;min-width:0;width:auto;margin:8px 0}
+   .read-meter progress{min-width:0}
+   .method:not([open]){margin-left:16px}
+   .method[open]{width:100%}
+   #guard{min-height:40px}
+ }
  @media(max-width:650px){
    header{padding-top:calc(var(--mast) + 20px)}
    header p{margin-bottom:22px}
    #reading-shot{display:block}
    #reading-shot button{width:100%}
+   .read-scene{gap:1px 8px;font-size:13px}
+   #recall{font-size:13px}
+   .locator{font-size:15px}
+   #clue{margin:0;font-size:13px}
+   header p{font-size:14px;line-height:1.7}
+   #place{letter-spacing:0}
    #reading-shot figcaption{margin-top:8px;font-size:14px}
    #reading-shot strong{display:inline;margin-right:10px}
  }

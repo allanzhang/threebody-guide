@@ -55,9 +55,9 @@ export const recordsById = {
   sun:['~voyage-sun','太阳系 · 中心恒星','红岸利用太阳放大无线电波，后来水滴封锁的也是这条通信途径。'],
   solar:['*solar','银河系 · 猎户臂附近','由内向外看，地球比巨行星更靠近太阳。行星大小与间隔经过压缩。'],
   flat:['!foil','降维之后 · 原太阳系'],
-  'flat-earth':['*flat-earth','二维太阳系 · 地球','海洋、岩层和地核铺成同一平面。原来被地表遮住的内部也能直接看到。'],
+  'flat-earth':['*earth-rings','二维太阳系 · 地球','海洋、岩层和地核铺成同一平面。原来被地表遮住的内部也能直接看到。'],
   ruins:['*ruins','地球 · 红岸旧址','天线已被拆走，山顶的基座和夕阳对应叶文洁最后一次回望。'],
-  station:['~observatory','地球 · 北京密云','射电望远镜接收微弱的背景辐射，汪淼在这里等待一次预告过的闪烁。'],
+  station:['*miyun','地球 · 北京密云','射电望远镜接收微弱的背景辐射，汪淼在这里等待一次预告过的闪烁。'],
   canal:['!canal','地球 · 连接大西洋和太平洋'],
   game:['three-body-game','游戏内 · 历史人物扮演异星文明'],
   post:['listening-post','三体星系 · 接收地球来信'],
@@ -118,7 +118,7 @@ solar-amplifier-launch !echo 红岸到太阳
 listener-room @post 三体星系
 listener-warning do-not-answer 三体监听站
 listener-judgment trisolaran-civilization 三体世界
-trisolaran-reply *coast-desk 红岸监听室
+trisolaran-reply *reply-switch 红岸监听室
 second-log cosmic-letter 红岸记录
 red-coast-cliff *cliff 雷达峰
 village-blood village 齐家屯
@@ -140,7 +140,7 @@ yang-last @terra 模型中的地球
 scientists-deaths scientific-boundary 地球
 ant @grave 杨冬墓前
 luo-ji-ye-wenjie cosmic-sociology 杨冬墓前
-war-room @command 作战中心
+war-room *briefing 作战中心
 billiard *billiard 丁仪家
 negative-control *negative 汪淼的暗房
 wang-miao-countdown ghost-countdown 汪淼的视野
@@ -162,7 +162,7 @@ great-tear !rend 三体游戏
 game-expedition !departure 三体游戏
 three-branches arrival-faction 地球三体组织
 eto-judgment *hall 组织会场
-eto-fall @command 组织会场
+eto-fall *assembly 组织会场
 radioactive *hall 组织会场
 proton-news proton-nucleus 地球实验室
 canal-choice gu-zheng-operation 作战中心
@@ -204,7 +204,7 @@ tyler-secret quantum-fleet 泰勒的计划
 tyler-lake @lake 湖边
 family-sleep *cabins 冬眠中心
 ice-lake ~ice 冰湖
-curse-broadcast !forest 地球到187J3X1
+curse-broadcast *coordinates 地球到187J3X1
 flu gene-missile 地球
 elevator space-elevator 地球轨道
 engine-choice *orbit 地球轨道
@@ -230,7 +230,7 @@ droplet-arrival droplet 天王星轨道外
 capture capture 螳螂号
 droplet-massacre !fleet 联合舰队阵列
 two-flee deep-sea-state 联合舰队
-stellar-vote star-fleet-civilization 天鹅座航线
+stellar-vote *council 天鹅座航线
 dark-battle !battle 两条外逃航线
 ultimate @ultimate 天鹅座航线
 vacuum @space 蓝色空间号
@@ -243,7 +243,7 @@ oil dust-code 日地空间
 life-switch *switch 地球
 luo-ji-deterrence !grave 杨冬墓前
 deterrence-era-peace *peace 地球与三体
-old-listener sophon-link 地球与三体
+old-listener *after-peace 地球与三体
 deterrence-grid gravity-broadcast 太阳系
 bronze-home @bronze 返航途中
 bronze-trial fleet-law 地球
@@ -269,7 +269,7 @@ australia @australia 地球
 fraisse *fraisse 澳大利亚
 resistance @resistance 迁徙区外
 blindness *blind 澳大利亚
-message-arrives gravitational-wave 地球接收端
+message-arrives *cheers 地球接收端
 light-hit !strike 三体星系
 trisolaris-destroyed trisolaris-destroyed 地球观测端
 sight *dawn 澳大利亚
@@ -304,7 +304,7 @@ roji-final-stand @pluto 冥王星
 flat-earth @flat-earth 从外太阳系回望
 split-sky world-layers 星环号
 cheng-xin-escape star-ring-ship 冥王星附近
-folded-home !foil 太阳系
+folded-home *flat-earth 太阳系
 star-voyage time-dilation 星环号
 galaxy-era-meeting @blue 蓝星
 four-worlds @worlds 银河系
@@ -328,6 +328,16 @@ universe-restart !end 647号小宇宙
 export const eventFocus = new Map(shots.map(([id,ref,where])=>[id,{ref,where}]));
 
 const notes = {
+  'flat-earth':'把视野从地球拉远，太阳和行星都已在同一个平面铺开。',
+  'earth-rings':'从金色的地核向外看，岩层、陆地和冰晶铺在同一平面。位置和颜色用于说明小说中的展开方式。',
+  briefing:'名单上的科学家接连离世。军方和警方希望汪淼查出他们之间的联系。',
+  miyun:'密云的射电天线接收来自天空的电波。这一晚，汪淼想看看多处观测记录会不会同时变化。',
+  'reply-switch':'八年前发出的信有了回应。叶文洁只需按下开关，就能选择是否再次暴露地球。',
+  assembly:'大门打开，警方进入地球三体组织的聚会大厅。一场审讯将把故事带回到红岸。',
+  coordinates:'罗辑借太阳向宇宙广播一颗恒星的位置。亮弧表示带有编码的电波，星体的大小和距离是示意。',
+  council:'五艘战舰隔空开会。舰队主力已被摧毁，原本追赶自然选择号的四艘船也要为远航做打算。',
+  'after-peace':'再一次望向星空，罗辑终于有机会与最初警告地球的那位监听员交谈。',
+  cheers:'消息传到澳大利亚的聚居地。人们比发出广播的船员晚了很久，才知道深空中发生了什么。',
   stage:'一个人站在高台上，家人和人群都在台下。叶文洁对人类失去信任，从这里开始。',
   forest:'被砍倒的树林和一本讲环境破坏的书，改变了叶文洁对技术进步的看法。',
   file:'同一份材料，签名的人和被指认的人承担了完全不同的后果。',
@@ -392,12 +402,12 @@ export function eventPlate(id) {
 }
 // 分卷读者按照书中的揭示顺序看图，不能把跨卷事件的结果提前画出来。
 const chapterArt={
-  1:'scientific-boundary',3:'*negative',5:'*home',7:'*stage',8:'*forest',9:'@coast',13:'solar-noise',
-  16:'!suns',17:'*temple',22:'*hall',23:'solar-amplifier',24:'*coast-desk',27:'village',28:'*birds',
-  31:'proton-nucleus',34:'!sophon',35:'*locusts',38:'@tang',41:'pdc',44:'wall-breaker',45:'~ice',
-  47:'space-elevator',51:'thought-stamp',52:'*ground',54:'droplet',55:'!fleet',56:'star-fleet-civilization',
-  57:'!battle',58:'light-cone',60:'!grave',61:'*peace',64:'star-program',65:'ladder-plan',66:'radiation-sail',
-  69:'sword-holder',70:'@cabin',71:'@sword',72:'!handover',73:'deterrence-game',75:'*fraisse',76:'@gravity',
+  1:'*briefing',3:'*negative',5:'*home',7:'*stage',8:'*forest',9:'@coast',13:'solar-noise',
+  16:'!suns',17:'*temple',22:'*hall',23:'solar-amplifier',24:'*reply-switch',25:'*assembly',26:'*cliff',27:'village',28:'*birds',
+  31:'proton-nucleus',34:'!sophon',35:'*locusts',38:'@tang',41:'pdc',44:'wall-breaker',45:'~ice',46:'*coordinates',
+  47:'space-elevator',51:'thought-stamp',52:'*ground',54:'droplet',55:'!fleet',56:'*council',
+  57:'!battle',58:'@curse',60:'!grave',61:'*after-peace',64:'star-program',65:'ladder-plan',66:'radiation-sail',
+  69:'sword-holder',70:'@cabin',71:'@sword',72:'!handover',73:'deterrence-game',75:'*fraisse',76:'@gravity',77:'*cheers',
   78:'!four',79:'!strike',80:'*tea',81:'*lamps',82:'!fable',83:'shelter-plan',84:'@hub',85:'@asia',
   86:'@light-two',87:'@star-ring-city',88:'!cleaner',89:'sentinel',90:'two-dimensional-foil',
   91:'@pluto',92:'@flat-earth',93:'@blue',94:'*arrival',95:'ecosphere'

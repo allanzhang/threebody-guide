@@ -30,10 +30,10 @@ const views = [
   </div>
   <div class="intro">
     <TitleArt />
-    <p>一封回信，如何改变了两个世界的命运？</p>
+    <p>三颗太阳下，文明一次次毁灭。<br/>四光年外的地球，向他们发来了一封信。</p>
     <div class="intro-actions">
-      <a class="cta" href={pageUrl('/story/')} id="home-story" data-order={story.map(s=>s.id).join(' ')} aria-describedby="story-notice"><span>读懂故事主线</span> <Icon name="arrow" size={21}/></a>
-      <a class="cta glass" href={pageUrl('/reader/')} id="home-reader" data-total={chapters.length}><Icon name="book" size={22}/><span data-text>防剧透阅读</span></a>
+      <a class="cta" href={pageUrl('/story/')} id="home-story" data-order={story.map(s=>s.id).join(' ')} aria-describedby="story-notice"><span>十问读主线</span> <Icon name="arrow" size={21}/></a>
+      <a class="cta glass" href={pageUrl('/reader/')} id="home-reader" data-total={chapters.length}><Icon name="book" size={22}/><span data-text>按卷读 · 防剧透</span></a>
     </div>
     <div class="intro-note">
       <span id="story-notice">主线含剧透</span>
@@ -93,7 +93,7 @@ const views = [
   .intro :global(.title-art) { width:clamp(315px,min(29vw,52vh),570px); filter:drop-shadow(0 5px 20px #07112252); }
   .intro :global(.title-art svg) { width:100%; height:auto; overflow:visible; }
   .intro :global(.title-en) { display:block; width:100%; margin-top:clamp(18px,1.58vw,32px); margin-right:-.4em; font:400 clamp(13px,min(1.2vw,2.15vh),23.5px)/1.4 var(--latin); letter-spacing:.48em; white-space:nowrap; color:#eef2f6; text-align:center; }
-  .intro p { margin-top:clamp(28px,4.5vh,53px); font-size:clamp(15px,1.14vw,20px); letter-spacing:.1em; color:#e1e7ee; text-shadow:0 1px 6px #030810; }
+  .intro p { line-height:1.8; margin-top:clamp(28px,4.5vh,53px); font-size:clamp(15px,1.14vw,20px); letter-spacing:.1em; color:#e1e7ee; text-shadow:0 1px 6px #030810; }
   .intro-actions { display:flex; align-items:center; gap:18px; margin-top:clamp(30px,4.7vh,61px); }
   .intro-note { display:flex; gap:18px; align-items:center; margin-top:12px; color:#c4ced8; font-size:13px; letter-spacing:.06em; text-shadow:0 1px 6px #000; }
   .intro-note a { display:inline-flex; gap:5px; align-items:center; padding-block:5px; color:var(--text); }

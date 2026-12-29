@@ -1,0 +1,56 @@
+---
+import {plate} from '../lib/plates.mjs';
+import Icon from './Icon.astro';
+const {id}=Astro.props;
+const survivors=[
+ ['先行的五艘','@space','蓝色空间号','继续远航','章北海带走自然选择号，四艘船追赶。五舰中最终活下来的是追兵之一，蓝色空间号。'],
+ ['脱险的两艘','@bronze','青铜时代号','掉头返航','水滴袭击舰队时，青铜时代号和量子号脱险。青铜时代号随后向量子号开火，独自返回地球。']
+];
+const unfolding=[
+ ['outer-paper','薄片抵达','调查船在外太阳系发现这张小纸片。远处的蓝色行星衬出它有多小。'],
+ ['foil-field','手穿薄片','封装还在，手指能直接穿过薄片。此时能靠近它，不代表封装消失后也安全。'],
+ ['@flat-earth','地球展开','封装消失后，周围的空间也开始失去一个维度。地核、岩层和冰冻的海洋一同展现在平面上。']
+];
+---
+{id==='split'&&<figure class="lens fleet">
+  <figcaption>两路幸存者分别去了哪里？</figcaption>
+  {survivors.map(([start,ref,name,finish,note])=>{
+    const img=plate(ref);
+    return <button type="button" data-zoom={img.src} data-heading={name} data-info={start+' · '+finish} data-note={note} aria-haspopup="dialog">
+      <span>{start}</span><Icon name="arrow" size={14}/>
+      <img loading="lazy" src={img.thumb} width="66" height="44" alt=""/>
+      <b>{name}</b><span>{finish}</span>
+    </button>
+  })}
+</figure>}
+{id==='shelter'&&<figure class="lens foil-sequence">
+  <figcaption>从一张薄片到一颗行星</figcaption>
+  <div>
+    {unfolding.map(([ref,name,note],i)=>{
+      const img=plate(ref);
+      return <button type="button" data-zoom={img.src} data-heading={name} data-info="二向箔 · 降维过程示意" data-note={note} aria-haspopup="dialog">
+       <img src={img.thumb} width="164" height="110" alt="" loading="lazy"/>
+       <span>{i+1+' · '+name}</span>
+      </button>
+    })}
+  </div>
+</figure>}
+<style>
+ .lens{margin-top:20px;padding-top:14px;border-top:1px solid var(--rule);line-height:1.6;font-size:14px;color:var(--copy)}
+ figcaption{font-size:15px;color:var(--text);margin-bottom:12px}
+ button{text-align:left;cursor:zoom-in}
+ button:hover{color:var(--gold)}
+ img{display:block;object-fit:cover;border-radius:3px}
+ .fleet button{width:100%;display:grid;grid-template-columns:6em 20px minmax(12%,70px) minmax(0,1fr) auto;align-items:center;gap:9px}
+ .fleet button+button{margin-top:10px}
+ .fleet img{width:100%;height:auto;aspect-ratio:3/2}
+ b{font-weight:500;color:var(--ice)}
+ .foil-sequence div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .foil-sequence img{width:100%;height:auto;aspect-ratio:3/2;margin-bottom:6px}
+ @media(max-width:480px), (min-width:801px) and (max-width:1080px){
+   .fleet button{grid-template-columns:5em 15px minmax(38px,16%) minmax(0,1fr);gap:2px 6px}
+   .fleet img,.fleet :global(svg),.fleet button>span:first-child{grid-row:1/3}
+   .fleet button>span:last-child{grid-column:4;color:var(--dim);font-size:12px}
+   .foil-sequence div{gap:7px;font-size:13px}
+ }
+</style>

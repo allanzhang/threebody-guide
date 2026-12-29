@@ -1,4 +1,5 @@
 ---
+import StoryLens from '../components/StoryLens.astro';
 import Linkify from '../components/Linkify.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
@@ -50,11 +51,12 @@ const number = i => String(i+1).padStart(2,'0');
               <h2 id={'title-'+step.id}>{step.question.split(/(?<=，)/).map(part=><span>{part}</span>)}</h2>
               {step.text.map(line=><p><Linkify text={line} figuresOnly/></p>)}
               <p class="result"><Linkify text={step.result} figuresOnly/></p>
+              <StoryLens id={step.id}/>
             </div>
             <StoryDiagram step={step}/>
             <a class="glimpse" href={pageUrl('/concepts/'+step.picture+'/')}>
               <ConceptPicture id={step.picture} thumb decorative/>
-              <span><strong>{conceptById.get(step.picture).name} <Icon name="diagonal" size={14}/></strong>{pictureCaptions[step.picture]}</span>
+              <span><strong>{conceptById.get(step.picture).name} <Icon name="diagonal" size={14}/></strong>{step.id==='contact'?'电波往返用了约八年，单程约四年。光在四年里走过的距离，就是四光年。':pictureCaptions[step.picture]}</span>
             </a>
             <details>
               <summary><Icon name="plus" size={18}/>{prompt}</summary>
@@ -122,9 +124,14 @@ const number = i => String(i+1).padStart(2,'0');
     clearTimeout(saveTimer);
     if (active >= 0) remember('story:'+sections[active].id);
   }
-  function locate(resize = false) {
+  let restoring = start >= 0;
+  function visibleChapter() {
     const edge = nav.getBoundingClientRect().bottom + Math.min(innerHeight * .28, 220);
-    const index = Math.max(0, sections.findLastIndex(s => s.getBoundingClientRect().top < edge));
+    return Math.max(0, sections.findLastIndex(s => s.getBoundingClientRect().top < edge));
+  }
+  function locate(resize = false) {
+    if (restoring) return;
+    const index = visibleChapter();
     if (index === active && !resize) return;
     if (index !== active) {
       clearTimeout(saveTimer);
@@ -140,9 +147,16 @@ const number = i => String(i+1).padStart(2,'0');
     nav.scrollLeft = selected.offsetLeft + (selected.offsetWidth - nav.clientWidth)/2;
     address(index);
   }
-  // 首次进入和刷新时由浏览器完成锚点定位，之后再跟随滚动。
+  // WebKit 刷新时可能先上报页首，再恢复锚点。不要让中间位置把链接和书签改成第一问。
   window.addEventListener('pageshow', e => requestAnimationFrame(() => {
-    if (!e.persisted && start >= 0 && eventId) requestAnimationFrame(() => diagrams[start].reveal());
+    if (restoring && !e.persisted) {
+      const target = sections.findIndex(s => '#'+s.id === location.hash);
+      if (target >= 0 && visibleChapter() !== target) {
+        sections[target].scrollIntoView({block:'start',behavior:'instant'});
+      }
+      if (target === start && eventId) requestAnimationFrame(() => diagrams[start].reveal());
+    }
+    restoring = false;
     locate(true);
   }));
   window.addEventListener('pagehide',savePosition);
