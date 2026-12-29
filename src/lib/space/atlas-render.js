@@ -1,5 +1,6 @@
 import {stage,ice,gold,tau} from './stage.js';
 import {cloudRenderer} from './cloud.js';
+import {threeSuns} from './models.mjs';
 import {ruler,markersFor,insetFor,metric,nearestScale,formatLength,logMin,logMax} from '../atlas.mjs';
 const $=id=>document.getElementById(id);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -143,13 +144,13 @@ function drawTraces(f,s,places,points){
    star(b,24,'#c1957a',.34);c.fillStyle='#02050c';c.beginPath();c.arc(...b.slice(0,2),7,0,tau);c.fill();
  }else if(b&&!(s.noCoordinates&&s.eye!==2)){
    star(b,r*.36,gold,.76);
-   for(const j of [0,1,2])star([b[0]+r*.092*Math.cos(j*2.1+t*.15),b[1]+r*.099*Math.sin(j*2.1+t*.15)],r*.068,j?gold:ice);
  }
  if(a&&s.flat)for(let k=0;k<7;k++)ring(a,r*(.04+.019*k),'#eeb26c8a',.22,-.46);
  if(a&&!s.flat&&!(s.noCoordinates&&s.eye===2))star(a,r*.32,ice);
 }
 export function createSky(base,onTick,onWheel,onZoom){
  const canvas=$('model'),optic=$('optic');
+ const telescope=optic.closest('.telescope');
  let renderer,state,level,marks=[],measure=false,length=0,lastScale=-1;
  let camera=0,from=0,target=0,flight=1,previousModel=null;
  try{renderer=cloudRenderer(canvas)}catch{canvas.hidden=true}
@@ -209,12 +210,20 @@ export function createSky(base,onTick,onWheel,onZoom){
    const {points,boxes}=projection(marks,v=>P(v,level<2&&!state.late?widen:1),w,h,r);
    if(level===1&&!state.late&&id!=='void')drawTraces(f,state,marks,points);
    // 先读完布局再移动所有标签，避免每颗星逐个触发布局计算。
+   const showSuns=['adjacent','trisolaris','triple'].includes(id);
    marks.forEach((mark,k)=>{
      const {id,node,focus}=mark,point=points[k],{x,y}=boxes[k],hue=hueFor(id);
      if(!['three-ruins','flat','flat-earth'].includes(id))star(point,17,hue);
      ring(point,focus?15:8,hue+'bd');
      if(focus)ring(point,22,hue+'68');
      node.style.left=x+'px';node.style.top=y+'px';mark.point=point;
+     if(id==='three'&&showSuns){
+       mark.stars=threeSuns.map((sun,i)=>{
+         const center=P(sun,modelScale);
+         star(center,r*.085,i===1?ice:gold);
+         return {center,radius:clamp(sun[3]*r*modelScale,22,46)};
+       });
+     }
      line([point,[x,y-2]],hue+'86');
    });
  }
@@ -236,6 +245,7 @@ export function createSky(base,onTick,onWheel,onZoom){
    flight=smooth&&!reduced.matches&&Math.abs(from-target)>.08?0:1;
    if(flight===1)camera=target;
    previousModel=null;lastScale=null;
+   hover(null);
    $('markers').replaceChildren();
    marks=measure?[]:markersFor(state,level).map(m=>{
      const zoom=m.id.startsWith('zoom:');
@@ -252,10 +262,35 @@ export function createSky(base,onTick,onWheel,onZoom){
    scope(length);
    lens.request();
  }
- optic.addEventListener('click',e=>{
+ // 选择离按下位置最近的可见标记。沿用文字按钮的行为，局部观察者仍只看当时的记录。
+ function targetAt(e){
+   if(measure||flight!==1||telescope.classList.contains('quiet'))return null;
    const box=optic.getBoundingClientRect();
-   const hit=marks.find(({point:p})=>p&&Math.hypot(e.clientX-box.left-p[0],e.clientY-box.top-p[1])<15);
-   if(hit&&!lens.moved()&&flight===1)hit.node.click();
+   let nearest=Infinity,hit=null;
+   function consider(node,[x,y],radius){
+     const d=Math.hypot(e.clientX-box.left-x,e.clientY-box.top-y);
+     if(d<=radius&&d<nearest){nearest=d;hit=node}
+   }
+   for(const {node,point,focus,stars} of marks){
+     if(point)consider(node,point,focus?26:22);
+     if(stars)for(const {center,radius} of stars)consider(node,center,radius);
+   }
+   return hit;
+ }
+ let hovered=null;
+ function hover(node){
+   if(node===hovered)return;
+   hovered?.classList.remove('pointed');
+   hovered=node;
+   hovered?.classList.add('pointed');
+   optic.classList.toggle('pointed',!!node);
+ }
+ optic.addEventListener('pointermove',e=>{
+   if(e.pointerType==='mouse')hover(e.buttons?null:targetAt(e));
+ });
+ optic.addEventListener('pointerleave',()=>hover(null));
+ optic.addEventListener('click',e=>{
+   if(!lens.moved())targetAt(e)?.click();
  });
  return {...lens,update};
 }

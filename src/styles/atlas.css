@@ -37,7 +37,8 @@
 #signal{border-left:1px solid #edc48785;padding:2px 0 2px 12px;margin:18px 0 0;color:var(--gold);font-size:13px}
 #markers button{position:absolute;font-size:13px;color:var(--text);padding:8px;white-space:nowrap;transform:translate(-50%,-100%);pointer-events:auto}
 #markers button,#markers a{line-height:1.4;text-shadow:1px 1px 4px #000,0 0 6px #000,0 0 14px #000;letter-spacing:.05em;background:radial-gradient(ellipse at center,#02061096 22%,transparent 76%);font-weight:500}
-#markers button:focus-visible,#markers button:hover,#markers a:hover{color:var(--gold)}
+#markers button:focus-visible,#markers button:hover,#markers a:hover,#markers .pointed{color:var(--gold)}
+#optic.pointed{cursor:pointer}
 .cosmos #traces{gap:5px 16px;max-width:440px}
 .cosmos #traces>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .readout{display:flex;align-items:center;gap:24px;font-size:13px;color:var(--dim)}

@@ -4,21 +4,21 @@ import { story } from '../lib/story.mjs';
 const { local = false } = Astro.props;
 // 一列是一个转折。两地同时发生、以及一发一收的事件，共用同一问。
 const stops = [
-  [['1979 年', '红岸回信']],
+  [['1971—1983 年', '红岸通信']],
   [['危机公开前', '智子封锁']],
   [['危机第 3 年', '面壁计划']],
   [['危机第 205 年', '星舰出走']],
-  [['2208 年', '建立威慑'], ['黑暗战役后', '幸存舰远航', 'split']],
-  [['2270 年', '地球失守'], ['同一刻', '两舰反击']],
+  [['2208 年', '建立威慑'], ['继续远航', '蓝色空间号', 'split']],
+  [['2270 年', '广播台被毁'], ['同一刻', '两舰反击']],
   [['2272 年', '收到广播'], ['2270 年', '发出坐标']],
   [['2400 年', '逃离太阳系'], ['2273 年起', '银河纪元', 'broadcast']],
-  [['银河第 409 年', '蓝星相遇']],
+  [['约 2687 年', '蓝星相遇']],
   [['小宇宙中', '归还质量']]
 ];
 ---
 <div class="synopsis">
-  {!local && <p class="lead">叶文洁的一封回信引来了三体舰队。人类分成两支，一支守在太阳系，一支飞向深空。<br/>地球失守后，远航的飞船发出广播，迫使三体人放弃入侵。几百年后，两支人类在蓝星相遇。</p>}
-  <div class="key"><span>留在太阳系</span><span>远航的星舰</span></div>
+  {!local && <p class="lead">三体人急着找新家。地球的第一封信给了他们方向，舰队就此出发。等叶文洁的回信传到三体，他们才算出地球有多远。<br/>迎战时，人类分成两支。一支留守太阳系，另一支驶向深空。几百年后，从太阳系逃出的程心和艾AA，在蓝星遇见了远航舰上的关一帆。</p>}
+  <div class="key"><span>留在太阳系</span><span>远航的星舰</span>{!local&&<small>含全三卷剧透</small>}</div>
   <nav class="starmap" aria-label="故事全貌，含三卷剧透">
     <svg class="wide" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
       <path d="M50 150H350C406 150 394 75 450 75H750C806 75 794 150 850 150H950"/>
@@ -43,12 +43,12 @@ const stops = [
         </a>;
     }))}
   </nav>
-  <p class="hint">虚线连接同一时刻，箭头表示广播的传递方向。点选事件，读它的前因后果。</p>
+  <p class="hint">沿各自的颜色读。虚线两端同时遇袭，箭头是从深空传到地球的广播。{local ? '两线交会在蓝星，程心和艾AA在那里遇见了关一帆。' : '点选事件，读它的前因后果。'}</p>
 </div>
 <style>
   .synopsis { container-type:inline-size; }
   .lead { font-size:clamp(15px,1.18vw,20px); line-height:1.95; color:#d3ddea; text-wrap:pretty; }
-  .key { display:flex; gap:26px; margin-top:24px; font-size:14px; color:var(--copy); }
+  .key { display:flex; flex-wrap:wrap; gap:8px 26px; align-items:center; margin-top:24px; font-size:14px; color:var(--copy); }
   .key span { display:flex; align-items:center; gap:10px; }
   .key span::before { content:""; width:26px; border-top:2px solid var(--gold); }
   .key span+span::before { border-color:var(--ice); }
@@ -88,7 +88,7 @@ const stops = [
     .hint { max-width:32em; margin:auto; text-align:left; }
   }
   @container (max-width:410px) {
-    strong { font-size:clamp(14px,4.5cqw,17px); }
+    strong { font-size:clamp(14px,4.37cqw,17px); }
     small { font-size:12px; }
     .key { gap:15px; font-size:13px; }
     .key span::before { width:18px; }

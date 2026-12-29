@@ -6,7 +6,7 @@ import {cinemaPicture} from '../lib/editorial.mjs';
 import {days,phases} from '../lib/trisolaris.mjs';
 import '../styles/almanac.css';
 const number=n=>String(n+1).padStart(2,'0');
-const caption=i=>i<7?'游戏演绎':i<10?'通信档案':i<13?'两地记录':'后世所知';
+const caption=i=>i<7?'地球 · 汪淼在玩《三体》游戏':i<10?'三体星系 · 通信档案':i<13?'两地记录':'后世所知';
 const reference=e=>{
  const i=chapters.findIndex(c=>c.events.includes(e));
  if(i<0)throw Error('未收录的事件 '+e);
@@ -36,10 +36,10 @@ const reference=e=>{
          const [href,label]=reference(event);
          return <article data-age-label={days[i].group} data-day={id} data-still={cinemaPicture(scene)} data-scene-id={scene} data-start={start} data-end={end} hidden={i!==0}>
           <h2>{title}</h2>
-          <small>{caption(i)}　/　{stamp}</small>
+          <small>{caption(i)} <span> / {stamp}</span></small>
           <p class="experience">{voice}</p><p class="evidence">{record}</p>
           <nav class="day-links">
-            <a href={pageUrl(href)}>{label} ↗</a>
+            <a href={pageUrl(href)}>读{label} ↗</a>
             <a href={pageUrl('/scenes/?scene='+scene+'&t='+Math.round(start*1000))}>对应镜头 ↗</a>
             <a href={pageUrl('/timeline/#'+event)} title={eventById.get(event).title}>相关事件 ↗</a>
           </nav>
@@ -66,7 +66,8 @@ const reference=e=>{
  <div>
   <span>阅读这条历史</span>
   <h2>谁记得那次日落？</h2>
-  <p>前七段沿汪淼在游戏里看见的次序，随后转向三体一方的通信记录。最后两个时刻，只能从人类留下的见闻回望。切换到“原著依据”可以查证每一段。第一人称是本站对处境的想象。</p>
+  <p>前七段里，汪淼人在地球。游戏借朝歌、周文王和墨子，向他演示三颗太阳下的生存困境。直到“监听”，镜头才转到四光年外，回看地球来信的那一天。第一人称是本站对处境的想象。</p>
+  <a class="more" href={pageUrl('/story/#contact')}>谁发来了这封信？回到红岸 <Icon name="arrow" size={17}/></a><br/>
   <a class="more" href={pageUrl('/cosmos/?route=11&eye=2&event=listener-room&follow=1')}>接入三体监听网 <Icon name="arrow" size={17}/></a>
  </div>
  <div><dl>

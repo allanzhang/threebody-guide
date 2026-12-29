@@ -20,7 +20,7 @@ const paths=[
  ['为什么逃离战场的船还会相互开火？','两条航线都失去了稳定补给。每艘船都需要别船的燃料和零件，也知道对方会作出同样的计算。','zhang-beihai-escape cygnus stellar-vote dark-battle ultimate vacuum bronze-quantum two-survivors'],
  ['不能发信，怎样威慑三体世界？','水滴封住无线电，罗辑却能用尘埃改变太阳的亮度。只要维持信号中断，远方就可能读出坐标。','solar-jam snow-engineering oil life-switch luo-ji-deterrence deterrence-era-peace'],
  ['为什么只有一支星舰回家？','青铜时代号回到地球后面对审判，船员把消息传给了蓝色空间号。后者没有掉头，追捕延伸到太阳系外。','bronze-home bronze-trial schneider-warning chase'],
- ['地球失守，深空为什么还能反击？','交接发生在地球。远方的两艘船在同一个十分钟遭遇袭击，借四维碎块反击，保住了最后一座广播台。','old-listener deterrence-grid cultural-mirror wade-shot candidates sword-election handover-clock deterrence-failure hunter four-d-fragment ballot broadcast-of-coordinates'],
+ ['地球的广播台被毁，深空为什么还能反击？','交接发生在地球。远方的两艘船在同一个十分钟遭遇袭击，借四维碎块反击，保住了最后一座广播台。','old-listener deterrence-grid cultural-mirror wade-shot candidates sword-election handover-clock deterrence-failure hunter four-d-fragment ballot broadcast-of-coordinates'],
  ['为什么澳大利亚的人晚了两年才知道？','引力波从两艘船的位置出发，在太空中传播。地球还没有收到消息时，迁徙仍在继续。','lost-world australia fraisse resistance blindness broadcast-of-coordinates message-arrives sight'],
  ['广播救了谁，又暴露了谁？','广播迫使舰队改变航向，也把三体的位置交给了陌生文明。曾与三体通信的太阳系同样危险。','broadcast-of-coordinates second-armada message-arrives light-hit trisolaris-destroyed tea safe-message'],
  ['童话里藏着哪几条出路？','画像提示维度的变化，肥皂船暗示推进方式，转动的伞让人想到速度上限。人类把线索拼成了不同的生存方案。','reunion lamps fairy-tales painting sailor deep-prince decode three-paths'],

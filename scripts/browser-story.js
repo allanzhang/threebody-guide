@@ -44,8 +44,10 @@ async page => {
     await page.keyboard.press('Escape');
     await page.reload();
     await active('handover');
-    await click('#handover summary');
-    check((await find('#handover details p').innerText()).includes('君士坦丁堡'), '直接定位、重载和展开跨卷伏笔');
+    await click('#handover summary:has-text("四光年")');
+    check((await find('#handover details[open] p').innerText()).includes('即时通信')&&(await find('#handover .caption').innerText()).includes('五个月'),'地球能即时联络，深空按提前下达的命令行动');
+    await click('#handover summary:has-text("1453")');
+    check((await find('#handover details:has-text("1453") p').innerText()).includes('君士坦丁堡'), '直接定位、重载和展开跨卷伏笔');
     const targets = await find('a[data-moment]').evaluateAll(links => links.map(a=>[a.hash,a.closest('section').id]));
     await click('#handover a[data-moment="four-d-fragment"]');
     check(await find('#handover a[aria-expanded=true]').count()===2 && (await find('#handover .note:visible').innerText()).includes('624'), '同一段 624 秒就地对读');
@@ -63,6 +65,7 @@ async page => {
     await active('handover');
     await click('#handover .next');
     await active('broadcast');
+    check(await find('#broadcast .parallel-years').isVisible()&&!(await find('#broadcast details[open]').count()),'无需展开问答即可对照两地纪年');
     await click('#broadcast summary');
     await click('#broadcast .parallel-years .ongoing');
     await show('#era-era-galaxy');

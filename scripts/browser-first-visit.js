@@ -70,8 +70,48 @@ async page=>{
    await show('#contact .lane');
    check(await page.locator('.story-diagram header .lane img').count()===20,'十问配有 20 个可放大的对照画面');
    await look('#contact .lane.right',/四光年/);
+   await look('#wall .staircase button:first-child',/DX3906/);
+   await look('#wall .staircase button:last-child',/云天明/);
    await look('#split .fleet button',/蓝色空间号/);
+   await look('#handover .pursuit button:last-child',/万有引力号/);
    await look('#shelter .foil-sequence button:last-child',/地核/);
+   await click('#shelter .asks summary');
+   check((await loc('#shelter details[open] p').innerText()).includes('星环号'),'掩体失效时可就地查看星环号的来历');
+   const portrait=async (s,name,pattern)=>{
+     await click(s);
+     await show('#quick-view[open]');
+     await loc('#quick-view img').evaluate(img=>img.decode());
+     check(await loc('#quick-heading').innerText()===name&&
+       pattern.test(await loc('#quick-note').innerText())&&
+       (await loc('#quick-view a').getAttribute('href')).includes('/characters/'),
+       name+'的身份与此刻的故事相符');
+     await click('#quick-view .actions button');
+   };
+   await portrait('#handover .narrative [data-heading="程心"]','程心',/冬眠/);
+   await portrait('#voyage .narrative [data-heading="关一帆"]','关一帆',/万有引力号/);
+   await page.goto(base+'timeline/#blindness');
+   await portrait('#blindness .event-content p .inline-link[data-heading="人形智子"]','人形智子',/机器人/);
+   await page.goto(base+'trisolaris/?turn=water&read=source&t=540');
+   await show('.with-record [data-day="water"] .evidence');
+   const moments=await page.evaluate(()=>{
+     const forward=document.querySelector('#turn-ahead'),stops=[];
+     for(const tab of document.querySelectorAll('[data-voice]')){
+       tab.click();
+       const positions=[];
+       for(const b of document.querySelectorAll('#seasons button')){
+         b.click();
+         const row=document.querySelector('article[data-day]:not([hidden])');
+         const rect=forward.getBoundingClientRect(),top=rect.top+window.scrollY;
+         if(rect.width<40||rect.top-row.querySelector('.day-links').getBoundingClientRect().bottom<12)throw Error('翻页键紧贴章节入口');
+         if(row.dataset.ageLabel==='0'&&!row.querySelector('small').textContent.includes('汪淼在玩'))throw Error('游戏背景缺失');
+         positions.push(top);
+       }
+       if(Math.max(...positions)-Math.min(...positions)>1)throw Error('换幕时翻页键移动');
+       stops.push(positions.length);
+     }
+     return stops;
+   });
+   check(moments.length===2&&moments.every(n=>n===15),'三体文明史两个视角均分清游戏与记录，手机翻页键固定在同一位置');
    // 模拟刷新时浏览器在首帧暂报页首，链接仍指向读者选中的第六问。
    await page.addInitScript(()=>{
      if(location.hash==='#handover')window.addEventListener('pageshow',()=>window.scrollTo(0,0),{once:true});

@@ -1,9 +1,8 @@
 ---
 import {scenes as readingScenes} from '../lib/reader-scenes.mjs';
-import {guides,readerTokens} from '../lib/reader-glossary.mjs';
+import {guides,readerTokens,fullReaderTokens} from '../lib/reader-glossary.mjs';
 import {readerNotes} from '../lib/reader-notes.mjs';
 import {partPlate,thumbFor} from '../lib/plates.mjs';
-import {tokenize} from '../lib/terms.mjs';
 import Base from '../layouts/Base.astro';
 import {chapters,books,pageUrl,eventById,characterById,conceptById,archives,categories} from '../lib/data.mjs';
 import {sceneFor} from '../lib/chronology.mjs';
@@ -24,7 +23,7 @@ const rows=chapters.map((part,index)=>{
  const {src,thumb}=partPlate(index);
  const picture={src,thumb,note:readerNotes[index]};
  const fields=['text','detail','reading'];
- const tokens=fields.map(k=>tokenize(part[k],[],true));
+ const tokens=fields.map(k=>fullReaderTokens(part[k],index+1));
  const seen=new Set();
  const local=fields.map(k=>readerTokens(part[k],index+1,seen));
  const notes=[...new Set(part.events.flatMap(id=>relatedReadings('events',id)))].filter(r=>r.bookId===part.bookId);

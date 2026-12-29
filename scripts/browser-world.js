@@ -92,6 +92,26 @@ async page => {
       });
       check(unique===total,'独立观察记录 '+eye+' · '+total);
     }
+    // 点击三体最左边的恒星本身。刻意避开星系标签和中心圆环。
+    for(const eye of [2,0]){
+      await open('cosmos/?event=solar-amplifier-launch&depth=1&eye='+eye);
+      await show('#markers :text-is("三体星系")');
+      const lens=loc('#optic');
+      await lens.scrollIntoViewIfNeeded();
+      const {x,y,width:w,height:h}=await lens.boundingBox();
+      const r=Math.min(w,h)*.415*Math.min(1.33,Math.max(1,w/h*.74))/1.011;
+      const u=x+w/2+.52*r,v=y+h/2-.21*r;
+      await page.mouse.move(u,v);
+      await show('#optic.pointed');
+      check(await text('#markers .pointed')==='三体星系','悬停在恒星上高亮档案入口 · '+eye);
+      await page.mouse.click(u,v);
+      if(eye){
+        check((await text('#scale-note')).includes('切回全知')&&!await loc('#markers a').count(),'局部视角点星体只显示当前记录');
+      }else{
+        await page.waitForURL(base+'archives/three/');
+        check(page.url()===base+'archives/three/','直接点击恒星进入三体星系档案');
+      }
+    }
     await open('cosmos/?route=12&event=sophon-thread');
     check(await loc('[data-sky]').getAttribute('data-lens')==='5','微观起点');
     await loc('#time').press('End');

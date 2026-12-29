@@ -30,6 +30,7 @@ function prose(paragraph,parts){
    const a=document.createElement('a');a.href=t.href;a.className='inline-link';a.textContent=t.word;
    Object.assign(a.dataset,{zoom:t.image,heading:t.name,info:t.info,note:t.note});
    a.setAttribute('aria-haspopup','dialog');
+   if(t.person)a.dataset.portrait='true';
    return a;
  }));
 }

@@ -8,7 +8,8 @@ import StoryMap from '../components/StoryMap.astro';
 import ParallelYears from '../components/ParallelYears.astro';
 import ConceptPicture from '../components/ConceptPicture.astro';
 import { pageUrl, conceptById, pictureCaptions } from '../lib/data.mjs';
-import { story } from '../lib/story.mjs';
+import { story, volumesFor } from '../lib/story.mjs';
+import { storyTerms } from '../lib/story-terms.mjs';
 import { artwork } from '../lib/editorial.mjs';
 const number = i => String(i+1).padStart(2,'0');
 ---
@@ -41,29 +42,40 @@ const number = i => String(i+1).padStart(2,'0');
     </dialog>
     {story.map((step,i) => {
       const next = story[i+1];
-      const [prompt,answer,link,action] = step.more;
+      const seen = new Set();
+      const paragraphs = [...step.text, step.result].map(text=>storyTerms(step, text, seen));
+      const questions = [step.more,...(step.further || [])];
       return (
         <section id={step.id} class="chapter" aria-labelledby={'title-'+step.id}>
           <img class="backdrop" src={artwork(step.art)} alt="" loading={i===0?'eager':'lazy'} width="1672" height="941"/>
           <div class="spread wrap">
             <div class="narrative">
-              <div class="dateline"><span>{number(i)} <i>/ {story.length}</i></span> {step.when}</div>
+              <div class="dateline">
+                <span>{number(i)} <i>/ {story.length}</i></span>
+                <div class="period">
+                  <b>{volumesFor(step).map(book=>'《'+book.title+'》').join('与')}</b>
+                  {step.when}
+                </div>
+              </div>
               <h2 id={'title-'+step.id}>{step.question.split(/(?<=，)/).map(part=><span>{part}</span>)}</h2>
-              {step.text.map(line=><p><Linkify text={line} figuresOnly/></p>)}
-              <p class="result"><Linkify text={step.result} figuresOnly/></p>
+              {paragraphs.map((tokens,n)=><p class:list={{result:n===step.text.length}}><Linkify tokens={tokens}/></p>)}
               <StoryLens id={step.id}/>
+              {step.id==='broadcast' && <ParallelYears/>}
             </div>
             <StoryDiagram step={step}/>
             <a class="glimpse" href={pageUrl('/concepts/'+step.picture+'/')}>
               <ConceptPicture id={step.picture} thumb decorative/>
               <span><strong>{conceptById.get(step.picture).name} <Icon name="diagonal" size={14}/></strong>{step.id==='contact'?'电波往返用了约八年，单程约四年。光在四年里走过的距离，就是四光年。':pictureCaptions[step.picture]}</span>
             </a>
-            <details>
-              <summary><Icon name="plus" size={18}/>{prompt}</summary>
-              <p><Linkify text={answer} figuresOnly/></p>
-              {step.id==='broadcast' && <ParallelYears/>}
-              <a class="more" href={pageUrl(link)}>{action} <Icon name="diagonal" size={16}/></a>
-            </details>
+            <div class="asks">
+              {questions.map(([prompt,answer,link,action])=>
+                <details>
+                  <summary><Icon name="plus" size={18}/>{prompt}</summary>
+                  <p><Linkify text={answer} figuresOnly/></p>
+                  <a class="more" href={pageUrl(link)}>{action} <Icon name="diagonal" size={16}/></a>
+                </details>
+              )}
+            </div>
             <div class="advance">
               {i===0 && <a class="warning" href={pageUrl('/reader/')}>含全三卷剧透，切换到防剧透阅读</a>}
               {next ? <a class="next" href={'#'+next.id}>
@@ -187,6 +199,8 @@ const number = i => String(i+1).padStart(2,'0');
   .chapter::before { content:""; z-index:-1; background:linear-gradient(0deg,var(--night),transparent 25% 79%,var(--night)),linear-gradient(90deg,var(--night) 3%,#040910e8 35%,#04091085 68%,#040910b8); }
   .spread { display:grid; grid-template-columns:48% 44%; justify-content:space-between; align-items:start; row-gap:18px; }
   .dateline { display:flex; gap:20px; align-items:center; color:var(--gold); font-size:clamp(13px,1.02vw,17px); letter-spacing:.06em; }
+  .period { display:flex; flex-wrap:wrap; align-items:center; gap:5px 12px; }
+  .period b { font-weight:400; color:var(--copy); margin-inline-start:-.45em; }
   .dateline span { flex:none; font:400 clamp(22px,1.78vw,31px) var(--editor); letter-spacing:.02em; }
   .dateline i { font:400 14px var(--latin); color:var(--dim); }
   h2 { margin:16px 0 23px; font:600 clamp(30px,2.8vw,50px)/1.42 var(--serif); letter-spacing:.025em; }
@@ -198,13 +212,15 @@ const number = i => String(i+1).padStart(2,'0');
   .glimpse strong { display:flex; align-items:center; gap:6px; margin-bottom:4px; font-size:16px; font-weight:500; color:var(--text); }
   .glimpse:hover strong { color:var(--gold); }
   .glimpse :global(.concept-picture) { border-radius:3px; }
-  details { grid-column:1; font-size:15px; }
-  summary { display:flex; gap:10px; align-items:center; color:var(--ice); padding-block:9px; width:fit-content; }
+  .asks { grid-column:1; font-size:15px; }
+  details+details { border-top:1px solid var(--rule); }
+  details[open] { padding-bottom:10px; }
+  summary { display:flex; gap:10px; align-items:center; color:var(--ice); min-height:44px; padding-block:9px; width:fit-content; }
   summary:hover { color:var(--text); }
   details[open] summary :global(.icon) { transform:rotate(45deg); }
   details p { margin:4px 0 10px; color:var(--copy); line-height:1.95; }
   details .more { color:var(--ice); }
-  details :global(.parallel-years) { margin-block:18px; }
+  .narrative :global(.parallel-years) { margin-top:22px; }
   .advance { display:flex; grid-column:1/-1; justify-content:space-between; align-items:center; gap:14px; padding-top:20px; margin-top:8px; border-top:1px solid var(--rule); }
   .next { margin-left:auto; display:flex; gap:12px; align-items:center; font:600 clamp(17px,1.34vw,24px)/1.52 var(--serif); }
   .warning,.next small { color:var(--dim); font:400 13px/1.65 var(--sans); white-space:nowrap; }
@@ -242,6 +258,6 @@ const number = i => String(i+1).padStart(2,'0');
     .next { width:100%; margin:0; gap:9px; font-size:17px; }
     .next :global(.icon) { margin-left:auto; }
   }
-  .chapter :global(.inline-link){color:inherit;text-decoration-style:dotted;text-decoration-color:#a4d2f4a1}
+  .chapter :global(.inline-link){color:inherit;text-decoration-style:dotted;text-decoration-color:#a4d2f4a1;white-space:nowrap}
   .chapter :global(.inline-link:hover){color:var(--ice)}
 </style>

@@ -1,4 +1,5 @@
 import {characters} from './data.mjs';
+import {tokenize} from './terms.mjs';
 import {plate,thumbFor} from './plates.mjs';
 
 // 第一个数字是最早可读段落。同一名字可在不同阶段透露不同信息。
@@ -116,6 +117,14 @@ export const guides=entries.map(([from,alias,ref,note,until=Infinity])=>{
 });
 const patterns=[...new Set(guides.flatMap(g=>g.words))].sort((a,b)=>b.length-a.length);
 const pattern=new RegExp(patterns.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gu');
+// 关掉防剧透后仍按当前场景区分干扰实验的质子和在地面说话的机器人。
+export function fullReaderTokens(text,part){
+  const speaker=guides.findLast(g=>g.from<=part&&part<=g.until&&g.words.includes('智子'));
+  const tokens=tokenize(text,[],true);
+  if(speaker?.name!=='人形智子')return tokens;
+  const person=tokenize(speaker.name)[0];
+  return tokens.map(t=>t.word==='智子'?{...person,word:t.word,note:speaker.note}:t);
+}
 export function readerTokens(text,part,seen=new Set()){
   const result=[];
   let cursor=0;

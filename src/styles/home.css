@@ -92,13 +92,18 @@
  .cinema-clips{grid-template-columns:repeat(2,1fr)}
  .cinema-clips a{min-height:48vw}
 }
-.ways-in{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:18px 0 32px}
+.ways-in{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:clamp(30px,3.8vw,64px) 0 32px}
 .ways-in a{display:flex;align-items:center;gap:22px}
 .ways-in img{width:31%;height:auto;aspect-ratio:1.44;object-fit:cover;border-radius:3px}
 .ways-in small{font-size:13px;color:var(--gold)}
 .ways-in h3{font:600 clamp(18px,1.57vw,27px)/1.55 var(--serif);margin:6px 0 4px}
 .ways-in a:hover h3{color:var(--ice)}
 .ways-in p{font-size:15px;color:var(--copy)}
-#overview #questions{margin-bottom:38px}
+#overview .section-head{flex-wrap:wrap;gap:9px 18px}
+@media(max-width:370px){
+  #overview .section-head h2{font-size:21px}
+  #overview .section-head .more{font-size:12px}
+  #overview .section-head{column-gap:5px}
+}
 @media(max-width:960px){.ways-in{grid-template-columns:1fr;gap:22px}.ways-in img{max-width:190px}}
 @media(max-width:540px){.ways-in a{display:block}.ways-in img{float:left;margin:3px 12px 9px 0}.ways-in small{font-size:11px}.ways-in p{font-size:14px;clear:left}}

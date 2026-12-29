@@ -16,6 +16,9 @@ const tau = 2*PI;
 const gold=[1,.62,.23], amber=[1,.36,.095], red=[1,.12,.07], hot=[1,.88,.67];
 const ice=[.55,.83,1], blue=[.14,.48,1], cyan=[.2,.92,1], snow=[.94,.97,1];
 const violet=[.53,.34,1], pale=[.43,.66,1];
+// 星图的光点、点云和点击区域共用三个恒星中心。坐标为场景示意。
+export const threeSuns=[[.72,.38,.1,.155,amber],[.95,.18,0,.08,ice],[.52,.21,-.1,.052,gold]];
+const neighbours=[[-.81,-.31,0,.064,cyan],...threeSuns];
 
 // 各站在独立的局部坐标系构造。点的位置是示意，精确的量纲换算交给页面标尺。
 export function makeModel(id,count) {
@@ -259,14 +262,12 @@ export function makeModel(id,count) {
       }
     },
     adjacent(i) {
-      const [x,y,z,r,c]=[[-.81,-.31,0,.064,cyan],[.72,.38,.1,.155,amber],[.95,.18,0,.08,ice],[.52,.21,-.1,.052,gold]][i%4];
-      cluster(x,y,z,r,c);
+      cluster(...neighbours[i%4]);
     },
     void() {dot(0,0,0,blue,0)},
     lone() { cluster(-.81,-.31,0,.085,cyan); },
     triple(i) {
-      const [x,y,z,r,c]=[[.72,.38,.1,.155,amber],[.95,.18,0,.08,ice],[.52,.21,-.1,.052,gold]][i%3];
-      cluster(x,y,z,r,c);
+      cluster(...threeSuns[i%3]);
     },
     remnants(i) {
       if(i%4===0)cluster(-.81,-.31,0,.064,cyan);
@@ -285,8 +286,7 @@ export function makeModel(id,count) {
         const h=normal()*.014*cos(t*PI);
         dot(t*1.60,h+.62*t,h,rand()<.25?ice:blue,.085+rand()*.23);
       } else {
-        const [x,y,z,r,c]=[[-.81,-.31,0,.064,cyan],[.72,.38,.1,.155,amber],[.95,.18,0,.08,ice],[.52,.21,-.1,.052,gold]][i%4];
-        cluster(x,y,z,r,c);
+        cluster(...neighbours[i%4]);
       }
     },
     dx3906(i){

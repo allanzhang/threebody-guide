@@ -1,5 +1,5 @@
 ---
 import {tokenize} from '../lib/terms.mjs';
-const {text='',exclude=[],figuresOnly=false}=Astro.props;
+const {text='',exclude=[],figuresOnly=false,tokens}=Astro.props;
 ---
-{tokenize(text,exclude,figuresOnly).map(t=>typeof t==='string'?t:<a class="inline-link" href={t.href} data-zoom={t.image} data-heading={t.name} data-info={t.info} data-note={t.note} data-portrait={t.person} aria-haspopup={t.image?'dialog':undefined} title={t.image?'看图了解'+t.name:undefined}>{t.word}</a>)}
+{(tokens ?? tokenize(text,exclude,figuresOnly)).map(t=>typeof t==='string'?t:<a class="inline-link" href={t.href} data-zoom={t.image} data-heading={t.name} data-info={t.info} data-note={t.note} data-portrait={t.person} aria-haspopup={t.image?'dialog':undefined} title={t.image?'看图了解'+t.name:undefined}>{t.word}</a>)}

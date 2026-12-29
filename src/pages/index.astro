@@ -31,8 +31,9 @@ const people = characters.filter(c=>c.isCore).sort((a,b)=>a.portraitIndex-b.port
   <section id="overview" class="wrap section">
     <div class="section-head">
       <h2>故事的来龙去脉</h2>
-      <a class="more" href={pageUrl('/story/')}>从头读 <Icon name="arrow" size={17}/></a>
+      <a class="more" href={pageUrl('/story/')}>从红岸读起 <Icon name="arrow" size={17}/></a>
     </div>
+    <StoryMap/>
     <div class="ways-in">
       <a href={pageUrl('/reader/?part=1')}><img src={pageUrl('/plates/small/negative.webp')} width="170" height="113" loading="lazy" alt="汪淼检查底片"/>
         <div><small>跟着小说读 · 逐段解锁</small><h3>科学家接连离世，为什么找上汪淼？</h3><p>先跟着一位纳米材料专家查案，再从一位母亲的回忆里追到几十年前。</p></div></a>
@@ -40,7 +41,6 @@ const people = characters.filter(c=>c.isCore).sort((a,b)=>a.portraitIndex-b.port
         <div><small>按前因后果读 · 含全三卷剧透</small><h3>为什么不能回信？</h3><p>从叶文洁的选择开始，用十个问题串起两个世界的命运。</p></div></a>
     </div>
     <Questions/>
-    <StoryMap/>
   </section>
   <section class="wrap section trilogy" id="books">
     <div class="section-head">
