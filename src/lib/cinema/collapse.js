@@ -1,9 +1,11 @@
 import * as T from 'three';
 import {V,add,group,mesh,block,sphere,pipe,hoop,beam,lit,plated,batches,orbit,halo,glint,planet,star,ship,cloud,glass,
- TAU,blue,pearl,amber,teal,rng,step,pulse,mix,sin,cos,min,max,abs,sqrt,color,line,replaceLine} from './props.js';
+ TAU,blue,pearl,amber,teal,rng,step,pulse,mix,sin,cos,min,max,abs,sqrt,color,line} from './props.js';
 import {ridge,haze,sea} from './landscape.js';
-import {stone} from './surfaces.js';
-import {hypercube} from '../space/tableaux.js';
+import {instrument,web,darkDomain as wake} from './cosmos.js';
+import {gravityGarden,surge,chronometer} from './life.js';
+import {atmosphere} from './atmosphere.js';
+import {stone,scrollMap,weather} from './surfaces.js';
 
 function fable({root,key}){
  const rand=rng(51);
@@ -13,6 +15,8 @@ function fable({root,key}){
  const water=sea(root,-1.19,0x09485b,0xffda99);
  const moon=planet(root,2.37,4,0xffedc5,3.43,3.67,-14,[.31,.77,.61]);
  halo(root,0xffda98,12,.65,3.43,3.67,-14);
+ const air=atmosphere(root,moon,0x618e9d,0x142238,.67);
+ const crest=surge(root);
  const boat=group(root,0,-1.23,0);
  const wood=lit(0x925132,0xe3be85,12);
  const hull=pipe(boat,1.15,.89,.46,wood,0,.14);hull.scale.z=.37;
@@ -35,7 +39,7 @@ function fable({root,key}){
  pipe(parasol,.014,.014,1.2,wood,0,.6);
  const cap=group(parasol,0,1.23);cap.rotation.z=-.23;
  const silk=lit(0x17283e,0xedb760,45);
- const canopy=mesh(cap,new T.ConeGeometry(.74,.28,12,1,true),silk);
+ mesh(cap,new T.ConeGeometry(.74,.28,12,1,true),silk);
  for(let k=0;k<12;k++){
    const a=TAU*k/12;
    line(cap,[[0,.15,0],[.75*sin(a),-.145,.75*cos(a)]],0xffcf6f,.99);
@@ -43,21 +47,18 @@ function fable({root,key}){
  }
  const bubbles=Array.from({length:24},(_,i)=>{
    const g=group(root);const r=.048+rand()**2*.39;
-   const bubble=mesh(g,new T.SphereGeometry(r,30,20),glass(i%2?teal:0xf6b0ed,.68,1.2));
+   mesh(g,new T.SphereGeometry(r,30,20),glass(i%2?teal:0xf6b0ed,.68,1.2));
    halo(g,pearl,r*.63,1.25,-r*.64,r*.47,r*.62);
    return {g,anchor:[(rand()-.5)*11,-2+rand()*5,(rand()-.62)*6]};
  });
  const paper=group(root);
  const scroll=mesh(paper,new T.PlaneGeometry(1.94,2.52,8,15),lit(0xffedae,0xeac887,16,0x52390d));
  for(const side of [-1,1])pipe(paper,.125,.125,2.64,lit(0xf1d492),side*.96);
- const ink=lit(0x373645);
- batches(paper,new T.BoxGeometry(.88,.012,.016),ink,49,(o,i)=>{
-   o.position.set(.18*cos(i)*rand(),-.98+i*.039,.012);
-   o.scale.x=.47+rand();o.rotation.z=.23*sin(i*.28);
- });
+ scroll.material.map=scrollMap();
+ scroll.material.emissive.setHex(0x221804);
  return {animate(p,alt){
-   const q=step(.03,.38,p),x=-1.21+2.6*p;
-   paper.position.set(-.66-5*q,.2+4*q,3.12);
+   const q=step(.105,.283,p),x=-1.21+2.6*p;
+   paper.position.set(-.99-5*q,.039+4*q,3.12);
    paper.rotation.set(.12,-.57,p*1.67-.23);
    boat.position.set(x,-1.18+.046*sin(p*21),-.35-.61*p);
    boat.rotation.set(.012*sin(p*19),-.26+.4*p,.058*sin(p*19));
@@ -66,6 +67,7 @@ function fable({root,key}){
    bubbles.forEach(({g,anchor:[a,b,c]},i)=>{
     g.position.set(a+sin(1.7*p+i),b+p*2.2,c);g.scale.setScalar(.25+.75*step(.12,.54,p));
    });
+   crest(p,boat);air.time.value=p;
    water(p,x-.7);moon.rotation.y=.02*p;
    return alt?{from:[4.62,3.32,5.54],at:[x,-.39,0],fov:46}:
      {from:[-1.31+3.57*p,.13+.41*p,8.1-2.37*p],at:[x*.75,.28,-.34],fov:43,roll:.038*sin(4*p)};
@@ -119,11 +121,22 @@ function shelter({root,key}){
    o.rotation.z=a;o.position.set(r*cos(a),r*sin(a),z+.039*(Math.floor(i/placements.length)-1));
    return i%3?amber:blue;
  });
+ // Green belts, station platforms and a maintenance train along the rotating wall.
+ batches(colony,new T.BoxGeometry(.042,.16,8.48),lit(0x397451,0x5aae81,14,0x0a2513),12,(o,i)=>{
+   const a=TAU*i/12;o.rotation.z=a;o.position.set(2.096*cos(a),2.096*sin(a),0);
+ });
+ const train=batches(colony,new T.BoxGeometry(.084,.146,.214),plated(0xff9e3c),14,(o,i)=>{
+   o.position.set(0,-1.72,1.56-.239*i);
+ });
+ batches(train,new T.BoxGeometry(.041,.012,.119),beam(pearl,2.43),14,(o,i)=>{
+   o.position.set(0,-1.642,1.56-.239*i);
+ });
  const ferry=ship(colony,-.77,-.33,4.92,.28);ferry.rotation.y=1.571;
  return {animate(p,alt){
    const q=step(.28,.86,p);
    colony.rotation.set(.05+.04*p,-.21+.21*q,p*.6-.14);
    giant.rotation.y=-.16+p*.09;
+   train.position.z=3.35-5.89*p;
    ferry.position.z=5.86-8.2*p;
    sun.scale.setScalar(1-.71*q);
    return alt?{from:[-5.1,3.82,9.75-p*2.65],at:[.42,0,0],roll:-.12+p*.08,fov:53}:
@@ -144,18 +157,19 @@ function strands(root,n,seed=63){
    const d=(rand()+rand()-1)*(.42+rand()*.71);
    return [v.x+d,v.y+w*curve+rand()*.46-.23,v.z+cos(w)*d,rand()<.56?blue:amber,.23+rand()**6*2.98];
  },.72,.063);
- const haloLayer=cloud(net,knots.length,i=>[...knots[i].toArray(),i%3?blue:amber,1.09],.72,.91);
+ cloud(net,knots.length,i=>[...knots[i].toArray(),i%3?blue:amber,1.09],.72,.91);
  return net;
 }
 
 function cleaner({root}){
  const rand=rng(905);
+ const iris=instrument(root);
  const chart=strands(root,21860);
  const screen=group(root);
  const bronze=plated(0x745d4e,0xf0a36d,42);
  for(let i=0;i<7;i++){
    const r=3.56+.085*i;
-   const base=hoop(screen,r,i%3===0?.079:.019,i%2?bronze:beam(amber,1.08));
+   const base=hoop(screen,r,i%3===0?.079:.019,i%2?bronze:beam(amber,.54));
    base.rotation.x=.14+.012*i;
  }
  batches(screen,new T.BoxGeometry(.067,.015,.17),beam(0xffd384,1.13),482,(o,i)=>{
@@ -163,7 +177,7 @@ function cleaner({root}){
     o.position.set(r*cos(a),r*sin(a),.07);
     o.rotation.z=a;o.scale.x=i%7===0?4:.72;
  });
- const lens=mesh(screen,new T.SphereGeometry(3.33,84,38),glass(0xff9f45,.37,3.6));
+ const lens=mesh(screen,new T.SphereGeometry(3.33,84,38),glass(0x886552,.19,4.8));
  lens.scale.z=.39;
  const sol=star(root,.41,amber,1.24,.38,0);
  const dead=glint(root,-1.79,-.36,.02,blue,.66);
@@ -182,15 +196,13 @@ function cleaner({root}){
    return {ball,ray};
  });
  const cursor=group(screen);
- hoop(cursor,.84,.018,beam(teal,2.49));
+ hoop(cursor,.84,.006,beam(teal,.68,.64));
  for(let k=0;k<4;k++){
    const a=k*1.571;
    line(cursor,[[.66*cos(a),.66*sin(a),0],[1.07*cos(a),1.07*sin(a),0]],teal,.96);
  }
- const tool=mesh(root,new T.PlaneGeometry(.63,.98),beam(pearl,2.6,.88),-1.41,.17,1.87);
- const gleam=glint(root,-1.42,.17,1.89,blue,.85);
  return {animate(p,alt){
-   const q=step(.26,.72,p),claim=step(.69,.84,p);
+   const q=step(.26,.72,p),claim=step(.633,.762,p);
    waves.forEach(({ray,ball},i)=>{
      const f=step(i*.11,.32+i*.11,p),k=i%2?1-f:f;
      ball.position.copy(V(...wires[0])).lerp(V(...wires[1]),k);
@@ -204,31 +216,34 @@ function cleaner({root}){
    cursor.position.set(-1.79+3.02*q,-.32+.53*q,.51);
    cursor.scale.setScalar(.87+q);cursor.rotation.z=1.31*p;
    chart.rotation.y=.26*p;dead.scale.setScalar(.9-q*.61);sol.rotation.z=p;
-   tool.scale.setScalar(.001+claim);tool.rotation.set(.21,.71-.43*claim,-.36);gleam.scale.setScalar(claim);
+   iris(p,claim);cursor.visible=p<.64;
    return alt?{from:[-4.73,3.8,7.34],at:[.4,0,0],roll:p*.18,fov:48}:
-    {from:[1.68-2.4*p,1.69-1.43*p,11.83-p*3.63],at:[q*.43,0,0],roll:.04,offset:.055};
+    {from:[1.68-2.4*p,1.12-.98*p,9.73-p*2.38],at:[q*.43,0,0],roll:.04,offset:.055};
  }};
 }
 
 function imprint(parent,r,tone,kind){
  // Show interior rings on a newly exposed sheet, instead of scaling a photograph of the surface.
  const ink=new T.ShaderMaterial({
-  uniforms:{tint:{value:color(tone)},ocean:{value:+(kind===1)},body:{value:kind}},side:T.DoubleSide,
+  uniforms:{turbid:{value:weather()},tint:{value:color(tone)},ocean:{value:+(kind===1)},body:{value:kind}},side:T.DoubleSide,
   vertexShader:'varying vec2 uv0;void main(){uv0=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:`
    uniform vec3 tint;
    uniform float ocean,body;
+   uniform sampler2D turbid;
    varying vec2 uv0;
    float peak(float x,float k){return exp(-abs(x)*k);}
    void main(){
      vec2 p=(uv0-.5)*2.;
      float a=atan(p.y,p.x);
      float d=length(p);
-     float turbulence=sin(39.*a+74.*d+cos(16.*a))+sin(257.*d+17.*a);
+     vec3 grain=texture2D(turbid,uv0*2.18).rgb;
+     float turbulence=(grain.b-.29)*2.6+sin(39.*a+74.*d+cos(16.*a))+sin(257.*d+17.*a);
      float t=d+.01*sin(13.*a+52.*d)+.014*sin(5.*a+27.*d)+.003*turbulence;
      float band=.13+.28*pow(.5+.5*cos(85.*t),2.)+.32*pow(.5+.5*cos(165.*t),6.);
      float coral=pow(.5+.5*cos(6.*a+cos(a*24.)*.31),4.);
      float r=.82+.17*coral+.052*sin(a*36.)+.037*sin(a*108.);
+     r+=.069*(grain.b-.44)+.039*sin(312.*a+turbulence);
      float bound=mix(.96,r,ocean);
      if(d>bound)discard;
      vec3 c=mix(vec3(2.,1.04,.21),vec3(.55,.13,.043),smoothstep(.12,.45,t));
@@ -240,6 +255,9 @@ function imprint(parent,r,tone,kind){
        float surf=pow(.5+.5*sin(67.*a+81.*t+turbulence),5.);
        c*=.69+.14*turbulence+.11*sin(t*379.);
        c+=vec3(.24,.57,.86)*oceanBand*(coral+.39+band)+vec3(.81,.93,1.)*surf*oceanBand;
+       float cracks=pow(max(0.,1.-abs(grain.r-.29)*17.),2.);
+       c*=.34+grain.g*.8+.31*sin(83.*d+.18*turbulence);
+       c+=vec3(.72,.97,1.)*oceanBand*(.97*cracks+.73*peak(bound-d,173.));
        c+=vec3(2.1,.47,.061)*peak(t-.38,29.)*(1.+.31*turbulence);
      }
      if(body<.5){
@@ -269,7 +287,7 @@ function foil({root}){
  const rand=rng(2717),system=group(root);
  const sheet=group(system,.57,-.33,.42);
  // The viewing angle exposes the edge of a zero-thickness, translucent film.
- const card=mesh(system,new T.PlaneGeometry(1.56,.97),new T.ShaderMaterial({
+ const card=mesh(root,new T.PlaneGeometry(1.56,.97),new T.ShaderMaterial({
    transparent:true,depthWrite:false,side:T.DoubleSide,
    vertexShader:`
      varying vec2 coord;
@@ -310,7 +328,7 @@ function foil({root}){
    const a=rand()*TAU,r=rand()**.63,y=(rand()+rand()-1)*.009;
    return [r*cos(a),y,r*sin(a),rand()<.46?blue:pearl,.18+rand()**3*1.85];
  },.73,.047);
- const horizon=mesh(sheet,new T.CircleGeometry(1,180),beam(0x436ab0,.53,.41));horizon.rotation.x=-1.571;
+ const horizon=mesh(sheet,new T.CircleGeometry(1,180),beam(0x436ab0,.23,.22));horizon.rotation.x=-1.571;
  const saturn=group(system,-3.47,.34,-.46);
  for(let j=0;j<28;j++){
    const r=.824+j*.0175+(j>19?.044:0);
@@ -339,7 +357,7 @@ function foil({root}){
    o.position.set(x,.019,z);
    o.scale.set(.006+rand()*.018,.005,.01+rand()*.038);return i%5?teal:amber;
  });
- const liner=ship(cities,.16,.29,.54,.42);
+ ship(cities,.16,.29,.54,.42);
  const frame=group(blueprints,.04,.014,.91);
  for(let s=0;s<4;s++){
    const z=(s-1.5)*.112;
@@ -357,7 +375,8 @@ function foil({root}){
  });
  const ark=ship(system,0,0,0,.24);
  const glimmer=glint(ark,-1.24,0,.06,pearl,2.59);
- return {animate(p,alt){
+ return {animate(p,alt,aspect){
+   system.visible=p>=.125;
    const q=step(.11,.95,p),expand=.018+q*8.4;
    const approach=1-step(.048,.192,p);
    card.position.set(.57+1.11*approach,-.23+.94*approach,.42+4.49*approach);
@@ -390,6 +409,13 @@ function foil({root}){
    const close=pulse(p,.369,.087),district=pulse(p,.487,.046),jovian=pulse(p,.596,.056);
    const tight=max(close,.87*district,.63*jovian);
    const rx=-.45*close+1.91*district+2.09*jovian,rz=1.29*close+1.75*district-1.23*jovian;
+   if(p<.166){
+     const look=card.position.clone(),push=step(.095,.166,p);
+     look.lerp(V(.39,.02,.61),push);
+     const distance=aspect<.66?2.95:2.26;
+     return {from:look.clone().add(alt?V(-1.84,.81,distance):V(.35-.79*p,.15+.78*push,distance+4.63*push)).toArray(),
+       at:look.toArray(),fov:44,offset:.036};
+   }
    if(alt)return {from:[.9,12.89,.93],at:[0,0,0],roll:.019+p*.24,fov:49,offset:.027};
    const over=step(.801,.985,p);
    return {from:[2.4-3.2*p+rx-2.06*over,1.24+8.27*q-tight*.74,7.74-p*.72-tight*3.39],
@@ -397,91 +423,11 @@ function foil({root}){
  }};
 }
 
-function wake({root,sky}){
- const rand=rng(613);
- const system=group(root,1.16,.09,0);
- star(system,.68,amber,0,0,0);
- planet(system,.34,3,teal,.81,.21,1.04);
- const boundary=sphere(system,2.19,beam(0x01020a,.51));
- const lens=mesh(system,new T.SphereGeometry(2.23,94,62),glass(blue,.99,4.1));
- const flow=group(root);
- const center=t=>V(-6.3+10.14*t,-1.09+1.97*t+.48*sin(t*TAU),1.76+cos(t*TAU)*1.13);
- const craft=ship(flow,0,0,0,.46);
- const rings=Array.from({length:115},(_,k)=>{
-   const rim=hoop(flow,.46,.0061,beam(k%7===0?amber:blue,1.2,.4));
-   const t=k/115;
-   rim.position.copy(center(t));rim.lookAt(center(t+.01));return rim;
- });
- const sparks=cloud(flow,12760,i=>{
-   const t=i/12760,a=rand()*TAU,d=.36*(1+rand()**4);
-   const v=center(t);return [v.x,v.y+d*cos(a),v.z+d*sin(a),rand()>.49?teal:pearl,.28+.86*rand()];
- },.56,.039);
- const rim=hoop(system,2.29,.011,beam(teal,2.54));
- return {animate(p,alt){
-   const q=step(.025,.69,p),seal=step(.46,.88,p);
-   craft.position.copy(center(q));craft.quaternion.setFromUnitVectors(V(1,0,0),center(q+.01).sub(center(q)).normalize());
-   sparks.geometry.setDrawRange(0,Math.round(sparks.geometry.attributes.position.count*q));
-   sparks.material.opacity=.31*(1-seal);
-   flow.position.y=seal*6.52;
-   rings.forEach((ring,i)=>{
-     const k=q-i/rings.length;
-     ring.visible=k>0;
-     ring.scale.setScalar(.74+.56*sin(k*21)**2+.71*k);
-     ring.material.opacity=(1-seal)*(.28+.51*pulse(k,.09,.07));
-   });
-   system.rotation.y=.38*p;
-   lens.scale.setScalar(.59+.41*seal);lens.material.uniforms.fade.value=.28+.67*seal;
-   boundary.scale.setScalar(.015+seal*.985);
-   rim.visible=seal>.51;rim.rotation.y=-.58*p;
-   sky.rotation.z=.28*p;
-   return alt?{from:[5.67,4.61,6.74],at:[.36,0,0],roll:.22,fov:53}:
-    {from:[-2.77+p*4.73,2.18-p*2.91,10.48-3.85*seal],at:[-.46+1.62*seal,.15,0],fov:45,roll:-.14*p};
- }};
-}
-
 function layers({root,sky}){
- const rand=rng(6358);
- const structure=group(root);
- const net=strands(structure,33426,185);
- const cubes=Array.from({length:5},(_,i)=>{
-   const g=group(structure,(i-2)*2.61,.51*cos(i),-i*.82);
-   const links=[];
-   const points=hypercube(.4);
-   points.forEach((v,n)=>{
-     for(const b of [1,2,4,8])if(!(b&n))links.push([line(g,[v,points[n^b]],b===8?amber:blue,.76),n,n^b]);
-   });
-   return {links,g};
- });
- const dust=cloud(structure,42060,()=>{
-   const r=rand()**1.44*5.53,a=rand()*TAU,d=rand()*1.63+.22;
-   return [r*cos(a),d*(rand()+rand()-1),r*sin(a),rand()<.32?amber:blue,.18+rand()**2*1.88];
- },.79,.054);
- const shells=[];
- for(let i=0;i<10;i++){
-   const g=group(structure);
-   const dome=mesh(g,new T.SphereGeometry(1.33+i*.23,55,44),glass(i%3?blue:amber,.097));
-   const edge=orbit(g,1.36+i*.23,i%3?blue:amber,.38);
-   shells.push(g);
- }
- const core=glint(structure,0,0,0,amber,1.09);
+ const collapse=web(root);
  return {animate(p,alt){
-   const q=step(.1,.53,p),flat=step(.57,.94,p);
-   cubes.forEach(({g,links},i)=>{
-     const pts=hypercube(p*3.4+i);
-     for(const [l,a,b] of links)replaceLine(l,[pts[a],pts[b]]);
-     g.scale.setScalar(.002+(i===2?2.69:1.08)*(1-q));g.rotation.set(.36,.43*p,.45);
-   });
-   structure.rotation.set(.42+.71*p,-.87*p,.39-.54*p);
-   structure.scale.y=1-.985*flat;
-   shells.forEach((s,i)=>{
-     s.rotation.x=.32*sin(i*.84+2.61*p)*(1-flat);s.scale.setScalar(.37+q*.63);
-   });
-   net.rotation.y=.23*p;
-   dust.rotation.y=p;dust.material.opacity=.11+q*.29;
-   core.scale.setScalar(.67+pulse(p,.52,.12));
-   sky.rotation.x=-.36*p;
-   return alt?{from:[4.39,-.18,11.3],at:[0,0,0],roll:.12+p*.43,fov:52}:
-    {from:[-1.43+p*2.77,2.1-4.46*p,10.13-1.55*p],at:[0,0,0],fov:46,roll:.27-.56*p};
+   sky.rotation.x=-.39*p;
+   return collapse(p,alt);
  }};
 }
 
@@ -489,6 +435,7 @@ function miss({root,sky,key}){
  const rand=rng(21317);
  key.position.set(-5,4,2);
  const planetSide=group(root),ground=group(root);
+ const dial=chronometer(planetSide);
  const world=planet(planetSide,3.13,6,0x83cffe,1.03,-.34,-1.26,[-.71,.57,.52]);
  const pilot=ship(planetSide,-2.67,.37,1.13,.52);
  glint(planetSide,-1.21,1.63,-4.82,amber,1.26);
@@ -508,7 +455,8 @@ function miss({root,sky,key}){
  });
  ridge(ground,0x483449,2.87);
  haze(ground,0xeb85b5,.29,.31);
- star(ground,1.11,0xffb363,1.46,1.45,-9.73);
+ const starlet=star(ground,1.11,0xffb363,1.46,1.45,-9.73);
+ const air=atmosphere(ground,starlet,0xf5a76d,0x61276e,.56);
  const forest=[-1,1].map(side=>{
    const grove=group(ground);
    const bases=Array.from({length:343},()=>{
@@ -520,40 +468,55 @@ function miss({root,sky,key}){
      const [x,y,z,h]=bases[i];
      o.position.set(x,y,z);o.scale.y=h;o.rotation.z=.12*sin(i);
    });
-   batches(grove,new T.IcosahedronGeometry(1,1),lit(0xb790ea,0xdaa1f6,12,0x220c31),bases.length*4,(o,i)=>{
+   batches(grove,new T.IcosahedronGeometry(1,1),lit(0x795698,0x472344,23,0x19061d),bases.length*4,(o,i)=>{
      const [x,y,z,h]=bases[i>>2];
      const a=1.57*i;
      o.position.set(x+.19*cos(a),y+h*.47+.13*sin(i*4.8),z+.17*sin(a));
-     o.scale.set(.12+h*.077,.47+h*.16,.18+h*.07);
+     o.scale.set(.064+h*.041,.33+h*.13,.089+h*.063);
      o.rotation.z=.38*cos(a);
      return i%5?0x8e46c2:0xffabd9;
+   });
+   batches(grove,new T.ConeGeometry(.043,1,5),lit(0x674267,0x684132,19),bases.length*11,(o,i)=>{
+     const [x,y,z,h]=bases[Math.floor(i/11)],a=i*2.4;
+     o.position.set(x+.18*cos(a),y-h*.33,z+.18*sin(a));
+     o.rotation.set(0,-a,.62,'YXZ');o.scale.y=.59+.25*h;
+   });
+   batches(grove,new T.OctahedronGeometry(1),lit(0x9c48be,0x723347,21,0x220728),bases.length*26,(o,i)=>{
+     const [x,y,z,h]=bases[Math.floor(i/26)],a=i*2.4;
+     const r=.31+rand()*.27;
+     o.position.set(x+r*cos(a),y+.47*h+.74*rand()-.21,z+r*sin(a));
+     o.rotation.set(.18,-a,rand()*1.89,'YXZ');
+     o.scale.set(.27,.041,.124);
+     return i%4?0xbb98f9:0xffbcff;
    });
    return {grove,side};
  });
  const light=add(ground,new T.PointLight(0xffc978,12,7),0,-.65,1);
  const soil=group(root,0,-10,0);
- const strata=batches(soil,new T.DodecahedronGeometry(1,0),lit(0x90705a,0xe1c197,10),490,(o,i)=>{
+ const strata=batches(soil,new T.IcosahedronGeometry(1,1),lit(0x62544e,0x453829,16),490,(o,i)=>{
    const y=(i%21-10)*.41,x=(Math.floor(i/21)-11)*.61;
    o.position.set(x,y+.23*sin(.81*x+.28*y),-1.12-.3*rand());
    o.rotation.set(rand()*.17,.63*rand(),-.14+.17*sin(.78*x+.11*y));
-   o.scale.set(.84+rand()*.37,.35+.32*rand(),.71+.22*rand());
+   o.scale.set(1.1+rand()*.72,.32+.27*rand(),.53+.14*rand());
    return i%21<12?0x907450:0xb89a77;
  });
+ strata.material.map=strata.material.bumpMap=stone();strata.material.bumpScale=.064;
  const arch=group(soil,.04,-.12,.21);
  const relief=new T.BoxGeometry(4.1,2.41,.62,65,38,2);
  const position=relief.attributes.position;
  for(let i=0;i<position.count;i++){
    const x=position.getX(i),y=position.getY(i),z=position.getZ(i);
    position.setXYZ(i,x+sin(y*16.1)*.038,y+cos(x*5.31)*.062,
-     z-.13*(x*x+y*y)*(.26+.64*rand())+.028*sin(11*y+2*x));
+     z-.041*(x*x+y*y)*(.87+.19*rand())+.017*sin(17*y+3*x));
  }
  relief.computeVertexNormals();
- const face=mesh(arch,relief,lit(0x736359,0x988473,45));
+ const face=mesh(arch,relief,lit(0x6e6059,0x6d625a,26));
+ face.material.map=face.material.bumpMap=stone();face.material.bumpScale=.079;
  face.material.flatShading=true;
  const marks=batches(arch,new T.BoxGeometry(.013,.108,.018),beam(amber,1.72),232,(o,i)=>{
    const row=Math.floor(i/58),col=Math.floor(i%58/4);
    const x=col*.176-1.21+.043*(i%4);
-   o.position.set(x,.51-row*.331+.032*sin(i),.339-.023*x*x);
+   o.position.set(x,.51-row*.331+.009*sin(i),.351-.032*x*x);
    o.rotation.z=i%4===0?1.45:(rand()-.5)*.66;o.scale.y=.22+rand()*.93;
    if((col+row*13)%7===1)o.scale.setScalar(.03);
  });
@@ -561,6 +524,7 @@ function miss({root,sky,key}){
  const dust=cloud(soil,2670,()=>[rand()*11-5.5,rand()*7-3.5,rand()*3.4,rand()<.7?amber:pearl,.36+rand()**3*1.37],.36,.04);
  return {animate(p,alt){
    const fall=step(.67,.773,p),dive=step(.823,.931,p),read=step(.908,.993,p);
+   dial(p);air.time.value=p;
    sky.rotation.z=-.13*p;
    pilot.position.set(-3.44+4*p,.22+.36*p,2.17-.18*p);pilot.rotation.set(.22*p,-.56*p,.25);
    world.rotation.y=.38*p+step(.394,.594,p)*6.28;
@@ -577,7 +541,7 @@ function miss({root,sky,key}){
    ground.visible=fall>.003&&dive<.864;ground.position.y=-.1-(1-fall)*8+9*dive;
    const open=step(.731,.843,p);
    for(const {grove,side} of forest)grove.position.x=side*2.47*open;
-   light.intensity=4+21*pulse(p,.783,.029);
+   light.intensity=.32+3.9*pulse(p,.783,.029);
    soil.visible=dive>.001;soil.position.y=-.11-(1-dive)*9;
    dust.rotation.y=.36*p;arch.rotation.y=.25-.42*read;
    marks.count=Math.floor(232*read);scan.visible=read>0&&read<1;
@@ -624,7 +588,27 @@ function end({root,sky,key}){
    block(house,[.188,.21,.022],beam(0xffcb7e,2.65),.32*sign,.29,.402);
  }
  block(house,[.212,.417,.021],lit(0x461f0b),0,.179,.402);
- halo(house,amber,2.87,1.15,0,.29,.42);
+ halo(house,amber,1.96,.79,0,.29,.42);
+ const shingles=plated(0x8e5738,0x6d5146,16);
+ block(house,[.14,.44,.14],shingles,.36,.81,-.11);
+ batches(house,new T.BoxGeometry(.014,.022,.56),shingles,68,(o,i)=>{
+   const side=i%2?1:-1;
+   o.position.set((Math.floor(i/2)-16)*.039,.71,.24*side);o.rotation.x=side*.66;
+ });
+ batches(house,new T.BoxGeometry(.025,.48,.025),lit(0x7d5029),8,(o,i)=>{
+   o.position.set((i-3.5)*.16,.24,.396);
+ });
+ batches(field,new T.BoxGeometry(.021,.37,.021),lit(0x9b633d),120,(o,i)=>{
+   const a=i*TAU/120;
+   o.position.set(2.73*Math.sign(cos(a))*Math.pow(abs(cos(a)),.22),-.41,2.07*Math.sign(sin(a))*Math.pow(abs(sin(a)),.22));
+ });
+ batches(field,new T.CylinderGeometry(.026,.052,.57,5),lit(0x67452a),9,(o,i)=>{
+   o.position.set(-2.46+.34*i,-.38,-1.72);
+ });
+ batches(field,new T.IcosahedronGeometry(1,1),lit(0x476928,0xc8b78d,16),81,(o,i)=>{
+   o.position.set(-2.46+.34*Math.floor(i/9)+rand()*.18,-.034+rand()*.23,-1.72+.23*sin(i));
+   o.scale.set(.17,.27+.12*rand(),.15);return i%4?0x98ad4b:0xc9b42f;
+ });
  const gate=group(field,-1.76,.38,.53);gate.rotation.y=.56;
  for(const side of [-1,1]){
    block(gate,[.018,1.8,.027],beam(pearl,3),side*.397);
@@ -645,20 +629,19 @@ function end({root,sky,key}){
    hoop(archive,.241,.011,beam(pearl,1.68),0,.36*s).rotation.x=1.57;
  }
  for(let k=0;k<5;k++)pipe(archive,.108,.108,.038,beam(amber,1.39),0,.083*k-.16);
- const stars=cloud(root,22000,()=>{
+ const stars=cloud(root,33100,()=>{
     const r=.16+rand()**1.12*6.2,a=TAU*(rand()*.11+rand()*.013+r*.157)+Math.floor(rand()*4)*1.571;
     const t=rand()>.36?blue:amber;
     return [r*cos(a),(.13+r*.042)*(rand()+rand()-1),r*sin(a),t,.31+rand()**3*2.89];
  },.87,.054);
  stars.rotation.x=.74;stars.rotation.z=.24;
- const sun=glint(root,0,0,0,amber,1.96);
+ const sun=glint(root,0,0,0,amber,1.22);
  const seed=group(root);
- const dome=mesh(seed,new T.SphereGeometry(2.12,101,75),glass(0xb4dbff,.76,6.57));
- const water=mesh(seed,new T.SphereGeometry(2.063,76,62,0,TAU,1.09,2.05),glass(0x36ccbe,.21,2.21));
- const top=mesh(seed,new T.CircleGeometry(1.83,92),beam(0x70eed5,.47,.17),0,.95,0);top.rotation.x=-1.571;
- const tide=orbit(seed,1.831,0x96ffe9,.99);tide.position.y=.95;
- const shine=glint(seed,1.24,1.62,.63,0xffdc8b,.87);
+ mesh(seed,new T.SphereGeometry(2.12,101,75),glass(0xb4dbff,.76,6.57));
+ const life=gravityGarden(seed);
+ glint(seed,1.24,1.62,.63,0xffdc8b,.48);
  const moss=group(seed);
+ moss.scale.set(.56,.67,.55);moss.position.set(-.69,-.21,.11);
  const leaves=[];
  for(let i=0;i<86;i++){
    const radius=.86*sqrt(rand()),theta=rand()*TAU;
@@ -675,7 +658,7 @@ function end({root,sky,key}){
    const leaf=mesh(moss,geo,lit(hue,0xa8edbf,21,0x0c2316),...base.toArray());
    leaf.rotation.y=-theta;leaves.push(leaf);
  }
- const gravel=batches(seed,new T.DodecahedronGeometry(.089,0),lit(0x95a17c),725,(o,i)=>{
+ batches(seed,new T.DodecahedronGeometry(.089,0),lit(0x95a17c),725,(o,i)=>{
    const r=rand()**.5*1.23,a=rand()*TAU;
    o.position.set(r*cos(a),-sqrt(4.04-r*r)+.09+rand()*.23,r*sin(a));
    o.rotation.y=rand()*TAU;o.scale.setScalar(.58+rand()*.95);return rand()<.5?0x9d7654:0xbbc6ac;
@@ -696,7 +679,8 @@ function end({root,sky,key}){
    sphere(g,.013,beam(pearl,1.99),.129,.016,.027);return g;
  });
  return {animate(p,alt){
-   const ret=step(.724,.829,p),reveal=step(.746,.943,p);
+   life(p);
+   const ret=step(.706,.796,p),reveal=step(.735,.871,p);
    const back=step(0,.216,p),grouping=step(.067,.17,p)*(1-step(.223,.341,p));
    const web=step(.149,.298,p)*(1-step(.347,.496,p));
    const home=step(.473,.566,p)*(1-ret);
@@ -716,9 +700,9 @@ function end({root,sky,key}){
    stars.material.opacity=.9*(1-step(.085,.259,p));
    sun.scale.setScalar(.74*(1-step(.07,.336,p)));
    field.visible=home>.001;field.rotation.y=-.86+.83*p;
-   field.rotation.x=.26+.047*cos(p*8);
+   field.rotation.x=.17+.047*cos(p*8);
    field.scale.setScalar(.0002+home*1.17);
-   gate.rotation.y=.32+p*.36;
+   gate.rotation.y=.32+p*.36;furrows.rotation.z=.006*sin(p*48);
    const message=step(.597,.652,p)*(1-step(.719,.778,p));
    bands.forEach((o,i)=>{
      const a=(p*3.86+i*.094)%1;
@@ -734,9 +718,16 @@ function end({root,sky,key}){
    leaves.forEach((leaf,i)=>leaf.rotation.z=.087*sin(11*p+i*.47));
    visitors.forEach((g,i)=>{
       const a=p*(i+3.4)+2.15*i;
-      g.position.set(cos(a)*1.17,.23-i*.33+.13*sin(5*a),sin(a)*1.06);
+      g.position.set(-.68+cos(a)*.72,-.26-i*.34+.13*sin(5*a),sin(a)*.71);
       g.rotation.y=-a-1.571;g.rotation.z=.29*cos(a*2);
    });
+   if(!alt&&p>=.517&&p<.627){
+     const q=step(.517,.627,p);
+     field.updateMatrix();
+     const from=V(-.72+q*1.41,.24,2.28+.69*q).applyMatrix4(field.matrix);
+     const at=V(.23,.08,-.51).applyMatrix4(field.matrix);
+     return {from:from.toArray(),at:at.toArray(),fov:58,offset:.03,roll:-.023};
+   }
    return alt?{from:[3.21+home*1.24,2.3+home*1.91,5.32+home*1.5],at:[0,-.45,.24],roll:.1*p,fov:46}:
     {from:[.81-.92*p,2.06-1.95*reveal,10.16-p*3.51+.98*home],at:[.01,-.19*home,0],roll:.15*(1-home)*(1-reveal),fov:43,offset:.059};
  }};

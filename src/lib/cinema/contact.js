@@ -1,10 +1,13 @@
 import * as T from 'three';
-import {V,add,mesh,group,block,pipe,hoop,beam,lit,plated,batches,line,orbit,halo,glint,planet,star,ship,cloud,
-        TAU,blue,pearl,amber,teal,rng,step,pulse,mix,clamp,sin,cos,exp,min,max,abs,sqrt,color} from './props.js';
+import {V,add,mesh,group,pipe,hoop,beam,lit,plated,batches,line,orbit,halo,glint,planet,star,ship,cloud,
+        TAU,blue,pearl,amber,teal,rng,step,pulse,mix,sin,cos,min,max,abs,sqrt,color} from './props.js';
 import {alignment,rend} from './tides.js';
 import {canal} from './canal.js';
 import {ridge,haze,ziggurat} from './landscape.js';
 import {stone,circuits as circuitry} from './surfaces.js';
+
+import {atmosphere,armillary,coast} from './atmosphere.js';
+import {eye,parachute} from './membrane.js';
 
 function radio(parent,x,y,z,scale){
  const mount=group(parent,x,y,z),base=plated(0x3e4956),metal=plated(0xc7d6e2);
@@ -32,7 +35,8 @@ function radio(parent,x,y,z,scale){
  pipe(dish,.055,.12,.29,base,0,1.31);halo(dish,amber,.73,1.12,0,1.49);
  mount.scale.setScalar(scale);return dish;
 }
-function echo({root}){
+function echo({root:scene,key}){
+ const root=group(scene),site=group(scene),ground=coast(site,radio);
  const world=planet(root,3.1,1,blue,-2.24,-2.3,-.58,[1,.5,-.22]);
  const air=mesh(root,new T.SphereGeometry(3.154,90,58),glassLimb(blue),-2.24,-2.3,-.58);
  const near=star(root,.3,amber,4.44,2.06,-2.6);
@@ -46,6 +50,9 @@ function echo({root}){
    return [v.x+amp*cos(n),v.y+amp*sin(n),v.z,rand()>.4?pearl:blue,rand()];
  })(rng(918)),.78,.044);
  return {animate(p,alt){
+   site.visible=p<.18||p>=.942;root.visible=!site.visible;
+   key.position.set(6,3,-7);key.color.setHex(p>.94?0xa6cff9:0xffc894);
+   if(site.visible)return ground(p,alt);
    world.rotation.y=-.64+.53*p;world.rotation.z=-.17;
    const back=p>=.5,f=back?p*2-1:p*2,src=back?b:a,end=back?a:b;
    const dir=end.clone().sub(src).normalize();
@@ -76,9 +83,16 @@ function sunrise({root,key},cycles){
  const mist=haze(root,amber,-.39,.31);
  const cyan=haze(root,blue,1.2,.085);
  const big=star(root,4.16,amber,2.78,1,-11.92),second=star(root,1.14,pearl,-4.41,3.26,-14.6),third=star(root,.74,0xff6429,-6.24,.3,-10.14);
+ const air=atmosphere(root,big,0xff873f,0x302133);
+ const clock=armillary(root);
  const city=ziggurat(root,-.19,-1.52,.94);
  const dawn=add(root,new T.DirectionalLight(0xff8850,.8));
  const white=add(root,new T.DirectionalLight(0xdef3ff,.8));
+ const embers=cloud(root,6200,()=>{
+   const x=(rand()-.5)*17,z=-2.2-rand()*7;
+   return [x,-1.84+rand()**3*3,z,rand()<.43?amber:0xff471c,rand()**2*3];
+ },.62,.064);
+ const fires=Array.from({length:33},()=>halo(root,0xff5a1a,.7+rand()*1.84,1.64,rand()*17-8.5,-1.83+rand()*.42,-2.18-rand()*6));
  const spire=group(root,1.81,-2.18,1.23);
  const bronze=lit(0x9c673e,0xffe1c4,22);
  pipe(spire,.063,.176,1.73,bronze,0,.82);
@@ -115,8 +129,13 @@ function sunrise({root,key},cycles){
  return {animate(p,alt,aspect){
    const narrow=aspect<.94;
    const dusk=cycles?sin(p*Math.PI)**2:0;
+   clock(cycles?p:p*.62);
+   air.time.value=p;air.low.value.copy(color(0xff8c47)).lerp(color(0x477ba8,.73),dusk);
+   air.sky.value.copy(color(0x281728)).lerp(color(0x091e30),dusk);
+   air.gain.value=cycles?.79:step(0,.91,p)*1.23+.23;
    const rise=cycles?1-dusk:step(.18,.76,p);
-   big.position.set(4.36-1.06*p,cycles?2.24-dusk*10.2:-2.98+5.53*rise,-12);
+   const arrival=cycles?1:step(.013,.546,p);
+   big.position.set(4.36-1.06*p,cycles?2.24-dusk*10.2:1.22-1.81*arrival+3.1*rise,-12);
    second.position.y=cycles?3.2-10*step(0,.48,p):3.24+p*.72;
    second.position.x=cycles?-4.41:-4.09+1.5*p;
    third.position.y=cycles?-7+10*step(.65,1,p):-1.23+4.34*step(.26,.76,p);
@@ -126,6 +145,7 @@ function sunrise({root,key},cycles){
      second.position.x=-1.78+.23*p;second.scale.setScalar(.83);
      third.position.x=-3.51+.22*p;third.position.y+=.37;third.scale.setScalar(.82);
    }else for(const star of [big,second,third])star.scale.setScalar(1);
+   big.scale.multiplyScalar(.037+.963*arrival);
    dawn.position.copy(third.position);dawn.intensity=step(-.7,2.16,third.position.y)*1.67;
    white.position.copy(second.position);white.intensity=step(-.5,2.2,second.position.y)*1.13;
    for(const {obj,shade} of shadows){
@@ -137,6 +157,9 @@ function sunrise({root,key},cycles){
    }
    big.userData.globe.rotation.y=p*.72;
    const fire=cycles?rise:step(.47,1,p);
+   const burning=cycles?0:step(.54,.968,p);
+   embers.material.opacity=.88*burning;embers.position.set(.92*p,burning*.72,0);
+   fires.forEach((f,i)=>{f.visible=burning>0;f.material.opacity=burning*(.74+.7*sin(66*p+i)**2)});
    key.position.copy(big.position);key.intensity=1.3+fire*4.3;
    root.fog.color.copy(color(0x180f13)).lerp(color(0x92c7e8,.23),dusk).lerp(color(0xff8c35,.34),fire);
    root.fog.density=.031+fire*.027;
@@ -147,6 +170,11 @@ function sunrise({root,key},cycles){
    roofs.position.y=alleys.position.y=buildings.position.y=cycles?-.51*dusk:0;
    wind.position.x=(p-.5)*4;
    wind.position.y=cycles?-p*2.1:.47*sin(p*5);
+   wind.material.opacity=.49+dusk*.48;
+   if(cycles&&!alt&&p>.693){
+     const s=step(.693,.971,p);
+     return {from:[mix(.402,-1.93,s),mix(.94,.09,s),mix(5.956,4.17,s)],at:[mix(narrow?.69:.83,-.91,s),mix(.09,-.42,s),mix(-5.38,1.46,s)],fov:49};
+   }
    return alt?{from:[narrow?2.86:4.15,2.46,6.72],at:[.49,-.49,-3.15],fov:56,roll:.055}:{from:[mix(-1.35,1.18,p),mix(.36,1.19,p),mix(6.49,5.72,p)],at:[narrow?.69:.83,.09,-5.38],fov:narrow?53:49,offset:.039};
  }};
 }
@@ -156,8 +184,9 @@ function computer({root:universe,key}){
  const soil=lit(0x594a35,0x856d54,9);soil.map=stone();
  mesh(root,new T.PlaneGeometry(91,122),soil,0,-.02,0).rotation.x=-Math.PI*.5;
  const hills=ridge(root,0x765749,3.46);hills.position.z=-13;
- star(root,2.87,amber,8.02,4.57,-24);haze(root,0xff7042,1,.25);
+ const sun=star(root,2.87,amber,8.02,4.57,-24);haze(root,0xff7042,1,.25);
  ziggurat(root,0,-10.3,2.7);
+ const sky=atmosphere(root,sun,0xff9957,0x6e4041,.92);
  const cols=100,rows=100,total=cols*rows;
  const positions=new Float32Array(total*2);
  const soldiers=batches(root,new T.CylinderGeometry(.021,.03,.131,4),lit(0x2b2733),total,(o,i)=>{
@@ -171,6 +200,14 @@ function computer({root:universe,key}){
  batches(root,new T.PlaneGeometry(.052,.22),beam(0x241917),total,(o,i)=>{
    o.position.set(positions[2*i]+.021,-.016,positions[2*i+1]+.089);o.rotation.set(-1.571,0,.24);
  });
+ batches(root,new T.BoxGeometry(.006,.23,.006),lit(0x664533),total,(d,i)=>{
+   d.position.set(positions[2*i]-.014,.129,positions[2*i+1]);
+ });
+ batches(root,new T.BoxGeometry(),lit(0x601709),180,(o,i)=>{
+   const flag=i%3===0;
+   o.position.set((i%2?1:-1)*8.19,flag?.91:.49,-8+Math.floor(i/6)*.55);
+   o.scale.set(flag?.38:.022,flag?.22:1,.014);
+ });
  const banners=batches(root,new T.BoxGeometry(.076,.062,.01),beam(0xffffff,1.12),total,(d,i)=>{
    d.position.set(positions[2*i]+.022,.211,positions[2*i+1]);d.rotation.x=-.52;return blue;
  });
@@ -183,7 +220,7 @@ function computer({root:universe,key}){
    const frame=lineUp((p-.655)/.345,alt);
    root.visible=!frame;universe.fog=frame?null:fog;
    if(frame)return frame;
-   p/=.655;
+   p/=.655;sky.time.value=p;
    const pos=1.24*p-.1;
    dust.position.set(p-1,.19,p*.69);
    fog.density=alt?.012:.029;
@@ -197,6 +234,7 @@ function computer({root:universe,key}){
    glow.position.set(0,.51,mix(-8,8,pos));
    glow.scale.setScalar(.5+sin(Math.PI*p));
    soldiers.rotation.x=0;
+   if(p<.245&&!alt)return {from:[1.36-p*3,.31+p*.85,9.34-1.71*p],at:[1.02-p*5,.42,6.85],fov:43+40*p};
    return alt?{from:[.3,18,.99],at:[0,0,0],roll:.1+p*.4,fov:59}:{from:[mix(2.7,-1.6,p),mix(1.57,7.65,step(0,.94,p)),mix(8.64,11,p)],at:[0,1.43,-1.66+p*3.2],roll:-.095+.1*p,fov:51};
  }};
 }
@@ -206,7 +244,7 @@ function departure({root}){
  star(root,.8,amber,-2.26,2.71,-7.4);
  star(root,.38,0x95dcff,1.68,3.68,-11);
  star(root,.17,0xff6941,3.18,2.98,-7.94);
- const convoy=group(root),flagship=ship(convoy,.96,-.34,1,1.14);
+ const convoy=group(root),flagship=ship(convoy,.96,-.34,1,1.32);
  const n=999;
  const fleet=group(convoy);
  batches(fleet,new T.CylinderGeometry(.013,.053,.57,5),lit(0x8e9ba9),n,(o,i)=>{
@@ -220,6 +258,9 @@ function departure({root}){
  },1,.215);
  const streaks=batches(fleet,new T.BoxGeometry(.23,.019,.025),beam(blue,1.85,.8),n,(o,i)=>{
    const m=fleet.children[0].instanceMatrix.array;o.position.set(m[i*16+12]-.42,m[i*16+13],m[i*16+14]);
+ });
+ batches(fleet,new T.CylinderGeometry(.014,.038,.54,6),beam(blue,1.78,.33),n,(o,i)=>{
+   const m=fleet.children[0].instanceMatrix.array;o.position.set(m[i*16+12]-.56,m[i*16+13],m[i*16+14]);o.rotation.z=1.57;
  });
  fleet.rotation.z=.14;
  return {animate(p,alt){
@@ -248,7 +289,7 @@ function sophon({root}){
  }
  const tracks=mesh(web,new T.SphereGeometry(2.566,96,64),beam(0xffd589,2.35,.82));
  tracks.material.map=circuitry();
- tracks.material.side=T.FrontSide;
+ tracks.material.side=T.DoubleSide;tracks.material.forceSinglePass=true;
  const circuits=batches(web,new T.BoxGeometry(.024,.024,.041),beam(amber,1.95),990,(o,i)=>{
    const a=TAU*rand(),v=rand()*2-1,r=sqrt(1-v*v);
    o.position.set(2.56*r*cos(a),2.56*v,2.56*r*sin(a));o.rotation.y=-a;o.rotation.z=rand();
@@ -269,20 +310,15 @@ function sophon({root}){
    });
    line(thread,points,i%4?blue:amber,.61);
  }
- const iris=group(root);
+ const watch=eye(root);
  const mirror=group(root,.07,.9,.82);
  const objects=Array.from({length:63},(_,i)=>{
    const a=i*2.4,r=Math.sqrt((i+.3)/63);
    const x=r*cos(a),y=r*sin(a);
-   const g=group(iris);
-   const cover=mesh(g,new T.IcosahedronGeometry(1,0),lit(0x476581,0xadf0ff,41));
-   const cornea=hoop(g,.89,.043,beam(teal,2.36),0,0,.38);
-   const pupil=mesh(g,new T.SphereGeometry(.53,21,12),beam(0x060b17),0,0,.36);
-   halo(g,pearl,.71,2.7,.26,.11,.86);
    const dish=mesh(mirror,new T.CircleGeometry(.38,6),lit(i%3?0xa9d6dd:0xb4d9f9,0xffffff,41,0x1b506e),2.26*x,1.75*y,-.58+1.2*r*r);
    dish.lookAt(0,-1.8,2.86);
    const path=line(mirror,[[dish.position.x,dish.position.y,dish.position.z],[.03,-2.28,1.04]],amber,.74);
-   return {g,x,y,a,r,dish,path};
+   return {x,y,a,r,dish,path};
  });
  const focus=glint(root,.07,-1.38,1.89,amber,1.33);
  const home=planet(root,1.28,1,blue,4.71,.14,-1.44,[-.81,.53,.21]);
@@ -293,7 +329,7 @@ function sophon({root}){
    const open=step(.428,.577,p)*(1-step(.74,.893,p));
    const fly=step(.848,1,p),fold=step(.739,.876,p);
    const spin=step(.05,.168,p),swirl=step(.109,.19,p)*(1-step(.212,.29,p));
-   const eyes=step(.21,.276,p)*(1-step(.315,.384,p));
+   const eyes=step(.19,.233,p)*(1-step(.315,.384,p));
    const assemble=step(.289,.383,p),shatter=step(.394,.469,p);
    sphere.position.z=-2.81*(1-open);sphere.rotation.y=.4+.72*p;
    tiny.position.z=1.85;tiny.rotation.z=p*4;
@@ -302,11 +338,8 @@ function sophon({root}){
    thread.position.y=-3*step(.182,.26,p);
    thread.position.z=1.88;thread.rotation.set(p*1.74,.11,.392);
    thread.scale.set(1,swirl*1.26,swirl);
-   iris.visible=eyes>.009;mirror.visible=assemble>.018&&shatter<1;
-   for(const [i,{g,x,y,a,r,dish,path}] of objects.entries()){
-     g.position.set(x*(4.94-assemble*2.3),y*2.89+.56,cos(a+p*9)*1.09+1.17);
-     g.scale.setScalar((.18+.25*(1-r))*eyes);g.scale.z*=.51;
-     g.rotation.set(.13,.49*cos(a+p*10),.32*sin(a+p*13));
+   watch(p,eyes);mirror.visible=assemble>.018&&shatter<1;
+   for(const [i,{x,y,a,r,dish,path}] of objects.entries()){
      dish.position.set(x*(2.26+4*shatter),y*(1.75+2*shatter),-.58+1.2*r*r+3*shatter*sin(i));
      dish.rotation.z=a+shatter*5;dish.scale.setScalar(assemble*(1-shatter));
      path.material.opacity=.68*step(.34,.38,p)*(1-step(.391,.41,p));
@@ -315,7 +348,7 @@ function sophon({root}){
    lattice.scale.setScalar(.016+open*.98);lattice.rotation.set(p*.53,p*1.74,.32);
    grid.material.uniforms.tint.value.copy(color(blue,1.52));
    shell.material.opacity=.12*open;
-   tracks.material.opacity=.92*step(.507,.692,p);
+   tracks.material.opacity=.74*step(.507,.685,p);
    web.scale.setScalar(.96+.05*step(.564,.721,p));
    circuits.count=Math.round(990*step(.514,.712,p));
    circuits.material.color.copy(color(amber,.58+step(.551,.69,p)*2.68));
@@ -325,6 +358,10 @@ function sophon({root}){
    moving.position.set(fly*4.71,fly*.14,1.85-3.29*fly);moving.scale.setScalar(.001+fold);
    beamPath.material.opacity=.46*fold;
    const cx=2.48*step(.797,.955,p);
+   if(!alt&&p>.655&&p<.726){
+     const t=step(.655,.726,p);
+     return {from:[.35+t*.48,1.91,.44],at:[.21,2.38,-.22],roll:p*.62,fov:93};
+   }
    return alt?{from:[5.6-cx*1.56,1.15,5.18+cx*1.1],at:[cx,0,0],fov:55}:
      {from:[sin(p*3)*1.44+cx,.83,7.81+.5*open+fly*1.24],at:[cx,.14,.09],roll:p*.13,fov:49};
  }};
@@ -332,18 +369,7 @@ function sophon({root}){
 
 function stair({root}){
  const sail=group(root);
- const spokes=36;
- const faces=batches(sail,new T.CylinderGeometry(2.33,2.33,.018,spokes,1,false,0,TAU/spokes*.97),lit(0xffbb57,0xffecd1,43,0x46230d),spokes,(o,i)=>{
-   o.rotation.y=i*TAU/spokes;return i%2?0xffd59f:0xe59966;
- });
- faces.rotation.x=1.57;
- const rim=hoop(sail,2.34,.022,beam(amber,1.62));
- for(let i=0;i<spokes;i++){
-   const a=i*TAU/spokes;
-   line(sail,[[0,0,.047],[2.32*cos(a),2.32*sin(a),.051]],pearl,.3);
-   if(i%3===0)line(sail,[[0,0,2.6],[2.32*cos(a),2.32*sin(a),0]],pearl,.57);
- }
- for(let k=0;k<9;k++)hoop(sail,.24+k*.224,.006,beam(amber,1.1),0,0,.023);
+ const unfurl=parachute(sail);
  const payload=pipe(sail,.14,.23,.55,plated(0xa1b2c5),0,0,2.57);payload.rotation.x=1.571;
  halo(sail,blue,.76,1.57,0,0,2.83);
  const sun=star(root,.7,amber,-5.4,3.2,-13);
@@ -357,7 +383,7 @@ function stair({root}){
    const swing=step(.71,.95,p);
    sail.position.set(1.7*swing,.86*swing,-1.22+2.02*p);
    sail.rotation.set(-.28-swing,1.09-.91*p+.94*swing,.42+p*.99);
-   sail.scale.setScalar(.28+.72*step(0,.22,p));rim.material.color.copy(color(amber,1.81+sin(p*46)));
+   sail.scale.setScalar(.54+.46*step(0,.22,p));unfurl(p,swing);
    pulses.forEach((g,i)=>{
      const f=step(.072*i,.072*i+.132,p),size=pulse(p,.072*i+.047,.039);
      g.scale.setScalar(.035+f*4.8);

@@ -3,6 +3,7 @@ import {V,add,group,mesh,block,pipe,lit,plated,beam,batches,line,halo,glint,star
   TAU,amber,pearl,rng,step,pulse,mix,sin,cos,abs,min,max} from './props.js';
 import {ridge,haze} from './landscape.js';
 import {stone} from './surfaces.js';
+import {atmosphere} from './atmosphere.js';
 
 const waterline=-1.03;
 const length=3.58;
@@ -14,7 +15,7 @@ function plating(i,count){
  // 每条横带都封闭上下两个断面。船首外飘、艉部收窄，水线下保留一段完整底壳。
  const positions=[],colors=[],uv=[],hues=[0x1f2934,0x121e28,0x1c2730,0x182431];
  const paint=new T.Color(i===0?0x8d3620:i===count-1?0xbaa783:hues[Math.floor(i/4)%4]);
- const edge=new T.Color(i===count-1?0x663526:0x46515b);
+ const edge=new T.Color(i===count-1?0x663526:0x8994a2);
  const vert=(point,cap)=>{
    positions.push(...point);
    const c=cap?edge:paint;colors.push(c.r,c.g,c.b);uv.push(point[2]/(2*length)+.5,point[1]/.54);
@@ -248,7 +249,8 @@ export function canal({root,key,sky}){
  root.background=new T.Color(0x745e4d);
  root.fog=new T.FogExp2(0x886653,.049);
  const water=channel(root),sheen=banks(root,rand);
- star(root,1.22,amber,5.39,3.57,-27);
+ const sun=star(root,1.22,amber,5.39,3.57,-27);
+ const air=atmosphere(root,sun,0xffb878,0x5a7f93,.62);
  halo(root,0xffb467,46,1.3,5.39,3.49,-26);
  haze(root,0xf9ad6d,.63,.328,68);
  key.position.set(5.3,5.7,-16);key.intensity=2.41;
@@ -261,6 +263,10 @@ export function canal({root,key,sky}){
    const side=rand()>.5?1:-1,t=rand(),x=side*(.092+Math.pow(t,.47)*.87);
    return [x,rand()**2*.23*(1-t),3.415-t*1.97,pearl,rand()**2];
  },.56,.062);
+ const wake=cloud(ship,8300,()=>{
+   const t=rand(),x=(rand()<.5?1:-1)*(.69+.43*t+t*t*rand()*.82);
+   return [x,.036+rand()**5*.087,1.89-t*8.14,pearl,rand()**2];
+ },.64,.051);
  const debris=cloud(root,3450,()=>{
    const r=rand(),f=TAU*rand();
    return [r*cos(f),r*rand()*1.47,r*sin(f),rand()<.41?amber:pearl,rand()*.64];
@@ -285,9 +291,11 @@ export function canal({root,key,sky}){
      layer.position.set((.84*v-.35+.073*sin(i*.75))*h,-h*(.31*v+.061),h*(v*2.37+.098*cos(i*.75)));
      layer.rotation.set((.83-v)*h*.16,(v-.16)*h*.29,h*(v-.5)*.25);
    }
-   sheen.opacity=.022+pulse(p,.327,.178)*.12;
+   sheen.opacity=.019+pulse(p,.327,.136)*.23;
    silver.position.x=-.68+sin(p*17)*.57;silver.scale.setScalar(.007+.53*pulse(p,.323,.168));
-   spray.material.opacity=.53*(1-crash);
+   air.time.value=p;
+   wake.material.opacity=.62*(1-crash);wake.position.z=.58*sin(p*32);
+   spray.material.opacity=.81*(1-crash);
    const plume=step(.588,.926,p);
    smoke.position.set(x-.42-2*sin(tilt),-.77,z-2.24);
    smoke.scale.setScalar(.013+plume*.94);smoke.visible=p>.59;
@@ -297,6 +305,10 @@ export function canal({root,key,sky}){
    water(p,x,z,tilt,crash);
    const aerial=step(.536,.876,p),skim=pulse(p,.31,.21),near=aspect<1?0:.86;
    if(alt)return {from:[x+5.61-4.66*aerial,6.82+1.32*aerial,z+.96-4.74*aerial],at:[x,-.71,z+.12+.46*crash],fov:52,zoom:aspect<.7?.78:1,roll:.058,offset:.043};
+   if(p>.842){
+     const t=step(.842,1,p);
+     return {from:[-2.31-t,1.29+t*1.7,z+4.48],at:[x+.62,-.68,z+2.43-t],fov:42+6*t,roll:-.087+.1*t,offset:.038};
+   }
    const from=V(-2.43+.486*skim,.69-1.14*skim,z+5.85+near).lerp(V(-4.1,3.54,z+5.6),aerial);
    return {from:from.toArray(),at:[x-.008,-.336,z+.57+.45*skim+crash*.47],fov:43.8,offset:.056,roll:-.021*skim+.034*aerial};
  }};

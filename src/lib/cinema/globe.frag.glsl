@@ -43,7 +43,9 @@ void main(){
   vec3 col;
   if(kind<.5){ // photosphere
     vec3 flow=p*94.+vec3(terrain,rough,terrain-rough)*6.+moment*vec3(.7,1.,-.3);
+    flow+=2.6*sin(rock.zxy*2.2+rough*7.+moment);
     float cells=fractal(flow);
+    float umbra=smoothstep(.53,.71,terrain*.38+(1.-rough)*.43+.19*cells);
     float spot=smoothstep(.32,.66,.42*cells+.35*rough+.23*terrain);
     float filaments=smoothstep(.45,.72,.66*cells+.34*rough);
     float hot=smoothstep(.14,.7,tint.b);
@@ -51,7 +53,9 @@ void main(){
     vec3 fire=mix(vec3(3.6,1.32,.32),vec3(3.,3.3,3.8),hot);
     col=tint*mix(base*.41,fire,spot);
     col+=vec3(1.86,.77,.22)*filaments*filaments*spot;
-    col*=1.-.47*pow(rim,1.2);
+    col*=mix(1.,.14,umbra)*(.76+.5*snoise(3.7*flow));
+    col+=tint*1.32*pow(max(0.,1.-abs(rough-.46)*24.),3.);
+    col*=1.-.53*pow(rim,1.2);
     col+=tint*edge*2.35;
   }else{
     vec3 surface;
@@ -66,7 +70,7 @@ void main(){
       wind.x+=.69*sin(11.*p.y+2.*terrain);
       float cloud=fractal(wind+rough*1.65);
       float cirrus=fractal(6.7*wind+vec3(cloud*4.,rough*1.9,terrain));
-      float cover=smoothstep(.48,.69,.69*cloud+.31*cirrus);
+      float cover=smoothstep(.465,.66,.62*cloud+.31*cirrus+.07*snoise(wind*43.));
       gloss=(1.-land)*(1.-cover);
       vec3 sea=mix(vec3(.003,.028,.123),vec3(.009,.128,.204),terrain*terrain);
       surface=mix(sea,soil,land);
@@ -129,7 +133,7 @@ void main(){
     float light=pow(max(dp,.0),.78);
     vec3 H=normalize(normalize(sunward)+view);
     float gleam=gloss*pow(max(.0,dot(n,H)),82.);
-    col=surface*(.026+light*1.53)+vec3(1.,.78,.55)*gleam*.86;
+    col=surface*(.018+light*1.36)+vec3(1.,.78,.55)*gleam*.86;
     col+=vec3(1.,.48,.11)*cities;
     vec3 limb=kind<1.5?vec3(.065,.32,.98):mix(tint*vec3(.5,.7,1.),vec3(1.,.64,.30),smoothstep(.39,.99,dp));
     col+=limb*(.1+.72*sun)*pow(rim,2.6)+limb*(.19+1.7*sun)*pow(rim,9.);

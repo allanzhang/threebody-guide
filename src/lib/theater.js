@@ -66,6 +66,8 @@ function cueAt(time){
 let film=0,p=0,playing=false,alt=false,studio,ready=false,chain=false,seen=true,rendered='',lastCut=-1;
 const index=()=>scenes[film][0];
 function displayMode(still){
+  theater.classList.toggle('priming',poster&&!still&&keyframe.complete&&!!keyframe.naturalWidth);
+  theater.classList.remove('reveal');
   poster=still;
   theater.classList.toggle('still',still);
   const control=$('poster');
@@ -130,25 +132,35 @@ function progress(value){
  }
 }
 function seek(value){if(poster)displayMode(false);play(false);progress(value);url();view.request()}
-function offline(){
- studio?.release();studio=null;screen.hidden=true;
+// A broken set must not turn the rest of a continuous screening into diagrams.
+// A lost or unavailable GL context, on the other hand, affects the whole session.
+let unavailableShot='';
+function offline(isolated=false){
+ if(isolated)unavailableShot=index();
+ else{studio?.release();studio=null;unavailableShot=''}
+ rendered='';screen.hidden=true;
  $('ultra').hidden=true;
  theater.dataset.projection='diagram';$('shot-mode').textContent='轻量星图 · 空间示意';
 }
 const view=stage($('optic'),frame=>{
  if(!ready||poster)return;
  if(playing&&seen&&!document.querySelector('dialog[open]'))progress(p+frame.dt/timings[index()][0]);
- if(studio){
+ if(studio&&unavailableShot!==index()){
    try {
      studio.render(index(),p,alt,{...frame,ultra,clean:theater.classList.contains('bare'),silent:silent&&index()==='forest'});
      if(rendered!==index()){
-       rendered=index();theater.dataset.projection='3D';
+       unavailableShot='';rendered=index();screen.hidden=false;$('ultra').hidden=false;
+       theater.dataset.projection='3D';
        $('shot-mode').textContent='实时三维 · 双机位';
      }
-   } catch(e) {console.warn('切换至轻量星图',e);offline()}
+   } catch(e) {console.warn('切换至轻量星图',e);offline(true)}
  }
- if(!studio)stillDiagram(index(),silent&&index()==='forest'?0:p,frame,alt);
+ if(!studio||unavailableShot===index())stillDiagram(index(),silent&&index()==='forest'?0:p,frame,alt);
  $('projecting').hidden=true;
+ if(theater.classList.contains('priming')){
+   theater.classList.remove('priming');
+   if(studio&&!unavailableShot&&!reduced.matches)theater.classList.add('reveal');
+ }
  if(theater.dataset.film!==index())remember('scene:'+index());
  theater.dataset.film=index();
 },undefined,true);
@@ -200,6 +212,9 @@ document.querySelectorAll('[data-cut]').forEach(btn=>btn.onclick=()=>{
  theater.scrollIntoView({block:'start'});$('optic').focus({preventScroll:true});
 });
 function toggle(){if(p>=1)progress(0);play(!playing);url()}
+theater.addEventListener('animationend',e=>{
+ if(e.animationName==='project-film')theater.classList.remove('reveal');
+});
 $('poster').onclick=()=>{play(false);displayMode(!poster);url()};
 keyframe.onload=()=>keyframe.classList.remove('loading');
 keyframe.onerror=()=>{if(poster){displayMode(false);url()}};

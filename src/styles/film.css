@@ -5,6 +5,12 @@
 .theater::after{background:linear-gradient(0deg,#030911f5 0%,#030811a6 11%,transparent 42%,transparent 74%,#02070fcc),radial-gradient(ellipse 60% 57% at 6% 95%,#020712dc 0%,#02071287 58%,transparent 88%);z-index:0}
 .theater:not([data-projection="diagram"])::before{display:none}
 #keyframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--focus) center;z-index:-1}
+.theater:is(.priming,.reveal)::before{display:block;background:var(--still) var(--focus) center/cover no-repeat;z-index:0}
+.theater:is(.priming,.reveal) #projecting{visibility:hidden}
+.theater.priming canvas{visibility:hidden}
+.theater.bare:is(.priming,.reveal)::before{background-size:contain}
+.theater.reveal::before{animation:project-film .32s ease-out forwards}
+@keyframes project-film{to{opacity:0}}
 #keyframe.loading{opacity:0}
 .theater.still:has(#keyframe.loading)::before{display:block;background:var(--thumb) var(--focus) center/cover no-repeat}
 .theater.bare #keyframe{object-fit:contain}
@@ -116,6 +122,7 @@ body:has(.theater.maxed){overflow:hidden}
    background:linear-gradient(#0208118c,#020811bc),var(--thumb) var(--focus) center/cover no-repeat;
    filter:blur(26px);
  }
+ .theater:is(.priming,.reveal):not(.bare)::before,
  .theater.still:not(.bare) #keyframe{
    top:41%;height:min(60%,88vw);transform:translateY(-50%);
    mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);

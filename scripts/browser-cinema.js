@@ -80,6 +80,23 @@ async page => {
       check(row.n>=4&&row.filled&&row.mode===mode&&row.end&&row.dual&&row.ready,'完整分镜与双机位 '+row.id);
       count+=row.n;events+=row.events;
     }
+    if(mode==='3D'){
+      // Simulate one failed draw, leaving the context available for the next set.
+      const fallback=await page.evaluate(async()=>{
+        const canvas=document.querySelector('#film-surface'),gl=canvas.getContext('webgl2');
+        const clear=gl.clear,stage=document.querySelector('#theater');
+        try{
+          gl.clear=()=>{throw Error('模拟单幕绘制失败')};
+          document.querySelector('#angle').click();
+          for(let i=0;i<3;i++)await new Promise(requestAnimationFrame);
+          return stage.dataset.projection==='diagram'&&canvas.hidden;
+        }finally{gl.clear=clear}
+      });
+      check(fallback,'单幕异常可切换至轻量星图');
+      await click('#prev-film');await on('#theater[data-film="miss"][data-projection="3D"]');
+      check(await at('#film-surface').isVisible()&&await at('#ultra').isVisible(),'下一幕恢复三维和超清');
+      await click('#next-film');await on('#theater[data-film="end"][data-projection="3D"]');
+    }
     check(events===85,'85 个事件回读位置');
     check(count===144,'逐一拖到 144 个镜头');
     await at('#scrub').evaluate(input=>{
@@ -98,6 +115,8 @@ async page => {
     await go('scenes/');await on('#theater.still');
     await click('#run');await page.waitForFunction(()=>+document.querySelector('#scrub').value>0);
     check(!await at('#keyframe').isVisible()&&await at('#run').getAttribute('aria-pressed')==='true','竖屏从剧照进入播放');
+    await on('#theater:not(.priming):not(.reveal)');
+    check(await at('#theater').getAttribute('data-projection')===mode,'剧照退出后首帧已就绪');
     await go('scenes/?scene=forest&t=149');await on('[data-film="forest"]');
     await click('#silent-film');await click('#run');await at('#scrub').press('End');
     await page.reload();await on('[data-film="forest"]');

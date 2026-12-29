@@ -4,8 +4,12 @@ import {V,add,group,mesh,block,pipe,hoop,beam,lit,plated,batches,orbit,halo,glin
 import {cruiser,probeReflection,microLens} from './hull.js';
 import {ridge,haze} from './landscape.js';
 import {hypercube} from '../space/tableaux.js';
+import {clearing,memorial,vault} from './aftermath.js';
+import {atmosphere,grove} from './atmosphere.js';
+import {stone} from './surfaces.js';
 
-function forest({root,sky}){
+function forest({root:scene,sky}){
+ const root=group(scene),ground=clearing(scene);
  const rand=rng(5062);
  const signal=star(root,.41,amber,.3,.1,0);
  const receivers=Array.from({length:17},(_,i)=>{
@@ -23,10 +27,20 @@ function forest({root,sky}){
    return [r*cos(a),.82*(rand()+rand()-1),r*sin(a),rand()<.21?amber:blue,.16+rand()**6*3.62];
  },.58,.071);
  ocean.rotation.z=.14;
+ const dust=cloud(root,31900,i=>{
+   const r=.29+rand()**1.48*7.8,a=i%3*TAU/3+r*1.17+rand()*.49;
+   const blur=(rand()+rand()-1)*r*.11;
+   return [r*cos(a)+blur,(rand()+rand()-1)*.23,r*sin(a),i%3?blue:amber,.34+rand()**3*2.14];
+ },.65,.087);
+ dust.rotation.z=.149;
  return {animate(p,alt,aspect,quiet=false){
    const u=p;
-   if(quiet)p=0;
+   const frame=ground(p,alt,quiet);
+   root.visible=!frame;
+   sky.children[0].material.opacity=frame?.62:.18;
+   if(frame){sky.rotation.y=.08*u;return frame}
    const glow=pulse(p,.77,.052),ending=step(.79,.96,p);
+   dust.rotation.y=p*.32;dust.material.opacity=(.16+.58*step(.17,.34,p))*(1-.86*ending);
    ocean.material.opacity=.056+step(.17,.58,p)*.27*(1-ending);
    sky.visible=true;
    sky.children[0].material.opacity=.18+.24*(1-ending);
@@ -52,6 +66,7 @@ function city({root}){
  const rock=group(root);ridge(rock,0x70605a,1.39);
  const hazeLayer=haze(rock,amber,.06,.22);
  const sun=star(rock,.95,amber,1.05,2.14,-11);
+ const air=atmosphere(rock,sun,0xcc8154,0x5f413b,.76);
  const earth=mesh(town,new T.PlaneGeometry(80,70),lit(0x152632),0,-4,-10);earth.rotation.x=-1.571;
  const metal=plated(0x476176,0x9ac4ea);
  const trees=[];
@@ -85,6 +100,18 @@ function city({root}){
    o.position.set(x+r*cos(a),y+v*2.2*size,z+r*sin(a));o.rotation.y=-a;
    return (i%7<5)?0xffc069:0x7acdfb;
  });
+ // Suspended pods are tied back to the central trunk by structural branches.
+ batches(town,new T.CylinderGeometry(.024,.052,1,6),metal,homes.length,(o,i)=>{
+   const {x,y,z}=homes[i],center=trees[Math.floor(i/32)].position;
+   const a=V(center.x,y-.69,center.z),end=V(x,y+.026,z);
+   o.position.copy(a).lerp(end,.5);o.scale.y=end.distanceTo(a);
+   o.quaternion.setFromUnitVectors(V(0,1,0),end.sub(a).normalize());
+ });
+ const traffic=batches(town,new T.BoxGeometry(.21,.019,.022),beam(pearl,2.37),570,(o,i)=>{
+   const lane=i%8,x=rand()*39-20;
+   o.position.set(x,-2+lane*.47+.37*cos(x*.44+lane),-3.2-lane*1.23);o.rotation.z=-.14*sin(x*.44+lane);
+   return i%5?blue:amber;
+ });
  const windowMat=beam(pearl,1.64);
  const buildings=batches(town,new T.BoxGeometry(),metal,5200,(d,i)=>{
    const t=trees[i%trees.length],a=rand()*TAU;
@@ -111,6 +138,7 @@ function city({root}){
  const hang=cloud(town,6000,()=>[(rand()-.5)*35,4.5+rand()*.47,-rand()*22,pearl,rand()],.64,.057);
  return {animate(p,alt){
    const reveal=step(.04,.45,p);
+   traffic.position.x=(p-.5)*11;air.time.value=p;
    rock.position.y=9*reveal;rock.visible=reveal<.96;
    rock.rotation.y=.2*p;
    sun.position.y=1.99+reveal*.96;hazeLayer.position.y=1.1;
@@ -188,6 +216,13 @@ function fleet({root,sky,key}){
    return [x+rand()-.5,(rand()-.5)*2,z+rand()-.5,rand()<.49?amber:pearl,.27+1.34*rand()];
  },.3,.043);
  const dummy=new T.Object3D(),px=flash.geometry.attributes.position;
+ const flarePts=batches(formation,new T.TetrahedronGeometry(1),beam(amber,2.4,.73),850,(o,i)=>{
+   const a=TAU*rand(),s=.26*rand()**2;
+   o.position.set((rand()-.5)*1.53,s*cos(a),s*sin(a));
+   o.scale.set(.014+rand()**3*.11,.005,.006);o.rotation.y=.32*sin(i);
+   return i%3?amber:pearl;
+ });
+ const hot=glint(formation,0,0,0,0xff6926,.47);
  const reflection=probeReflection(spear,[spear,flare],sky);
  return {...reflection,animate(p,alt,aspect){
    const inspection=scope.at(p);
@@ -197,6 +232,9 @@ function fleet({root,sky,key}){
    const x=(row%2?1-frac:frac)*15.147-7.5735,z=-row*.482;
    const exit=step(.907,.988,p),glow=pulse(p,.424,.018);
    key.position.set(-3,5,2);key.intensity=2.08+glow*2;
+   hot.visible=flarePts.visible=p>.474&&p<.914;
+   hot.position.set(x,0,z);hot.scale.setScalar(1+.53*sin(236*p)**2);
+   flarePts.position.set(x+(row%2?.52:-.52),.02,z);flarePts.rotation.x=19*p;
    if(p>=.248&&p<.341)return inspection;
    const chase=step(.435,.503,p);
    const early=step(.013,.104,p);
@@ -277,12 +315,17 @@ function fleet({root,sky,key}){
      return {from:alt?[.74,1.78,5.74]:[-3.41+launch*1.52,1.21,6.53],at:[-.76+1.64*(1-launch),.19,2.45+(1-launch)*1.21],fov:47,roll:-.16+launch*.18};
    }
    const shot=step(.458,.565,p);
+   if(!alt&&p>.568&&p<.666){
+     const front=-.482*f;
+     return {from:[-2.11+p,.69,front+1.21],at:[.12,.03,front-.36],fov:53,roll:-.18,offset:.03};
+   }
    if(alt&&p<.91)return {from:[x+.38,1.32,z+2.69],at:[x-.18,.01,z-.32],fov:56,roll:-.04+sin(p*14)*.084,offset:.02};
    return {from:[cx+mix(-8.95,1.96,shot),mix(2.47,9.06,shot)+exit*1.28,mix(3.17,7.95,shot)],at:[mix(-6.77,cx,shot),-.27,mix(-.2,-4.12,shot)],roll:-.07+p*.12,fov:51,offset:.017};
  }};
 }
 
-function battle({root}){
+function battle({root:scene}){
+ const root=group(scene),field=group(scene),after=memorial(field);
  const east=group(root,-1.31,.3,0);
  const ships=Array.from({length:5},(_,i)=>{
    const a=i*TAU/5;
@@ -302,6 +345,8 @@ function battle({root}){
  });
  const glow=halo(root,blue,21,.18,2,-2,-5);
  return {animate(p,alt){
+   field.visible=p>=.774;root.visible=!field.visible;
+   if(field.visible)return after(p,alt);
    for(const {id,light,ring,arc,at} of blasts){
      const age=p-at;
      ring.visible=age>=0&&age<.24;ring.scale.setScalar(.12+max(0,age)*6.2);
@@ -311,9 +356,15 @@ function battle({root}){
      ships[id].rotation.z=k*.94;ships[id].scale.setScalar(.55-k*.46);
      for(const item of ships[id].children)if(item.isSprite)item.material.opacity=1-k;
    }
-   glow.material.opacity=.69+.31*sin(4*p);east.rotation.y=p*.45-.14;west.rotation.y=.8-p;
+   glow.material.opacity=.34+.21*sin(4*p);east.rotation.y=p*.45-.14;west.rotation.y=.8-p;
+   if(!alt&&p>=.262&&p<.484){
+     return {from:[-2.61+p*4.46,1.22,5.87],at:[-1.09,.43,-.42],roll:.06-p*.33,fov:43,offset:.018};
+   }
+   if(!alt&&p>=.484&&p<.605){
+     return {from:[6.81-1.2*p,.93,2.08],at:[3.36,-.18,-1.21],roll:-.11,fov:44,offset:.012};
+   }
    return alt?{from:[5.1,3.6,6.26],at:[.69,.16,-.22],fov:56}:
-     {from:[1.77-p*2.44,.64,9.63-p*1.45],at:[.18,0,.11],fov:45,roll:.14-.22*p};
+     {from:[1.77-p*2.44,.64,8.53-p*1.45],at:[.18,0,.11],fov:45,roll:.14-.22*p};
  }};
 }
 
@@ -322,6 +373,11 @@ function grave({root}){
  const field=group(root),system=group(root);
  const sign=block(field,[1.57,2.65,.41],lit(0x303642,0xc4d3ef,45),0,-.46,0);
  sign.rotation.y=-.16;
+ sign.material.map=stone();sign.material.bumpMap=stone();sign.material.bumpScale=.015;
+ block(field,[1.94,.35,.78],sign.material,0,-1.9,0).rotation.y=-.16;
+ const mound=mesh(field,new T.SphereGeometry(1,32,12),lit(0x343433),.17,-2.24,1.13);
+ mound.scale.set(.83,.47,1.63);mound.material.map=stone();
+ grove(field,127,(r,i)=>[(i%2?1:-1)*(3+r()*11),-2.36,-3-r()*9,1.84+2.41*r()],0x162336);
  const track=Array.from({length:161},(_,i)=>{
   const x=i/160,t=(x*3)%1;
   return [x*1.17-.59,.42*pulse(t,.44,.038)-.17*pulse(t,.5,.035)+.073*pulse(t,.72,.07)-.18,.251+x*.19];
@@ -335,6 +391,7 @@ function grave({root}){
    o.position.set((rand()-.5)*14,-2.13,-3.6+rand()*7);
    o.scale.y=.22+rand()*.97;o.rotation.z=(rand()-.5)*1.15;
  });
+ const night=atmosphere(field,moon,0x507eaf,0x080e24,.32);
  const sol=star(system,1.2,amber,0,0,0);
  const earth=planet(system,.27,1,blue,3.93,.09,.09);
  const switches=group(system);
@@ -354,19 +411,27 @@ function grave({root}){
  }
  const beacon=glint(system,3.93,.09,.38,teal,.72);
  return {animate(p,alt){
-   const move=step(.13,.48,p),beat=pulse(p*5%1,.44,.094);
+   const move=p>=.31&&p<.912?1:0,beat=pulse(p*5%1,.44,.094);
    dot.position.set(...track[Math.floor(p*480)%160]);
-   field.visible=p<.46;field.position.set(0,-move*10,0);
-   system.visible=p>.14;system.position.set(0,8.1*(1-move),-2.2*(1-move));
+   night.time.value=p;night.gain.value=.32*(1-move);
+   field.visible=!move;
+   system.visible=!!move;
    lights.material.opacity=.34+step(.33,.62,p)*.46+.2*beat;
    beacon.scale.setScalar(.48+beat);
    arcs.forEach((a,i)=>a.material.opacity=.08+pulse((p*3)%1,.04+i*.15,.08)*.7);
    sol.rotation.y=.46*p;moon.rotation.y=.1*p;earth.rotation.y=p;
+   if(!move){
+     const closing=p>.9;
+     const closer=closing?step(.912,1,p):step(.093,.298,p);
+     return {from:[(alt?2.64:-1.76)*(1-.73*closer),.24-.28*closer,5.86-3.44*closer],
+       at:[0,-.28+.17*closer,.15],fov:44,roll:.051*closer,offset:.044};
+   }
    return {from:[(alt?3.12:-1.69)+p*2,.27+p*1.89,5.62+move*5.21],at:[move*.37,0,0],fov:alt?54:42,roll:p*.05};
  }};
 }
 
-function handover({root}){
+function handover({root:scene}){
+ const root=group(scene),hall=group(scene),bunker=vault(hall);
  const globe=planet(root,2.47,1,blue,.48,-1.05,0,[-.57,.61,.4]);
  globe.rotation.y=-.72;
  const terminals=[
@@ -390,6 +455,8 @@ function handover({root}){
    r.position.copy(globe.position);r.rotation.x=.62-.22*k;
  }
  return {animate(p,alt){
+   hall.visible=p<.245||(p>=.52&&p<.769);root.visible=!hall.visible;
+   if(hall.visible)return bunker(p,alt);
    nodes.forEach(({start,endV,shell,path,trail,power,alarm,bracket},i)=>{
      const t=.784+i*.038,q=step(.03,t,p),gone=step(t-.008,t+.049,p);
      shell.position.copy(start).lerp(endV,q);shell.visible=gone<.91;
@@ -468,6 +535,15 @@ function four({root,sky}){
    const a=TAU*rand(),r=2.68+.41*rand();
    o.position.set(r*cos(a),r*sin(a),.31+rand()*.19);o.rotation.z=a;return i%8?teal:amber;
  });
+ const ribs4=batches(burial,new T.TorusGeometry(.28,.027,5,30),plated(0x84aab8),452,(o,i)=>{
+   const a=i*TAU/452;
+   o.position.set(2.74*cos(a),2.74*sin(a),.39);o.rotation.set(0,a*.5,a,'ZXY');
+ });
+ const tunnels=batches(burial,new T.BoxGeometry(),metal,5300,(o,i)=>{
+   const a=i*TAU/5300,r=2.78+.16*sin(a*31)+rand()*.64,z=rand()*1.41;
+   o.position.set(r*cos(a),r*sin(a),-z);o.rotation.z=a-.27*z;
+   o.scale.set(.11,.039,.42*rand()+.09);
+ });
  const cube=group(root,.22,0,.18);
  const points=hypercube(0);
  const edges=[];
@@ -479,6 +555,10 @@ function four({root,sky}){
  });
  const dots=points.map((pt,i)=>halo(cube,i<8?amber:teal,.37,2.7,...pt));
  const oasis=mesh(root,new T.SphereGeometry(.34,45,28),glass(teal,.95),-.82,-.44,1.93);
+ cloud(oasis,810,()=>{
+   const a=rand()*TAU,r=.28*rand();
+   return [r*cos(a),r*sin(a),.24*rand()-.12,rand()>.5?teal:pearl,rand()*2];
+ },.74,.023);
  const ruins=cloud(root,19300,()=>{
    const a=rand()*TAU,r=3.44+rand()**1.64*7;
    return [r*cos(a),r*sin(a),(rand()+rand()-1)*r*.41,rand()<.2?amber:blue,.33+rand()**4*2.5];
@@ -520,6 +600,7 @@ function four({root,sky}){
    burial.scale.setScalar((.02+step(.381,.602,p))*shrink);
    burial.visible=p>.378;cube.visible=p>.366&&p<.871;
    cube.rotation.set(.28,.49-.52*p,-.15+.57*p);
+   tunnels.rotation.z=-.43*p;ribs4.rotation.z=.76*p;
    burial.rotation.set(.15*sin(3*p),-.62+.61*p,.32*p);
    ruins.visible=p>.368;
    ruins.scale.x=ruins.scale.y=1-.82*ebb;
@@ -531,6 +612,7 @@ function four({root,sky}){
    oasis.scale.setScalar(.01+step(.643,.744,p)*(1-.98*ebb));
    lens.scale.setScalar(.55+.88*sin(6*p)**2);sky.rotation.z=-.27*p;
    const out=step(.045,.203,p),distance=4.47+1.86*out-1.23*reach+3.96*enter;
+   if(!alt&&p>.615&&p<.852)return {from:[2.59-p,1.23,4.21],at:[.99,-.68,.14],fov:55,roll:-.09};
    return alt?{from:[3.11+enter,2.6,4.31+2.52*enter],at:[.17,-.14,.61*(1-enter)],fov:51,roll:.34*p}:
      {from:[.52-p*1.32,.96-1.41*out+.84*enter,distance],at:[-.4+.57*out,.14-.19*out,.87*(1-enter)],roll:.12-p*.26,fov:45};
  }};
@@ -545,7 +627,14 @@ function strike({root}){
  const impact=glint(root,0,0,0,pearl,.46);
  const trail=line(root,[[6,4,-1],[6,4,-1]],pearl,.9);
  const shell=mesh(root,new T.SphereGeometry(1,76,45),glass(0xff8761,.54),.69,.45,-1.2);
- const shock=hoop(root,1,.017,beam(amber,2.25,.77),.69,.45,-1.2);shock.rotation.x=1.23;
+ const shock=group(root,.69,.45,-1.2);
+ shock.rotation.x=1.23;
+ const shockfront=batches(shock,new T.BoxGeometry(),beam(0xff9146,2.35,.59),2720,(o,i)=>{
+   const a=i*2.4,r=.91+rand()*.08+.032*sin(13*a)+rand()**3*.07;
+   o.position.set(r*cos(a),r*sin(a),.031*sin(a*4.5)+rand()*.041);
+   o.rotation.z=a+.06*sin(17*a);o.scale.set(.001+rand()**3*.072,.003+rand()*.021,.002);
+   return i%5?amber:pearl;
+ });
  const ejecta=cloud(root,27860,()=>{
    const a=rand()*TAU,s=rand()*2-1,r=sqrt(1-s*s),d=.32+rand()**.7*.81;
    return [cos(a)*d*r,s*d,sin(a)*d*r,rand()<.54?0xff6f35:amber,.54+rand()**4*4.8];
@@ -558,6 +647,13 @@ function strike({root}){
    return [-v,cos(a)*r-.51*v+.21*sin(d*11.),r*sin(a),rand()<.55?0xff5326:amber,.52+rand()**3*3.24];
  },.97,.098);
  plume.position.copy(target.position);
+ const jet=batches(root,new T.ConeGeometry(1,1,5),beam(0xff7329,1.52,.22),728,(o,i)=>{
+   const d=rand()**1.66,a=rand()*TAU,r=d*rand()*.94,t=.007+.037*rand();
+   o.position.set(-d*5.6,-d*2.83+r*sin(a),r*cos(a));
+   o.rotation.set(.25*cos(a),0,2.026+.27*sin(a));o.scale.set(t,.08+rand()*.71,t);
+   return i%5?0xff9045:pearl;
+ });
+ jet.position.copy(target.position);
  const fire=halo(root,0xff491d,7,.89,-1.93,-.84,1.28);
  return {animate(p,alt){
    const q=step(.05,.385,p),burst=step(.38,.91,p),flash=pulse(p,.393,.05),spent=step(.79,.99,p);
@@ -565,15 +661,21 @@ function strike({root}){
    replaceLine(trail,[[6.4,3.77,-1.12],impact.position.toArray()]);trail.material.opacity=(1-step(.38,.44,p))*.66;
    impact.scale.setScalar(.92*(1-burst));storm.scale.setScalar(.06+flash*1.21+burst*.32);
    plume.visible=p>.38&&p<.85;
-   plume.scale.setScalar(.01+1.34*step(.38,.59,p));
+   plume.scale.setScalar(.01+1.34*step(.365,.521,p));
    plume.material.opacity=1-step(.493,.85,p);
+   jet.visible=plume.visible;jet.scale.copy(plume.scale);jet.material.opacity=.23*plume.material.opacity;
+   world.scale.setScalar(1-.93*step(.63,.91,p));
    target.scale.setScalar(1-.83*burst+.13*flash);world.rotation.y=p*.79;
    world.userData.uniforms.exposure.value=.73+step(.55,.64,p)*1.59-spent*2.17;
    const r=.042+burst*7.55;
    shell.scale.setScalar(r);shock.scale.setScalar(r*1.28);ejecta.scale.setScalar(r);
    shell.material.uniforms.fade.value=.54*(1-spent);
-   shock.material.opacity=.75*(1-spent);fire.material.opacity=pulse(p,.7,.17);
+   shock.rotation.z=p*.8;shockfront.material.opacity=.64*(1-spent);fire.material.opacity=pulse(p,.7,.17);
    ejecta.material.opacity=.88-.63*spent;
+   if(!alt&&p>.273&&p<.563){
+     const pass=step(.273,.527,p);
+     return {from:[2.89-2.21*pass,-.71+2.36*pass,3.36+pass*1.08],at:[1.33-pass,.55,-1.22],roll:.126-.19*pass,fov:46,offset:.04};
+   }
    return alt?{from:[-4.17,3.4,8.66],at:[.32,0,0],roll:.24}:
     {from:[.56+p*2.4,.27,7.41+p*4.25],at:[.06,0,0],fov:45,roll:-.062+.15*p};
  }};

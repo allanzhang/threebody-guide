@@ -27,7 +27,13 @@ const diffuse = `
   }`;
 const grade = `
   varying vec2 v;
-  uniform sampler2D image, glow, veil;
+  uniform sampler2D image, glow, veil, depth;
+  float relativeDepth(vec2 uv, float z){
+    // Projection has a 0.034 near plane and a 230 unit far plane.
+    float other=1.000148-texture2D(depth,uv).r;
+    float delta=1.-z/other;
+    return smoothstep(.002,.035,delta)*(1.-smoothstep(.046,.23,delta));
+  }
   uniform vec2 px;
   uniform float amount;
   void main(){
@@ -35,7 +41,18 @@ const grade = `
     vec2 d=px*vec2(1.,-1.);
     vec3 local=.25*(texture2D(image,v+px).rgb+texture2D(image,v-px).rgb+
                      texture2D(image,v+d).rgb+texture2D(image,v-d).rgb);
-    c+=clamp((c-local)*.17,-.11*c,.14*c);
+    float z=1.000148-texture2D(depth,v).r;
+    float occlusion=0.;
+    if(z>.00016){
+      for(int i=0;i<5;i++){
+        float a=1.25663706*float(i);
+        vec2 dir=vec2(cos(a),sin(a))*px*mix(3.,14.,smoothstep(.001,.011,z));
+        float near=relativeDepth(v+dir,z),far=relativeDepth(v-dir,z);
+        occlusion+=.21*min(near,far)+.038*(near+far);
+      }
+    }
+    c*=1.-min(.49,occlusion);
+    c+=clamp((c-local)*.136,-.084*c,.11*c);
     c+=amount*(texture2D(glow,v).rgb*.158+texture2D(veil,v).rgb*.092);
     vec2 q=2.*v-1.;
     c*=1.06-.195*dot(q,q);
@@ -60,10 +77,11 @@ export function optics(renderer) {
     minFilter:T.LinearFilter,magFilter:T.LinearFilter
   });
   const image=buffer(true), glow=buffer(false), bufferX=buffer(false), hazeX=buffer(false), veil=buffer(false);
+  image.depthTexture=new T.DepthTexture(1,1,T.UnsignedIntType);
   const plane=new T.PlaneGeometry(2,2);
   const camera=new T.OrthographicCamera(-1,1,1,-1,0,1);
   const px=new T.Vector2(), axis=new T.Vector2();
-  const uniforms={image:{value:image.texture},glow:{value:glow.texture},veil:{value:veil.texture},
+  const uniforms={depth:{value:image.depthTexture},image:{value:image.texture},glow:{value:glow.texture},veil:{value:veil.texture},
     px:{value:px},axis:{value:axis},amount:{value:hdr?1:1.68}};
   const pass=fragmentShader=>new T.Mesh(plane,new T.ShaderMaterial({
     uniforms,vertexShader,fragmentShader,depthTest:false,depthWrite:false

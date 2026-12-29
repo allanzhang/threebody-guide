@@ -56,6 +56,11 @@ export function rend({root,key}){
    const x=rand(),r=(rand()**2+.045)*(.42+(2*x-1)**2);
    return [x,r*cos(i),r*sin(i),i%4?amber:pearl,rand()**2*3.4];
  },.88,.061);
+ const ejecta=batches(bridge,new T.DodecahedronGeometry(1),lit(0x562813,0xff9a32,28,0x5f1c09),1560,(o,i)=>{
+   const t=rand(),a=i*2.4,r=.17+rand()**3*(.6+.51*sin(t*3));
+   o.position.set(t,r*cos(a),r*sin(a));
+   const d=.007+rand()**5*.048;o.scale.set(d*.62,d*.57,d);o.rotation.set(a,i*4,i);
+ });
  const magma=glint(bridge,.52,0,0,0xff6224,.82);
  const ring=group(pair);
  ring.rotation.set(.04,.23,-.24);
@@ -103,6 +108,7 @@ export function rend({root,key}){
    bridge.visible=molten>.002;bridge.position.x=rock.position.x+1.11;
    bridge.scale.set(Math.max(.1,dist-1.79),molten,molten);
    bridge.rotation.x=p*11;splash.rotation.x=p*5;
+   ejecta.rotation.x=-p*15;ejecta.scale.y=ejecta.scale.z=.42+2.2*step(.46,.68,p);
    magma.scale.setScalar(.56+.096*sin(p*110));
    filaments.forEach((g,i)=>{g.material.opacity=molten*(.72+.27*sin(49*p+i))});
    fire.material.opacity=.18*stress+.24*molten;
@@ -111,6 +117,7 @@ export function rend({root,key}){
    debris.rotation.y=-3*p;debris.scale.setScalar(.39+.91*ejection-.92*sink);
    dust.material.opacity=.81*ejection*(1-sink);rubble.rotation.y=.45*p;
    meteors.rotation.y=-4.7*p;meteors.material.opacity=.84*pulse(p,.796,.055);
+   if(!alt&&p>.726&&p<.865)return {from:[-1.2+rock.position.x,1.27,3.4],at:[rock.position.x,.66,0],fov:54,roll:-.24};
    return alt?{from:[2.85+1.64*p,5.91,6.41+dist*.63],at:[.15,0,0],roll:-.24+.51*p,fov:46,offset:.053}:
     {from:[-1.17+1.77*p,1.02+.71*breakUp,6.8-.86*stress+3.42*breakUp],at:[.17,0,.03],fov:47,offset:.076};
  }};
