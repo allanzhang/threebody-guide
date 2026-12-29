@@ -93,6 +93,9 @@ async page=>{
    await portrait('#blindness .event-content p .inline-link[data-heading="人形智子"]','人形智子',/机器人/);
    await page.goto(base+'trisolaris/?turn=water&read=source&t=540');
    await show('.with-record [data-day="water"] .evidence');
+   const art=loc('#calendar-art'),film=loc('#calendar-film');
+   await art.evaluate(img=>img.decode());
+   check(await film.evaluate(n=>n.hidden||!!n.dataset.shot)&&await art.isVisible(),'三维画面有镜头后才接替首屏插图');
    const moments=await page.evaluate(()=>{
      const forward=document.querySelector('#turn-ahead'),stops=[];
      for(const tab of document.querySelectorAll('[data-voice]')){

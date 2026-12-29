@@ -44,7 +44,7 @@ function off(){
  studio=null;film.hidden=true;host.dataset.projection='diagram';
 }
 const sky=stage(view,f=>{
- if(!loaded||!ready)return;
+ if(!loaded||!ready||!f.width||!f.height)return;
  if(autoplay&&runnable()){
    update(time+f.dt/15);
    if(time>=1){
@@ -98,7 +98,11 @@ view.ondblclick=()=>sky.orient();
 view.addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();play.click()}});
 film.addEventListener('webglcontextlost',e=>{e.preventDefault();off();sky.request()});
 reduced.addEventListener('change',e=>{if(e.matches)spin(false)});
-new IntersectionObserver(([e])=>{ready=e.isIntersecting;spin(autoplay)}).observe(host);
+new IntersectionObserver(([e])=>{
+ ready=e.isIntersecting;
+ spin(autoplay);
+ if(ready)sky.request();
+}).observe(host);
 const pause=new MutationObserver(()=>spin(autoplay));
 for(const node of all('dialog,.mast'))pause.observe(node,{attributes:true,attributeFilter:['open','class']});
 const init=rows.findIndex(el=>el.dataset.day===params.get('turn'));

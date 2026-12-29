@@ -18,15 +18,15 @@ const number = i => String(i+1).padStart(2,'0');
     <header class="progress">
       <div class="wrap">
         <h1>故事主线</h1>
-        <button class="map-trigger js-only" aria-haspopup="dialog" aria-controls="story-map"><Icon name="graph" size={18}/>看全貌</button>
+        <button class="map-trigger js-only" aria-haspopup="dialog" aria-controls="story-map" disabled><Icon name="graph" size={18}/>看全貌</button>
         <nav aria-label="故事主线目录">
-          <button class="move" data-move="-1" aria-label="上一问"><Icon name="left" size={19}/></button>
+          <button class="move" data-move="-1" aria-label="上一问" disabled><Icon name="left" size={19}/></button>
           {story.map((step,i)=>
             <a href={'#'+step.id} title={step.question} aria-current={i===0?'step':undefined}>
               <small>{number(i)} / {story.length}</small>{step.name}
             </a>
           )}
-          <button class="move" data-move="1" aria-label="下一问"><Icon name="right" size={19}/></button>
+          <button class="move" data-move="1" aria-label="下一问" disabled><Icon name="right" size={19}/></button>
         </nav>
       </div>
     </header>
@@ -100,8 +100,9 @@ const number = i => String(i+1).padStart(2,'0');
   const moves = [...nav.querySelectorAll('[data-move]')];
   for (const button of moves) button.onclick = () => links[active+Number(button.dataset.move)]?.click();
   const map = document.querySelector('#story-map');
-  document.querySelector('.map-trigger').addEventListener('click', () => {
-    const index = Math.max(active,0);
+  const openMap = document.querySelector('.map-trigger');
+  openMap.addEventListener('click', () => {
+    const index = active >= 0 ? active : Math.max(start,0);
     const id = sections[index].id;
     map.querySelector('.map-current').textContent = '第 '+(index+1)+' 问 · '+links[index].title;
     for (const a of map.querySelectorAll('[data-stage]')) {
@@ -131,6 +132,7 @@ const number = i => String(i+1).padStart(2,'0');
   const eventId = new URLSearchParams(location.search).get('event');
   const diagrams = sections.map((section,index) => setupDiagram(section, () => address(index)));
   const start = sections.findIndex(s => '#'+s.id === location.hash);
+  openMap.disabled = false;
   if (eventId && start >= 0) diagrams[start].open(eventId);
   function savePosition() {
     clearTimeout(saveTimer);

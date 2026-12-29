@@ -17,7 +17,8 @@ const reference=e=>{
 <section class="almanac" data-almanac data-eye="2">
   <div class="sunset">
     <img id="calendar-art" src={cinemaPicture(days[0].scene)} alt="" fetchpriority="high"/>
-    <canvas id="calendar-film" aria-hidden="true"></canvas>
+    <!-- 不透明的 WebGL 画布在首帧绘制完成后再接替插图。 -->
+    <canvas id="calendar-film" aria-hidden="true" hidden></canvas>
     <canvas id="turn-view" tabindex="0" aria-label="拖动或按方向键旋转，双击复位"></canvas>
   </div>
   <div class="solar-frame wrap">

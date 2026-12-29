@@ -64,6 +64,7 @@ export function setupDiagram(section, onChange) {
     select(0);
     next.focus({preventScroll:true});
   };
+  begin.disabled = false;
   prev.onclick = () => select(current-1);
   next.onclick = () => select(current+1);
   panel.querySelector('[data-dismiss]').onclick = () => select(-1);
