@@ -303,7 +303,10 @@ function fleet({root,sky,key}){
    }
    px.needsUpdate=true;
    for(const obj of [wall,pod,jets,shards])obj.instanceMatrix.needsUpdate=true;
-   const track=step(.442,.51,p)*(1-exit),cx=x*.37*track;
+   // Let the flashes cross the deck without dragging the wide camera
+   // back and forth through all twenty turns.
+   const track=step(.442,.51,p)*(1-exit),cx=sin(8*p)*1.26*track;
+   flash.material.size=alt?.084:p>.568&&p<.666?.11:.217;
    if(p<.248){
       // 舰阵、航母外壳、镜面。检视段为分级特写，舰间距离已压缩。
       const from=V(4.43,6.85,13.51).lerp(V(alt?-3.52:-1.95,alt?2.47:1.24,6.95),reveal)
@@ -319,7 +322,10 @@ function fleet({root,sky,key}){
      const front=-.482*f;
      return {from:[-2.11+p,.69,front+1.21],at:[.12,.03,front-.36],fov:53,roll:-.18,offset:.03};
    }
-   if(alt&&p<.91)return {from:[x+.38,1.32,z+2.69],at:[x-.18,.01,z-.32],fov:56,roll:-.04+sin(p*14)*.084,offset:.02};
+   if(alt&&p<.91){
+     const follow=7.03*sin((f-.5)*Math.PI);
+     return {from:[follow*.89+.31,1.05,z+2.31],at:[x*.92,.01,z-.26],fov:59,roll:-.04+sin(p*14)*.055,offset:.02};
+   }
    return {from:[cx+mix(-8.95,1.96,shot),mix(2.47,9.06,shot)+exit*1.28,mix(3.17,7.95,shot)],at:[mix(-6.77,cx,shot),-.27,mix(-.2,-4.12,shot)],roll:-.07+p*.12,fov:51,offset:.017};
  }};
 }
@@ -629,12 +635,23 @@ function strike({root}){
  const shell=mesh(root,new T.SphereGeometry(1,76,45),glass(0xff8761,.54),.69,.45,-1.2);
  const shock=group(root,.69,.45,-1.2);
  shock.rotation.x=1.23;
- const shockfront=batches(shock,new T.BoxGeometry(),beam(0xff9146,2.35,.59),2720,(o,i)=>{
+ // Radiating filaments have no solid cross section, even when the
+ // second camera passes through the leading edge of the shock.
+ const rays=[],heat=[];
+ for(let i=0;i<5800;i++){
    const a=i*2.4,r=.91+rand()*.08+.032*sin(13*a)+rand()**3*.07;
-   o.position.set(r*cos(a),r*sin(a),.031*sin(a*4.5)+rand()*.041);
-   o.rotation.z=a+.06*sin(17*a);o.scale.set(.001+rand()**3*.072,.003+rand()*.021,.002);
-   return i%5?amber:pearl;
- });
+   const z=.031*sin(a*4.5)+rand()*.041;
+   const c=color(i%5?amber:pearl,.36+rand()*.88);
+   const d=r-.004-rand()**3*.118;
+   rays.push(d*cos(a),d*sin(a),z,r*cos(a+.001),r*sin(a+.001),z+.001);
+   heat.push(.016,.002,.001,c.r,c.g,c.b);
+ }
+ const front=new T.BufferGeometry();
+ front.setAttribute('position',new T.Float32BufferAttribute(rays,3));
+ front.setAttribute('color',new T.Float32BufferAttribute(heat,3));
+ const shockfront=add(shock,new T.LineSegments(front,new T.LineBasicMaterial({
+   transparent:true,vertexColors:true,depthWrite:false,blending:T.AdditiveBlending
+ })));
  const ejecta=cloud(root,27860,()=>{
    const a=rand()*TAU,s=rand()*2-1,r=sqrt(1-s*s),d=.32+rand()**.7*.81;
    return [cos(a)*d*r,s*d,sin(a)*d*r,rand()<.54?0xff6f35:amber,.54+rand()**4*4.8];
@@ -670,13 +687,13 @@ function strike({root}){
    const r=.042+burst*7.55;
    shell.scale.setScalar(r);shock.scale.setScalar(r*1.28);ejecta.scale.setScalar(r);
    shell.material.uniforms.fade.value=.54*(1-spent);
-   shock.rotation.z=p*.8;shockfront.material.opacity=.64*(1-spent);fire.material.opacity=pulse(p,.7,.17);
+   shock.rotation.z=p*.8;shockfront.material.opacity=.49*(1-step(.69,.906,p));fire.material.opacity=pulse(p,.7,.17);
    ejecta.material.opacity=.88-.63*spent;
    if(!alt&&p>.273&&p<.563){
      const pass=step(.273,.527,p);
      return {from:[2.89-2.21*pass,-.71+2.36*pass,3.36+pass*1.08],at:[1.33-pass,.55,-1.22],roll:.126-.19*pass,fov:46,offset:.04};
    }
-   return alt?{from:[-4.17,3.4,8.66],at:[.32,0,0],roll:.24}:
+   return alt?{from:[-4.17,3.4+burst*1.17,8.66+burst*3.12],at:[.32,0,0],roll:.24}:
     {from:[.56+p*2.4,.27,7.41+p*4.25],at:[.06,0,0],fov:45,roll:-.062+.15*p};
  }};
 }

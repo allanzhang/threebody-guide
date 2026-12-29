@@ -217,7 +217,7 @@ function cleaner({root}){
    cursor.scale.setScalar(.87+q);cursor.rotation.z=1.31*p;
    chart.rotation.y=.26*p;dead.scale.setScalar(.9-q*.61);sol.rotation.z=p;
    iris(p,claim);cursor.visible=p<.64;
-   return alt?{from:[-4.73,3.8,7.34],at:[.4,0,0],roll:p*.18,fov:48}:
+   return alt?{from:[-4.73+claim*1.69,3.8-claim*1.53,7.34],at:[.4-.86*claim,.16*claim,3.01*claim],roll:p*.18,fov:52}:
     {from:[1.68-2.4*p,1.12-.98*p,9.73-p*2.38],at:[q*.43,0,0],roll:.04,offset:.055};
  }};
 }
