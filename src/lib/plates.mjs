@@ -423,6 +423,7 @@ export const thumbFor=(kind,id)=>{
   if(kind==='scale')return plate(({proton:'proton-nucleus',earth:'@terra',sun:'@sun',oort:'@cloud',trisolaris:'@three',dx3906:'@dx',orion:'@milky',galaxy:'@milky',andromeda:'~voyage-andromeda',filament:'@web',horizon:'~web'})[id]||scales.find(s=>s.id===id).link).thumb;
   if(kind==='character'){
     const person=characters.find(c=>c.id===id);
+    if(person.portrait)return pageUrl(person.portrait);
     return person.emblem?plate('~'+person.emblem).thumb:pageUrl('/plates/portraits/'+id+'.webp');
   }
   if(kind==='concept')return pictureUrl(id,true);

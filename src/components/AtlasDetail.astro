@@ -9,15 +9,15 @@ import EntryNotes from './EntryNotes.astro';
 import EntryText from './EntryText.astro';
 import Icon from './Icon.astro';
 import Save from './Save.astro';
-import {pageUrl,pictureUrl,categories} from '../lib/data.mjs';
+import {pageUrl,pictureUrl,categories,conceptById} from '../lib/data.mjs';
 import {regions} from '../lib/locations.mjs';
-import {archivePlate,thumbFor} from '../lib/plates.mjs';
+import {archivePlate,plate,thumbFor} from '../lib/plates.mjs';
 import {compose} from '../lib/encyclopedia.mjs';
 const {item,type,groups}=Astro.props;
 const person=type==='character', archive=!!item.type;
 const section=archive?'archives':person?'characters':'concepts';
 const catalog=archive?'宇宙档案':person?'人物档案':'宇宙百科';
-const group=groups?.find(g=>g.key===item.group);
+const group=groups?.find(g=>person?g.items.some(p=>p.id===item.id):g.key===item.group);
 const region=archive&&regions.find(r=>r.ids.includes(item.id));
 const key=group?.key||region?.id||item.type;
 const entry=compose(section,item);
@@ -25,7 +25,7 @@ const photo=archive&&archivePlate(item.id);
 const toc=entry.sections.map(s=>[s.anchor,s.title]);
 toc.push(['references',entry.background?'科学资料与情节对读':'出处与对读'],['links','相关条目']);
 // 原先四段概念、五段人物的旧书签仍可定位到本篇的末节。
-const oldParts=archive?[]:Array.from({length:person?5:4},(_,i)=>'part-'+i).slice(entry.sections.length);
+const oldParts=archive?[]:Array.from({length:person?5:4},(_,i)=>'part-'+i).filter(id=>!entry.sections.some(s=>s.anchor===id));
 const lead=entry.lead.map(t=>typeof t==='string'?t:t.word).join('');
 const cover=photo?.src||(person?thumbFor('character',item.id):pictureUrl(item.id));
 ---
@@ -50,6 +50,7 @@ const cover=photo?.src||(person?thumbFor('character',item.id):pictureUrl(item.id
           {person?<Portrait person={item} eager/>:archive?
            <Plate image={photo} info={photo.where} title={item.name} eager/>:
            <ConceptFigure item={item}/>}
+          {person&&<small>{item.sceneCaption?'场景想象图 · '+item.sceneCaption:item.emblem?'相关场景想象图':item.group==='game'?'游戏角色想象图':'人物想象图'}</small>}
           {archive&&<small>想象图 · {photo.where}</small>}
         </div>
       </div>
@@ -58,12 +59,15 @@ const cover=photo?.src||(person?thumbFor('character',item.id):pictureUrl(item.id
       <EntryContents toc={toc}/>
       <div class="story">
         <div class="entry-prose">
-          {entry.sections.map(({anchor,title,paragraphs},i)=>
+          {entry.sections.map(({anchor,title,paragraphs,picture},i)=>
             <section id={anchor} class="paragraph" data-entry-section>
               {i===entry.sections.length-1&&oldParts.map(id=><span class="permalink" id={id} aria-hidden="true"></span>)}
               <h2>{title}</h2>
               {paragraphs.map(parts=><p><EntryText parts={parts}/></p>)}
-              {item.id==='two-dimensional-foil'&&i===2&&<div class="sequence">
+              {picture&&<div class="passage-art">
+                <Plate title={conceptById.get(picture.concept).name} info={item.name+' · '+title} image={plate(picture.concept)} caption={picture.caption}/>
+              </div>}
+              {item.id==='two-dimensional-foil'&&anchor==='part-2'&&<div class="sequence">
                 <ConceptShelf label="从薄片到二维的太阳系" ids={['foil-field','dimensional-reduction','solar-system-2d']} names={['手套穿过薄片','行星逐层展开','太阳系二维化']}/>
               </div>}
             </section>
@@ -100,6 +104,8 @@ const cover=photo?.src||(person?thumbFor('character',item.id):pictureUrl(item.id
   .paragraph p{font-size:clamp(17px,1.22vw,19px);letter-spacing:.027em;color:#d4dce5;line-height:2.03;text-wrap:pretty}
   .paragraph p+p{margin-top:16px}
   .sequence{margin-top:23px}
+  .passage-art{max-width:555px;margin:25px auto}
+  .passage-art :global(figcaption){text-wrap:pretty}
   .back{display:inline-flex;align-items:center;gap:6px;color:var(--ice);font-size:14px}
   @media(max-width:900px){
     .permalink{scroll-margin-top:50px}

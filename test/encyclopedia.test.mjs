@@ -47,7 +47,8 @@ test('正文链接保持原句且只出现一次，文末标签只取自本篇�
     const named=new Set(sources.flatMap(s=>tokenize(s,[item.name])).map(t=>t.href).filter(Boolean));
     const linked=paragraphs.flat().filter(t=>t.href);
     const tags=entry.tags.flatMap(g=>g.links);
-    assert.ok(linked.length>0 && linked.length<=13 && tags.length>0,url);
+    assert.ok(linked.length>0 && linked.length<=36 && tags.length>0,url);
+    if(articleText(record).length<=2210)assert.ok(linked.length<=13,url);
     assert.ok(paragraphs.every(p=>p.filter(t=>t.href).length<=2),url);
     assert.ok(entry.tags.every(g=>g.label&&g.links.length>0&&g.links.length<=5),url);
     assert.ok(entry.essays.length<=3 && new Set(entry.essays).size===entry.essays.length,url);

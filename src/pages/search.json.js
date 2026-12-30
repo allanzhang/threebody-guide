@@ -1,3 +1,4 @@
+import {characterAliases} from '../lib/character-stories.mjs';
 import {searchableSections} from '../lib/encyclopedia.mjs';
 import {throughlines} from '../lib/throughlines.mjs';
 import {thumbFor} from '../lib/plates.mjs';
@@ -31,7 +32,7 @@ export const GET = () => {
     ...scenes.map(([id,name,,,text])=>['scene',id,'场景',name,text,'/scenes/?scene='+id]),
     ...chapters.map((r,i)=>['part',i,'导读',r.title,r.section+' · '+r.clue,'/reader/?part='+(i+1),[r.text,r.detail,r.reading,r.question,books.find(b=>b.id===r.bookId).title].join(' ')]),
     ...concepts.map(c => ['concept', c.id, '概念', c.name, c.tagline, '/concepts/' + c.id + '/', [c.alias?.join(' '),pictureCaptions[c.id]].join(' '),searchableSections('concepts',c)]),
-    ...characters.map(c => ['character', c.id, '人物', c.name, c.tagline, '/characters/' + c.id + '/', c.alias,searchableSections('characters',c)]),
+    ...characters.map(c => ['character', c.id, '人物', c.name, c.tagline, '/characters/' + c.id + '/', characterAliases(c).join(' '),searchableSections('characters',c)]),
     ...events.map(e => ['event', e.id, '事件', e.title, e.yearLabel + ' · ' + e.summary, '/timeline/#' + e.id, [e.turning,e.details,e.note].join(' ')]),
     ...eras.map(e => ['era', e.id, '纪元', e.name, e.years, '/timeline/#era-' + e.id, e.intro]),
     ...books.map(b => ['book', b.id, '导读', b.title, b.intro, '/books/' + b.id + '/', b.opener]),

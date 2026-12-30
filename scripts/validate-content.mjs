@@ -2,7 +2,7 @@
 // 三体图鉴内容校验器：引用完整性 + 必填/唯一性 + 双向链接对称 + self-test
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import {loadArticles} from '../src/lib/data.mjs';
+import {loadArticles,conceptById} from '../src/lib/data.mjs';
 
 const ROOT = process.cwd();
 const load = (name) => JSON.parse(readFileSync(join(ROOT, 'content', `${name}.json`), 'utf8'));
@@ -55,7 +55,7 @@ function validate(data) {
 
   for (const ch of characters) {
     required(ch, ['id', 'name', 'tagline', 'group', 'who', 'role', 'storyline', 'events', 'concepts'], 'character');
-    if (!['origin', 'face', 'eto', 'support', 'story'].includes(ch.group)) errors.push(`character ${ch.id} 分组非法: ${ch.group}`);
+    if (!['origin', 'face', 'eto', 'support', 'story', 'game'].includes(ch.group)) errors.push(`character ${ch.id} 分组非法: ${ch.group}`);
     for (const eid of ch.events) if (!eventIds.has(eid)) errors.push(`character ${ch.id} 引用了不存在的事件 ${eid}`);
     for (const cid of ch.concepts) if (!conceptIds.has(cid)) errors.push(`character ${ch.id} 引用了不存在的概念 ${cid}`);
     if (ch.portrait && !ch.portrait.startsWith('/')) errors.push(`character ${ch.id} portrait 必须以 / 开头`);
@@ -164,6 +164,11 @@ function validateEditorial({ books, readings, eras, events, concepts, characters
   const portraits = new Set();
   for (const c of characters) {
     fields(c,['choices','legacy']);
+    if (c.portrait) {
+      if (c.portraitIndex != null || c.emblem || portraits.has(c.portrait)) errors.push(c.id+' 独立肖像重复或存在多个来源');
+      portraits.add(c.portrait);
+      continue;
+    }
     if (c.emblem && existsSync(join(ROOT,'public/universe',c.emblem+'.webp'))) continue;
     if (!Number.isInteger(c.portraitIndex) || c.portraitIndex<0 || c.portraitIndex>=63 || portraits.has(c.portraitIndex)) errors.push(c.id+' 肖像格重复或越界');
     const sheet = 'cast-' + String.fromCharCode(97 + Math.floor(c.portraitIndex/9)) + '.webp';
@@ -196,6 +201,15 @@ function validateArticles(family, items, articles, count) {
        !Array.isArray(s.paragraphs)||!s.paragraphs.length||!s.paragraphs.every(nonempty))) {
       issues.push(label+' 正文分节缺失或为空');
     } else if(new Set(sections.map(s=>s.title)).size!==sections.length) issues.push(label+' 小标题重复');
+    if(Array.isArray(sections)){
+      const anchors=new Set();
+      sections.forEach((s,i)=>{
+        const anchor=s?.anchor??(family==='archives'?['what','echo'][i]:null)??'part-'+i;
+        if(!/^(?:part-\d+|sec-[a-z0-9-]+|what|echo)$/.test(anchor)||anchors.has(anchor))issues.push(label+' 段落锚点无效或重复 '+anchor);
+        anchors.add(anchor);
+        if(s?.picture&&(!conceptById.has(s.picture.concept)||!nonempty(s.picture.caption)))issues.push(label+' 配图或图注缺失 '+anchor);
+      });
+    }
     if(!Array.isArray(parts)||!parts.length||parts.some((n,i)=>!Number.isInteger(n)||n<1||n>count||(i>0&&n<=parts[i-1]))) {
       issues.push(label+' 对读段号应存在并按书中顺序排列');
     }

@@ -1,11 +1,11 @@
 ---
 import { pageUrl } from '../lib/data.mjs';
 import Portrait from './Portrait.astro';
-const { person } = Astro.props;
+const { person, directory=false } = Astro.props;
 ---
-<a class="person" href={pageUrl('/characters/'+person.id+'/')}>
-  <Portrait person={person}/>
-  <div><h3>{person.name}</h3><span>{person.tagline.split(' / ')[0]}</span></div>
+<a class:list={['person',{directory}]} href={pageUrl('/characters/'+person.id+'/')}>
+  <div class="photo"><Portrait person={person}/></div>
+  <div><h3>{person.name}</h3><span>{person.tagline.split(' / ')[0]}</span>{directory&&<p>{person.who}</p>}</div>
 </a>
 <style>
   .person { position:relative; isolation:isolate; display:block; border-radius:4px; overflow:hidden; }
@@ -13,8 +13,28 @@ const { person } = Astro.props;
   .person :global(.portrait) { transition:transform .8s var(--ease); }
   .person:hover :global(.portrait) { transform:scale(1.045); }
   .person:hover h3 { color:var(--gold); }
-  .person div { position:absolute; left:9%; bottom:7%; right:6%; z-index:1; }
+  .photo { overflow:hidden; }
+  .person div:not(.photo) { position:absolute; left:9%; bottom:7%; right:6%; z-index:1; }
   h3 { font:600 clamp(19px,1.5vw,26px)/1.4 var(--serif); letter-spacing:.04em; transition:color .25s; }
   span { display:block; color:#d4dde7; font-size:clamp(12px,.92vw,15px); letter-spacing:.04em; margin-top:5px; line-height:1.6; }
   @media(max-width:480px){ h3{font-size:18px;} span{font-size:11px;} }
+  .directory { border-radius:0; }
+  .directory .photo { border-radius:4px; }
+  .directory::after { display:none; }
+  .directory div:not(.photo) { position:static; margin:12px 0 0; }
+  .directory h3 { font-size:clamp(17px,1.45vw,23px); line-height:1.4; text-wrap:balance; overflow-wrap:anywhere; }
+  .directory span { font-size:clamp(13px,.96vw,15px); line-height:1.55; margin-top:4px; letter-spacing:.02em; color:var(--dim); text-wrap:pretty; }
+  @media(max-width:560px) {
+    .directory div:not(.photo) { margin-top:9px; }
+    .directory span { font-size:12px; }
+  }
+  .directory p { display:none; }
+  :global(.matches) .directory { display:grid; grid-template-columns:clamp(78px,10vw,119px) 1fr; gap:clamp(16px,2vw,32px); align-items:center; max-width:690px; }
+  :global(.matches) .directory div:not(.photo) { margin:0; }
+  :global(.matches) .directory p { display:block; font-size:clamp(13px,1vw,16px); line-height:1.76; text-wrap:pretty; margin-top:6px; color:var(--copy); }
+  :global(.matches) .directory span { color:var(--gold); }
+  @media(max-width:530px) {
+    :global(.matches) .directory { align-items:start; }
+    :global(.matches) .directory p { line-height:1.58; }
+  }
 </style>

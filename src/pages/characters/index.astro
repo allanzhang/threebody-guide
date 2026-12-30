@@ -2,9 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import Masthead from '../../components/Masthead.astro';
 import Catalog from '../../components/Catalog.astro';
-import { characterGroups } from '../../lib/data.mjs';
+import { characterStories } from '../../lib/character-stories.mjs';
 ---
 <Base title="人物档案 · 三体宇宙" art="ice" description="重访叶文洁、罗辑、章北海、程心、云天明等人的来路与关键选择。">
-  <Masthead art="ice" position="center 72%" heading="人物档案" lead="从一名监听员到一艘飞船的舰长，谁能替一个文明作决定？"/>
-  <Catalog groups={characterGroups()} people/>
+  <Masthead art="ice" position="center 72%" heading="人物档案" lead="从红岸的一封回信，到太阳系最后的告别。读他们各自的一生。"/>
+  <Catalog groups={characterStories} people/>
 </Base>

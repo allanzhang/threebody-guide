@@ -110,7 +110,7 @@ test('布局：概念/人物按 group 分区收敛（位置=颜色=分类）', (
     const cx = PAD + COL_W / 2 + gi.get(group) * COL_W;
     for (const id of ids) assert.ok(Math.abs(pos.get(id).x - cx) < COL_W / 2, `${id} 超出 ${group} 分区`);
   }
-  const CHAR_ORDER = ['origin', 'face', 'eto', 'support', 'story'];
+  const CHAR_ORDER = ['origin', 'face', 'eto', 'support', 'story', 'game'];
   const ci = new Map(CHAR_ORDER.map((x, i) => [x, i]));
   const chg = new Map();
   for (const c of g.characters) {

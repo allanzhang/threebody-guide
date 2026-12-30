@@ -116,6 +116,7 @@ const CHAR_GROUPS = [
   { key: 'eto', title: '地球三体组织与异星文明' },
   { key: 'support', title: '星舰与远航' },
   { key: 'story', title: '云天明童话中的人物' },
+  { key: 'game', title: '《三体》游戏中的角色' },
 ];
 export function characterGroups() {
   return CHAR_GROUPS.map((g) => ({

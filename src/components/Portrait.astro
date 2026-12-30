@@ -2,13 +2,13 @@
 import { artwork } from '../lib/editorial.mjs';
 import { thumbFor } from '../lib/plates.mjs';
 const { person, eager = false } = Astro.props;
-const standalone = ['ge-zhe','zhi-zi'].includes(person.id);
-const index = person.portraitIndex;
+const standalone = person.portrait || ['ge-zhe','zhi-zi'].includes(person.id);
+const index = person.portraitIndex ?? 0;
 const atlas = ['cast-a','cast-b','cast-c','cast-d','cast-e','cast-f','cast-g'][Math.floor(index / 9)];
 const x = -(index%3)*100/3, y = -(Math.floor(index / 3)%3)*100/3;
 ---
 <span class="portrait" aria-hidden="true">
-  {standalone ? <img class="solo" src={thumbFor('character',person.id)} width="600" height="800" alt="" loading={eager?'eager':'lazy'} decoding="async"/>
+  {standalone ? <img class="solo" src={thumbFor('character',person.id)} width={person.portrait ? 348 : 600} height={person.portrait ? 464 : 800} alt="" loading={eager?'eager':'lazy'} decoding="async"/>
     : person.emblem ? <img class="emblem" src={artwork(person.emblem)} alt="" loading="lazy"/>
     : <img src={artwork(atlas)} width="1086" height="1448" alt="" loading={eager?'eager':'lazy'} decoding="async" style={`transform:translate(${x}%,${y}%)`}/>}
 </span>

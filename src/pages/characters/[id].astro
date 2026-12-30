@@ -1,8 +1,9 @@
 ---
 import AtlasDetail from '../../components/AtlasDetail.astro';
-import { characters, characterById, characterGroups } from '../../lib/data.mjs';
+import { characterStories } from '../../lib/character-stories.mjs';
+import { characters, characterById } from '../../lib/data.mjs';
 export function getStaticPaths() {
   return characters.map(c=>({params:{id:c.id}}));
 }
 ---
-<AtlasDetail item={characterById.get(Astro.params.id)} type="character" groups={characterGroups()}/>
+<AtlasDetail item={characterById.get(Astro.params.id)} type="character" groups={characterStories}/>

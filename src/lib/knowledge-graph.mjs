@@ -3,7 +3,7 @@ import { scenes, sceneEvents } from './chronology.mjs';
 import { archives, chapters, readings, links, books as dbBooks, eras as dbEras, events as dbEvents, concepts as dbConcepts, characters as dbCharacters, pageUrl } from './data.mjs';
 
 const CONCEPT_COLOR = { law: '#d8c48a', tech: '#5b8db8', org: '#3fa39c', astro: '#9a7ab8', physics: '#b8836a' };
-const CHAR_COLOR = { origin: '#d8c48a', face: '#5b8db8', eto: '#8a6a92', support: '#56616e', story: '#a781ce' };
+const CHAR_COLOR = { origin: '#d8c48a', face: '#5b8db8', eto: '#8a6a92', support: '#56616e', story: '#a781ce', game: '#6cbbae' };
 const BOOK_COLOR = '#b8a877';
 
 /** 内部节点 id：`${type}:${rawId}`——内容跨类型存在同名 id（dark-forest 兼书与概念等 6 组），必须命名空间隔离 */
@@ -128,13 +128,13 @@ export const LAYOUT = { PAD: 65, COL_W: 550, ROW_H: 67, COL_OFF: 136, MAX_ROWS: 
 // 概念/人物分区顺序与标题（与 buildGraph 的 group 颜色表一致）
 const CONCEPT_ORDER = ['law', 'tech', 'org', 'astro', 'physics'];
 const CONCEPT_GROUP_TITLE = { law: '法则与理论', tech: '科技与器物', org: '组织与文明', astro: '天文与宇宙', physics: '物理与时空' };
-const CHAR_ORDER = ['origin', 'face', 'eto', 'support', 'story'];
-const CHAR_GROUP_TITLE = { origin: '红岸与地球往事', face: '面壁与执剑', eto: '地球三体组织与异星文明', support: '星舰与远航', story: '云天明童话' };
+const CHAR_ORDER = ['origin', 'face', 'eto', 'support', 'story', 'game'];
+const CHAR_GROUP_TITLE = { origin: '红岸与地球往事', face: '面壁与执剑', eto: '地球三体组织与异星文明', support: '星舰与远航', story: '云天明童话', game: '三体游戏' };
 
 /**
  * 分区化布局（方案 A）：
  * 顶部 = 书锚点；中部 = 时间线（纪元分区 + 各纪元事件网格）；
- * 下部 = 概念体系（5 group 分区）+ 人物（5 group 分区）。
+ * 下部 = 概念体系（5 group 分区）+ 人物（6 group 分区）。
  * 每个实体「位置维度 = 颜色维度 = 自身分类」：事件按纪元、概念按 group、人物按 group，
  * 组内多列网格 + 垂直居中，消除单列撑高与大片空白。
  * 返回 { pos, r, W, H, zones }，zones 供前端绘制分区背景与分组标题。
@@ -196,7 +196,7 @@ export function layout(graph) {
   const conBottom = conTop + LABEL_H + conRows * ROW_H_CON;
   zones.push({ kind: 'band', x: xi(0) - COL_W / 2, y: conTop - 10, w: 5 * COL_W, label: '概念体系' });
 
-  // ---- 人物 band：5 group 分区（复用前 5 个分区位）----
+  // ---- 人物 band：按人物分组依次排开，右侧为组织、导读、专题与剧场----
   const chByGroup = new Map(CHAR_ORDER.map((g) => [g, []]));
   for (const c of graph.characters) if (chByGroup.has(c.group)) chByGroup.get(c.group).push(c);
   const charTop = conBottom + BAND_GAP;
@@ -204,14 +204,14 @@ export function layout(graph) {
   const charRows = gridRows([...charCounts, ...['part','scene','reading'].map(t=>graph.extras.filter(a=>a.type===t).length)],MAX_ROWS,COL_OFF);
   for (let i = 0; i < CHAR_ORDER.length; i++) {
     const g = CHAR_ORDER[i];
-    placeGrid(chByGroup.get(g).sort((a, b) => a.id.localeCompare(b.id)).map((c) => node('character', c.id)), xi(i), charTop + LABEL_H, charRows);
+    placeGrid(chByGroup.get(g).sort((a, b) => a.id.localeCompare(b.id)).map((c) => node('character', c.id)), xi(i), charTop + LABEL_H, charRows, { maxRows: charRows });
     zones.push({ kind: 'group', x: xi(i), y: charTop, label: CHAR_GROUP_TITLE[g], color: CHAR_COLOR[g] });
   }
   const charBottom = charTop + LABEL_H + charRows * ROW_H;
-  zones.push({ kind: 'band', x: xi(0) - COL_W / 2, y: charTop - 10, w: 5 * COL_W, label: '人物' });
+  zones.push({ kind: 'band', x: xi(0) - COL_W / 2, y: charTop - 10, w: CHAR_ORDER.length * COL_W, label: '人物' });
 
   // ---- 顶部：书锚点（横向贯穿，作为作品维度背景）----
-  const W = PAD * 2 + Math.max(graph.extras.length ? 9 : graph.records.length ? 8 : 5,erasSorted.length) * COL_W;
+  const W = PAD * 2 + Math.max(CHAR_ORDER.length + (graph.extras.length ? 4 : graph.records.length ? 1 : 0), graph.records.length ? 8 : 5, erasSorted.length) * COL_W;
   const H = charBottom + PAD;
   if (graph.records?.length) {
     for (const [i,type] of ['civilization','place','ship'].entries()){
@@ -225,7 +225,7 @@ export function layout(graph) {
   groups.forEach(([type,label],i)=>{
     const list=(i===0?graph.records:graph.extras).filter(row=>row.type===type).map(row=>node(type,row.id));
     if(!list.length)return;
-    const x=xi(5+i);
+    const x=xi(CHAR_ORDER.length+i);
     placeGrid(list,x,charTop+LABEL_H,charRows,{maxRows:charRows});
     zones.push({kind:'group',x,y:charTop,label,color:'#adc6da'});
   });

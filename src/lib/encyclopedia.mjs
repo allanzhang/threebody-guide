@@ -16,15 +16,17 @@ export function articleText(article) {
   return [article.lead,...article.sections.flatMap(s=>[s.title,...s.paragraphs])].join(' ');
 }
 
-function anchorFor(family,i) {
+// Inserted sections can use a stable id without displacing earlier shared URLs.
+function anchorFor(family,i,section) {
+  if(section.anchor)return section.anchor;
   return family==='archives' ? ['what','echo'][i]||'part-'+i : 'part-'+i;
 }
 
 // Compact sections for body-only matches in site search. The lead belongs at the top.
 export function searchableSections(family,item) {
   const {lead,sections}=articleFor(family,item);
-  return [['',lead],...sections.map(({title,paragraphs},i)=>
-    [anchorFor(family,i),[title,...paragraphs].join('\n')]
+  return [['',lead],...sections.map((s,i)=>
+    [anchorFor(family,i,s),[s.title,...s.paragraphs].join('\n')]
   )];
 }
 
@@ -52,6 +54,9 @@ export function compose(family,item) {
   const article=articleFor(family,item);
   const own=pageUrl('/'+family+'/'+item.id+'/');
   const companion=companions.get(own);
+  const length=articleText(article).length;
+  // Longer articles often introduce the people in their later chapters much later.
+  const linkLimit=Math.min(36,Math.max(13,Math.ceil(length/170)));
   const linked=new Map();
   const mentioned=new Map();
   const exclude=new Set([item.name]);
@@ -69,7 +74,7 @@ export function compose(family,item) {
          ||(t.word==='水滴'&&(text[start-1]==='小'||text.startsWith('散射',offset)||text[start-1]==='雨'))
       ) return t.word;
       if(!mentioned.has(ref.item.name)) mentioned.set(ref.item.name,{href:t.href,...ref});
-      if(exclude.has(t.name)||linked.has(t.href)||n>=2||linked.size>=13)return t.word;
+      if(exclude.has(t.name)||linked.has(t.href)||n>=2||linked.size>=linkLimit)return t.word;
       n++;
       linked.set(t.href,ref);
       exclude.add(t.name);
@@ -77,9 +82,9 @@ export function compose(family,item) {
     });
   }
   const lead=annotate(article.lead);
-  const sections=article.sections.map(({title,paragraphs},i)=>({
-    title,anchor:anchorFor(family,i),
-    paragraphs:paragraphs.map(annotate)
+  const sections=article.sections.map((s,i)=>({
+    title:s.title,anchor:anchorFor(family,i,s),picture:s.picture,
+    paragraphs:s.paragraphs.map(annotate)
   }));
   const citations=books.flatMap(book=>{
     const parts=article.parts.filter(n=>chapters[n-1].bookId===book.id).map(n=>({n,...chapters[n-1]}));
@@ -105,5 +110,5 @@ export function compose(family,item) {
   const {event,step,background:comparison}=readingPath(item);
   return {lead,sections,citations,tags,companion,essays,direct,event,step,comparison,
     background:family==='concepts'&&background.has(item.id),
-    minutes:Math.max(1,Math.ceil(articleText(article).length/340))};
+    minutes:Math.max(1,Math.ceil(length/340))};
 }

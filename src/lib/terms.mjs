@@ -34,11 +34,12 @@ for(const c of concepts){
  entries.set(c.name,entry);
  for(const [name,id] of Object.entries(aliases))if(id===c.id)entries.set(name,entry);
 }
-const personNames = new Set(['大史','瓦季姆','斯科特','史耐德','亨特','高 Way','白 Ice']);
+const personNames = new Set(['大史','瓦季姆','斯科特','史耐德','亨特','高 Way','白艾思','阿历克赛·瓦西里','莫沃维奇','安东诺夫','洛文斯基','霍普金斯','四名女红卫兵','齐猎头儿','迈克·伊文斯','卫队长','乔纳森','周文王的追随者','天文大臣','达芬奇','冯·诺依曼','莱布尼兹','海人','拉斐尔','乔伊娜','罗辑的女儿']);
 for(const c of characters){
  const entry={name:c.name,href:pageUrl('/characters/'+c.id+'/'),image:thumbFor('character',c.id),info:'人物 · '+c.tagline,note:c.who.split('。')[0]+'。',person:true};
  entries.set(c.name,entry);
  if(personNames.has(c.alias))entries.set(c.alias,entry);
+ if(c.id==='bai-ice')entries.set('白 Ice',entry);
  if(c.id==='wade')entries.set('维德',entry);
 }
 const terms = [...entries.keys()].filter(Boolean).sort((a,b)=>b.length-a.length);

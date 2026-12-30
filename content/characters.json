@@ -173,7 +173,7 @@
     "id": "shen-yufei",
     "name": "申玉菲",
     "alias": "",
-    "tagline": "物理学者 / 拯救派成员",
+    "tagline": "日籍华裔物理学家，拯救派成员",
     "group": "origin",
     "isCore": false,
     "who": "申玉菲是科学边界的成员，家里既有运行三体游戏的设备，也有埋头演算的数学家魏成。她对游戏里的世界抱有罕见的虔诚。",
@@ -296,7 +296,7 @@
   {
     "id": "evans",
     "name": "伊文斯",
-    "alias": "",
+    "alias": "迈克·伊文斯",
     "tagline": "第二红岸的创建者 / 降临派核心",
     "group": "eto",
     "isCore": false,
@@ -327,7 +327,7 @@
     "id": "pan-han",
     "name": "潘寒",
     "alias": "",
-    "tagline": "生物学家 / 降临派成员",
+    "tagline": "生物学家，降临派成员",
     "group": "eto",
     "isCore": false,
     "who": "潘寒活跃于地球三体组织。他接近三体游戏的玩家，观察谁有可能从理解游戏走向认同组织。",
@@ -436,6 +436,7 @@
       "father-hospital",
       "defeat-report",
       "escape-law",
+      "ball-plan",
       "zhang-beihai-future",
       "elevator",
       "engine-choice",
@@ -507,7 +508,7 @@
     "id": "rey-diaz",
     "name": "雷迪亚兹",
     "alias": "",
-    "tagline": "委内瑞拉前总统 / 第二位面壁者",
+    "tagline": "委内瑞拉总统 / 第二位面壁者",
     "group": "face",
     "isCore": false,
     "who": "曼努尔·雷迪亚兹有以弱抗强的经验。他把守住一块领土的问题，推到了守住整个太阳系的尺度。",
@@ -606,12 +607,15 @@
     "storyline": "庄颜与罗辑在湖边共同生活，后来带着女儿进入冬眠。她留在未来等待的事实，迫使罗辑重新看待两百年后的战争。",
     "choices": "决定进入冬眠，意味着把一家人眼前的共同生活换成一次并无保证的未来重逢。书中许多关于这场分别的细节，都来自罗辑这一侧。",
     "events": [
+      "novelist",
       "luo-ji-idyll",
       "shi-sleep",
-      "family-sleep"
+      "family-sleep",
+      "deterrence-era-peace"
     ],
     "concepts": [
-      "hibernation"
+      "hibernation",
+      "imaginary-person"
     ],
     "legacy": "当人们讨论罗辑是否尽到了对人类的责任时，庄颜让另一个问题浮现出来。公共机构能在多大程度上安排一个家庭的生活？",
     "portraitIndex": 17
@@ -908,7 +912,9 @@
       "two-dimensional-foil",
       "dark-forest",
       "black-domain",
-      "fringe-world"
+      "fringe-world",
+      "safety-notice",
+      "shelter-plan"
     ],
     "legacy": "章节的纪年顺序留下了疑点。即使太阳系接到的是另一名清理员发出的二向箔，歌者这章依旧解释了为什么掩体会失效。",
     "portraitIndex": 20
@@ -1099,7 +1105,8 @@
     ],
     "concepts": [
       "face-wall-plan",
-      "dark-forest"
+      "dark-forest",
+      "imaginary-person"
     ],
     "legacy": "庄颜是真实的人。白蓉的写作课提醒读者，要把罗辑投射到庄颜身上的想象与她自己的生活分开来看。",
     "portraitIndex": 25
@@ -1141,7 +1148,10 @@
       "sophon-project",
       "deterrence-game",
       "safety-notice",
-      "australia-order"
+      "australia-order",
+      "mini-universe",
+      "cultural-mirror",
+      "return-movement"
     ],
     "legacy": "两个世界最为人熟知的一张面孔，恰恰没有告诉人类三体人的真实相貌。外交形象与文明本体之间始终存在距离。",
     "portraitIndex": 26
@@ -1151,7 +1161,6 @@
     "name": "1379号监听员",
     "tagline": "异星和平主义者",
     "group": "eto",
-    "emblem": "observatory",
     "who": "在三体世界的一座监听站里，他独自等待了漫长岁月。一次值守中，耳机里终于有了另一个世界的声音。",
     "role": "他的警告使地球有了保持沉默的机会，也让一个原本抽象的敌方文明有了内部的分歧。",
     "storyline": "他读懂了地球发来的自述，意识到回信将使自己的同胞有机会定位那颗星球。他抢先发出警告，后来面对元首的追问。",
@@ -1168,8 +1177,11 @@
     "concepts": [
       "do-not-answer",
       "trisolaran-civilization",
-      "listening-post"
-    ]
+      "listening-post",
+      "cosmic-letter"
+    ],
+    "portrait": "/plates/portraits/listener.webp",
+    "sceneCaption": "1379号小站在乱纪元中独自值守"
   },
   {
     "id": "wei-cheng",
@@ -1199,7 +1211,6 @@
     "name": "白沐霖",
     "tagline": "林场记者",
     "group": "origin",
-    "emblem": "red-coast",
     "who": "他让叶文洁读到一本关于生态破坏的书。林场里习以为常的砍伐，在书中成了一条更大因果链的一环。",
     "role": "他让叶文洁在个人创伤之外，看见人类集体行动也可能酿成灾害。",
     "storyline": "一封谈及滥伐的信由叶文洁代为誊写。事情败露后，笔迹留在纸上的人承受了审查。",
@@ -1213,7 +1224,8 @@
     "concepts": [
       "red-coast",
       "scientific-integrity"
-    ]
+    ],
+    "portrait": "/plates/portraits/bai-mulin.webp"
   },
   {
     "id": "ye-zhetai",
@@ -1265,7 +1277,7 @@
     "isCore": false,
     "who": "她在那个年代投入激进的政治运动，父女之间的私人关系也进入了公开的立场判断。",
     "role": "她的缺席让一份纸面记录显得格外沉重。留下名字的人，已经不能再回答问题。",
-    "storyline": "她提供涉及父亲的材料，自己却在武斗中死去。后来，姐姐被要求在这些已经无法向她求证的内容上签名。",
+    "storyline": "她写过揭发父亲的材料，后来死于武斗。程丽华又拿出一份列她为提供者的文件，姐姐从文字中认出疑点。",
     "choices": "她把一家人内部的记忆交给了家庭之外的审查程序。",
     "events": [
       "sister-file"
@@ -1273,7 +1285,7 @@
     "concepts": [
       "scientific-integrity"
     ],
-    "legacy": "当作者不在了，谁有资格替她说明留下材料的动机？",
+    "legacy": "这份文风陌生的材料还能向谁求证？姐姐最后没有在上面签字。",
     "portraitIndex": 29
   },
   {
@@ -1323,7 +1335,7 @@
     "id": "sha-ruishan",
     "name": "沙瑞山",
     "alias": "",
-    "tagline": "密云观测站研究人员",
+    "tagline": "叶文洁的学生，密云观测站研究人员",
     "group": "origin",
     "isCore": false,
     "who": "叶文洁的学生，专业工作是从布满干扰的信号里读出宇宙微波背景。",
@@ -1349,18 +1361,20 @@
     "tagline": "信息安全部门的计算机专家",
     "group": "origin",
     "isCore": false,
-    "who": "史强的协作人员，参与魏成线索的调查。她习惯在听讲述的同时分辨哪些问题还需要追问。",
-    "role": "她和史强代表两种互补的调查经验，汪淼则能听懂数学与物理问题的来历。",
+    "who": "负责追踪三体游戏的计算机专家。她知道汪淼在游戏里取得的成绩，后来和史强一起听取魏成的报案。",
+    "role": "玩家在游戏里计算日出，她在屏幕外追问谁肯花这样大的本钱经营一款不赚钱的游戏。",
     "storyline": "汪淼跟着史强去见魏成时，她也在场。数学家的自述与随后在家中发现的情况，让调查从学术组织走向具体的案件。",
-    "choices": "她要在一段充满计算和个人回忆的谈话里找到可以查验的事实。",
+    "choices": "同汪淼谈话时，她区分了技术上可以实现的功能和来源尚不清楚的信息。",
     "events": [
       "war-room",
-      "shen-death"
+      "shen-death",
+      "wei-calculation"
     ],
     "concepts": [
-      "joint-command"
+      "joint-command",
+      "three-body-game"
     ],
-    "legacy": "如果一项研究同时被人保护和阻止，最先应该查谁的记录？",
+    "legacy": "直到现实中的聚会邀请送出，这个经营者想从玩家中选出什么样的人才渐渐有了答案。",
     "portraitIndex": 33
   },
   {
@@ -1370,18 +1384,19 @@
     "tagline": "参与古筝行动的美军上校",
     "group": "origin",
     "isCore": false,
-    "who": "美国海军陆战队军官，参与讨论怎样从审判日号获取通信资料。",
+    "who": "美国海军陆战队上校，参与古筝行动的筹划，并在巴拿马运河边陪同汪淼目睹了飞刃的作用。",
     "role": "作战会议里跨国协作的细节，让抽象的全人类共同防御变得可信。",
     "storyline": "他起初对史强的态度并不友善。当方案逐渐显出可行性，职业分工把两人放到了同一边。",
     "choices": "评价一个不熟悉的人提出的方案，要暂时放下军衔和礼节形成的第一印象。",
     "events": [
-      "canal-choice"
+      "canal-choice",
+      "gu-zheng-operation"
     ],
     "concepts": [
       "joint-command",
       "gu-zheng-operation"
     ],
-    "legacy": "敌人带来的团结，在危机消失后还能保存多久？",
+    "legacy": "一位特种作战专家把雪茄送给了刑警，又在现场陪一个第一次参加行动的材料学家聊了很久。",
     "portraitIndex": 34
   },
   {
@@ -1406,10 +1421,12 @@
     ],
     "concepts": [
       "sophon-project",
-      "trisolaran-fleet"
+      "trisolaran-fleet",
+      "cosmic-letter"
     ],
     "legacy": "当每一条政策都能被解释为求生，谁还能质疑它的代价？",
-    "emblem": "trisolaris"
+    "portrait": "/plates/portraits/trisolar-head.webp",
+    "sceneCaption": "巨摆纪念碑下的开关"
   },
   {
     "id": "science-consul",
@@ -1432,21 +1449,23 @@
     "concepts": [
       "sophon-project",
       "dimensional-unfolding",
-      "micro-cosmos"
+      "micro-cosmos",
+      "sophon-link"
     ],
     "legacy": "被迫生活在试验场里的人，有多少权力拒绝下一次尝试？",
-    "emblem": "sophon"
+    "portrait": "/plates/portraits/science-consul.webp",
+    "sceneCaption": "飞船在展开的质子上刻写电路"
   },
   {
     "id": "wu-yue",
     "name": "吴岳",
     "alias": "",
-    "tagline": "唐号舰长，章北海的老搭档",
+    "tagline": "唐号拟任舰长，章北海的老搭档",
     "group": "support",
     "isCore": false,
     "who": "舰长和政委一起从海军转入太空军。对他而言，真正的困难是看得太清楚，知道两支舰队相隔多少基础研究。",
     "role": "两人的并行故事让人看见，同一个军事判断可以把一个人送离舰桥，也能把另一个人送上舰桥。",
-    "storyline": "他被老搭档公开点出失败倾向，离开部队。多年后，他又走进信念中心，希望获得自己始终没能建立的确信。",
+    "storyline": "在太空军服役一个月后，他申请退役。他曾请希恩斯帮自己获得妻子那样的宗教信仰，也曾为保存文明遗物的人类纪念工程工作十几年。",
     "choices": "吴岳愿意承认悲观，也愿意尝试改变。他始终无法像章北海那样把判断与公开角色分开。",
     "events": [
       "tang-yard",
@@ -1457,7 +1476,8 @@
     "concepts": [
       "thought-stamp",
       "defeatism",
-      "space-command"
+      "space-command",
+      "hibernation"
     ],
     "legacy": "如果把吴岳的坦率当成一种能力，他原本适合承担什么任务？",
     "portraitIndex": 36
@@ -1491,17 +1511,24 @@
     "isCore": false,
     "who": "面壁计划公开时站在会场前方的人。她需要把一项依赖秘密的战略，说给有权监督它的公众听。",
     "role": "她体现了制度对人的两种用法，同时给予一个人巨大的自由，也找到能使他行动的约束。",
-    "storyline": "她宣布四位人选，处理罗辑多次试图摆脱身份的要求，后来又把庄颜与孩子的去向告诉他。",
+    "storyline": "她推动群星计划，公布面壁者人选，主持过阶梯计划的宣誓。卸任以后，她发起人类纪念工程，把普通人写下的日子也收进文明档案。",
     "choices": "她借助罗辑已有的牵挂，把原本不可感的未来变成他必须在意的地方。",
     "events": [
       "star-market",
       "face-wall-plan-launch",
       "pdc-limits",
-      "family-sleep"
+      "luo-ji-facewall",
+      "shot",
+      "oath",
+      "family-sleep",
+      "ice-lake",
+      "roji-final-stand"
     ],
     "concepts": [
       "face-wall-plan",
-      "pdc"
+      "pdc",
+      "star-program",
+      "ladder-plan"
     ],
     "legacy": "要求某人对全体负责时，集体有权使用他的家庭吗？",
     "portraitIndex": 38
@@ -1510,12 +1537,12 @@
     "id": "shi-xiaoming",
     "name": "史晓明",
     "alias": "",
-    "tagline": "史强的儿子，两代危机的见证者",
+    "tagline": "史强之子，高深公司合伙人",
     "group": "origin",
     "isCore": false,
     "who": "他看出普通人急于给子孙留下一张船票，利用父亲的工作背景给虚构的机会增加可信度。",
     "role": "把史家父子的两次相见连起来，危机史就有了一条不属于军方的时间线。",
-    "storyline": "逃亡基金骗局败露后，他与父亲在拘押环境下见面。跨过冬眠，罗辑又从他那里听到地面、大低谷与复兴的故事。",
+    "storyline": "他因逃亡基金诈骗入狱，出狱还钱时结识了张延。两个时代的家人在新生活五村重聚，席上有人亲历过大低谷。",
     "choices": "他曾把远方的恐慌换成眼前的利益，后来不得不自己生活在当年想象的未来。",
     "events": [
       "fake-fund",
@@ -1525,7 +1552,8 @@
     ],
     "concepts": [
       "escape-fund",
-      "great-ravine"
+      "great-ravine",
+      "hibernation"
     ],
     "legacy": "过去替恐惧开过价的人，后来会怎样讲述恐惧？",
     "portraitIndex": 39
@@ -1534,18 +1562,21 @@
     "id": "zhang-yuanchao",
     "name": "张援朝",
     "alias": "",
-    "tagline": "危机初期的普通家庭成员",
+    "tagline": "化工厂退休工人，张延的祖父",
     "group": "origin",
     "isCore": false,
     "who": "张家的生活围绕亲友、积蓄与新生的一代展开。舰队距离以光年计算，他首先想的是子孙能不能得到照顾。",
     "role": "他给一次宏大的代际动员提供了最小的计量单位，一户人家愿意拿出多少钱。",
-    "storyline": "饭桌上的消息让他卷入逃亡基金的骗局。新生儿到来的喜悦和电话那一端的坏消息几乎同时落到这个家庭。",
+    "storyline": "他花了四十万元为后人买逃亡的机会。孙子降生那天，杨晋文在医院走廊递给他一份报纸，带来了禁止逃亡主义的消息。",
     "choices": "他愿意相信今天的储蓄有可能替还不会说话的孩子买到几个世纪后的安全。",
     "events": [
-      "fake-fund"
+      "fake-fund",
+      "escape-law",
+      "elevator"
     ],
     "concepts": [
-      "escape-fund"
+      "escape-fund",
+      "space-elevator"
     ],
     "legacy": "真正让人上当的，是对世界末日的信任，还是害怕没有尽到责任？",
     "portraitIndex": 40
@@ -1554,18 +1585,21 @@
     "id": "miao-fuquan",
     "name": "苗福全",
     "alias": "",
-    "tagline": "饭桌上的消息来源",
+    "tagline": "山西煤矿商人，张援朝的邻居",
     "group": "origin",
     "isCore": false,
     "who": "他和张援朝、杨晋文常在一起喝酒聊天。钱、人脉和传闻在这张桌子旁有各自的分量。",
     "role": "群体传播把有限的真实信息放到了一个远远超出其证明能力的结论里。",
-    "storyline": "危机带来无数未获证实的消息。他把自称查到的背景和逃亡机会告诉朋友，使一个陌生人的承诺听起来更可信。",
+    "storyline": "他带来了逃亡基金的消息。多年后矿井生意没了，他希望借家乡的旧矿道替自己安排一个三体人找不到的去处。",
     "choices": "他把能查到的家庭背景当成对方确实掌握船票的依据。",
     "events": [
-      "fake-fund"
+      "fake-fund",
+      "escape-law",
+      "elevator"
     ],
     "concepts": [
-      "escape-fund"
+      "escape-fund",
+      "space-elevator"
     ],
     "legacy": "一条消息有一半可以核实，你会怎样处理剩下的一半？",
     "portraitIndex": 41
@@ -1574,18 +1608,21 @@
     "id": "yang-jinwen",
     "name": "杨晋文",
     "alias": "",
-    "tagline": "张援朝和苗福全的老友",
+    "tagline": "退休中学教师，张援朝的邻居",
     "group": "origin",
     "isCore": false,
     "who": "他与两位朋友一同议论生活成本、政策变动与看似遥不可及的战争。",
     "role": "这组三人谈话构成一座小型民间议会，话题总会从人类整体回到每个人的家里。",
-    "storyline": "饭桌上，宏观的财政问题被翻译成工资与积蓄。等到骗局露出端倪，他们又要互相确认损失。",
+    "storyline": "他在医院劝老张赶紧报案，后来把一生的积蓄花在让自己的骨灰飞出太阳系这件事上。",
     "choices": "在私人消息和公开说法都难以判断的年代，他与朋友试图靠彼此的见识补足信息。",
     "events": [
-      "fake-fund"
+      "fake-fund",
+      "escape-law",
+      "elevator"
     ],
     "concepts": [
-      "escape-fund"
+      "escape-fund",
+      "space-elevator"
     ],
     "legacy": "没有人给普通家庭完整的成本表，它们怎样决定愿意牺牲多少？",
     "portraitIndex": 42
@@ -1599,10 +1636,15 @@
     "isCore": false,
     "who": "他熟悉联合国的行政与安保程序，负责把面壁者的特殊要求翻译成可以交付的实际事务。",
     "role": "制度的特殊权限通过一位办事人的认真变得具体。罗辑口中的私人愿望，也可以进入公共预算。",
-    "storyline": "从会场里的引导到寻找理想住所，罗辑很快发现自己只需描述愿望，就有人去寻找对应的资源。",
+    "storyline": "他从病房送罗辑去见萨伊，在湖畔替他张罗住处，直到有一天终于等来一项正式的工作。退休以后，他又回到了那片湖边。",
     "choices": "他要让计划得到执行，也必须接受自己可能永远不知道这一步有何用途。",
     "events": [
-      "shot"
+      "pdc-limits",
+      "shot",
+      "luo-ji-idyll",
+      "family-sleep",
+      "curse-broadcast",
+      "flu"
     ],
     "concepts": [
       "face-wall-plan",
@@ -1614,16 +1656,17 @@
   {
     "id": "lin-ge",
     "name": "林格",
-    "alias": "",
+    "alias": "艾伯特·林格",
     "tagline": "哈勃二号的天文观测者",
     "group": "support",
     "isCore": false,
     "who": "在深空观测岗位上，他要找到一支距离遥远、目标尺寸极小的远征舰队。",
     "role": "从舰队的刷痕到雪地工程，贯穿的是一个相同的问题，怎样让本来不可见的东西留下能读懂的痕迹。",
-    "storyline": "与军方讨论观测计划、分辨尘埃留下的痕迹，林格一线的工作逐渐缩小了人类对来客所处位置的不确定性。",
+    "storyline": "林格从星际尘埃的尾迹里发现了敌军，又帮助罗辑设计广播的星图。等到哈勃三号建成，他和斐兹罗终于看见当年没找着的三体行星。",
     "choices": "有限的望远镜时间要在多个目标之间竞争。要找到远方舰船，有时得把视线移到它周围的介质上。",
     "events": [
       "wake",
+      "curse-broadcast",
       "curse-light"
     ],
     "concepts": [
@@ -1637,10 +1680,10 @@
     "id": "xizi",
     "name": "西子",
     "alias": "",
-    "tagline": "水滴考察队成员",
+    "tagline": "量子号科学军官，水滴考察队成员",
     "group": "support",
     "isCore": false,
-    "who": "未来舰队派出的四人小组成员之一，与从旧时代醒来的丁仪面对同一件异常光滑的物体。",
+    "who": "亚洲舰队出生的科学军官，负责量子号出舰考察。她同丁仪一起登上螳螂号，检查捕获的三体探测器。",
     "role": "让两代科学人员出现在同一间舱室，把几百年的技术进步与更长的文明差距放到了一起。",
     "storyline": "在螳螂号舱内，他们试着观察和触碰水滴。仪器一再提高放大倍率，意料中的细节始终没有出现。",
     "choices": "她在考察现场按照实验习惯推进观察，得到的却是一个足以推翻整支舰队预期的空白。",
@@ -1649,7 +1692,8 @@
     ],
     "concepts": [
       "droplet",
-      "strong-force"
+      "strong-force",
+      "droplet-massacre"
     ],
     "legacy": "面对过于完美的观测结果，何时应该先退到安全距离？",
     "portraitIndex": 51
@@ -1724,8 +1768,8 @@
     "isCore": false,
     "who": "维德领导的战略情报局里，瓦季姆负责组织一支要把星际情报目标变成工程方案的技术团队。",
     "role": "在程心和维德两种强烈意志之间，还有大量把不可能拆成数量和期限的工程人员。",
-    "storyline": "程心进入机构后，方案在讨论、质疑与反复削减载荷中改变形状。看似无关的年轻工程师提出了新的推进思路。",
-    "choices": "面对一个没有成熟产品可以参考的任务，团队仍然得允许专业边界之外的提议得到评估。",
+    "storyline": "瓦季姆支持程心的阶梯设想，协调各方论证。论起谁最适合去做那名乘客，他想到了自己，也想到了才一岁多的女儿。他后来因病突发失明，驾车坠河身亡。",
+    "choices": "他不愿妻女面对亲人只剩大脑的处境，又把这种不舍看成自己在逃避责任。",
     "events": [
       "pia",
       "sail-route",
@@ -1735,7 +1779,7 @@
       "pia",
       "ladder-plan"
     ],
-    "legacy": "当验收目标会在研究中改变，技术负责人应该先保护哪些条件？",
+    "legacy": "事故后程心曾怀疑维德，但没能找到证据。她在瓦季姆的枕头下找到了他不肯摆在桌上的妻女照片。",
     "portraitIndex": 47
   },
   {
@@ -1758,7 +1802,7 @@
     "concepts": [
       "australia-order"
     ],
-    "legacy": "没有能力拯救一个文明时，保护一个人还算多大的行动？",
+    "legacy": "回乡以后，他把自己的房子捐作博物馆。他打给程心的一通电话，恰好赶上她准备放弃生命的时刻。",
     "portraitIndex": 48
   },
   {
@@ -1788,14 +1832,14 @@
       "sword-holder",
       "spinning-umbrella"
     ],
-    "legacy": "谁来替一次长达数十年的技术选择讲述中途放弃过的方案？",
+    "legacy": "从第一次见到程心到最后一次通话，程心经过了几次冬眠，曹彬几乎过完了一生。",
     "portraitIndex": 49
   },
   {
     "id": "bi-yunfeng",
     "name": "毕云峰",
     "alias": "",
-    "tagline": "加速器工程师，执剑人候选人",
+    "tagline": "环日加速器总设计师，执剑人候选人",
     "group": "face",
     "isCore": false,
     "who": "曾设计大型粒子加速器。他和维德都对程心当选的后果有顾虑，在人的生命面前却划出不同的界线。",
@@ -1814,7 +1858,7 @@
       "resistance",
       "spinning-umbrella"
     ],
-    "legacy": "当设施服务于设计者未曾预料的目标，责任应追溯到多远？",
+    "legacy": "他同程心几乎从未达成一致，临终时却专门托曹彬向她和艾AA问好。",
     "portraitIndex": 50
   },
   {
@@ -1891,7 +1935,7 @@
     "isCore": false,
     "who": "在船上承担餐饮事务的老人，另有一项极少有人知道的安全任务。",
     "role": "地面执剑人的使命是保住发射权，深空还有人专门负责在某些情况下结束发射权。",
-    "storyline": "水滴来袭时，他开始判断是否需要毁掉广播控制器。很久以后，关一帆用他的名字称呼另一艘船。",
+    "storyline": "亨特试图毁掉广播控制器，才发现销毁装置已被拆除。他又在控制舱前向朴义君开枪。很久以后，关一帆用这位朋友的名字称呼自己的飞船。",
     "choices": "系统要求他在正常指挥崩溃时独自判断，但他能够接触的情报仍然受岗位与时间限制。",
     "events": [
       "hunter"
@@ -1907,13 +1951,13 @@
     "id": "gao-way",
     "name": "高Way",
     "alias": "高 Way",
-    "tagline": "微型黑洞研究者",
+    "tagline": "光速二号黑洞项目首席科学家",
     "group": "support",
     "isCore": false,
-    "who": "参与光速二号所依托的黑洞项目，与曹彬曾经共事。科学城把人类的日常工作安排在一个极端引力环境旁。",
+    "who": "曾同曹彬一起工作，主持利用微型黑洞寻找降低真空光速办法的研究。",
     "role": "围绕他的探望、判断与传闻，把抽象的参考系差异带进了人类生活。",
-    "storyline": "一次事故使他落向黑洞。从外界观察，他的身影仿佛停在一段被拉得极长的下落过程中。",
-    "choices": "研究者希望制造能保护一整个世界的边界，自己却成了最先越过边界的人之一。",
+    "storyline": "高Way在一次近距离观察时坠向黑洞，外界始终没能看见他越过视界的那一刻。",
+    "choices": "他为什么没能保持安全距离，连熟悉他的同事也只能猜测。",
     "events": [
       "light-one",
       "light-two"
@@ -1922,20 +1966,20 @@
       "light-city",
       "black-hole"
     ],
-    "legacy": "在外面的钟和他的钟之间，究竟是谁在等待谁？",
+    "legacy": "一位女子还在设法告诉高Way自己爱他。外面的人无法知道，他能否在自己剩下的时间里收到这些消息。",
     "portraitIndex": 56
   },
   {
     "id": "bai-ice",
     "name": "白Ice",
-    "alias": "白 Ice",
-    "tagline": "太阳系外围探测人员",
+    "alias": "白艾思",
+    "tagline": "丁仪的学生，探测分队技术负责人",
     "group": "support",
     "isCore": false,
-    "who": "与瓦西里一道接近预警系统发现的薄片，面对一件测量性质都难以确定的来物。",
+    "who": "原名白艾思，随丁仪学习物理。冬眠醒来后，他在启示号上面对另一件来历不明的物体。",
     "role": "对水滴的记忆并不能自动预防下一种武器，人类这次连它将改变什么都要重新学习。",
     "storyline": "在启示号附近，他尝试近距离检查那张纸，又联想到几个世纪前丁仪接近水滴的场景。两次观测都发生在准备充分却想象不足的时候。",
-    "choices": "他必须在有限时间内判断这件东西的危险，最先看到的却是手套安然穿过它。",
+    "choices": "在拿到完整计算结果前，他先说服瓦西里把两艘船撤远。",
     "events": [
       "paper-test",
       "singer-two-dimensional"
@@ -1944,21 +1988,22 @@
       "foil-field",
       "sentinel"
     ],
-    "legacy": "历史相似到什么程度，才足以要求观察者停止接近？",
+    "legacy": "他为两艘船算出了逃离二维化所需的速度，自己却没有一艘能达到这个速度的飞船。",
     "portraitIndex": 57
   },
   {
     "id": "vasily",
     "name": "瓦西里",
-    "alias": "",
-    "tagline": "启示号一线探测者",
+    "alias": "阿历克赛·瓦西里",
+    "tagline": "预警观测员，后任探测分队总指挥",
     "group": "support",
     "isCore": false,
-    "who": "在太阳系外围参与调查减速的未知来物，与白Ice同属最先接近它的人。",
+    "who": "阿历克赛·瓦西里曾同威纳尔发现三体飞船的航迹，后来在太阳系外围率队调查一张发光的纸条。",
     "role": "一只完好无损的手套，是对普通材料危险性的有效试验，对空间将发生什么却几乎没有预测力。",
-    "storyline": "他坚持随同前往，用戴着手套的手接触纸状物。它没有给出常规碰撞应有的阻力。",
-    "choices": "在引力波、影像与现场感知之间，他选择把自己的身体也带入观测距离。",
+    "storyline": "报告被误传以后，他失去军职，冬眠等待人们重新认识那项发现的价值。复职数十年后，他同白Ice一起接近二向箔。",
+    "choices": "一度因紧急上报而受罚的瓦西里，采纳了白Ice还没来得及写进正式报告的撤离建议。",
     "events": [
+      "warning-post",
       "paper-test",
       "singer-two-dimensional"
     ],
@@ -1966,7 +2011,7 @@
       "foil-field",
       "sentinel"
     ],
-    "legacy": "检测到没有接触伤害，距离确认安全还有多远？",
+    "legacy": "得知探测队已无力逃脱后，他下令关掉引擎，让船员们得以轻松呼吸。",
     "portraitIndex": 58
   },
   {
@@ -1978,7 +2023,7 @@
     "isCore": false,
     "who": "无故事王国里被选定的继承人，针眼画师的出现使她不得不离开宫殿。",
     "role": "她把画纸、旋转伞和肥皂三组线索放进一段连续的逃亡，让听众先有理由记住它们。",
-    "storyline": "她在宽姨、卫队长与长帆等人的帮助下逃过画像的威胁，又走上前往墓岛的航路。",
+    "storyline": "她靠宽姨和卫队长长帆轮流转伞才逃出了王宫。到了饕餮海边，她第一次有了想离开这个王国的念头。",
     "choices": "保住性命之后，她仍然要在安稳的国土和通往海域之外的道路之间选择。",
     "events": [
       "painting",
@@ -2012,16 +2057,16 @@
       "fairy-tales"
     ],
     "legacy": "一幅保存了所有细节的画，究竟损失了什么？",
-    "portraitIndex": 61
+    "portrait": "/plates/portraits/needle.webp"
   },
   {
     "id": "long-sail",
     "name": "长帆",
-    "alias": "",
-    "tagline": "云天明童话中的航海者",
+    "alias": "卫队长",
+    "tagline": "无故事王国的卫队长",
     "group": "story",
     "isCore": false,
-    "who": "熟悉海洋的青年，在饕餮鱼封锁航路时与露珠公主相遇。",
+    "who": "无故事王国年轻的卫队长，从小听父母讲海外故乡的故事。他最初奉命守护公主，后来成了她自己挑选的远航伴侣。",
     "role": "读者能从肥皂船推演曲率驱动，也可以只读一个仍然对海的另一边好奇的人。两层故事彼此支撑。",
     "storyline": "一小块香皂改变了出海的条件。他帮助露珠穿过危险海面，也让故事把守在国内与寻找外界两种选择同时保留下来。",
     "choices": "他愿意拿一次真实的出航去验证别人以为已不可能的事。",
@@ -2055,7 +2100,7 @@
       "fairy-tales"
     ],
     "legacy": "一个生动的比喻和能够验证的物理结论之间，还缺哪些环节？",
-    "emblem": "fable"
+    "portrait": "/plates/portraits/deep-water.webp"
   },
   {
     "id": "elder",
@@ -2077,5 +2122,2968 @@
     ],
     "legacy": "如果审批突然放宽，真正改变的是目标，还是使用工具的一方？",
     "emblem": "web"
+  },
+  {
+    "id": "morovitch",
+    "name": "约瑟夫·莫沃维奇",
+    "alias": "莫沃维奇",
+    "tagline": "万有引力号舰长",
+    "group": "support",
+    "isCore": false,
+    "who": "他指挥带有引力波发射装置的万有引力号，奉命追捕拒绝返航的蓝色空间号。",
+    "role": "远离地球后，他必须判断护航的水滴为何掉头袭击自己，以及是否还有必要执行原来的追捕令。",
+    "storyline": "他为受降唤醒舰员，却在水滴来袭后发现本舰已被对方接管。他同褚岩向两舰官兵说明地球可能发生的事，后来亲自进入四维空间。",
+    "choices": "发现广播控制权可能失守时，他先试图销毁设施。确认三体发动攻击后，原来要防备的那群人有了同他共同商议的理由。",
+    "events": [
+      "chase",
+      "hunter",
+      "four-d-fragment",
+      "ballot",
+      "broadcast-of-coordinates"
+    ],
+    "concepts": [
+      "gravity-broadcast",
+      "four-d-fragment",
+      "sophon-gap",
+      "ship-vote"
+    ],
+    "legacy": "在距地球很远的地方，舰长要依据同一时刻发生的两件事，推断一场还看不到的战争。",
+    "portrait": "/plates/portraits/morovitch.webp"
+  },
+  {
+    "id": "devin",
+    "name": "戴文",
+    "alias": "",
+    "tagline": "万有引力号宪兵指挥官",
+    "group": "support",
+    "isCore": false,
+    "who": "戴文中校负责万有引力号上的宪兵工作，准备在会合后解除蓝色空间号的武装。",
+    "role": "作为最熟悉追捕对象的人，他的辨认使一次看似普通的偶遇成了舰上安全问题。",
+    "storyline": "在十七号舰廊上遇见另一艘飞船的军官之后，戴文去找心理医生韦斯特，后来又把见闻告诉了老亨特。",
+    "choices": "要承认自己看见了一个绝不可能出现的人，他得先承担别人怀疑自己精神状态的风险。",
+    "events": [
+      "chase",
+      "cabin"
+    ],
+    "concepts": [
+      "sophon-gap",
+      "four-d-fragment"
+    ],
+    "legacy": "追捕者借智子认识了另一艘船上的人，等智子失去作用，他依然一眼能把人认出来。",
+    "portrait": "/plates/portraits/devin.webp"
+  },
+  {
+    "id": "park-ui-jun",
+    "name": "朴义君",
+    "alias": "",
+    "tagline": "蓝色空间号陆战队指挥官",
+    "group": "support",
+    "isCore": false,
+    "who": "朴义君是蓝色空间号的陆战队少校。地球派来的追捕舰还没靠拢，他就已经被人认出出现在对方的舰廊里。",
+    "role": "他在控制舱前拦住亨特，保住了供两舰表决使用的广播装置。",
+    "storyline": "戴文曾在追捕舰上看见他。水滴失效后，他在万有引力号广播控制单元前中枪，又要求赶快救治被夺去心脏的亨特。",
+    "choices": "他得阻止守卫者毁掉发射台，又要让来人明白继续争夺会造成什么后果。",
+    "events": [
+      "cabin",
+      "hunter",
+      "four-d-fragment"
+    ],
+    "concepts": [
+      "four-d-fragment",
+      "anti-sword"
+    ],
+    "legacy": "能绕过外壳的通道使水滴不再无敌，也使飞船上最厚的舱壁失去意义。",
+    "portrait": "/plates/portraits/park-ui-jun.webp"
+  },
+  {
+    "id": "zhuo-wen",
+    "name": "卓文",
+    "alias": "",
+    "tagline": "蓝色空间号科学军官",
+    "group": "support",
+    "isCore": false,
+    "who": "卓文上尉是蓝色空间号的科学军官，有在四维空间中驾驶小艇的经验。",
+    "role": "在两艘飞船共同组织的探险中，卓文掌管太空艇的航向和速度，确保同伴能够接近那座会回答问题的遗迹。",
+    "storyline": "蓝色空间号先一步进入四维碎块，卓文从中积累了航行经验。两舰脱险后，上尉载着关一帆和韦斯特前往魔戒。",
+    "choices": "目标仍像一个点，同行者催促加速，卓文却随时准备减速转向。",
+    "events": [
+      "ring-graveyard",
+      "puddle"
+    ],
+    "concepts": [
+      "four-d-fragment",
+      "dark-ring"
+    ],
+    "legacy": "用惯了三维空间里远小近大的经验，第一次驾驶飞船飞向一件四维物体，怎样知道离得够近了？",
+    "portrait": "/plates/portraits/zhuo-wen.webp"
+  },
+  {
+    "id": "ike",
+    "name": "艾克",
+    "alias": "",
+    "tagline": "万有引力号中尉",
+    "group": "support",
+    "isCore": false,
+    "who": "艾克住在万有引力号的军官舱。他曾看见隔壁舱壁短暂地开出一个圆孔。",
+    "role": "他注意到墙上的画也跟着缺失，这个细节使一次看似普通的舱门开启显得可疑。",
+    "storyline": "临近两舰会合，他在休息时看见异象，却怕被强制冬眠，没有向心理医生求助。四维入口后来为这件事提供了解释。",
+    "choices": "他担心一开口就要错过自己等了半辈子的会合，选择把经历留给自己。",
+    "events": [
+      "cabin"
+    ],
+    "concepts": [
+      "four-d-fragment",
+      "hibernation"
+    ],
+    "legacy": "同一艘船上几个人各自看见了一部分真相，谁也没有拿到所有人的记录。",
+    "portrait": "/plates/portraits/ike.webp"
+  },
+  {
+    "id": "liu-xiaoming",
+    "name": "刘晓明",
+    "alias": "",
+    "tagline": "万有引力号巡查中士",
+    "group": "support",
+    "isCore": false,
+    "who": "刘晓明是万有引力号的中士。在一次难得的舰外巡查中，他看见自己天天生活的战舰忽然少了后面一大截。",
+    "role": "他是从舰外目击空间异常的人，同舱内的目击者恰好站在相反的观察位置上。",
+    "storyline": "母舰暂时停止加速时，他驾驶太空艇例行检查。消失的舰尾后来又出现了，他没有上报这次见闻。",
+    "choices": "一名士官一旦被认为不适合继续值勤，就有可能一直冬眠到返航。他不愿以这种方式回去。",
+    "events": [
+      "cabin"
+    ],
+    "concepts": [
+      "four-d-fragment",
+      "hibernation"
+    ],
+    "legacy": "对着一艘刚才还少了一截、现在又完整如初的船，中士能用什么说服别人相信他的眼睛？",
+    "portrait": "/plates/portraits/liu-xiaoming.webp"
+  },
+  {
+    "id": "vera",
+    "name": "薇拉",
+    "alias": "",
+    "tagline": "万有引力号人工智能系统维护工程师",
+    "group": "support",
+    "isCore": false,
+    "who": "薇拉是万有引力号上负责维护人工智能系统的俄罗斯工程师，中尉。",
+    "role": "她与邻居艾克谈论追捕结束后的生活。对方盼着庆功，她却更能理解舰上的忧虑。",
+    "storyline": "两人住在相邻舱室。艾克一度隔着突然出现的圆孔看见她，后来关一帆在四维入口旁看到同样的现象。",
+    "choices": "艾克想进她的住舱坐坐，她把谈话留在门口。没过几天，隔开两个住舱的墙却变得不可靠了。",
+    "events": [
+      "cabin"
+    ],
+    "concepts": [
+      "four-d-fragment",
+      "sophon-gap"
+    ],
+    "legacy": "同一处空间异常，从邻室看去像是人受了伤，实际改变的却是观察者能见到身体的哪一部分。",
+    "portrait": "/plates/portraits/vera.webp"
+  },
+  {
+    "id": "lovinsky",
+    "name": "鲍里斯·洛文斯基",
+    "alias": "洛文斯基",
+    "tagline": "青铜时代号副舰长",
+    "group": "support",
+    "isCore": false,
+    "who": "洛文斯基中校是青铜时代号的副舰长，负责全舰后勤配给。",
+    "role": "他带领第一批人进入遭到攻击的量子号。后来法官追问纪念碑里究竟留下了什么，才让人看见这场战役的另一重后果。",
+    "storyline": "超负荷加速损伤了本舰的生态和冬眠系统。他在补给紧缺时主持处置同伴遗体，返航后出庭受审，又在押解下最后一次登舰交接。",
+    "choices": "担负全舰供给的军官接受了在地球法庭上令人难以置信的食物来源。",
+    "events": [
+      "two-flee",
+      "bronze-quantum",
+      "bronze-trial",
+      "schneider-warning"
+    ],
+    "concepts": [
+      "dark-battle",
+      "fleet-law",
+      "hibernation"
+    ],
+    "legacy": "当船员为死者建起纪念碑，能否由此推断死者已经葬在里面？",
+    "portrait": "/plates/portraits/lovinsky.webp"
+  },
+  {
+    "id": "antonov",
+    "name": "伊万·安东诺夫",
+    "alias": "安东诺夫",
+    "tagline": "海军中将 / 执剑人候选人",
+    "group": "face",
+    "isCore": false,
+    "who": "安东诺夫曾是俄罗斯波罗的海舰队副司令。因病冬眠后，他在威慑纪元参加执剑人竞选。",
+    "role": "他很早就判断，只要程心肯参选，她就有极大的胜算。他后来成为地球抵抗运动的指挥官。",
+    "storyline": "他同五名竞争者一起拜访程心，试图阻止她参选。威慑失效后，六人转入抵抗运动。移民结束时，他和曹彬、毕云峰仍活着。",
+    "choices": "一个经历过旧时代军事对峙的人，要说服已经习惯和平的社会把最后的开关交给一个让人害怕的人。",
+    "events": [
+      "candidates",
+      "resistance"
+    ],
+    "concepts": [
+      "sword-holder",
+      "deterrence-game",
+      "resistance"
+    ],
+    "legacy": "在选举中失去机会以后，他仍然以军人的身份参与了那场没能被威慑制止的战争。",
+    "portrait": "/plates/portraits/antonov.webp"
+  },
+  {
+    "id": "weiner",
+    "name": "威纳尔",
+    "alias": "",
+    "tagline": "预警观测站的天文学家",
+    "group": "support",
+    "isCore": false,
+    "who": "威纳尔在广播纪元同预警观测员瓦西里一起工作，最早认出了三体光速飞船留下的痕迹。",
+    "role": "一架为防备光粒而造的望远镜，意外找到了可能招来光粒的东西。",
+    "storyline": "他把观测到的异常同三体第二舰队加速的位置联系起来，赞同提前上报。",
+    "choices": "等待下一次例行通信能减少误解的机会，也会耽误一条事关整个太阳系的消息。",
+    "events": [
+      "warning-post"
+    ],
+    "concepts": [
+      "sentinel",
+      "second-fleet",
+      "curvature-drive"
+    ],
+    "legacy": "一场灾难性的误报警遮住了发现本身的价值。此后人类讨论光速航行，再也绕不开飞船身后的航迹。",
+    "portrait": "/plates/portraits/weiner.webp"
+  },
+  {
+    "id": "levin",
+    "name": "列文",
+    "alias": "",
+    "tagline": "自然选择号第一副舰长",
+    "group": "support",
+    "isCore": false,
+    "who": "列文是亚洲舰队自然选择号的第一副舰长，舰长东方延绪的两名主要副手之一。",
+    "role": "他很熟悉战舰上的权力分工，先后两次发现操作权限已经被人用到了意想不到的地方。",
+    "storyline": "他目睹章北海接舰和出走，后来在远航中调出武器界面，发现同行的四艘船已被锁定。",
+    "choices": "从试图夺回飞船，到考虑动用它的武器，列文面对的命令来源发生了变化。",
+    "events": [
+      "command-transfer",
+      "zhang-beihai-escape",
+      "dark-battle",
+      "ultimate"
+    ],
+    "concepts": [
+      "natural-selection",
+      "dark-battle",
+      "infrasound-h-bomb"
+    ],
+    "legacy": "他没有等到舰长们做出最后决定。终极规律号先开火，自然选择号全舰遇难。",
+    "portrait": "/plates/portraits/levin.webp"
+  },
+  {
+    "id": "inoue-akira",
+    "name": "井上明",
+    "alias": "",
+    "tagline": "自然选择号第二副舰长",
+    "group": "support",
+    "isCore": false,
+    "who": "井上明与第一副舰长列文一起辅佐东方延绪，曾在章北海接收战舰权限时在场。",
+    "role": "在五艘飞船只能保全一部分人的时候，他提出过让自己的船自愿牺牲。",
+    "storyline": "战舰被带离太阳系后，他从追究谁应负责，走到必须为全舰两千人的生死作选择的位置。",
+    "choices": "井上明愿意拿自己的一生换取同伴获救，却无法替两千个人逐一表态。",
+    "events": [
+      "command-transfer",
+      "zhang-beihai-escape",
+      "stellar-vote",
+      "dark-battle"
+    ],
+    "concepts": [
+      "natural-selection",
+      "star-fleet-civilization",
+      "dark-battle"
+    ],
+    "legacy": "那项建议没能成为全舰的决定。时间还在争论中流逝，另一艘船已经开火。",
+    "portrait": "/plates/portraits/inoue-akira.webp"
+  },
+  {
+    "id": "hopkins",
+    "name": "A·J·霍普金斯",
+    "alias": "霍普金斯",
+    "tagline": "身份记录遗失的执剑人候选人",
+    "group": "face",
+    "isCore": false,
+    "who": "霍普金斯是从冬眠中苏醒的公元人，拒绝替遗失的身份档案补写一份履历。",
+    "role": "没人能说清他从哪里来，这个缺点倒使不少人相信敌人猜不透他。",
+    "storyline": "他和另外五位候选人一起劝程心退出竞选，失利后参加地球抵抗运动。",
+    "choices": "他公开指出选民希望执剑人同时给两个世界留下截然不同的印象。",
+    "events": [
+      "candidates",
+      "sword-election",
+      "resistance"
+    ],
+    "concepts": [
+      "sword-holder",
+      "deterrence-game",
+      "resistance"
+    ],
+    "legacy": "威慑失败后，他和两名同来劝退的候选人在抵抗中牺牲，原来的身份仍未揭晓。",
+    "portrait": "/plates/portraits/hopkins.webp"
+  },
+  {
+    "id": "yu-weimin",
+    "name": "于维民",
+    "alias": "",
+    "tagline": "负责阶梯计划人选的副局长",
+    "group": "support",
+    "isCore": false,
+    "who": "于维民是行星防御理事会战略情报局的中国籍副局长，负责为阶梯计划物色合适的人。",
+    "role": "他把技术部门提出的载荷限制和医院里一个真实病人的处境连到了一起。",
+    "storyline": "程心向他举荐了大学同学云天明。于维民又派她代表情报局回国面谈。",
+    "choices": "得知两人有同学关系后，他选择由熟人去提出这项很难开口的请求。",
+    "events": [
+      "pia",
+      "brain-cargo",
+      "interruption",
+      "oath"
+    ],
+    "concepts": [
+      "pia",
+      "ladder-plan"
+    ],
+    "legacy": "程心在病房里赶上了云天明生命中极短的一个空隙，两个老同学由此卷入横跨几个世纪的计划。",
+    "portrait": "/plates/portraits/yu-weimin.webp"
+  },
+  {
+    "id": "doctor-zhang",
+    "name": "张医生",
+    "alias": "",
+    "tagline": "云天明的主治医生",
+    "group": "support",
+    "isCore": false,
+    "who": "张医生是云天明住院期间的主治医生，也是云天明姐姐的高中同学。",
+    "role": "他同病人家属的私交，改变了云天明理解一次普通谈话的方式。",
+    "storyline": "他请云天明出席邻床病友老李的告别仪式，后来又收到云天明自己的申请。",
+    "choices": "云天明问及旧日相识时，他承认早就见过小时候的云天明。",
+    "events": [
+      "hospital",
+      "interruption"
+    ],
+    "concepts": [
+      "life-choice"
+    ],
+    "legacy": "病人为何再去找别的医生询问病情，要从他对张医生那份逐渐动摇的信任讲起。",
+    "portrait": "/plates/portraits/doctor-zhang.webp"
+  },
+  {
+    "id": "lao-li",
+    "name": "老李",
+    "alias": "",
+    "tagline": "云天明邻床的病友",
+    "group": "support",
+    "isCore": false,
+    "who": "老李和云天明住在同一间病房，在新法通过后决定申请安乐死。",
+    "role": "他最先把一则公共新闻变成了云天明必须面对的私人告别。",
+    "storyline": "他瞒着亲人，把决定告诉邻床的小伙子。告别那天，云天明以病人代表的身份在场。",
+    "choices": "他在病房里只向云天明透露了心事，没把这段谈话继续下去。",
+    "events": [
+      "hospital"
+    ],
+    "concepts": [
+      "life-choice"
+    ],
+    "legacy": "后来云天明也没有把自己的申请告诉家人，却一直记得那一次没能好好道别。",
+    "portrait": "/plates/portraits/lao-li.webp"
+  },
+  {
+    "id": "green-glasses",
+    "name": "绿眼镜",
+    "alias": "",
+    "tagline": "为杨冬重算地球演化的研究人员",
+    "group": "origin",
+    "isCore": false,
+    "who": "绿眼镜是杨冬在加速器控制中心遇到的年轻人，称呼来自他那副鲜绿色的宽边眼镜。",
+    "role": "他让她看见生命在很长时间里能够把一颗行星改变到什么程度。",
+    "storyline": "两人谈起世界为何适合生命，他用巨型计算机重跑了一遍没有生命参与的地球演化。",
+    "choices": "面对一位物理学家的大问题，他从自己有条件检验的一小部分做起。",
+    "events": [
+      "life-option",
+      "yang-last"
+    ],
+    "concepts": [
+      "cosmic-evolution",
+      "particle-collider"
+    ],
+    "legacy": "屏幕上的结果只涉及地球，杨冬却沿着同一条思路想到了宇宙。",
+    "portrait": "/plates/portraits/green-glasses.webp"
+  },
+  {
+    "id": "komalin",
+    "name": "柯曼琳",
+    "alias": "",
+    "tagline": "来自欧洲航天局的高级顾问",
+    "group": "support",
+    "isCore": false,
+    "who": "柯曼琳是参与行星防御理事会战略情报局技术论证的法国航天专家。",
+    "role": "她在程心提出航线推进时，率先指出了这个设想同传统核脉冲推进的区别。",
+    "storyline": "她对这位年轻同行的看法在一次会议中发生了变化。可行性报告送来后，她又比谁都着急。",
+    "choices": "她肯当场承认先前的小看，也不肯把只能运送极少量载荷的报告当成好消息。",
+    "events": [
+      "pia",
+      "sail-route",
+      "brain-cargo"
+    ],
+    "concepts": [
+      "pia",
+      "ladder-plan",
+      "radiation-sail"
+    ],
+    "legacy": "把推进装置留在途中解决了飞船太重的问题，谁能乘坐这艘船却成了新的难题。",
+    "portrait": "/plates/portraits/komalin.webp"
+  },
+  {
+    "id": "li-yao",
+    "name": "李瑶",
+    "alias": "",
+    "tagline": "医生，汪淼的妻子",
+    "group": "origin",
+    "isCore": false,
+    "who": "李瑶是汪淼的妻子，一名医生，两人有个六岁的儿子豆豆。",
+    "role": "她随手拍下的一卷模糊照片，帮丈夫把相机故障和针对个人的异常区别开来。",
+    "storyline": "丈夫深夜受惊，次日眼睛又有异样。李瑶早在同学聚会上就同眼科专家谈过丈夫的工作压力。",
+    "choices": "她接过平日不让家人碰的相机，照丈夫的意思拍完了一卷胶片。",
+    "events": [
+      "negative-control",
+      "wang-miao-countdown"
+    ],
+    "concepts": [
+      "ghost-countdown",
+      "scientific-integrity"
+    ],
+    "legacy": "那一卷没有数字的底片，和她本人留意到的病容，成了同一件怪事留在家里的两种证据。",
+    "portrait": "/plates/portraits/li-yao.webp"
+  },
+  {
+    "id": "qi-hunters",
+    "name": "齐猎头儿夫妇",
+    "alias": "齐猎头儿",
+    "tagline": "收留叶文洁母女的齐家屯老人",
+    "group": "origin",
+    "isCore": false,
+    "who": "齐猎头儿是雷达峰下齐家屯的老猎人。叶文洁生下杨冬后，他和老伴到红岸基地提出接母女俩回家住。",
+    "role": "猎户的木屋把一位长期与外面隔绝的基地工作人员带回到几代人共同生活的日子里。",
+    "storyline": "从献血救急到接人回家，老两口和乡邻照料叶文洁母女半年多。",
+    "choices": "他们向基地说明家里的条件，愿意让产后虚弱的叶文洁安心养身体。",
+    "events": [
+      "village-blood"
+    ],
+    "concepts": [
+      "village",
+      "red-coast"
+    ],
+    "legacy": "红岸的天线后来消失了，叶文洁记得的山下生活里却一直有这户人家的灯火。",
+    "portrait": "/plates/portraits/qi-hunters.webp"
+  },
+  {
+    "id": "da-feng",
+    "name": "大凤",
+    "alias": "",
+    "tagline": "和叶文洁一起照料杨冬的年轻母亲",
+    "group": "origin",
+    "isCore": false,
+    "who": "大凤是齐猎头儿的儿媳妇。在齐家屯许多给杨冬喂过奶的人里，她照料这个孩子最多。",
+    "role": "她和叶文洁在还没通电的山村里共用一盏灯，也一同看过窗外的星空。",
+    "storyline": "丈夫去城里卖蘑菇时，她同叶文洁住在一起，一面照看自己的孩子，一面照看杨冬。",
+    "choices": "在给孩子做针线活的一个晚上，她向身边的天体物理学家提出了一个关于星星的问题。",
+    "events": [
+      "village-blood"
+    ],
+    "concepts": [
+      "village"
+    ],
+    "legacy": "同样的夜空里，叶文洁已经知道另一个文明的存在，大凤想到的是天上的星星会不会掉下来。",
+    "portrait": "/plates/portraits/da-feng.webp"
+  },
+  {
+    "id": "red-guards",
+    "name": "批斗叶哲泰的女红卫兵",
+    "alias": "四名女红卫兵",
+    "tagline": "批斗台上的四名学生与后来的三位来客",
+    "group": "origin",
+    "isCore": false,
+    "who": "在叶哲泰遭到批斗的那一天，四名女中学生参与了殴打。十多年后，叶文洁找到了其中三人。",
+    "role": "她们同叶文洁两次相遇的地方都在大学校园，第二次才有机会听到对方怎样记得第一次。",
+    "storyline": "四名学生参加过派别斗争，后来各自受过伤害。回城后，三人同叶文洁谈起各自的遭遇。",
+    "choices": "面对死者的女儿，几个人愿意解释自己经历过什么，却没有为手里的那条皮带承担责任。",
+    "events": [
+      "shao-stage",
+      "ye-zhetai",
+      "no-remorse"
+    ],
+    "concepts": [
+      "scientific-integrity"
+    ],
+    "legacy": "叶文洁已向宇宙发出回信，重逢使她在齐家屯刚刚产生的一点动摇消失了。",
+    "portrait": "/plates/portraits/red-guards.webp"
+  },
+  {
+    "id": "bomb-girl",
+    "name": "核弹女孩",
+    "alias": "",
+    "tagline": "地球三体组织会场上的年轻守卫",
+    "group": "eto",
+    "isCore": false,
+    "who": "核弹女孩是保护叶文洁的地球三体组织成员，小说用她在会场上举起的武器指认她。",
+    "role": "她试图替统帅争取离开的时间，迫使突入会场的人当场判断威胁的真假。",
+    "storyline": "在别的威胁被识破后，她仍然挡在武装人员面前，手里托着一颗小小的金属球。",
+    "choices": "她对突入者的命令毫不动摇，却在史强提到母亲时分了神。",
+    "events": [
+      "eto-fall",
+      "radioactive"
+    ],
+    "concepts": [
+      "eto",
+      "joint-command"
+    ],
+    "legacy": "她死在爆炸中，史强受到辐射。关于她母亲的那句话，事后被证实是他的猜测。",
+    "portrait": "/plates/portraits/bomb-girl.webp"
+  },
+  {
+    "id": "evans-father",
+    "name": "伊文斯的父亲",
+    "alias": "",
+    "tagline": "跨国石油公司总裁",
+    "group": "eto",
+    "isCore": false,
+    "who": "伊文斯的父亲经营一家跨国石油公司。公司油轮的一次事故，使儿子第一次当面追问他怎样看待其他物种的生命。",
+    "role": "父子面对同一片沾满原油的海岸，从人类有赖石油生活这件事得出了相反的判断。",
+    "storyline": "他曾替儿子买下恐龙骨架，也曾用恐龙灭绝的故事解释眼前的海鸟之死。",
+    "choices": "他不再给到远方保护鸟类的儿子寄钱，死后大部分遗产却由儿子继承。",
+    "events": [
+      "evans-forest",
+      "species-line",
+      "second-red-coast"
+    ],
+    "concepts": [
+      "pan-species",
+      "judgment-day"
+    ],
+    "legacy": "来自石油生意的财富最后被用于建造海上的第二红岸。",
+    "portrait": "/plates/portraits/evans-father.webp"
+  },
+  {
+    "id": "fitzroy",
+    "name": "斐兹罗",
+    "alias": "乔治·斐兹罗",
+    "tagline": "执意要看三体行星的将军",
+    "group": "support",
+    "isCore": false,
+    "who": "斐兹罗是哈勃二号项目的军方负责人，在望远镜还没有通过全部测试时就要求它转向三体星系。",
+    "role": "他先给星际尘埃中的痕迹起了个朴素的名字，又从十条新痕迹的出现日期认出了罗辑给敌人造成的震动。",
+    "storyline": "同林格一再争执过观测安排以后，斐兹罗参加了行星防御理事会的听证会。两种经历后来在一张照片前相遇。",
+    "choices": "别人关心十艘可能正在加速的战舰，他还想知道，那些小东西同舰队分开的确切日期能不能从照片上读出来。",
+    "events": [
+      "wake",
+      "curse-broadcast"
+    ],
+    "concepts": [
+      "hubble-dust",
+      "trisolaran-fleet"
+    ],
+    "legacy": "后人用两位争论者的名字为监测站命名，站内仍由科学家和军人共同决定望远镜该对准哪里。",
+    "portrait": "/plates/portraits/fitzroy.webp"
+  },
+  {
+    "id": "dr-ken",
+    "name": "肯博士",
+    "alias": "",
+    "tagline": "用人造尘埃找回水滴的科学家",
+    "group": "support",
+    "isCore": false,
+    "who": "肯博士来自地球，是林格－斐兹罗监测站的首席科学家。",
+    "role": "他在一件停止发光的高速物体即将溜出观测范围时，想到了怎样用临时找来的物资造出一片能留下痕迹的空间。",
+    "storyline": "危机纪元末年，肯和舰队派来的罗宾逊将军共同负责深空监测。他们都没料到，跟踪已久的三体探测器会在太阳系外围突然熄火。",
+    "choices": "他把寻找目标的希望寄托在海王星附近几艘执行环保任务的船上，请它们在预测航道上布下尘埃。",
+    "events": [
+      "droplet-arrival"
+    ],
+    "concepts": [
+      "hubble-dust",
+      "cosmic-dust",
+      "droplet"
+    ],
+    "legacy": "同样的办法后来被用来为雪地工程辩护，铺满大片空间却比在预知的一处航道设点困难得多。",
+    "portrait": "/plates/portraits/dr-ken.webp"
+  },
+  {
+    "id": "robinson",
+    "name": "罗宾逊将军",
+    "alias": "罗宾逊",
+    "tagline": "舰队派驻深空监测站的军人",
+    "group": "support",
+    "isCore": false,
+    "who": "罗宾逊是林格－斐兹罗监测站的军事负责人，在三体探测器接近太阳系的最后一段路上负责跟踪它。",
+    "role": "他平日竭力维护舰队的利益，到了追踪中断的那天，却很难替一项由三大舰队共同做出的决定辩护。",
+    "storyline": "亚洲舰队派出的跟踪船已被召回，接替它们的船尚未赶到，探测器偏在这时关闭了发动机。",
+    "choices": "罗宾逊接受肯博士的应急设想，还许诺为此放弃自己在失重环境中生活的习惯。",
+    "events": [
+      "droplet-arrival"
+    ],
+    "concepts": [
+      "fleet-international",
+      "hubble-dust",
+      "droplet"
+    ],
+    "legacy": "拦截权的争执还会影响联合舰队怎样列阵。监测站解决了目标的位置问题，没能解决迎接它时的分歧。",
+    "portrait": "/plates/portraits/robinson.webp"
+  },
+  {
+    "id": "wallbreaker-one",
+    "name": "破壁人一号",
+    "alias": "冯·诺伊曼",
+    "tagline": "说破泰勒计划的来客",
+    "group": "eto",
+    "isCore": false,
+    "who": "破壁人一号是地球三体组织中负责识破美国前国防部长泰勒的人，在三体游戏里以冯·诺伊曼的形象接受任命。",
+    "role": "他的线索是一个比例失调的问题。紧缺的明明是武器和飞船，为什么泰勒在某一种人身上耗去了这么多工夫？",
+    "storyline": "他追查泰勒寻访敢死战士的行程，独自走进面壁者的住宅，告诉主人他的两支未来舰队各自要做什么。",
+    "choices": "破壁人把愿意牺牲的人从持有武器的一边换到承受武器的一边，泰勒费尽心力寻找他们的理由就变了。",
+    "events": [
+      "wall-breakers",
+      "ball-plan",
+      "tyler-secret",
+      "tyler-lake"
+    ],
+    "concepts": [
+      "wall-breaker",
+      "quantum-fleet",
+      "face-wall-plan"
+    ],
+    "legacy": "他离开了泰勒的住所。被他留下的人想去承认他说的都是真的，却再也没能让公众相信自己。",
+    "portrait": "/plates/portraits/wallbreaker-one.webp"
+  },
+  {
+    "id": "wallbreaker-two",
+    "name": "破壁人二号",
+    "alias": "墨子",
+    "tagline": "从水星试验读出另一种目标的人",
+    "group": "eto",
+    "isCore": false,
+    "who": "破壁人二号是游戏中以墨子身份接受任务的地球三体组织成员，负责研究雷迪亚兹的打算。",
+    "role": "他发现一场核试验最值得注意的记录是有多少石头飞离了水星。",
+    "storyline": "他把面壁者的天文兴趣、试验选址和惊人的武器数量放到一起，推断真正的目标是一颗行星的轨道。",
+    "choices": "二号向雷迪亚兹说明，三体人已经估算过这项工程，不认为人类有足够的资源完成它。",
+    "events": [
+      "wall-breakers",
+      "mercury",
+      "cradle"
+    ],
+    "concepts": [
+      "wall-breaker",
+      "stellar-hydrogen-bomb",
+      "face-wall-plan"
+    ],
+    "legacy": "他在会面中被打伤，随后警卫赶来。书中没有交代他被带走以后的生活。",
+    "portrait": "/plates/portraits/wallbreaker-two.webp"
+  },
+  {
+    "id": "dou-dou",
+    "name": "豆豆",
+    "alias": "汪淼的儿子",
+    "tagline": "替父亲按快门的六岁男孩",
+    "group": "origin",
+    "isCore": false,
+    "who": "豆豆是汪淼和李瑶六岁的儿子。一天吃饭前，爸爸忽然塞给他一台相机，请他帮忙拍照。",
+    "role": "照片里的一串倒计时使父亲心神不宁，儿子拍下的画面却把一件事弄清楚了。",
+    "storyline": "先是妈妈要给他照相，爸爸急忙拦住。过了一会儿，爸爸却很放心地让他当起了摄影师。",
+    "choices": "豆豆很快就学会了用借来的数码相机，同父亲一块儿在屋里接连拍照。",
+    "events": [
+      "negative-control",
+      "wang-miao-countdown"
+    ],
+    "concepts": [
+      "ghost-countdown"
+    ],
+    "legacy": "父亲拿回同一台相机，数字又出现了。这个刚刚学会按快门的孩子留下了一组难得的对照。",
+    "portrait": "/plates/portraits/dou-dou.webp"
+  },
+  {
+    "id": "director-zhang",
+    "name": "张主任",
+    "alias": "师政治部张主任",
+    "tagline": "带着一封拆开的信来连队的人",
+    "group": "origin",
+    "isCore": false,
+    "who": "张主任是内蒙古生产建设兵团师政治部来调查叶文洁的干部。",
+    "role": "白沐霖怎样向调查者解释那封信和那本书，叶文洁都是从这位来人嘴里听到的。",
+    "storyline": "他带着拆开的信封和《寂静的春天》来到连队，要求叶文洁解释这两件东西的关系。",
+    "choices": "他已经听取白沐霖的说法，把叶文洁关于代抄的陈述看作推卸责任。",
+    "events": [
+      "silent-spring",
+      "sister-file"
+    ],
+    "concepts": [
+      "red-coast",
+      "scientific-integrity"
+    ],
+    "legacy": "叶文洁被送去师部以后，接手谈话的人又请她为父亲的一份材料作证。",
+    "portrait": "/plates/portraits/director-zhang.webp"
+  },
+  {
+    "id": "temple-elder",
+    "name": "寺院长老",
+    "alias": "魏成父亲的老友",
+    "tagline": "听懂申玉菲祈祷的人",
+    "group": "origin",
+    "isCore": false,
+    "who": "寺院长老是魏成父亲的老朋友，晚年出家，收留过一心想躲开世事的数学家。",
+    "role": "魏成在庙里听见有人求佛祖搭救自己的主，把这个宗教问题带到长老门前。",
+    "storyline": "长老最初提醒魏成，什么也不想做和佛门说的空有分别。后来他又为这个年轻人分析了申玉菲的祈愿。",
+    "choices": "在魏成准备跟一位素不相识的女人离开时，长老劝他再想一想。",
+    "events": [
+      "temple",
+      "wei-calculation"
+    ],
+    "concepts": [
+      "three-body-problem",
+      "eto"
+    ],
+    "legacy": "魏成没有听从劝告。多年以后，家中有人为一项数学研究动了杀机，他又想起那次夜谈。",
+    "portrait": "/plates/portraits/temple-elder.webp"
+  },
+  {
+    "id": "asian-fleet-commander",
+    "name": "亚洲舰队司令官",
+    "alias": "",
+    "tagline": "收到常伟思口信的后继者",
+    "group": "support",
+    "isCore": false,
+    "who": "亚洲舰队司令官是章北海结束冬眠后见到的军方首长，也是自然选择号出走后同他直接通话的人。",
+    "role": "他接到了来自两百年前的两份消息，一份由章北海亲口转达，另一份写在常伟思留下的信里。",
+    "storyline": "舰队需要一名确定没有接受过思想钢印的军官，来自危机初期的章北海因此登上了自然选择号。",
+    "choices": "出逃发生后，他既要派船追赶，又不敢把对手逼到耗尽最后一点燃料的地步。",
+    "events": [
+      "reinforcements",
+      "hines-sign",
+      "command-transfer",
+      "zhang-beihai-escape",
+      "stellar-vote"
+    ],
+    "concepts": [
+      "fleet-international",
+      "reinforcement-future",
+      "natural-selection"
+    ],
+    "legacy": "追捕舰队没有立刻靠近。等到命令它们出航的主力覆灭，五艘战舰得自己决定往后属于哪里。",
+    "portrait": "/plates/portraits/asian-fleet-commander.webp"
+  },
+  {
+    "id": "zhang-weiming",
+    "name": "张卫明",
+    "alias": "",
+    "tagline": "给一家人领回粮票的父亲",
+    "group": "origin",
+    "isCore": false,
+    "who": "张卫明是张援朝的儿子、张延的父亲。地球开始为几百年后的大战做准备时，他刚要迎来自己的第一个孩子。",
+    "role": "从老父亲到小儿子，张家有两代人熟悉的新鲜事物正好颠倒。张卫明给他们带回了重又发行的粮票。",
+    "storyline": "父亲曾瞒着家人花钱为后代买逃亡的希望。儿子稍微长大，卫明便得把全家这个月的主食分量算给两位老人听。",
+    "choices": "他担心副食品短缺以后，眼前看着还算充足的口粮就会变得不够。",
+    "events": [
+      "fake-fund",
+      "elevator",
+      "great-ravine"
+    ],
+    "concepts": [
+      "great-ravine",
+      "space-elevator"
+    ],
+    "legacy": "张延后来亲历了大低谷。父亲带着他回家领粮卡的那天，街坊还难以相信局面会坏到这个地步。",
+    "portrait": "/plates/portraits/zhang-weiming.webp"
+  },
+  {
+    "id": "zhang-yan",
+    "name": "张延",
+    "alias": "延子",
+    "tagline": "从候产室的啼哭到大低谷的见证人",
+    "group": "origin",
+    "isCore": false,
+    "who": "张延是张卫明和晓虹的儿子，张援朝的孙子。他第一次在故事里出现，是医院分娩室里传出的一声啼哭。",
+    "role": "他曾同史晓明合伙做生意，靠冬眠来到两个世纪以后，中途又有二十多年是在大低谷里过的。",
+    "storyline": "从爷爷买来的逃亡基金到他和史晓明合办的高深公司，三位老邻居生前最关心的事先后影响了他的生活。",
+    "choices": "他会替别人安排离开太阳系的葬礼。真正轮到自己去远方时，他选择的方向是未来。",
+    "events": [
+      "fake-fund",
+      "elevator",
+      "great-ravine",
+      "surface"
+    ],
+    "concepts": [
+      "great-ravine",
+      "escape-fund",
+      "hibernation"
+    ],
+    "legacy": "危机纪元205年，罗辑从张延口中听见的个人记忆把当代繁荣同上一代人的饥荒连在了一起。",
+    "portrait": "/plates/portraits/zhang-yan.webp"
+  },
+  {
+    "id": "professor-zhang",
+    "name": "老张教授",
+    "alias": "张教授",
+    "tagline": "借给汪淼数码相机的邻居",
+    "group": "origin",
+    "isCore": false,
+    "who": "张教授是住在汪淼家隔壁的退休教授，汪淼叫他老张。",
+    "role": "一个平日对照相器材很讲究的邻居突然跑来借相机，老张手里只有一台未必合要求的家用数码机。",
+    "storyline": "汪淼刚从暗室出来就急着敲门。他想弄到一台不属于自己家的相机，再做一次比较。",
+    "choices": "老张留意到汪淼脸色很差，把自己的柯达相机借给了他。",
+    "events": [
+      "negative-control",
+      "wang-miao-countdown"
+    ],
+    "concepts": [
+      "ghost-countdown"
+    ],
+    "legacy": "邻居的相机在父子二人手中留下两组不同的照片，使汪淼发现问题可能跟按快门的人有关。",
+    "portrait": "/plates/portraits/professor-zhang.webp"
+  },
+  {
+    "id": "ma-gang",
+    "name": "马钢",
+    "alias": "",
+    "tagline": "大兴安岭林场的油锯手",
+    "group": "origin",
+    "isCore": false,
+    "who": "马钢是内蒙古生产建设兵团的年轻油锯手，同在连队参加劳动的叶文洁见过他砍倒一棵三百多年的落叶松。",
+    "role": "在他看来，用不了十分钟就能放倒这样一棵树，正说明自己的本领过硬。",
+    "storyline": "兵团记者白沐霖把他叫到树桩边，先问树的年纪，又问锯倒它需要多少工夫。",
+    "choices": "马钢以为自己也有机会上报，发现记者关心的另有其事，感到很扫兴。",
+    "events": [
+      "silent-spring"
+    ],
+    "concepts": [
+      "red-coast",
+      "scientific-integrity"
+    ],
+    "legacy": "同样一棵倒下的树使马钢和记者谈不拢，却使白沐霖与叶文洁有了交谈的契机。",
+    "portrait": "/plates/portraits/ma-gang.webp"
+  },
+  {
+    "id": "tang-hongjing",
+    "name": "唐红静",
+    "alias": "",
+    "tagline": "叶文洁未能再见的第四名学生",
+    "group": "origin",
+    "isCore": false,
+    "who": "唐红静是当年参加批斗叶哲泰的四名女中学生之一。叶文洁多年后找到其他三人，才从她们那里听到这个名字和她的死讯。",
+    "role": "同伴指认她曾用皮带重击叶哲泰头部。她本人已死于一次黄河凌汛中的救羊行动。",
+    "storyline": "从北京校园到下乡插队的地方，她的两次行动都留在了别人的记忆里。",
+    "choices": "批斗台上的事由叶文洁目睹，黄河岸边的经过则由一名旧日同伴转述。",
+    "events": [
+      "shao-stage",
+      "ye-zhetai",
+      "no-remorse"
+    ],
+    "concepts": [
+      "scientific-integrity"
+    ],
+    "legacy": "她的缺席使女儿想向父亲当年的施暴者当面追问的那件事，永远少了一个人的回答。",
+    "portrait": "/plates/portraits/tang-hongjing.webp"
+  },
+  {
+    "id": "garanin",
+    "name": "伽尔宁",
+    "alias": "",
+    "tagline": "多次主持面壁计划听证的轮值主席",
+    "group": "face",
+    "isCore": false,
+    "who": "伽尔宁是俄罗斯人，危机初年的二十多年里曾多次担任行星防御理事会轮值主席。",
+    "role": "他要同面壁者逐项谈清全球能为他们负担什么，又得接受自己很可能听不到他们真正的用意。",
+    "storyline": "从罗辑要求一座能安度余生的庄园，到雷迪亚兹声称纽约的安全全系于他腕上的一件东西，伽尔宁几次亲历了这种授权带来的难题。",
+    "choices": "在没人能排除灾难威胁的时候，他选择亲自陪雷迪亚兹离开会场，登上回国的飞机。",
+    "events": [
+      "face-wall-plan-launch",
+      "pdc-limits",
+      "luo-ji-idyll",
+      "tyler-secret",
+      "curse-broadcast",
+      "thought-stamp",
+      "mercury",
+      "cradle"
+    ],
+    "concepts": [
+      "pdc",
+      "face-wall-plan",
+      "cradle"
+    ],
+    "legacy": "退休以后，他和坎特都去了当年罗辑要求找的那片山水中隐居。",
+    "portrait": "/plates/portraits/garanin.webp"
+  },
+  {
+    "id": "dr-allen",
+    "name": "艾伦博士",
+    "alias": "",
+    "tagline": "接下雷迪亚兹委托的实验室主任",
+    "group": "face",
+    "isCore": false,
+    "who": "艾伦是《黑暗森林》中美国洛斯阿拉莫斯国家实验室主任，负责承接第二位面壁者提出的巨型氢弹研究。",
+    "role": "他同雷迪亚兹在实验室和沙漠中先后谈过两种前景，一种是更强大的武器，另一种是供天文学家研究的太阳模型。",
+    "storyline": "研究最初没有激起太大热情，直到艾伦意识到在电脑中研究这个过程，可能有助于理解恒星。",
+    "choices": "他向面壁者点名要来一位研究恒星的专家，还在曾经试爆第一颗原子弹的荒地上向委托人表达谢意。",
+    "events": [
+      "mercury"
+    ],
+    "concepts": [
+      "stellar-hydrogen-bomb",
+      "face-wall-plan"
+    ],
+    "legacy": "同一轮日出使他身边的雷迪亚兹陷入恐惧。到破壁人登门，人们才知道面壁者关心太阳的另一个理由。",
+    "portrait": "/plates/portraits/dr-allen.webp"
+  },
+  {
+    "id": "william-kozmo",
+    "name": "威廉·科兹莫",
+    "alias": "科兹莫",
+    "tagline": "被核物理实验室点名借调的恒星专家",
+    "group": "face",
+    "isCore": false,
+    "who": "威廉·科兹莫是天体物理学家，在雷迪亚兹为面壁工作组织的参谋班子中研究恒星。",
+    "role": "他的名字出现在一次人员调动的请求中。提出请求的是洛斯阿拉莫斯国家实验室主任艾伦。",
+    "storyline": "面壁者请实验室研制巨型武器，科学家却反过来向他要研究太阳的人。",
+    "choices": "雷迪亚兹想知道实验室需要什么帮助，艾伦的回答第一次让两项看似相距甚远的研究发生了联系。",
+    "events": [
+      "mercury"
+    ],
+    "concepts": [
+      "stellar-hydrogen-bomb",
+      "stars-and-planets"
+    ],
+    "legacy": "小说写出了艾伦对他专长的倚重，没说他知道雷迪亚兹后来被揭开的意图。",
+    "portrait": "/plates/portraits/william-kozmo.webp"
+  },
+  {
+    "id": "inoue-hiroichi",
+    "name": "井上宏一",
+    "alias": "",
+    "tagline": "拒绝泰勒提议的日本防卫厅长官",
+    "group": "face",
+    "isCore": false,
+    "who": "井上宏一是《黑暗森林》中在鹿儿岛接待美国前国防部长泰勒的日本防卫厅长官。",
+    "role": "他要回答的不是日本能为未来的战舰制造什么，而是愿不愿意替这支舰队保存一种曾使许多年轻人有去无回的精神。",
+    "storyline": "在神风特攻队纪念馆，泰勒希望以日本为起点恢复一支敢于牺牲的队伍，井上拒绝了他。",
+    "choices": "他当面追问，如果赴死是一项全人类的义务，为什么不从提出这项建议的人自己的国家开始。",
+    "events": [
+      "ball-plan",
+      "tyler-secret"
+    ],
+    "concepts": [
+      "face-wall-plan",
+      "quantum-fleet"
+    ],
+    "legacy": "破壁人后来指出，泰勒想寻找的勇气甚至要在战士遭到自己人攻击以后继续起作用。",
+    "portrait": "/plates/portraits/inoue-hiroichi.webp"
+  },
+  {
+    "id": "constantine-xi",
+    "name": "君士坦丁十一世",
+    "alias": "君士坦丁·帕里奥洛格",
+    "tagline": "君士坦丁堡最后的守城皇帝",
+    "group": "origin",
+    "isCore": false,
+    "who": "他是1453年指挥君士坦丁堡守军的拜占庭皇帝。一次意外的觐见使他暂时放下了城防图。",
+    "role": "他的难题是如何在几天之内辨清，一名陌生女子手中的金杯究竟能为被围的城市做什么。",
+    "storyline": "取自密室的圣物和看不出伤口的死者使他看到一线机会。他把阻止攻城的使命交给了狄奥伦娜。",
+    "choices": "他许诺给她一直想得到的圣女身份，把最后的希望寄托在一个还不能随时展示的能力上。",
+    "events": [
+      "magic-in-constantinople"
+    ],
+    "concepts": [
+      "dimensions",
+      "four-d-fragment"
+    ],
+    "legacy": "他最终等到的是搜寻援军的小船空手而归。书中给出魔法失效的时刻，皇帝来不及知道原因。",
+    "portrait": "/plates/portraits/constantine-xi.webp"
+  },
+  {
+    "id": "fazalan",
+    "name": "法扎兰",
+    "alias": "",
+    "tagline": "把魔法师领到皇帝面前的大臣",
+    "group": "origin",
+    "isCore": false,
+    "who": "他是《死神永生》围城序章里替拜占庭皇帝征召守军的大臣，也亲自负责查验狄奥伦娜的说法。",
+    "role": "只有他在皇宫、地堡、城墙和塔楼之间来回走过，听过几批见证人彼此不相容的报告。",
+    "storyline": "他安排了一场试验，随后把刺杀苏丹所需的情报告诉狄奥伦娜。久候不见结果，又亲自循迹去找她。",
+    "choices": "她禁止别人跟踪。法扎兰恰好需要另一个人替自己确定她去了哪里。",
+    "events": [
+      "magic-in-constantinople"
+    ],
+    "concepts": [
+      "dimensions",
+      "four-d-fragment"
+    ],
+    "legacy": "他担心这项本领会被用来对付皇帝。一次未能重现的奇迹，就这样成了发出杀人指令的理由。",
+    "portrait": "/plates/portraits/fazalan.webp"
+  },
+  {
+    "id": "ice-sand",
+    "name": "冰沙王子",
+    "alias": "冰沙",
+    "tagline": "在寿宴上献出画师的王子",
+    "group": "story",
+    "isCore": false,
+    "who": "他是无故事王国的次子，在国王宣布由妹妹露珠继承王位的当晚，为父亲请来一名画师。",
+    "role": "深水王子当年的失踪和宫里新近出现的空床都同他有关。两桩事隔了二十多年。",
+    "storyline": "他先骗哥哥出海，后来又让针眼画师把父母和忠于国王的大臣画进纸里。最后他只能亲自面对归来的哥哥。",
+    "choices": "他把露珠排在了大臣后面，以为消除有权势的阻力更紧要。",
+    "events": [
+      "fairy-tales",
+      "painting",
+      "deep-prince"
+    ],
+    "concepts": [
+      "fairy-tales",
+      "snow-paper",
+      "fixed-prince"
+    ],
+    "legacy": "老画师因此赶在露珠消失前送到了伞。冰沙亲自选择的作画次序给妹妹留下了时间。",
+    "portrait": "/plates/portraits/ice-sand.webp"
+  },
+  {
+    "id": "kong-ling",
+    "name": "空灵画师",
+    "alias": "空灵大画师",
+    "tagline": "把唯一一把伞交给公主的老师",
+    "group": "story",
+    "isCore": false,
+    "who": "他是针眼画师的老师，从赫尔辛根默斯肯带来了雪浪纸、画技和一把失去伞撑的黑伞。",
+    "role": "他既知道如何把人画进纸里，也知道这门画技在哪些情形下会失效。",
+    "storyline": "学生偷走黑曜石石板，还把老师画进画里。空灵靠转伞来到露珠面前，试图抢先画出学生。",
+    "choices": "等不及把纸全部压平，他让宽姨把只能保护一个人的伞移到露珠头上。",
+    "events": [
+      "fairy-tales",
+      "painting",
+      "deep-prince"
+    ],
+    "concepts": [
+      "fairy-tales",
+      "snow-paper",
+      "spinning-umbrella",
+      "fixed-prince"
+    ],
+    "legacy": "他留下了一件可以暂时保命的东西，也留下一个不受学生画法制约的名字，深水王子。",
+    "portrait": "/plates/portraits/kong-ling.webp"
+  },
+  {
+    "id": "aunt-wide",
+    "name": "宽姨",
+    "alias": "公主的奶妈",
+    "tagline": "养大露珠、护着她渡海的人",
+    "group": "story",
+    "isCore": false,
+    "who": "宽姨从小照看露珠公主。在宫里，她知道一件礼服该用哪只熨斗，公主要用哪种香皂才睡得着。",
+    "role": "逃出王宫时，王国的继承人得靠她手中的一把黑伞才能继续活着。",
+    "storyline": "她接过空灵画师的伞，又带着为公主留下的香皂走到海边。二十多年前相识的故人就在海峡那一头。",
+    "choices": "转伞的手不能停，挪给公主又会使老人消失。最早必须作出这道选择的人是宽姨。",
+    "events": [
+      "fairy-tales",
+      "painting",
+      "sailor",
+      "deep-prince"
+    ],
+    "concepts": [
+      "fairy-tales",
+      "snow-paper",
+      "soap-boat",
+      "spinning-umbrella"
+    ],
+    "legacy": "王国与外界断航已久，她为公主保留下来的两块舶来品，给了兄妹一次重逢的机会。",
+    "portrait": "/plates/portraits/aunt-wide.webp"
+  },
+  {
+    "id": "story-king",
+    "name": "无故事王国的国王",
+    "alias": "露珠的父王",
+    "tagline": "在六十岁寿宴上改立继承人的国王",
+    "group": "story",
+    "isCore": false,
+    "who": "他是云天明第一个童话中的国王，一心想把安定的生活留给百姓。",
+    "role": "他在深水离开多年以后作出决定，王位越过冰沙，传给女儿露珠。",
+    "storyline": "冰沙在宴会上公开祝福妹妹，又向父亲献上一名记忆力非凡的少年画师。",
+    "choices": "他知道次子隐藏着残暴的性情，却愿意相信这次公开的和解。",
+    "events": [
+      "fairy-tales",
+      "painting",
+      "deep-prince"
+    ],
+    "concepts": [
+      "fairy-tales",
+      "snow-paper"
+    ],
+    "legacy": "父亲想着把欢聚永久保存在画里。儿子回到地堡，要画师先画的恰恰就是他。",
+    "portrait": "/plates/portraits/story-king.webp"
+  },
+  {
+    "id": "story-queen",
+    "name": "无故事王国的王后",
+    "alias": "露珠的母后",
+    "tagline": "雪浪纸上的第二位王室成员",
+    "group": "story",
+    "isCore": false,
+    "who": "她是深水、冰沙和露珠的母亲。故事刚开始，她和国王正为留在身边的儿子忧心。",
+    "role": "她在睡梦中消失。地堡里一幅画完成的时间，同王宫里一张床忽然空掉的时间对上了。",
+    "storyline": "针眼画完国王，冰沙让他接着画王后。留在画像上的是晚宴时的她。",
+    "choices": "露珠一听说烧画能救自己，立刻想到了父母。老画师只能告诉她这种办法生效的条件。",
+    "events": [
+      "fairy-tales",
+      "painting"
+    ],
+    "concepts": [
+      "fairy-tales",
+      "snow-paper"
+    ],
+    "legacy": "同一间画室里挂着母女二人的肖像。她们之间的差别说明了黑伞究竟争取到了什么。",
+    "portrait": "/plates/portraits/story-queen.webp"
+  },
+  {
+    "id": "harris",
+    "name": "哈里斯",
+    "alias": "",
+    "tagline": "哈勃二号控制中心的年轻工程师",
+    "group": "support",
+    "isCore": false,
+    "who": "他在哈勃二号太空望远镜的图像处理岗位工作，亲历了人类第一次辨认三体舰队的时刻。",
+    "role": "控制中心在等一个可以独立核实的结果。对他来说，答案越可靠，自己仅存的一点安慰就越少。",
+    "storyline": "同事在尘埃里数出一千艘船留下的痕迹，哈里斯在他们身旁哭了。五年后，有人再看向那个位置时，他已经离职。",
+    "choices": "他承认自己也知道怀疑未必站得住，却盼着在有生之年还能保有它。",
+    "events": [
+      "wake"
+    ],
+    "concepts": [
+      "hubble-dust",
+      "cosmic-dust",
+      "trisolaran-fleet"
+    ],
+    "legacy": "他和那幅著名的照片留给众人的记忆很不一样。一件事终于得到证实，有人却因此失去了继续工作的能力。",
+    "portrait": "/plates/portraits/harris.webp"
+  },
+  {
+    "id": "radar-major",
+    "name": "雷德尔",
+    "alias": "雷德尔少校",
+    "tagline": "夏延山里的目标甄别员",
+    "group": "support",
+    "isCore": false,
+    "who": "雷德尔是北美防空系统的一名少校，负责辨认警报里的目标究竟是什么。",
+    "role": "危机纪元初，他在发射后很快认出了系统错把什么当成了智子。",
+    "storyline": "一块从国际空间站遗失的旧膜引来一次拦截。他向斐兹罗将军解释了目标资料为什么没能提前起作用。",
+    "choices": "他靠手工查到了旧照片，却没能在自动程序作出决定以前赶上它。",
+    "events": [
+      "crisis-era-begins"
+    ],
+    "concepts": [
+      "sophon",
+      "sophon-project",
+      "pdc"
+    ],
+    "legacy": "两个值班人员知道答案后，还是忍不住想亲眼看一看这次人类向太空发起的攻击。",
+    "portrait": "/plates/portraits/radar-major.webp"
+  },
+  {
+    "id": "tracking-jones",
+    "name": "琼斯",
+    "alias": "琼斯上尉",
+    "tagline": "夏延山的轨道监测员",
+    "group": "support",
+    "isCore": false,
+    "who": "琼斯是《黑暗森林》开篇北美防空司令部的一名上尉，值班时负责监测轨道上的目标。",
+    "role": "他和雷德尔一起目睹原本指向地球上各国的防御系统第一次向太空开火。",
+    "storyline": "他先替没有赶上拦截程序的同事解释，接着又提议为这一刻拍张照片。",
+    "choices": "明知警报是一场误会，他还是想记住人类第一次朝共同敌人发射武器这件事。",
+    "events": [
+      "crisis-era-begins"
+    ],
+    "concepts": [
+      "sophon",
+      "pdc"
+    ],
+    "legacy": "走出地下指挥中心以后，他和同事只能对着空荡荡的天幕比画刚才的目标在哪里。",
+    "portrait": "/plates/portraits/tracking-jones.webp"
+  },
+  {
+    "id": "subject-104",
+    "name": "104号受试者",
+    "alias": "第104号受试者",
+    "tagline": "答对题目却从此不敢喝水的大学生",
+    "group": "face",
+    "isCore": false,
+    "who": "他是参加希恩斯夫妇大脑研究的一名志愿者，原本只想挣一点零用钱。",
+    "role": "他在实验中答对了关于水的判断题，走出实验室后却确信自己判为错误的那句话千真万确。",
+    "storyline": "他两天没有喝水，把含水的食物烘干才肯吃。研究者调出他答题时的记录，发现异常发生在一次强化扫描之后。",
+    "choices": "面对一杯水，他既承认人身体里有水，也害怕一口喝下去会致命。",
+    "events": [
+      "poison-water",
+      "thought-stamp"
+    ],
+    "concepts": [
+      "thought-stamp",
+      "defeatism"
+    ],
+    "legacy": "他是这项研究中第一个让研究人员看出仪器会改变人判断的受试者。后来希恩斯亲自重复了他的实验。",
+    "portrait": "/plates/portraits/subject-104.webp"
+  },
+  {
+    "id": "wilson",
+    "name": "威尔逊",
+    "alias": "",
+    "tagline": "信念中心第一位来客",
+    "group": "face",
+    "isCore": false,
+    "who": "他是太空军的一名文职人员。信念中心开门好几天，他是头一个来申请使用设备的人。",
+    "role": "他的证件符合要求，整齐叠好的申请却让等了好几天的两位科学家大失所望。",
+    "storyline": "他希望让自己确信爱人凯瑟琳永远忠于他，希恩斯看完纸条就把他赶了出去。",
+    "choices": "在他看来，解决疑心还有一个办法，直接改变自己能相信什么。",
+    "events": [
+      "thought-stamp",
+      "faith-office"
+    ],
+    "concepts": [
+      "thought-stamp",
+      "space-command",
+      "defeatism"
+    ],
+    "legacy": "他的要求被拒绝后，吴岳也提出了一个同战争胜负无关的愿望。两个人都没有拿到想要的信念。",
+    "portrait": "/plates/portraits/wilson.webp"
+  },
+  {
+    "id": "zhang-xiang",
+    "name": "张翔",
+    "alias": "",
+    "tagline": "从护送罗辑到守卫地下掩体的警察",
+    "group": "face",
+    "isCore": false,
+    "who": "他曾同史强一道护送罗辑。五年后两人重逢，他已经负责地下庇护所的安全。",
+    "role": "刚开始参加护送时，张翔知道目的地，罗辑却还蒙在鼓里。第二次，知道自己为什么危险的反而是罗辑。",
+    "storyline": "从湖边归来的罗辑要求一处最安全的住处。张翔给他看了地面、天空和地下各自的防护。",
+    "choices": "即使来客自己对安全很有把握，他也得记住老同事的提醒，别轻易保证万无一失。",
+    "events": [
+      "luo-ji-car-crash",
+      "ice-lake",
+      "flu"
+    ],
+    "concepts": [
+      "face-wall-plan",
+      "hibernation"
+    ],
+    "legacy": "后来把罗辑送进冬眠舱的那场重病，让这座工事里的保卫人员面对了一种事先没有想到的威胁。",
+    "portrait": "/plates/portraits/zhang-xiang.webp"
+  },
+  {
+    "id": "xiong-wen",
+    "name": "熊文",
+    "alias": "",
+    "tagline": "比罗辑早醒五天的邻床青年",
+    "group": "face",
+    "isCore": false,
+    "who": "他是从危机纪元初年冬眠到两百年后的年轻人。罗辑恢复意识时，熊文就在邻床。",
+    "role": "他用罗辑听得懂的汉语，介绍了一个连他自己也只见过五天的未来。",
+    "storyline": "他坦言当初为了逃避现实而冬眠。醒在一个坚信人类即将胜利的时代，他已经迫不及待地要把好消息告诉后来者。",
+    "choices": "要是可以挑时间，他还想再晚些醒来，最好直接醒在同三体和谈之后。",
+    "events": [
+      "future-city",
+      "tree-city"
+    ],
+    "concepts": [
+      "hibernation",
+      "great-ravine",
+      "underground-city"
+    ],
+    "legacy": "他对未来的把握让罗辑颇感意外。几天前还属于过去的人，已经学会了新时代最流行的乐观。",
+    "portrait": "/plates/portraits/xiong-wen.webp"
+  },
+  {
+    "id": "ben-jonathan",
+    "name": "本·乔纳森",
+    "alias": "乔纳森",
+    "tagline": "两次通知罗辑身份变化的特派员",
+    "group": "face",
+    "isCore": false,
+    "who": "他是危机纪元205年的舰队联席会议特派员，奉命安排罗辑苏醒。",
+    "role": "两次代表舰队前来见罗辑，他带来的是两项方向相反的决定。",
+    "storyline": "人类确信胜利在握时，他为罗辑接通最后一次面壁听证会。人类主力覆灭后，他又来承认罗辑的面壁者身份。",
+    "choices": "公事办完，乔纳森还给了这位旧时代的父亲一条关于唤醒家人的私人建议。",
+    "events": [
+      "future-city",
+      "abolish",
+      "dark-forest-confirmed"
+    ],
+    "concepts": [
+      "face-wall-plan",
+      "fleet-international",
+      "hibernation",
+      "droplet-massacre"
+    ],
+    "legacy": "两百年来罗辑一直没能自己辞掉的职务，一度由一场很短的会议取消，也很快因一条迟来的天文消息而恢复。",
+    "portrait": "/plates/portraits/ben-jonathan.webp"
+  },
+  {
+    "id": "guo-zhengming",
+    "name": "郭正明",
+    "alias": "郭警官",
+    "tagline": "地下城市的数字现实警察",
+    "group": "face",
+    "isCore": false,
+    "who": "郭正明是危机纪元205年的市公安局数字现实处警官，和史强一样，曾为治疗白血病而冬眠。",
+    "role": "他接手罗辑遭袭的案子时，用的是两个世纪以前的普通话。",
+    "storyline": "他让一间联网住宅暂时安静下来，查清日用设备接连失常的缘故，建议罗辑和史强去地面暂住。",
+    "choices": "能用新办法掩护罗辑的身份，却不能保证陌生人不受牵连。他选择了让追杀者无处施力的地方。",
+    "events": [
+      "reunion-shi",
+      "killer",
+      "dark-forest-confirmed"
+    ],
+    "concepts": [
+      "hibernation",
+      "underground-city"
+    ],
+    "legacy": "后来他出任市公共安全局长，还向市长推荐了早在公元世纪就从警的史强。",
+    "portrait": "/plates/portraits/guo-zhengming.webp"
+  },
+  {
+    "id": "zhao-xin",
+    "name": "赵鑫",
+    "alias": "赵鑫少尉",
+    "tagline": "北方号的目标甄别助理",
+    "group": "support",
+    "isCore": false,
+    "who": "赵鑫是亚洲舰队北方号的一名少尉，负责协助辨认战场上出现的目标。",
+    "role": "水滴攻击开始后，他发现了一个奇怪的次序。刚被击中的战舰，仿佛又攻击了下一艘。",
+    "storyline": "他联系万年昆鹏号上的朋友李维，请对方一起看一组从可见光图像里找出的轨迹。",
+    "choices": "战时不许这样跨舰通话。赵鑫却没有足够权限把眼前的发现直接送到指挥人员面前。",
+    "events": [
+      "droplet-massacre",
+      "two-flee"
+    ],
+    "concepts": [
+      "droplet",
+      "fleet-international",
+      "hibernation",
+      "droplet-massacre"
+    ],
+    "legacy": "他和李维的判断没能及时传到上层。两人都活了下来，战后人们才从记录里听见这场争论。",
+    "portrait": "/plates/portraits/zhao-xin.webp"
+  },
+  {
+    "id": "li-wei",
+    "name": "李维",
+    "alias": "李维上尉",
+    "tagline": "万年昆鹏号的电磁武器控制员",
+    "group": "support",
+    "isCore": false,
+    "who": "李维是亚洲舰队万年昆鹏号上负责电磁武器的中级控制员，军衔上尉。",
+    "role": "在满屏爆炸的半分钟里，他发现了把一段段飞行轨迹接起来的办法。",
+    "storyline": "北方号的赵鑫把资料发给他。他从一次次撞击前后的速度差看出，飞出来的东西就是撞进去的那一个。",
+    "choices": "他愿意把时间用在一位老朋友提出的荒唐猜想上，替对方从头检查证据。",
+    "events": [
+      "droplet-massacre",
+      "two-flee"
+    ],
+    "concepts": [
+      "droplet",
+      "fleet-international",
+      "droplet-massacre",
+      "hibernation"
+    ],
+    "legacy": "两名冬眠者的通话成了末日战役最早一批辨认真实攻击方式的记录。",
+    "portrait": "/plates/portraits/li-wei.webp"
+  },
+  {
+    "id": "lan-xi",
+    "name": "蓝西",
+    "alias": "蓝西中校",
+    "tagline": "自然选择号首席心理学家",
+    "group": "support",
+    "isCore": false,
+    "who": "蓝西中校主管自然选择号第二战勤部，任务是照料一艘远航战舰上所有人的心理健康。",
+    "role": "他准备应付的危机是再也回不了家的思乡之苦，真正找上门来的却是一种谁都不肯解释的沉默。",
+    "storyline": "他先去见舰长东方延绪，又找到一名向室友开枪的军官。从企业号的牧师那里，他听到一个关于伊甸园的比喻。",
+    "choices": "朋友劝他暂时放下追问，自己静下来想想。等他想通，他也失去了开导别人的把握。",
+    "events": [
+      "stellar-vote",
+      "dark-battle",
+      "ultimate"
+    ],
+    "concepts": [
+      "hibernation",
+      "dark-battle",
+      "star-fleet-civilization",
+      "natural-selection"
+    ],
+    "legacy": "暗中变化的还有另外几艘船。刚刚宣布组成一个国家的远航者，各自发现了同一个生存难题。",
+    "portrait": "/plates/portraits/lan-xi.webp"
+  },
+  {
+    "id": "joanna",
+    "name": "乔依娜",
+    "alias": "乔伊娜",
+    "tagline": "危机初年 · 阶梯计划的美国工程师",
+    "group": "face",
+    "isCore": false,
+    "who": "她是美国国家航空航天局的太空工程师，四十三岁，重病中参加阶梯计划最后的选拔。",
+    "role": "在云天明之后，她也不肯向全人类宣誓效忠。程心一度看到了让老同学留下来的机会。",
+    "storyline": "她说自己担心身边的人会在病中离她而去。就在选拔出现转机时，病情突然恶化。",
+    "choices": "她肯参加这次有去无回的任务，却拒绝把答应的原因说成对全人类的责任。",
+    "events": [
+      "brain-cargo",
+      "oath",
+      "ladder-plan"
+    ],
+    "concepts": [
+      "ladder-plan",
+      "pia"
+    ],
+    "legacy": "两位拒绝宣誓者中，谁更适合出发，本来还有机会讨论。她的去世使这个比较失去了意义。",
+    "portrait": "/plates/portraits/joanna.webp"
+  },
+  {
+    "id": "ivan",
+    "name": "伊万",
+    "alias": "维护工程师伊万",
+    "tagline": "万有引力号的维护工程师",
+    "group": "support",
+    "isCore": false,
+    "who": "伊万是万有引力号的维护工程师，做过十多年的舱外维护。他到三号生态区处理一次普通漏液，却在船内认出了太空中的危险。",
+    "role": "他留下了一件可以交给旁人反复查看的证物，和船上那些只有一个人见过的怪事不同。",
+    "storyline": "他从碳纤维管的损伤判断有微陨石来过，又从对面的管壁里找到了碎片。",
+    "choices": "面对同事的笑声，他请人切下一小片管壁，拿去放大检查。",
+    "events": [
+      "cabin",
+      "four-d-fragment"
+    ],
+    "concepts": [
+      "dimensions",
+      "four-d-fragment",
+      "universal-gravity"
+    ],
+    "legacy": "陨石确实击穿了管道。没法沿来路找到的另一串破洞，恰好提示了他们还不知道的一条路。",
+    "portrait": "/plates/portraits/ivan.webp"
+  },
+  {
+    "id": "akihara-reiko",
+    "name": "秋原玲子",
+    "alias": "玲子",
+    "tagline": "蓝色空间号的上尉导航员",
+    "group": "support",
+    "isCore": false,
+    "who": "她在蓝色空间号负责导航。追踪这艘战舰的万有引力号上，有个人前后等了三十年才又看到她值班。",
+    "role": "两舰相隔极远，她的工作画面却能借智子传到追捕舰上。",
+    "storyline": "她面对全息星图，关注后方追兵的航迹。一个圣诞夜，她忽然回头向看不见的观察者送了一声祝福。",
+    "choices": "同其他舰员一样，她轮值和冬眠。她去休息以后，另一侧的观看者一直醒着。",
+    "events": [
+      "chase",
+      "hunter",
+      "four-d-fragment"
+    ],
+    "concepts": [
+      "hibernation",
+      "blue-space",
+      "sophon-gap",
+      "anti-sword",
+      "universal-gravity"
+    ],
+    "legacy": "亨特盼望有朝一日能当面对她说话。她是否知道屏幕另一端这个人的名字，小说没有交代。",
+    "portrait": "/plates/portraits/akihara-reiko.webp"
+  },
+  {
+    "id": "palermo",
+    "name": "巴勒莫",
+    "alias": "",
+    "tagline": "在梦中念出两个地名的语言学家",
+    "group": "support",
+    "isCore": false,
+    "who": "巴勒莫是研究语言演变的学者，受邀加入解读云天明童话的情报解读委员会。",
+    "role": "他负责考察那个在故事中反复出现、谁也翻译不出来的长词。",
+    "storyline": "一个早晨，他的挪威女友听出他梦中念的地名。两个人差点为他究竟去没去过挪威争起来。",
+    "choices": "听说两个地方隔海相望，他接受了拆词的办法，随后亲自登上了当地老人的船。",
+    "events": [
+      "fairy-tales",
+      "decode",
+      "three-paths"
+    ],
+    "concepts": [
+      "fairy-tales",
+      "coded-tales",
+      "soap-boat",
+      "spinning-umbrella"
+    ],
+    "legacy": "故事里连在一起的音节把人引到了同一片海面，水上的见闻又给黑伞和王子添了一种解释。",
+    "portrait": "/plates/portraits/palermo.webp"
+  },
+  {
+    "id": "jason",
+    "name": "杰森",
+    "alias": "老杰森",
+    "tagline": "默斯肯岛上设计过灯塔的老人",
+    "group": "support",
+    "isCore": false,
+    "who": "杰森是广播纪元独居默斯肯岛的一位老人，早年从事灯塔和航标灯的设计。",
+    "role": "程心等人按童话指引来到岛上，向他打听这一带的奇特之处。",
+    "storyline": "老人起初指给他们看一座灯塔，直到艾AA想坐船渡海，众人才听说岛和山之间有个大旋涡。",
+    "choices": "他答应载五位客人越过危险的水线，自己也得从直升机放下的梯子离船。",
+    "events": [
+      "fairy-tales",
+      "decode",
+      "three-paths"
+    ],
+    "concepts": [
+      "fairy-tales",
+      "coded-tales",
+      "soap-boat",
+      "black-domain"
+    ],
+    "legacy": "客人们带走了关于黑洞的启示，程心还欠老人一艘船。",
+    "portrait": "/plates/portraits/jason.webp"
+  },
+  {
+    "id": "blair",
+    "name": "布莱尔",
+    "alias": "联邦总统特使",
+    "tagline": "在星环城封锁线上接待程心的特使",
+    "group": "support",
+    "isCore": false,
+    "who": "布莱尔是《死神永生》中太阳系联邦总统派出的特使。",
+    "role": "星环城要以武力保卫曲率驱动研究，联邦派他出面做最后的谈判。",
+    "storyline": "在前往星环城的路上，刚从冬眠中醒来的程心在舰队封锁线上见到了他。",
+    "choices": "他亲自登艇，向程心转达总统希望她劝维德放弃抵抗的请求。",
+    "events": [
+      "star-ring-city",
+      "surrender"
+    ],
+    "concepts": [
+      "star-ring-city",
+      "curvature-drive",
+      "lightspeed-ship"
+    ],
+    "legacy": "一次提前多年的私人约定，经他和总统当面确认，成了双方避免交战的最后机会。",
+    "portrait": "/plates/portraits/blair.webp"
+  },
+  {
+    "id": "enterprise-scott",
+    "name": "斯科特上校",
+    "alias": "企业号随舰牧师",
+    "tagline": "企业号牧师 · 星舰地球上的谈话",
+    "group": "support",
+    "isCore": false,
+    "who": "斯科特上校是《黑暗森林》中企业号的心理学家，兼任随舰牧师。",
+    "role": "五艘战舰告别地球后，自然选择号上的同行蓝西向他求助。",
+    "storyline": "他和蓝西隔着二十万公里谈起伊甸园，暗示五艘船里已经有人知道了一个可怕的秘密。",
+    "choices": "他没有提供任何舰员的姓名或谈话，只劝蓝西自己去找那颗智慧果。",
+    "events": [
+      "stellar-vote",
+      "dark-battle",
+      "ultimate"
+    ],
+    "concepts": [
+      "dark-battle",
+      "star-fleet-civilization",
+      "suspect-chain"
+    ],
+    "legacy": "企业号在黑暗战役中遇袭。另一个方向幸存下来的青铜时代号舰长尼尔·斯科特是另一位军官。",
+    "portrait": "/plates/portraits/enterprise-scott.webp"
+  },
+  {
+    "id": "darkwood",
+    "name": "暗林监护官",
+    "alias": "暗林",
+    "tagline": "在墓岛守候深水王子的王国官员",
+    "group": "story",
+    "isCore": false,
+    "who": "暗林是无故事王国派在深水王子身边的监护官，同王子一起困在墓岛上二十多年。",
+    "role": "在王宫已被冰沙控制的当口，他守着唯一有希望对付针眼画师的人。",
+    "storyline": "故人宽姨带一位年轻姑娘渡海而来，他要先查验这位公主的身份。",
+    "choices": "他按王国的规矩验证了来人的血统，随后随兄妹一同回到大陆。",
+    "events": [
+      "fairy-tales",
+      "sailor",
+      "deep-prince"
+    ],
+    "concepts": [
+      "fairy-tales",
+      "fixed-prince"
+    ],
+    "legacy": "当禁卫军也弄不清该听谁的命令时，受他保护的王子走到了他前面。",
+    "portrait": "/plates/portraits/darkwood.webp"
+  },
+  {
+    "id": "guangtian",
+    "name": "广田老师",
+    "alias": "广田",
+    "tagline": "与深水王子一起在孤岛上老去的老师",
+    "group": "story",
+    "isCore": false,
+    "who": "广田是云天明童话中深水王子的老师，同暗林监护官一起陪伴王子度过漫长的孤岛生活。",
+    "role": "在海峡两岸失去往来以后，他是极少数既认识王宫故人又熟悉今天的深水王子的人。",
+    "storyline": "宽姨叫出他的名字，两个人在海滩上相认，一眼看见对方老了多少。",
+    "choices": "他从王子的手指上取血，协助监护官确认露珠公主的身份。",
+    "events": [
+      "fairy-tales",
+      "sailor",
+      "deep-prince"
+    ],
+    "concepts": [
+      "fairy-tales",
+      "fixed-prince"
+    ],
+    "legacy": "王子重返大陆时，老师和卫士仍然站到他前面，迎向赶来的一队禁卫军。",
+    "portrait": "/plates/portraits/guangtian.webp"
+  },
+  {
+    "id": "luo-daughter",
+    "name": "罗辑与庄颜的女儿",
+    "alias": "罗辑的女儿",
+    "tagline": "想用小手推动引力波天线的孩子",
+    "group": "face",
+    "isCore": false,
+    "who": "她出生在危机纪元初年的湖畔，跟随母亲庄颜进入冬眠，在两个多世纪以后才与父亲罗辑团聚。",
+    "role": "三体舰队原本要几百年才会抵达。这个孩子去往未来，使罗辑第一次有了必须在那里保护的家人。",
+    "storyline": "她在冬眠中度过大低谷、太阳系舰队的兴衰和父亲第二次担任面壁者的日子。",
+    "choices": "一家人重逢以后，她在一具巨大的引力波天线下，请父亲举起自己，用手去推那面光滑的镜子。",
+    "events": [
+      "luo-ji-idyll",
+      "family-sleep",
+      "future-city",
+      "snow-engineering",
+      "deterrence-era-peace",
+      "old-listener"
+    ],
+    "concepts": [
+      "hibernation",
+      "face-wall-plan",
+      "snow-project",
+      "gravity-broadcast",
+      "deterrence"
+    ],
+    "legacy": "《死神永生》只写到她再一次随母亲离去，往后在什么地方长大，父亲还有没有见过她，都没有确切的记载。",
+    "portrait": "/plates/portraits/luo-daughter.webp"
+  },
+  {
+    "id": "imagined-girl",
+    "name": "罗辑想象中的女孩",
+    "alias": "想象中的她",
+    "tagline": "白蓉出的一道小说习题里的主人公",
+    "group": "face",
+    "isCore": false,
+    "who": "她是罗辑应作家白蓉的要求创造的人物。白蓉给他的题目，是完全凭想象写出一个他心目中最美的女孩。",
+    "role": "罗辑替她想过童年、上学和离家的经历，渐渐能听见一个常常出乎自己预料的回答。",
+    "storyline": "两个人在新年夜相伴，后来一起开车去了太行山。在旁人眼里，篝火旁从始至终只有罗辑一个人。",
+    "choices": "当罗辑想给她挑选季节、安排行程，甚至请她回到车里取暖时，她常常另有主意。",
+    "events": [
+      "novelist",
+      "luo-ji-idyll"
+    ],
+    "concepts": [
+      "imaginary-person",
+      "face-wall-plan"
+    ],
+    "legacy": "许多年后罗辑凭着记忆向史强描述了她的样子。史强找到的庄颜在此以前已经过完了她自己的童年。",
+    "portrait": "/plates/portraits/imagined-girl.webp"
+  },
+  {
+    "id": "hotel-companion",
+    "name": "车祸中的女孩",
+    "alias": "罗辑的一周女友",
+    "tagline": "在酒店门口与罗辑道别的姑娘",
+    "group": "face",
+    "isCore": false,
+    "who": "她是危机纪元初年和罗辑有过短暂交往的一名女子，在针对罗辑的第一次暗杀中遇难。",
+    "role": "读者最后听见她谈论的是为什么不想让孩子出生在战争来临前的世界。",
+    "storyline": "早餐后两人走到街上道别。她一转身，肩上的小包甩了过来，罗辑为躲它绊倒在地，恰巧躲过冲来的汽车。",
+    "choices": "她已经想好两人不必再见，转身时正准备叫一辆出租车离开。",
+    "events": [
+      "luo-ji-car-crash",
+      "face-wall-plan-launch",
+      "shot"
+    ],
+    "concepts": [
+      "eto",
+      "face-wall-plan"
+    ],
+    "legacy": "在罗辑成为面壁者以前，她的死亡让一场针对他的追杀一度看上去像普通交通事故。",
+    "portrait": "/plates/portraits/hotel-companion.webp"
+  },
+  {
+    "id": "luo-therapist",
+    "name": "罗辑的心理医生",
+    "alias": "心理医生",
+    "tagline": "听完整场冬日旅行的人",
+    "group": "face",
+    "isCore": false,
+    "who": "罗辑的心理医生在《黑暗森林》中听他讲述了同一位虚构人物的恋爱。",
+    "role": "当事人最担心的是自己爱一个从没存在过的人，甚至会因此失去现实的女友。",
+    "storyline": "医生请他想想，日常相爱的人有多少时候真正了解对方，又有多少时候在爱自己想象出来的形象。",
+    "choices": "他判断女孩对罗辑生活的影响会慢慢减弱，没有要求罗辑立即设法忘掉她。",
+    "events": [
+      "novelist",
+      "luo-ji-idyll"
+    ],
+    "concepts": [
+      "imaginary-person"
+    ],
+    "legacy": "后来罗辑真的不再常常见到那个女孩。直到面壁者有了几乎可以得到一切的权力，一张画像才又把她带了回来。",
+    "portrait": "/plates/portraits/luo-therapist.webp"
+  },
+  {
+    "id": "palermo-partner",
+    "name": "巴勒莫的女友",
+    "alias": "挪威姑娘",
+    "tagline": "认出相邻山岛的挪威人",
+    "group": "support",
+    "isCore": false,
+    "who": "巴勒莫的女友是一位来自挪威的姑娘，并不在解读云天明童话的委员会任职。",
+    "role": "她从巴勒莫反复说的梦话里，听出了家乡的一座山和一座海岛的名字。",
+    "storyline": "她原想弄清男友是否去过挪威。没想到他坚持把两个熟得不能再熟的地名连作一个词。",
+    "choices": "为了证明自己的听法，她告诉他，站在赫尔辛根山上就能看见默斯肯岛。",
+    "events": [
+      "fairy-tales",
+      "decode"
+    ],
+    "concepts": [
+      "fairy-tales",
+      "coded-tales",
+      "soap-boat"
+    ],
+    "legacy": "两天后，程心一行便越过海峡去寻找童话中那串音节所指的秘密。",
+    "portrait": "/plates/portraits/palermo-partner.webp"
+  },
+  {
+    "id": "king-wen",
+    "name": "周文王",
+    "alias": "姬昌",
+    "tagline": "给朝歌带来万年历的赶路人",
+    "group": "game",
+    "isCore": false,
+    "who": "周文王是汪淼以“海人”的身份初次进入三体游戏时，在荒原上遇到的旅伴。",
+    "role": "他相信可以用阴阳八卦算出太阳的作息，到朝歌向纣王进献一份万年历。",
+    "storyline": "在路上，他让汪淼学会辨认飞星。在朝歌，他画出六十四卦，连着说中了几次严寒与温暖的交替。",
+    "choices": "他向国王许诺将有三年零九个月适宜耕作的好日子，国王下令让全国浸泡复苏。",
+    "events": [
+      "three-body-game",
+      "calendar-fire",
+      "mozi-model"
+    ],
+    "concepts": [
+      "three-body-game",
+      "chaotic-era",
+      "dehydration",
+      "flying-stars"
+    ],
+    "legacy": "人们刚刚结束浸泡，太阳就消失了。那一夜延续四十八年，给第137号文明画上了句号。",
+    "portrait": "/plates/portraits/king-wen.webp"
+  },
+  {
+    "id": "wen-follower",
+    "name": "周文王追随者",
+    "alias": "周文王的追随者",
+    "tagline": "把自己的性命托给旅伴的人",
+    "group": "game",
+    "isCore": false,
+    "who": "周文王追随者是三体游戏里同周文王一起上路的旅人，这几个字就是他的游戏名字。",
+    "role": "他负责背负行装，向刚刚进入游戏的汪淼介绍周文王的本领。",
+    "storyline": "三个人结伴走过几轮酷热和严寒。他一度提议用路边的脱水者生火，不久自己也耗尽了体力和干粮。",
+    "choices": "脱水前他只想要一句保证，同伴不会把他扔下。",
+    "events": [
+      "three-body-game",
+      "calendar-fire"
+    ],
+    "concepts": [
+      "three-body-game",
+      "chaotic-era",
+      "dehydration"
+    ],
+    "legacy": "周文王把他交给汪淼携带。汪淼第一次知道一张可以卷起来的薄皮仍有机会变回身边的活人。",
+    "portrait": "/plates/portraits/wen-follower.webp"
+  },
+  {
+    "id": "fuxi",
+    "name": "伏羲",
+    "alias": "游戏中的伏羲",
+    "tagline": "想用巨摆哄太阳入睡的巫师",
+    "group": "game",
+    "isCore": false,
+    "who": "伏羲是三体游戏中在周文王之前向纣王建议如何取得恒纪元的人。",
+    "role": "他用太阳神的睡和醒解释昼夜有时规律、有时紊乱的现象。",
+    "storyline": "他请纣王在朝歌城外立起巨摆，士兵们日夜拉动沉重的摆锤，企图让太阳神安睡。",
+    "choices": "巨摆没有带来预想的长久安定，伏羲接受纣王的惩罚，走向殿中的大鼎。",
+    "events": [
+      "three-body-game",
+      "calendar-fire",
+      "great-tear"
+    ],
+    "concepts": [
+      "three-body-game",
+      "chaotic-era"
+    ],
+    "legacy": "很久以后，汪淼再一次见到巨摆。那时它已经有了纪念这颗行星漫长历史的用途。",
+    "portrait": "/plates/portraits/fuxi.webp"
+  },
+  {
+    "id": "king-zhou",
+    "name": "纣王",
+    "alias": "商纣王",
+    "tagline": "在乱纪元中保持清醒的君主",
+    "group": "game",
+    "isCore": false,
+    "who": "纣王是三体游戏第137号文明的统治者，在朝歌的金字塔中接见前来献历的周文王。",
+    "role": "全国大多数人在乱纪元里脱水保存，君主必须在严寒酷热中保持清醒，选择叫醒他们的日子。",
+    "storyline": "他试过伏羲的巨摆，也亲眼看着周文王的预报接连得到验证。",
+    "choices": "他发布浸泡命令，刚刚醒来的臣民却遇上了三个太阳一起远去的长夜。",
+    "events": [
+      "three-body-game",
+      "calendar-fire"
+    ],
+    "concepts": [
+      "three-body-game",
+      "chaotic-era",
+      "dehydration",
+      "flying-stars"
+    ],
+    "legacy": "最后一刻，国王忽然对殿内的人说起退出游戏。宫殿里的灾难和玩家现实中的安危就此分开。",
+    "portrait": "/plates/portraits/king-zhou.webp"
+  },
+  {
+    "id": "mozi",
+    "name": "墨子",
+    "alias": "游戏中的墨子",
+    "tagline": "在铜球里安置了一名记录员的发明家",
+    "group": "game",
+    "isCore": false,
+    "who": "墨子是汪淼第二次进入三体游戏时遇到的学者，为第141号文明造了一台模拟宇宙运转的机器。",
+    "role": "他想用球壳间的相对运动解释太阳和群星的位置，再让机器比天空先走一步，预报日出。",
+    "storyline": "汪淼不断拿以前见过的天象检验模型。墨子有时能指出更精妙的结构，有时不得不把问题归入例外。",
+    "choices": "他预报一场长达四年的恒纪元，汉武帝依此下达了浸泡诏书。",
+    "events": [
+      "three-body-game",
+      "mozi-model",
+      "triple-sun"
+    ],
+    "concepts": [
+      "three-body-game",
+      "chaotic-era",
+      "flying-stars",
+      "three-body-problem"
+    ],
+    "legacy": "一轮巨日烧毁了文明。关于太阳会突然缩成飞星的那条旧记录，却在汪淼心里留了下来。",
+    "portrait": "/plates/portraits/mozi.webp"
+  },
+  {
+    "id": "gregory",
+    "name": "格里高利教皇",
+    "alias": "教皇",
+    "tagline": "在金字塔里听取三颗太阳学说的人",
+    "group": "game",
+    "isCore": false,
+    "who": "格里高利教皇是三体游戏中召集一批学者讨论太阳运行规律的裁决者。",
+    "role": "汪淼以哥白尼为名，把从周文王和墨子那里学来的线索带到了他的长桌前。",
+    "storyline": "教皇让学者们听他解释三颗太阳怎样使地面时冷时热，随后同意把他送上火刑架。",
+    "choices": "大殿里的火还来不及烧起来，外面已经有人骑着着火的马闯了进来。",
+    "events": [
+      "three-body-game",
+      "triple-sun"
+    ],
+    "concepts": [
+      "three-body-game",
+      "three-body-problem",
+      "transit"
+    ],
+    "legacy": "三日凌空使这场审判颠倒过来，判决没有生效，游戏承认了玩家的发现。",
+    "portrait": "/plates/portraits/gregory.webp"
+  },
+  {
+    "id": "aristotle",
+    "name": "亚里士多德",
+    "alias": "游戏中的亚里士多德",
+    "tagline": "在古希腊长袍里藏着一只打火机的学者",
+    "group": "game",
+    "isCore": false,
+    "who": "亚里士多德是《三体》游戏里参加格里高利教皇会议的学者，穿着古希腊长袍，满头白色卷发。",
+    "role": "他从汪淼提出的三颗太阳学说里推出一个极端情形，质疑为什么历代都没有人留下相应记载。",
+    "storyline": "他认为又有人来这里冒充先知了，指给汪淼看上一次受火刑的布鲁诺。",
+    "choices": "他掏出一只银色打火机，凑近了刑架下的柴堆。",
+    "events": [
+      "three-body-game",
+      "triple-sun"
+    ],
+    "concepts": [
+      "three-body-game",
+      "three-body-problem",
+      "transit",
+      "flying-stars"
+    ],
+    "legacy": "门外射来的光抢在他前面点燃了整片大地，给了他亲眼检验预测的机会。",
+    "portrait": "/plates/portraits/aristotle.webp"
+  },
+  {
+    "id": "galileo",
+    "name": "伽利略",
+    "alias": "游戏中的伽利略",
+    "tagline": "先为哥白尼鼓掌又去搬火刑架的学者",
+    "group": "game",
+    "isCore": false,
+    "who": "伽利略是三体游戏中格里高利教皇身旁的学者，瘦削，留着上翘的山羊胡。",
+    "role": "他重视亲眼看见的东西，最初对汪淼从观测出发的态度颇为欣赏。",
+    "storyline": "听说太阳有三颗，他随即追问，近处的太阳退到远处变成飞星，为什么没人见过中间的大小？",
+    "choices": "他没有接受汪淼的解释，转身帮人把火刑架搬到了殿中。",
+    "events": [
+      "three-body-game",
+      "mozi-model",
+      "triple-sun"
+    ],
+    "concepts": [
+      "three-body-game",
+      "flying-stars",
+      "three-body-problem",
+      "transit"
+    ],
+    "legacy": "汪淼举出的旧天象一时说服不了他，真正同时升起的三轮烈日却也没给他留下改口的时间。",
+    "portrait": "/plates/portraits/galileo.webp"
+  },
+  {
+    "id": "leonardo",
+    "name": "达·芬奇",
+    "alias": "达芬奇",
+    "tagline": "在众人搬火刑架时仍在演算的学者",
+    "group": "game",
+    "isCore": false,
+    "who": "达·芬奇是三体游戏里与伽利略、亚里士多德同坐一桌的学者。",
+    "role": "格里高利教皇准备惩罚新来的哥白尼时，达·芬奇仍在思考刚才听到的问题。",
+    "storyline": "有人堆柴，有人捆人，他只管用笔在桌面上算东西。",
+    "choices": "他抬头提醒汪淼，换个名字也有可能被游戏设备认出来，随后又低头计算。",
+    "events": [
+      "three-body-game",
+      "triple-sun"
+    ],
+    "concepts": [
+      "three-body-game",
+      "three-body-problem",
+      "transit"
+    ],
+    "legacy": "三颗太阳同时出现时，他和同席的人一起跑出了金字塔。他笔下的答案再没有人知道。",
+    "portrait": "/plates/portraits/leonardo.webp"
+  },
+  {
+    "id": "bruno",
+    "name": "布鲁诺",
+    "alias": "游戏中的布鲁诺",
+    "tagline": "哥白尼之前的受刑者",
+    "group": "game",
+    "isCore": false,
+    "who": "布鲁诺是三体游戏里在哥白尼之前遭到火刑的角色。",
+    "role": "汪淼进金字塔陈述学说时，并不知道已经有人因为在这里解释天象而丧命。",
+    "storyline": "众人要烧掉哥白尼，搬出刑架，布鲁诺的名字才由亚里士多德说了出来。",
+    "choices": "他的申辩曾经是什么样子，如今只有判他有罪的人肯说上两句。",
+    "events": [
+      "three-body-game",
+      "triple-sun"
+    ],
+    "concepts": [
+      "three-body-game",
+      "transit"
+    ],
+    "legacy": "下一场灾难把审判者连同这座宫殿一起抹去，游戏留下了另一位险些经受同样处置的玩家。",
+    "portrait": "/plates/portraits/bruno.webp"
+  },
+  {
+    "id": "newton",
+    "name": "牛顿",
+    "alias": "伊萨克·牛顿",
+    "tagline": "拿着剑来争微积分发明权的计算者",
+    "group": "game",
+    "isCore": false,
+    "who": "牛顿是三体游戏里带着力学和微积分来到秦国的学者，同冯·诺伊曼向秦始皇借兵计算。",
+    "role": "他能写出天体彼此吸引时怎样运动。想知道几个月后太阳几点升起，还得有人算出方程里的数值。",
+    "storyline": "他先同莱布尼茨为发明权决斗，随后把世界上最大的一支军队用来验证自己的理论。",
+    "choices": "看见太阳如期而至，他斥责报告计算有误的天文大臣。听完对方的话，又悄悄从人群里溜走。",
+    "events": [
+      "triple-sun",
+      "human-computer",
+      "great-tear"
+    ],
+    "concepts": [
+      "three-body-game",
+      "three-body-problem",
+      "human-column-computer"
+    ],
+    "legacy": "他偷去一匹快马，仍不可能跑出这颗正在失去大气的行星。",
+    "portrait": "/plates/portraits/newton.webp"
+  },
+  {
+    "id": "leibniz",
+    "name": "莱布尼茨",
+    "alias": "莱布尼兹",
+    "tagline": "在金字塔外与牛顿交剑的人",
+    "group": "game",
+    "isCore": false,
+    "who": "莱布尼茨是三体游戏里从西方来秦国寻找计算办法的学者之一。",
+    "role": "汪淼第一次看见他，他正在同牛顿为微积分的发明权决斗。",
+    "storyline": "与他一起东来的四个人中，维纳遇海盗身亡，冯·诺伊曼又差点拦不住剩下的两个人互相伤害。",
+    "choices": "他在决斗中落败，赶在汪淼同牛顿攀谈之前离开了现场。",
+    "events": [
+      "three-body-game",
+      "human-computer"
+    ],
+    "concepts": [
+      "three-body-game",
+      "three-body-problem",
+      "human-column-computer"
+    ],
+    "legacy": "秦国接下来验证的计算依赖微积分。至于那场剑斗，获胜者倒很愿意替落败者讲述争端的缘由。",
+    "portrait": "/plates/portraits/leibniz.webp"
+  },
+  {
+    "id": "wiener",
+    "name": "维纳",
+    "alias": "游戏中的维纳",
+    "tagline": "在东行途中为同伴挡住海盗的学者",
+    "group": "game",
+    "isCore": false,
+    "who": "维纳是三体游戏中同牛顿、莱布尼茨、冯·诺伊曼结伴东来的四名学者之一。",
+    "role": "学者们知道天上有三颗太阳，正在为数值计算寻找足够大的人力。",
+    "storyline": "一行人在马达加斯加遭遇海盗，他独自留下掩护同伴，没能抵达秦国。",
+    "choices": "牛顿讲述遇袭经过时，余下的三个人已经为微积分的发明权闹得几乎又要出人命。",
+    "events": [
+      "three-body-game",
+      "human-computer"
+    ],
+    "concepts": [
+      "three-body-game",
+      "human-column-computer"
+    ],
+    "legacy": "汪淼没有见到维纳本人。他见到的是这个人掩护过的同伴和后来铺满大地的旗阵。",
+    "portrait": "/plates/portraits/wiener.webp"
+  },
+  {
+    "id": "raphael",
+    "name": "拉菲尔",
+    "alias": "拉斐尔",
+    "tagline": "在聚会上说出降临派秘密纲领的父亲",
+    "group": "eto",
+    "isCore": false,
+    "who": "拉菲尔是地球三体组织的一名以色列成员，曾热切盼望两个民族结束仇杀。",
+    "role": "他把遭遇车祸的儿子的肾捐给一个需要救治的巴勒斯坦女孩，数年后却站在了主张毁灭人类的一派当中。",
+    "storyline": "他对组织的大笔捐款使他有机会接触降临派的核心。听到潘寒当众背诵纲领，他站了出来。",
+    "choices": "他把自己的转变讲给所有人听，又说出了只有小部分成员知道的另一份纲领。",
+    "events": [
+      "eto-gathering",
+      "three-branches",
+      "eto-judgment",
+      "eto-fall"
+    ],
+    "concepts": [
+      "eto",
+      "arrival-faction",
+      "salvation-faction",
+      "judgment-day"
+    ],
+    "legacy": "与会者这才听清，同样盼着外来者抵达地球，有人还想挽救人类，有人已经打算连人类一起放弃。",
+    "portrait": "/plates/portraits/raphael.webp"
+  },
+  {
+    "id": "neumann",
+    "name": "冯·诺伊曼",
+    "alias": "冯·诺依曼",
+    "tagline": "把三名士兵排成一道逻辑门的学者",
+    "group": "game",
+    "isCore": false,
+    "who": "冯·诺伊曼是《三体》游戏里为牛顿寻找计算办法的学者，向秦始皇提出用三千万人组成一台计算机。",
+    "role": "方程可以写在几张纸上，逐步求出三颗太阳的位置却需要无数次重复的运算。",
+    "storyline": "他先在殿上叫来三个士兵给秦始皇看，再把同样的办法铺展到整片平原。",
+    "choices": "他让会骑马的传消息，会写字的记数据，让许多连算术都没学过的人共同完成计算。",
+    "events": [
+      "triple-sun",
+      "human-computer"
+    ],
+    "concepts": [
+      "human-column-computer",
+      "three-body-game",
+      "three-body-problem"
+    ],
+    "legacy": "人列计算机准确报出了一次日出的时间，却没有让秦国预见同一个方向还有两颗太阳。",
+    "portrait": "/plates/portraits/neumann.webp"
+  },
+  {
+    "id": "qin-emperor",
+    "name": "秦始皇",
+    "alias": "始皇帝",
+    "tagline": "借出三千万大军计算日出的人",
+    "group": "game",
+    "isCore": false,
+    "who": "秦始皇是三体游戏第184号文明的统治者，把一支准备征服世界的军队交给学者，用来计算三个太阳的运行。",
+    "role": "汪淼在这位皇帝身上又看见了以前两轮文明中纣王和格里高利教皇的眼神。",
+    "storyline": "冯·诺伊曼借三名士兵当场演示，平原上随后建起以人和旗帜为零件的计算机。",
+    "choices": "他愿意为一份能够预报未来的历书耗尽国库，直到那份结果终于送到手上。",
+    "events": [
+      "three-body-game",
+      "human-computer"
+    ],
+    "concepts": [
+      "three-body-game",
+      "human-column-computer",
+      "three-body-problem"
+    ],
+    "legacy": "日出如期而至，三颗太阳却叠到了一处。他平时连出鞘都要人帮忙的长剑，一下轻得不像原来的剑了。",
+    "portrait": "/plates/portraits/qin-emperor.webp"
+  },
+  {
+    "id": "sky-minister",
+    "name": "秦国天文大臣",
+    "alias": "天文大臣",
+    "tagline": "面对一轮日出报告三颗太阳的官员",
+    "group": "game",
+    "isCore": false,
+    "who": "秦国天文大臣是三体游戏里把帝国天文台的最新观测送到秦始皇面前的人。",
+    "role": "他在秦廷当差，有剑桥的博士学位，身后是来自西方的观测者和一架进口望远镜。",
+    "storyline": "日出时，头顶的太阳准时得分毫不差。他冲上来报告预报错了，先挨了牛顿一脚。",
+    "choices": "他指着太阳请众人数一数，又在皇帝面前试着把这场从未见过的天象讲成吉兆。",
+    "events": [
+      "triple-sun",
+      "human-computer"
+    ],
+    "concepts": [
+      "three-body-game",
+      "human-column-computer",
+      "transit"
+    ],
+    "legacy": "最后他一边解释三颗太阳的引力怎样叠加，一边发现自己的双脚已经离地。",
+    "portrait": "/plates/portraits/sky-minister.webp"
+  },
+  {
+    "id": "game-einstein",
+    "name": "游戏中的爱因斯坦",
+    "alias": "爱因斯坦",
+    "tagline": "在联合国大厦前拉琴的流浪学者",
+    "group": "game",
+    "isCore": false,
+    "who": "游戏中的爱因斯坦是汪淼第五次登录时，在联合国大厦台阶上遇到的一位老人。",
+    "role": "他从牛顿留下的办法出发，给天体轨道的计算添了一项很小、在他看来却极要紧的修正。",
+    "storyline": "运算已经能由现代计算机完成，结果却没有得到观测证实。老人丢了职位，靠琴声换取一顿饭钱。",
+    "choices": "他拒绝放弃自己对宇宙秩序的信念，仍然认为那套模型从美的角度看来是正确的。",
+    "events": [
+      "human-computer",
+      "great-tear",
+      "game-expedition"
+    ],
+    "concepts": [
+      "three-body-game",
+      "three-body-problem",
+      "trisolaran-civilization"
+    ],
+    "legacy": "当科学顾问向汪淼宣告寻找万年历的努力已经终止，拉琴的老人也走到了那座用作墓碑的巨摆前。",
+    "portrait": "/plates/portraits/game-einstein.webp"
+  },
+  {
+    "id": "copernicus",
+    "name": "哥白尼",
+    "alias": "海人",
+    "tagline": "汪淼在游戏里揭开三颗太阳秘密时用的名字",
+    "group": "game",
+    "isCore": false,
+    "who": "哥白尼是汪淼在三体游戏里采用的名字。刚进游戏时，他还叫海人。",
+    "role": "他把周文王辨认天气的经验与墨子说起的一次异常日落联系起来，认出了三颗太阳。",
+    "storyline": "这个险些被教皇判上火刑架的玩家，后来成了远隔许多轮文明仍受人敬重的发现者。",
+    "choices": "他带过魏成的数学模型去见游戏中的科学顾问，也参加了游戏外的玩家聚会。",
+    "events": [
+      "three-body-game",
+      "calendar-fire",
+      "mozi-model",
+      "triple-sun",
+      "human-computer",
+      "eto-gathering",
+      "great-tear",
+      "game-expedition"
+    ],
+    "concepts": [
+      "three-body-game",
+      "three-body-problem",
+      "chaotic-era",
+      "flying-stars",
+      "human-column-computer",
+      "eto"
+    ],
+    "legacy": "最后一次仰望那片天空，他看见人造的星星开始远征，目的地离那片世界的距离同太阳离最近恒星的距离相当。",
+    "portrait": "/plates/portraits/copernicus.webp"
+  },
+  {
+    "id": "game-confucius",
+    "name": "孔子",
+    "alias": "游戏中的孔子",
+    "tagline": "被冻结在一次正午日落里的人",
+    "group": "game",
+    "isCore": false,
+    "who": "孔子是三体游戏里早于墨子研究太阳规律的角色，试图把礼法推及整个宇宙。",
+    "role": "他预告五年安稳日子，起头一个月天气确实很好。",
+    "storyline": "一次太阳已经升到高空，却忽然熄灭。寒冷中，他站立的姿势被保存在了冰里。",
+    "choices": "后来汪淼见到这道身影，追问当时的人在太阳消失的地方还看见了什么。",
+    "events": [
+      "three-body-game",
+      "mozi-model",
+      "triple-sun"
+    ],
+    "concepts": [
+      "three-body-game",
+      "chaotic-era",
+      "flying-stars"
+    ],
+    "legacy": "那个位置随即出现的飞星，替下一位提出学说的玩家保留了一条重要线索。",
+    "portrait": "/plates/portraits/game-confucius.webp"
+  },
+  {
+    "id": "game-secretary",
+    "name": "游戏中的联合国秘书长",
+    "alias": "巨摆前的秘书长",
+    "tagline": "在单摆纪念碑前迎接哥白尼的人",
+    "group": "game",
+    "isCore": false,
+    "who": "汪淼第五次登录三体游戏时，一位面容和善的联合国秘书长在巨大的单摆前接待了他。",
+    "role": "秘书长还记得这位来客曾亲眼见过战国时代的摆锤，特意向他解释为什么后来又造了一个。",
+    "storyline": "他接过汪淼带来的数学模型，转交给身旁的科学顾问。",
+    "choices": "在计算者们承认无法排出永久可靠的历表之后，他请汪淼看一看很久以前大撕裂留给这个世界的伤痕。",
+    "events": [
+      "great-tear",
+      "game-expedition"
+    ],
+    "concepts": [
+      "three-body-game",
+      "trisolaran-civilization",
+      "three-body-problem",
+      "trisolaran-fleet"
+    ],
+    "legacy": "他把飞向其他恒星称作三体文明还可以冒的一次险。",
+    "portrait": "/plates/portraits/game-secretary.webp"
+  },
+  {
+    "id": "game-adviser",
+    "name": "游戏中的科学顾问",
+    "alias": "秘书长的科学顾问",
+    "tagline": "认出魏成算法的学者",
+    "group": "game",
+    "isCore": false,
+    "who": "他是三体游戏中在巨摆纪念碑前接过汪淼带来的数学资料的瘦高个学者。",
+    "role": "汪淼想知道现实中的数学家魏成研究的三体问题，能不能解开这个世界长久的困局。",
+    "storyline": "他看出那是进化算法，称赞构思者的才华，又告诉来客同类模型已经在这里运行过。",
+    "choices": "他向人类玩家讲明，影响长期预报的不仅是算得有多快，还有起初量得有多准。",
+    "events": [
+      "wei-calculation",
+      "human-computer",
+      "great-tear"
+    ],
+    "concepts": [
+      "three-body-game",
+      "three-body-problem",
+      "human-column-computer"
+    ],
+    "legacy": "汪淼在地球上听到的重大突破，在另一颗行星漫长的历史里变成了一项已经尝试过的工作。",
+    "portrait": "/plates/portraits/game-adviser.webp"
+  },
+  {
+    "id": "fleet-witness",
+    "name": "远征送行人",
+    "alias": "戈壁上的送行者",
+    "tagline": "在游戏最后一夜认出哥白尼的陌生人",
+    "group": "game",
+    "isCore": false,
+    "who": "他是三体游戏结束前站在汪淼身旁的一名男子，和人群一起到戈壁上看星际舰队出发。",
+    "role": "汪淼离开游戏去休息了一会儿。在这个人所处的世界里，三轮文明已经过去。",
+    "storyline": "他认出了哥白尼，轻轻推了推这位迟到的来客，指给他看空中排列整齐的星光。",
+    "choices": "他告诉汪淼舰队将到最近的恒星去，那里有行星，离这里大约四光年。",
+    "events": [
+      "great-tear",
+      "game-expedition",
+      "three-branches"
+    ],
+    "concepts": [
+      "three-body-game",
+      "trisolaran-fleet",
+      "trisolaran-civilization"
+    ],
+    "legacy": "在两个人告别以前，汪淼已经从这段话听出了游戏世界同地球之间的关系。",
+    "portrait": "/plates/portraits/fleet-witness.webp"
+  },
+  {
+    "id": "qin-guards",
+    "name": "举旗的三名秦兵",
+    "alias": "入一、入二和出",
+    "tagline": "最初组成一个与门的三个年轻人",
+    "group": "game",
+    "isCore": false,
+    "who": "他们是秦始皇在殿上为冯·诺伊曼叫来的三名年轻士兵，最早演示了人列计算机的运算办法。",
+    "role": "两个人随意举旗，第三个人要看清前面两人的旗色，按命令举起自己手里的旗。",
+    "storyline": "三个人站的地方都没动，只换了一条命令，就从判断两个条件必须同时成立，变成判断至少有一个成立。",
+    "choices": "冯·诺伊曼特别夸奖了那个负责输出的士兵，许诺皇帝会奖赏他的聪明。",
+    "events": [
+      "three-body-game",
+      "human-computer"
+    ],
+    "concepts": [
+      "human-column-computer",
+      "three-body-game",
+      "three-body-problem"
+    ],
+    "legacy": "后来平原上有三千万人做着相似的动作，最初那三名士兵的姓名却从未出现。",
+    "portrait": "/plates/portraits/qin-guards.webp"
+  },
+  {
+    "id": "imperial-astronomers",
+    "name": "开普勒与赫歇尔",
+    "alias": "秦国天文台的观测者",
+    "tagline": "在一轮太阳后面找到另外两颗的人",
+    "group": "game",
+    "isCore": false,
+    "who": "开普勒与赫歇尔是三体游戏里供职于秦国帝国天文台的两名西洋天文学家。",
+    "role": "他们所在的观测组使用从欧洲进口的大望远镜，查验人列计算机给出的预报。",
+    "storyline": "那天人们看见一轮太阳准时升起，天文台却发现顺着观测方向还有另外两颗。",
+    "choices": "牛顿追问观测靠不靠得住，大臣报出了这两位学者的姓名。",
+    "events": [
+      "triple-sun",
+      "human-computer"
+    ],
+    "concepts": [
+      "three-body-game",
+      "three-body-problem",
+      "transit",
+      "human-column-computer"
+    ],
+    "legacy": "在天文学家和皇帝真正见面以前，大地上的人已经从自己的体重变化中得到了证实。",
+    "portrait": "/plates/portraits/imperial-astronomers.webp"
+  },
+  {
+    "id": "burning-rider",
+    "name": "报信的骑士",
+    "alias": "火中的骑士",
+    "tagline": "把三日凌空的消息带进大殿的人",
+    "group": "game",
+    "isCore": false,
+    "who": "他是《三体》游戏中穿着重甲冲进教皇大殿的一名骑士。",
+    "role": "殿内的学者不肯相信有人能见到三轮太阳一起出现，他刚从这样的天空下赶来。",
+    "storyline": "坐骑已经着火，他身上的甲胄也已被烧红。",
+    "choices": "冲进大门时他仍在催促众人赶快脱水，用这个世界最熟悉的办法求生。",
+    "events": [
+      "three-body-game",
+      "triple-sun"
+    ],
+    "concepts": [
+      "three-body-game",
+      "transit",
+      "dehydration"
+    ],
+    "legacy": "坐骑倒下，他被甩到火刑架旁。几乎要在那里受刑的哥白尼反倒得以脱身，看见殿外的景象。",
+    "portrait": "/plates/portraits/burning-rider.webp"
+  },
+  {
+    "id": "han-emperor",
+    "name": "汉武帝",
+    "alias": "游戏中的汉武帝",
+    "tagline": "依照墨子预报发布浸泡诏书的君主",
+    "group": "game",
+    "isCore": false,
+    "who": "汉武帝是三体游戏第141号文明中的君主，汪淼从墨子口中得知了他的一项决定。",
+    "role": "墨子制造的铜球预报四年恒纪元，这项结果从观测台传到了朝廷。",
+    "storyline": "汉武帝下达浸泡诏书，收在干仓里的居民开始恢复生活。",
+    "choices": "这是一次涉及全国的动员，从高处可以看见湖边陆续聚满复苏的人。",
+    "events": [
+      "three-body-game",
+      "mozi-model"
+    ],
+    "concepts": [
+      "three-body-game",
+      "chaotic-era",
+      "dehydration",
+      "flying-stars"
+    ],
+    "legacy": "第十七天，一轮近得异乎寻常的太阳升起。这次诏书没能替百姓换来预期的四年。",
+    "portrait": "/plates/portraits/han-emperor.webp"
+  },
+  {
+    "id": "listening-consul",
+    "name": "监听执政官",
+    "alias": "监听系统负责人",
+    "tagline": "在领受死刑后继续出谋划策的长官",
+    "group": "eto",
+    "isCore": false,
+    "who": "监听执政官是三体世界主管太空监听系统的官员。1379号监听员向地球发出警告后，他被元首召见。",
+    "role": "他管理的系统有几十万名工作人员，负责从宇宙的杂音里寻找其他文明的声音。",
+    "storyline": "元首要求追究放任这条警告发出的责任，他把自己算在大约六千名责任人之内。",
+    "choices": "领受死刑后，他还建议新拟一封电文，诱使收到警告的外星世界再作回答。",
+    "events": [
+      "listener-room",
+      "listener-warning",
+      "listener-judgment",
+      "trisolaran-reply",
+      "first-departure",
+      "trisolaran-fleet-launch"
+    ],
+    "concepts": [
+      "trisolaran-civilization",
+      "listening-post",
+      "do-not-answer",
+      "trisolaran-fleet"
+    ],
+    "legacy": "元首否决了这个办法。几年后，地球果然回了信，收信人恰恰是读懂原先警告以后才决定回答的。",
+    "portrait": "/plates/portraits/listening-consul.webp",
+    "sceneCaption": "监听网络的天线与首都广场"
+  },
+  {
+    "id": "fleet-commander",
+    "name": "三体舰队统帅",
+    "alias": "远征舰队统帅",
+    "tagline": "只有一次减速机会的远航指挥者",
+    "group": "eto",
+    "isCore": false,
+    "who": "三体舰队统帅是元首收到地球消息、又知道有人抢先警告对方以后，第三个被叫来商议的人。",
+    "role": "舰队接近完工，天空里却只有来信的方向，谁都说不出目的地到底离他们多远。",
+    "storyline": "他提醒元首，飞船最高航速约为光速的百分之一，所带动力储备只够做一次减速。",
+    "choices": "他反对把可以一去不返的航线当作一次沿途搜索，追问信号定位的精度和等待回信的可能。",
+    "events": [
+      "listener-judgment",
+      "first-departure",
+      "trisolaran-fleet-launch"
+    ],
+    "concepts": [
+      "trisolaran-fleet",
+      "trisolaran-civilization",
+      "do-not-answer",
+      "solar-amplifier"
+    ],
+    "legacy": "舰队还是起航了。直到叶文洁的回复赶到，先行者才有了一颗可以瞄准的恒星。",
+    "portrait": "/plates/portraits/fleet-commander.webp",
+    "sceneCaption": "远征舰队在太空中列阵"
+  },
+  {
+    "id": "military-consul",
+    "name": "军事执政官",
+    "alias": "三体军事执政官",
+    "tagline": "先质疑智子又向同僚致歉的军方代表",
+    "group": "eto",
+    "isCore": false,
+    "who": "军事执政官是三体世界参与讨论地球威胁、亲眼看过质子展开试验的官员。",
+    "role": "他首先指出，制造社会动荡和神秘现象很难阻止人类的科学进步。",
+    "storyline": "第二支舰队的资源被转给智子工程，两次意外使他不得不考虑怎样保护自己的首都和母星。",
+    "choices": "他先请元首进入掩蔽室，又当面追问科学执政官是否隐瞒了会毁掉大地的风险。",
+    "events": [
+      "trisolaran-fleet-launch",
+      "sophon-thread",
+      "sophon-eye",
+      "sophon-workshop",
+      "sophon-pairs",
+      "sophon-blockade"
+    ],
+    "concepts": [
+      "sophon",
+      "trisolaran-civilization",
+      "trisolaran-fleet",
+      "sophon-project",
+      "dimensional-unfolding",
+      "micro-cosmos",
+      "sophon-link"
+    ],
+    "legacy": "当他终于听懂一颗质子怎样反复干扰地球的实验时，他主动为自己早先的轻慢道歉。",
+    "portrait": "/plates/portraits/military-consul.webp",
+    "sceneCaption": "舰队船坞与防御阵地"
+  },
+  {
+    "id": "agriculture-consul",
+    "name": "农业执政官",
+    "alias": "三体农业执政官",
+    "tagline": "问怎样把镊子伸进质子的人",
+    "group": "eto",
+    "isCore": false,
+    "who": "农业执政官是三体元首宣布智子工程时，在场听取解释的政府成员。",
+    "role": "他知道科学家已经能够操纵一些高维结构，却想不通他们怎样在一颗质子里造出一台计算机。",
+    "storyline": "他把问题说得很具体。谁能把一把镊子伸到质子里面去安装电路？",
+    "choices": "科学执政官答复他的办法，是先把施工的地方放大到普通工程设备够得着的地步。",
+    "events": [
+      "trisolaran-fleet-launch",
+      "sophon-thread",
+      "sophon-workshop"
+    ],
+    "concepts": [
+      "sophon-project",
+      "dimensional-unfolding",
+      "proton-nucleus",
+      "sophon"
+    ],
+    "legacy": "后来，母星上仰望天空的人亲眼见到了这块比他们自己的行星还要广阔的工地。",
+    "portrait": "/plates/portraits/agriculture-consul.webp",
+    "sceneCaption": "三颗太阳下的农田"
+  },
+  {
+    "id": "industry-consul",
+    "name": "工业执政官",
+    "alias": "三体工业执政官",
+    "tagline": "知道智子计划却没料到已经动工的官员",
+    "group": "eto",
+    "isCore": false,
+    "who": "工业执政官是参加三体元首联席会议的官员之一，早已知道制造智子的设想。",
+    "role": "他同其他与会者一起看到高空巨大的圆环，才得知为第二支太空舰队准备的资源已经另作他用。",
+    "storyline": "听元首讲到工程进度，他首先表示意外。",
+    "choices": "他的一句回应让人发现，知道有这项计划和知道太空中的施工在做什么，是两回事。",
+    "events": [
+      "trisolaran-fleet-launch",
+      "sophon-thread",
+      "sophon-workshop"
+    ],
+    "concepts": [
+      "sophon-project",
+      "dimensional-unfolding",
+      "trisolaran-fleet"
+    ],
+    "legacy": "同一片天空后来成了印制电路的工厂，工程原本要交付的一支舰队让位给了少数几颗粒子。",
+    "portrait": "/plates/portraits/industry-consul.webp",
+    "sceneCaption": "从造舰转向建造加速器的太空工厂"
+  },
+  {
+    "id": "culture-consul",
+    "name": "文教执政官",
+    "alias": "三体文教执政官",
+    "tagline": "把智子当作神话听过的官员",
+    "group": "eto",
+    "isCore": false,
+    "who": "文教执政官是三体元首召集来讨论地球文明发展速度的官员之一。",
+    "role": "在科学执政官正式说明以前，他就和同僚一样听过智子的说法。",
+    "storyline": "他用神话来形容这项设想同日常经验的距离。",
+    "choices": "他的发言夹在工业执政官的意外和农业执政官关于工具的追问之间。",
+    "events": [
+      "trisolaran-fleet-launch",
+      "sophon-thread",
+      "sophon-pairs"
+    ],
+    "concepts": [
+      "sophon-project",
+      "sophon",
+      "trisolaran-civilization"
+    ],
+    "legacy": "后来三体人正是用这项曾经听来像神话的技术，让地球上的研究者亲眼看见难以解释的现象。",
+    "portrait": "/plates/portraits/culture-consul.webp",
+    "sceneCaption": "想象中的文化档案室"
+  },
+  {
+    "id": "xiao-hong",
+    "name": "晓虹",
+    "alias": "张延的母亲",
+    "tagline": "生下张延的十九号产妇",
+    "group": "origin",
+    "isCore": false,
+    "who": "晓虹是张卫明的妻子，张援朝的儿媳。她在医院生下张延的当天，孩子的爷爷才弄明白自己给后代买到了什么。",
+    "role": "在张家的三代人里，她是把将来的事一下子带到眼前的那个人。",
+    "storyline": "分娩室门内在等孩子出生，门外在谈几百年后的人能不能离开地球。",
+    "choices": "孩子出生后，一家五口的生活开始受到越来越严格的定量供应限制。",
+    "events": [
+      "fake-fund",
+      "escape-law",
+      "great-ravine",
+      "surface"
+    ],
+    "concepts": [
+      "escape-fund",
+      "great-ravine"
+    ],
+    "legacy": "多年后讲述这一家经历的是当年躺在襁褓里的张延。",
+    "portrait": "/plates/portraits/xiao-hong.webp"
+  },
+  {
+    "id": "katherine",
+    "name": "凯瑟琳",
+    "alias": "威尔逊的妻子",
+    "tagline": "一份钢印申请里未到场的人",
+    "group": "face",
+    "isCore": false,
+    "who": "凯瑟琳是太空军文职人员威尔逊的妻子，丈夫曾试图借助思想钢印消除对她的猜疑。",
+    "role": "她的名字出现在信念中心收到的一项私人请求中。",
+    "storyline": "威尔逊独自来到中心，提出要给自己写入一条关于妻子感情的信念。",
+    "choices": "申请没有通过，凯瑟琳本人从未到场说明他们的婚姻。",
+    "events": [
+      "thought-stamp",
+      "faith-office"
+    ],
+    "concepts": [
+      "thought-stamp",
+      "defeatism"
+    ],
+    "legacy": "事情只留下了威尔逊一方的话，书中没有替他的猜测作证。",
+    "portrait": "/plates/portraits/katherine.webp"
+  },
+  {
+    "id": "yun-father",
+    "name": "云天明的父亲",
+    "alias": "云父",
+    "tagline": "一直向病房里送钱的退休老人",
+    "group": "origin",
+    "isCore": false,
+    "who": "云天明的父亲是一位退休老人，儿子身患绝症以后，他不断取出积蓄，补贴医疗费。",
+    "role": "他的家里还住着另一个已经成家的孩子。",
+    "storyline": "治疗日久，父亲的钱源源不断花到儿子身上，女儿想要的房子却还没有着落。",
+    "choices": "他决定继续为儿子治病，儿子却已开始考虑怎样处置身后的钱。",
+    "events": [
+      "hospital",
+      "hu-gift",
+      "yun-tianming-chengxin",
+      "interruption"
+    ],
+    "concepts": [
+      "life-choice",
+      "star-program"
+    ],
+    "legacy": "后来胡文送来一笔足够改变一家人生活的钱，云天明把它用在了一颗星上。",
+    "portrait": "/plates/portraits/yun-father.webp"
+  },
+  {
+    "id": "shao-father",
+    "name": "绍琳的父亲",
+    "alias": "叶文洁的外祖父",
+    "tagline": "在上海为爱因斯坦做过翻译的人",
+    "group": "origin",
+    "isCore": false,
+    "who": "绍琳的父亲在小说里参与过爱因斯坦访沪时的接待。他把一段有关科学家的往事留给了女儿和女婿叶哲泰。",
+    "role": "几十年以后，这段往事在一场针对相对论的批判里有了新的含义。",
+    "storyline": "他曾陪一位来访的物理学家走过上海的街头，被问到路边一个穷孩子的收入。",
+    "choices": "对女儿，他讲起科学家的风采。对已经成年的女婿，他还说起那次相遇中叫自己难以释怀的地方。",
+    "events": [
+      "shao-stage",
+      "ye-zhetai",
+      "family-return"
+    ],
+    "concepts": [
+      "red-coast"
+    ],
+    "legacy": "批斗会上，绍琳与叶哲泰记起同一个人，想到的却是父亲讲给他们的两段不同的话。",
+    "portrait": "/plates/portraits/shao-father.webp"
+  },
+  {
+    "id": "education-minister",
+    "name": "叶文洁的继父",
+    "alias": "教育部门的副部长",
+    "tagline": "替绍琳转告女儿一句话的人",
+    "group": "origin",
+    "isCore": false,
+    "who": "叶文洁的继父是教育部门的一位干部，遭受迫害期间同绍琳结婚，后来出任副部长。",
+    "role": "叶文洁带着杨冬上门时，他是家里热情的男主人。",
+    "storyline": "他和绍琳送母女俩出门，提出要同叶文洁单独谈一谈。",
+    "choices": "他劝继女放下往事，认为绍琳也受过伤害，还对叶哲泰当年的坚持作了评价。",
+    "events": [
+      "shao-stage",
+      "family-return",
+      "no-remorse"
+    ],
+    "concepts": [
+      "red-coast"
+    ],
+    "legacy": "叶文洁得知这次劝说出自母亲授意，转而去找当年动手的女学生。",
+    "portrait": "/plates/portraits/education-minister.webp"
+  },
+  {
+    "id": "space-pioneers",
+    "name": "三位老航天人",
+    "alias": "航天界元老",
+    "tagline": "没有等到发动机定型的三位前辈",
+    "group": "support",
+    "isCore": false,
+    "who": "三位老航天人是《黑暗森林》里影响战舰推进方案选择的资深专家。他们支持有工质的推进路线。",
+    "role": "他们熟悉工程风险，担心人类把全部希望寄托在尚无把握的新技术上。",
+    "storyline": "一次看似意外的太空事故同时夺去三人的生命，背后是章北海的一次秘密行动。",
+    "choices": "从他们所主张的路线出发，军舰有望早日成军，能否离开太阳系另作考虑。",
+    "events": [
+      "zhang-beihai-future",
+      "elevator",
+      "engine-choice",
+      "zhang-beihai-escape"
+    ],
+    "concepts": [
+      "fusion",
+      "space-command",
+      "exodus-thought"
+    ],
+    "legacy": "遇害者无从知道，凶手日后会搭乘另一条技术路线造出的战舰，驶离编队。",
+    "portrait": "/plates/portraits/space-pioneers.webp"
+  },
+  {
+    "id": "garnov",
+    "name": "伽尔诺夫",
+    "alias": "",
+    "tagline": "电视字幕里反对逃亡的声音",
+    "group": "face",
+    "isCore": false,
+    "who": "伽尔诺夫是《黑暗森林》中被人提到的一名发言者，一条措辞严厉的反逃亡声明可能出自他。",
+    "role": "他出现于罗辑和一位年轻女子谈论电视新闻的片段。",
+    "storyline": "两个人都注意到了这句话，至于发言人是谁，回答时还带着几分不确定。",
+    "choices": "电视上的说法给如何制止少数人先行撤走留下了很大的余地。",
+    "events": [
+      "fake-fund",
+      "escape-law",
+      "luo-ji-car-crash"
+    ],
+    "concepts": [
+      "exodus-thought",
+      "escape-fund",
+      "pdc"
+    ],
+    "legacy": "那天早晨的谈话，恰好说到了人们后来会怎样处置擅自飞离太阳系的军舰。",
+    "portrait": "/plates/portraits/garnov.webp"
+  },
+  {
+    "id": "lab-mike",
+    "name": "实验室的麦克",
+    "alias": "麦克",
+    "tagline": "给雷迪亚兹送咖啡的工作人员",
+    "group": "face",
+    "isCore": false,
+    "who": "麦克在美国洛斯阿拉莫斯国家实验室工作，曾给来访的面壁者雷迪亚兹端去一杯咖啡。",
+    "role": "他见到实验室主任怎样接待一位过去曾同美国交战的外国领导人。",
+    "storyline": "主任先向客人解释了屋里的机器，随即让麦克去办公室取咖啡。",
+    "choices": "他依照主任的吩咐，把另一种咖啡送到了客人手上。",
+    "events": [
+      "face-wall-plan-launch",
+      "mercury"
+    ],
+    "concepts": [
+      "face-wall-plan",
+      "pdc"
+    ],
+    "legacy": "雷迪亚兹接过杯子时，话题已转向一项令实验室为难的委托。",
+    "portrait": "/plates/portraits/lab-mike.webp"
+  },
+  {
+    "id": "fleet-judges",
+    "name": "青铜时代号的法官与公诉人",
+    "alias": "舰队军事法庭的审判人员",
+    "tagline": "向生还者追问表决记录的人",
+    "group": "support",
+    "isCore": false,
+    "who": "威慑纪元13年，太阳系舰队军事法庭审理青铜时代号攻击量子号一案。法官和公诉人先后向幸存军官发问。",
+    "role": "他们要弄清舰长的命令与全舰官兵各自的决定之间是什么关系。",
+    "storyline": "一份被舰长隐瞒的表决、一座没有遗体的纪念碑，使询问有了新的方向。",
+    "choices": "两人要求被告交出记录，分清谁赞成攻击，谁试图阻止，谁有权限改变结果。",
+    "events": [
+      "bronze-quantum",
+      "bronze-home",
+      "bronze-trial",
+      "schneider-warning",
+      "chase"
+    ],
+    "concepts": [
+      "bronze-age",
+      "dark-battle",
+      "fleet-law"
+    ],
+    "legacy": "判决以后，一名回舰交接的军官把受审的消息传给了另一艘幸存舰。",
+    "portrait": "/plates/portraits/fleet-judges.webp"
+  },
+  {
+    "id": "lin-yun",
+    "name": "林云",
+    "alias": "丁仪的研究伙伴",
+    "tagline": "照片里和孩子们站在一起的少校",
+    "group": "origin",
+    "isCore": false,
+    "who": "林云是与丁仪共同研究过球状闪电的女军官，照片中的她站在一群孩子中间。",
+    "role": "在刘慈欣的另一部小说《球状闪电》里，她曾亲自推动这种自然现象的军事应用。",
+    "storyline": "汪淼颓丧地回到丁仪家，听他谈起这位很少有人知道的少校。",
+    "choices": "她执意把大胆的物理猜想带入试验，也亲自承受了实验造成的后果。",
+    "events": [
+      "billiard",
+      "insects-message",
+      "locusts",
+      "ball-plan",
+      "tyler-secret"
+    ],
+    "concepts": [
+      "quantum-fleet",
+      "quantum-entanglement"
+    ],
+    "legacy": "危机纪元，泰勒再次找到丁仪，想让一支舰队利用同一类现象去作战。",
+    "portrait": "/plates/portraits/lin-yun.webp"
+  },
+  {
+    "id": "ruan-wen",
+    "name": "阮雯",
+    "alias": "网络流传本中的阮老师",
+    "tagline": "版本补记 · 叶文洁的大学老师",
+    "group": "origin",
+    "isCore": false,
+    "who": "阮雯是部分《三体》网络流传文本里出现的物理系老师，与学生叶文洁十分亲近。",
+    "role": "她的故事在不同文本中有无不一，放在叶家往事旁作版本补记。",
+    "storyline": "叶文洁在老师家接触到音乐、绘画和书籍，遭遇家庭变故后又回到那里。",
+    "choices": "遭到抄家和公开羞辱以后，阮雯重新收拾起自己的房间。",
+    "events": [
+      "shao-stage",
+      "ye-zhetai",
+      "silent-spring"
+    ],
+    "concepts": [
+      "scientific-integrity"
+    ],
+    "legacy": "这段遭遇只见于部分文本，不能据此替所有版本的叶文洁补上一段共同经历。",
+    "portrait": "/plates/portraits/ruan-wen.webp"
+  },
+  {
+    "id": "neighbour-children",
+    "name": "楠楠、洋洋和咪咪",
+    "alias": "叶文洁照看的孩子们",
+    "tagline": "到杨冬家吃午饭的三个小邻居",
+    "group": "origin",
+    "isCore": false,
+    "who": "楠楠、洋洋和咪咪是叶文洁邻居家的三个孩子，汪淼第一次登门拜访时，他们正在她家里玩。",
+    "role": "杨冬去世后，这几个还不到上学年龄的孩子使屋子里依然很热闹。",
+    "storyline": "一个孩子刚画完一幅画，接着三个人又挨个同老人商量午饭。",
+    "choices": "叶文洁替他们题字、准备蔬菜，让汪淼去看看女儿的房间。",
+    "events": [
+      "scientists-deaths",
+      "family-visit",
+      "station-check",
+      "three-branches"
+    ],
+    "concepts": [
+      "universe-flicker",
+      "ghost-countdown"
+    ],
+    "legacy": "汪淼此后见到了另一个身份的叶文洁，才知道这个早晨里有多少事是自己没有想到的。",
+    "portrait": "/plates/portraits/neighbour-children.webp"
+  },
+  {
+    "id": "dr-he",
+    "name": "何博士",
+    "alias": "北京天文台的何博士",
+    "tagline": "帮云天明找到 DX3906 的天文学家",
+    "group": "support",
+    "isCore": false,
+    "who": "何博士是北京天文台的研究员，负责办理群星计划的恒星拍卖事务。",
+    "role": "他接待了国内第一位有意购买恒星的人云天明。",
+    "storyline": "得知来客买星的预算和保密要求，他在一幅巨大的星图里指出了一颗屡次延长报价期的远星。",
+    "choices": "他向嫌距离太远的买主推荐了这颗能用肉眼看见的星，还教他怎样找到它。",
+    "events": [
+      "star-market",
+      "yun-tianming-chengxin",
+      "cheng-xin-awake",
+      "galaxy-era-meeting"
+    ],
+    "concepts": [
+      "star-program",
+      "blue-planet"
+    ],
+    "legacy": "当年按裸星出售的星系里后来发现了两颗行星，程心也因此被人从冬眠中唤醒。",
+    "portrait": "/plates/portraits/dr-he.webp"
+  },
+  {
+    "id": "carl-joyner",
+    "name": "卡尔·乔伊娜",
+    "alias": "乔伊娜中尉",
+    "tagline": "危机末期 · 量子号通信军官",
+    "group": "support",
+    "isCore": false,
+    "who": "卡尔·乔伊娜中尉是量子号的通信军官，在末日战役中逃过了水滴的攻击，却死于青铜时代号向友舰发起的袭击。",
+    "role": "她是少数在另一艘船的庭审笔录里留下了姓名的量子号死者。",
+    "storyline": "副舰长洛文斯基在法庭上复述了一次军官餐厅里的经历。",
+    "choices": "她本人没有机会向地球报告这段航程，最后辨明身份的是植入手臂的小装置。",
+    "events": [
+      "two-flee",
+      "bronze-quantum",
+      "bronze-trial"
+    ],
+    "concepts": [
+      "bronze-age",
+      "dark-battle",
+      "fleet-law"
+    ],
+    "legacy": "一个通信军官的名字通过这种方式传了回来，人们才知道生还者对另一艘船做了什么。",
+    "portrait": "/plates/portraits/carl-joyner.webp"
+  },
+  {
+    "id": "shi-family",
+    "name": "史强的妻子和孙女",
+    "alias": "史晓明的母亲与女儿",
+    "tagline": "爷爷醒来后问起的两个人",
+    "group": "origin",
+    "isCore": false,
+    "who": "史强的妻子和孙女生活在《黑暗森林》的危机纪元。前者在丈夫冬眠后去世，后者活到危机纪元的第二个世纪。",
+    "role": "两人都活在史强睡过去的那段时间里，祖孙之间只隔了一次没能赶上的重逢。",
+    "storyline": "史晓明和女儿一起守在母亲身边。后来，他自己也离开了女儿所在的时代。",
+    "choices": "孩子随离婚后的母亲一起生活，最后的消息由父亲在醒来后查到。",
+    "events": [
+      "shi-sleep",
+      "reinforcements",
+      "great-ravine",
+      "reunion-shi",
+      "surface"
+    ],
+    "concepts": [
+      "hibernation",
+      "great-ravine"
+    ],
+    "legacy": "史强同儿子重逢时，听到了两个确切的年份，也得知自己在这个时代又有了孙子。",
+    "portrait": "/plates/portraits/shi-family.webp"
+  },
+  {
+    "id": "beihai-family",
+    "name": "章北海的妻子和女儿",
+    "alias": "章北海的妻女",
+    "tagline": "没有随增援未来特遣队出发的家人",
+    "group": "support",
+    "isCore": false,
+    "who": "章北海的妻子和女儿本来有机会和他一起冬眠。两人都决定留下，也希望他不要去。",
+    "role": "在章北海开始说服上级把人送到未来以后，家里恰好发生了一场方向相反的争论。",
+    "storyline": "她们离家后不久，特遣队接到了出发命令。一家人没能再见一面。",
+    "choices": "母女认为前途未卜，章北海坚持参加特遣队，对家人很不负责。",
+    "events": [
+      "zhang-beihai-future",
+      "reinforcements",
+      "command-transfer",
+      "zhang-beihai-escape"
+    ],
+    "concepts": [
+      "reinforcement-future",
+      "hibernation"
+    ],
+    "legacy": "东方延绪和章北海谈话时，一双使他想起女儿的眼睛才让那次分别有了下文。",
+    "portrait": "/plates/portraits/beihai-family.webp"
+  },
+  {
+    "id": "camp-teacher",
+    "name": "太空夏令营的老师",
+    "alias": "发射场的女教师",
+    "tagline": "被请来从学生中挑出三个人的老师",
+    "group": "support",
+    "isCore": false,
+    "who": "太空夏令营的老师是《死神永生》中在发射场向程心和艾AA求助的女教师。",
+    "role": "一场太阳即将受到打击的警报，使她带来参观太空设施的孩子突然失去了原有的登船机会。",
+    "storyline": "她追上穿梭机的主人，把孩子们带到一线生机面前。",
+    "choices": "面对只有三个名额的答复，她没能从学生里指出谁该先走。",
+    "events": [
+      "three-paths",
+      "wake-ban",
+      "lagrange-farewell"
+    ],
+    "concepts": [
+      "star-ring-ship",
+      "exodus-thought"
+    ],
+    "legacy": "艾AA出了三道题。选中的学生上船以后，老师和其余孩子仍在原地。",
+    "portrait": "/plates/portraits/camp-teacher.webp"
+  },
+  {
+    "id": "square-mother",
+    "name": "广场上的年轻母亲",
+    "alias": "把婴儿交给程心的母亲",
+    "tagline": "在执剑人选举前把孩子交到程心怀里的人",
+    "group": "face",
+    "isCore": false,
+    "who": "广场上的年轻母亲是《死神永生》中希望程心参选执剑人的民众之一。",
+    "role": "她带着一个才几个月大的孩子，从欢迎程心的人群中走上前。",
+    "storyline": "她把婴儿递给程心，请这位从过去苏醒的女子保护她所生活的世界。",
+    "choices": "在其他候选人可能毁灭世界的恐惧面前，她选择把希望放在一个舍不得伤害孩子的人身上。",
+    "events": [
+      "cheng-xin-awake",
+      "candidates",
+      "sword-election",
+      "handover-clock",
+      "deterrence-failure"
+    ],
+    "concepts": [
+      "sword-holder",
+      "deterrence",
+      "deterrence-game"
+    ],
+    "legacy": "那一小会儿的体温，日后成了程心回忆自己为何接下这个职位的线索。",
+    "portrait": "/plates/portraits/square-mother.webp"
   }
 ]

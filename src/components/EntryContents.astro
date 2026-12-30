@@ -26,16 +26,26 @@ const {toc}=Astro.props;
    const fit=()=>{menu.open=!mobile.matches};
    fit();
    mobile.addEventListener('change',fit);
+   const nav=menu.querySelector('nav');
+   const reveal=(link)=>{
+     const box=nav.getBoundingClientRect(),row=link.getBoundingClientRect();
+     if(row.bottom>box.bottom)nav.scrollTop+=row.bottom-box.bottom;
+     else if(row.top<box.top)nav.scrollTop+=row.top-box.top;
+   };
    let active=-1;
    function locate(){
      const line=menu.getBoundingClientRect().top+summary.offsetHeight+26;
      const i=Math.max(0,headings.findLastIndex(h=>h&&h.getBoundingClientRect().top<=line));
      if(active===i)return;
+     if(menu.open&&!mobile.matches)reveal(links[i]);
      if(active!==-1)links[active].removeAttribute('aria-current');
      active=i;
      links[i].setAttribute('aria-current','location');
      summary.querySelector('strong').textContent=headings[i].querySelector('h2')?.textContent||links[i].textContent.slice(2);
    }
+   menu.addEventListener('toggle',()=>{
+     if(menu.open&&active>=0)reveal(links[active]);
+   });
    let pending=false;
    const schedule=()=>{
      if(pending)return;
@@ -58,10 +68,10 @@ const {toc}=Astro.props;
  }
 </script>
 <style>
-  .contents{position:sticky;top:calc(var(--mast) + 26px);align-self:start;z-index:2;max-height:calc(100dvh - var(--mast) - 55px);overflow:auto;scrollbar-width:thin}
+  .contents{position:sticky;top:calc(var(--mast) + 26px);align-self:start;z-index:2;max-height:calc(100dvh - var(--mast) - 55px);}
   summary{display:flex;align-items:center;color:var(--gold);font-size:13px;letter-spacing:.12em;padding:0 0 14px;cursor:default}
   summary strong,summary :global(svg){display:none}
-  nav{display:grid;gap:3px}
+  nav{display:grid;gap:3px;overflow-y:auto;scrollbar-width:thin;max-height:calc(100dvh - var(--mast) - 98px)}
   nav a{display:flex;gap:12px;font-size:14px;line-height:1.65;padding:7px 0;color:var(--dim)}
   nav b{font-weight:inherit;text-wrap:balance}
   nav span{flex:none;font:12px/1.9 var(--latin);font-variant-numeric:tabular-nums;opacity:.73}
@@ -73,7 +83,8 @@ const {toc}=Astro.props;
     summary strong{display:block;min-width:0;flex:1;color:var(--copy);text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-weight:400}
     summary :global(svg){display:block}
     [open] summary :global(svg){transform:rotate(180deg)}
-    nav{border-top:1px solid var(--rule);padding:8px 0 13px}
+    :global(html:not(.has-js)) nav{max-height:none}
+    nav{max-height:calc(62dvh - 51px);border-top:1px solid var(--rule);padding:8px 0 13px}
     nav a{min-height:42px;align-items:center;font-size:15px}
     :global(.dossier [data-entry-section]){scroll-margin-top:50px}
   }

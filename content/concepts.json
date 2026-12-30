@@ -14,7 +14,23 @@
     ],
     "characters": [
       "ye-wenjie",
-      "wei-cheng"
+      "wei-cheng",
+      "temple-elder",
+      "mozi",
+      "gregory",
+      "aristotle",
+      "galileo",
+      "leonardo",
+      "newton",
+      "leibniz",
+      "neumann",
+      "qin-emperor",
+      "game-einstein",
+      "copernicus",
+      "game-secretary",
+      "game-adviser",
+      "qin-guards",
+      "imperial-astronomers"
     ],
     "related": [
       "chaotic-era",
@@ -54,7 +70,15 @@
       "mozi-model"
     ],
     "characters": [
-      "wang-miao"
+      "wang-miao",
+      "king-wen",
+      "wen-follower",
+      "fuxi",
+      "king-zhou",
+      "mozi",
+      "copernicus",
+      "game-confucius",
+      "han-emperor"
     ],
     "related": [
       "three-body-problem",
@@ -131,7 +155,12 @@
       "ye-wenjie",
       "yang-weining",
       "bai-mulin",
-      "lei-zhicheng"
+      "lei-zhicheng",
+      "qi-hunters",
+      "director-zhang",
+      "ma-gang",
+      "shao-father",
+      "education-minister"
     ],
     "related": [
       "solar-amplifier",
@@ -164,7 +193,8 @@
     "characters": [
       "ye-wenjie",
       "yang-weining",
-      "lei-zhicheng"
+      "lei-zhicheng",
+      "fleet-commander"
     ],
     "related": [
       "red-coast",
@@ -208,7 +238,12 @@
       "yang-dong",
       "ding-yi",
       "cheng-xin",
-      "zhi-zi"
+      "zhi-zi",
+      "radar-major",
+      "tracking-jones",
+      "military-consul",
+      "agriculture-consul",
+      "culture-consul"
     ],
     "related": [
       "scientific-boundary",
@@ -254,7 +289,34 @@
     ],
     "characters": [
       "wang-miao",
-      "shen-yufei"
+      "shen-yufei",
+      "xu-bingbing",
+      "king-wen",
+      "wen-follower",
+      "fuxi",
+      "king-zhou",
+      "mozi",
+      "gregory",
+      "aristotle",
+      "galileo",
+      "leonardo",
+      "bruno",
+      "newton",
+      "leibniz",
+      "wiener",
+      "neumann",
+      "qin-emperor",
+      "sky-minister",
+      "game-einstein",
+      "copernicus",
+      "game-confucius",
+      "game-secretary",
+      "game-adviser",
+      "fleet-witness",
+      "qin-guards",
+      "imperial-astronomers",
+      "burning-rider",
+      "han-emperor"
     ],
     "related": [
       "human-column-computer",
@@ -276,7 +338,17 @@
       "human-computer"
     ],
     "characters": [
-      "wang-miao"
+      "wang-miao",
+      "newton",
+      "leibniz",
+      "wiener",
+      "neumann",
+      "qin-emperor",
+      "sky-minister",
+      "copernicus",
+      "game-adviser",
+      "qin-guards",
+      "imperial-astronomers"
     ],
     "related": [
       "three-body-game"
@@ -334,7 +406,12 @@
       "calendar-fire"
     ],
     "characters": [
-      "wang-miao"
+      "wang-miao",
+      "king-wen",
+      "wen-follower",
+      "king-zhou",
+      "burning-rider",
+      "han-emperor"
     ],
     "related": [
       "chaotic-era"
@@ -362,7 +439,12 @@
       "ye-wenjie",
       "shen-yufei",
       "evans",
-      "pan-han"
+      "pan-han",
+      "bomb-girl",
+      "temple-elder",
+      "hotel-companion",
+      "raphael",
+      "copernicus"
     ],
     "related": [
       "scientific-boundary",
@@ -411,7 +493,14 @@
       "evans",
       "yun-tianming",
       "zhi-zi",
-      "listener"
+      "listener",
+      "game-einstein",
+      "game-secretary",
+      "fleet-witness",
+      "listening-consul",
+      "fleet-commander",
+      "military-consul",
+      "culture-consul"
     ],
     "related": [
       "three-body-problem",
@@ -463,6 +552,10 @@
     "id": "dark-forest",
     "name": "黑暗森林法则",
     "tagline": "藏好位置，提防看不见的猎人",
+    "source": [
+      "SETI 研究所 · 费米悖论与寻找地外文明",
+      "https://www.seti.org/research/seti-101/fermi-paradox"
+    ],
     "group": "law",
     "inBook": "罗辑把星际处境想象成黑暗中的狩猎。通信迟缓使善意难以互证，技术爆炸使眼前的弱者可能迅速变强。只要宇宙中有行动成本足够低的清理者，暴露位置就会带来无法承受的风险。",
     "science": "这是小说提出的一种宇宙社会学假说。推演还依赖定位能力、攻击成本、反击风险和各方目标。它可以解释书中的部分现象，不能据此断定现实宇宙中的每个文明都会开火。",
@@ -520,7 +613,8 @@
     ],
     "characters": [
       "ye-wenjie",
-      "luo-ji"
+      "luo-ji",
+      "enterprise-scott"
     ],
     "related": [
       "cosmic-sociology",
@@ -575,7 +669,11 @@
     ],
     "characters": [
       "ding-yi",
-      "xizi"
+      "xizi",
+      "dr-ken",
+      "robinson",
+      "zhao-xin",
+      "li-wei"
     ],
     "related": [
       "white-dwarf-neutron-star",
@@ -614,7 +712,10 @@
       "zhang-beihai",
       "hines",
       "yamamoto-keiko",
-      "wu-yue"
+      "wu-yue",
+      "subject-104",
+      "wilson",
+      "katherine"
     ],
     "related": [
       "face-wall-plan",
@@ -641,7 +742,9 @@
     "characters": [
       "luo-ji",
       "guan-yifan",
-      "chu-yan"
+      "chu-yan",
+      "morovitch",
+      "luo-daughter"
     ],
     "related": [
       "deterrence",
@@ -679,7 +782,9 @@
     ],
     "characters": [
       "luo-ji",
-      "zhi-zi"
+      "zhi-zi",
+      "luo-daughter",
+      "square-mother"
     ],
     "related": [
       "dark-forest",
@@ -719,7 +824,10 @@
       "cheng-xin",
       "ai-aa",
       "wade",
-      "cao-bin"
+      "cao-bin",
+      "antonov",
+      "hopkins",
+      "square-mother"
     ],
     "related": [
       "deterrence",
@@ -762,7 +870,18 @@
       "yamamoto-keiko",
       "bai-rong",
       "sai",
-      "kent"
+      "kent",
+      "wallbreaker-one",
+      "wallbreaker-two",
+      "garanin",
+      "dr-allen",
+      "inoue-hiroichi",
+      "zhang-xiang",
+      "ben-jonathan",
+      "luo-daughter",
+      "imagined-girl",
+      "hotel-companion",
+      "lab-mike"
     ],
     "related": [
       "thought-stamp",
@@ -788,7 +907,12 @@
     ],
     "characters": [
       "chu-yan",
-      "dongfang-yanxu"
+      "dongfang-yanxu",
+      "robinson",
+      "asian-fleet-commander",
+      "ben-jonathan",
+      "zhao-xin",
+      "li-wei"
     ],
     "related": [
       "deep-sea-state",
@@ -823,7 +947,9 @@
       "cheng-xin",
       "yun-tianming",
       "ai-aa",
-      "wade"
+      "wade",
+      "weiner",
+      "blair"
     ],
     "related": [
       "lightspeed-ship",
@@ -858,7 +984,8 @@
       "cheng-xin",
       "yun-tianming",
       "guan-yifan",
-      "wade"
+      "wade",
+      "blair"
     ],
     "related": [
       "curvature-drive",
@@ -896,7 +1023,8 @@
     "characters": [
       "luo-ji",
       "yun-tianming",
-      "ge-zhe"
+      "ge-zhe",
+      "jason"
     ],
     "related": [
       "black-hole",
@@ -1028,7 +1156,11 @@
       "cheng-xin",
       "yun-tianming",
       "wade",
-      "vadim"
+      "vadim",
+      "yu-weimin",
+      "komalin",
+      "sai",
+      "joanna"
     ],
     "related": [
       "fairy-tales",
@@ -1057,7 +1189,9 @@
       "asia-one",
       "star-ring-city"
     ],
-    "characters": [],
+    "characters": [
+      "ge-zhe"
+    ],
     "related": [
       "lagrange-point",
       "red-giant",
@@ -1131,7 +1265,8 @@
     "characters": [
       "cheng-xin",
       "yun-tianming",
-      "guan-yifan"
+      "guan-yifan",
+      "zhi-zi"
     ],
     "related": [
       "return-to-zero",
@@ -1162,7 +1297,8 @@
       "luo-ji-deterrence"
     ],
     "characters": [
-      "luo-ji"
+      "luo-ji",
+      "luo-daughter"
     ],
     "related": [
       "deterrence",
@@ -1200,7 +1336,9 @@
       "hines",
       "rey-diaz",
       "tyler",
-      "yamamoto-keiko"
+      "yamamoto-keiko",
+      "wallbreaker-one",
+      "wallbreaker-two"
     ],
     "related": [
       "face-wall-plan",
@@ -1253,7 +1391,10 @@
     ],
     "characters": [
       "zhang-beihai",
-      "hines"
+      "hines",
+      "space-pioneers",
+      "garnov",
+      "camp-teacher"
     ],
     "related": [
       "dark-battle",
@@ -1297,7 +1438,24 @@
       "hines",
       "zhuang-yan",
       "cheng-xin",
-      "wade"
+      "wade",
+      "ike",
+      "liu-xiaoming",
+      "lovinsky",
+      "wu-yue",
+      "shi-xiaoming",
+      "zhang-yan",
+      "zhang-xiang",
+      "xiong-wen",
+      "ben-jonathan",
+      "guo-zhengming",
+      "zhao-xin",
+      "li-wei",
+      "lan-xi",
+      "akihara-reiko",
+      "luo-daughter",
+      "shi-family",
+      "beihai-family"
     ],
     "related": [
       "great-ravine",
@@ -1343,7 +1501,9 @@
     "events": [
       "life-option"
     ],
-    "characters": [],
+    "characters": [
+      "william-kozmo"
+    ],
     "related": [
       "three-body-problem",
       "red-giant",
@@ -1475,7 +1635,16 @@
       "triple-sun",
       "snow-engineering"
     ],
-    "characters": [],
+    "characters": [
+      "gregory",
+      "aristotle",
+      "galileo",
+      "leonardo",
+      "bruno",
+      "sky-minister",
+      "imperial-astronomers",
+      "burning-rider"
+    ],
     "related": [
       "three-body-problem",
       "chaotic-era"
@@ -1775,7 +1944,9 @@
       "snow-engineering"
     ],
     "characters": [
-      "lin-ge"
+      "lin-ge",
+      "dr-ken",
+      "harris"
     ],
     "related": [
       "snow-project",
@@ -2045,7 +2216,9 @@
       "sophon-blockade",
       "proton-news"
     ],
-    "characters": [],
+    "characters": [
+      "agriculture-consul"
+    ],
     "related": [
       "sophon",
       "particle-collider",
@@ -2095,7 +2268,9 @@
     "events": [
       "engine-choice"
     ],
-    "characters": [],
+    "characters": [
+      "space-pioneers"
+    ],
     "related": [
       "mass-energy",
       "trisolaran-fleet",
@@ -2184,7 +2359,9 @@
       "sophon-pairs",
       "sophon-blockade"
     ],
-    "characters": [],
+    "characters": [
+      "lin-yun"
+    ],
     "related": [
       "sophon",
       "light-speed",
@@ -2212,7 +2389,8 @@
     ],
     "characters": [
       "yang-dong",
-      "ding-yi"
+      "ding-yi",
+      "green-glasses"
     ],
     "related": [
       "sophon",
@@ -2392,7 +2570,10 @@
     ],
     "characters": [
       "chu-yan",
-      "dion"
+      "dion",
+      "constantine-xi",
+      "fazalan",
+      "ivan"
     ],
     "related": [
       "dimensional-reduction",
@@ -2527,7 +2708,15 @@
     "characters": [
       "wade",
       "zhi-zi",
-      "trisolar-head"
+      "trisolar-head",
+      "fitzroy",
+      "harris",
+      "game-secretary",
+      "fleet-witness",
+      "listening-consul",
+      "fleet-commander",
+      "military-consul",
+      "industry-consul"
     ],
     "related": [
       "trisolaran-civilization",
@@ -2581,7 +2770,10 @@
       "cradle"
     ],
     "characters": [
-      "rey-diaz"
+      "rey-diaz",
+      "wallbreaker-two",
+      "dr-allen",
+      "william-kozmo"
     ],
     "related": [
       "snow-project",
@@ -2684,7 +2876,8 @@
     ],
     "characters": [
       "zhang-beihai",
-      "chu-yan"
+      "chu-yan",
+      "akihara-reiko"
     ],
     "related": [
       "dark-forest",
@@ -2728,7 +2921,9 @@
       "zhang-beihai",
       "ding-yi",
       "scott",
-      "schneider"
+      "schneider",
+      "fleet-judges",
+      "carl-joyner"
     ],
     "related": [
       "blue-space",
@@ -2760,7 +2955,9 @@
       "guan-yifan",
       "chu-yan",
       "west",
-      "hunter"
+      "hunter",
+      "ivan",
+      "akihara-reiko"
     ],
     "related": [
       "blue-space",
@@ -2849,7 +3046,8 @@
       "wang-miao",
       "shi-qiang",
       "ding-yi",
-      "sha-ruishan"
+      "sha-ruishan",
+      "neighbour-children"
     ],
     "related": [
       "sophon",
@@ -2878,7 +3076,11 @@
     "characters": [
       "luo-ji",
       "zhang-beihai",
-      "ding-yi"
+      "ding-yi",
+      "ben-jonathan",
+      "zhao-xin",
+      "li-wei",
+      "xizi"
     ],
     "related": [
       "droplet",
@@ -2905,7 +3107,14 @@
     "characters": [
       "zhang-beihai",
       "chu-yan",
-      "dongfang-yanxu"
+      "dongfang-yanxu",
+      "lovinsky",
+      "levin",
+      "inoue-akira",
+      "lan-xi",
+      "enterprise-scott",
+      "fleet-judges",
+      "carl-joyner"
     ],
     "related": [
       "star-fleet-civilization",
@@ -2933,7 +3142,12 @@
     "characters": [
       "luo-ji",
       "zhang-beihai",
-      "shi-xiaoming"
+      "shi-xiaoming",
+      "zhang-weiming",
+      "zhang-yan",
+      "xiong-wen",
+      "xiao-hong",
+      "shi-family"
     ],
     "related": [
       "deterrence",
@@ -2961,7 +3175,17 @@
     "characters": [
       "cheng-xin",
       "guan-yifan",
-      "dion"
+      "dion",
+      "morovitch",
+      "devin",
+      "park-ui-jun",
+      "zhuo-wen",
+      "ike",
+      "liu-xiaoming",
+      "vera",
+      "constantine-xi",
+      "fazalan",
+      "ivan"
     ],
     "related": [
       "dimensions",
@@ -2988,7 +3212,8 @@
     "characters": [
       "cheng-xin",
       "yun-tianming",
-      "wade"
+      "wade",
+      "blair"
     ],
     "related": [
       "shelter-plan",
@@ -3069,7 +3294,17 @@
       "dew",
       "needle",
       "long-sail",
-      "deep-water"
+      "deep-water",
+      "ice-sand",
+      "kong-ling",
+      "aunt-wide",
+      "story-king",
+      "story-queen",
+      "palermo",
+      "jason",
+      "darkwood",
+      "guangtian",
+      "palermo-partner"
     ],
     "related": [
       "ladder-plan",
@@ -3103,7 +3338,11 @@
     ],
     "characters": [
       "zhang-beihai",
-      "dongfang-yanxu"
+      "dongfang-yanxu",
+      "levin",
+      "inoue-akira",
+      "asian-fleet-commander",
+      "lan-xi"
     ],
     "related": [
       "blue-space",
@@ -3132,7 +3371,8 @@
     "characters": [
       "cheng-xin",
       "ai-aa",
-      "guan-yifan"
+      "guan-yifan",
+      "camp-teacher"
     ],
     "related": [
       "curvature-drive",
@@ -3162,7 +3402,10 @@
       "zhang-beihai",
       "guan-yifan",
       "chu-yan",
-      "dongfang-yanxu"
+      "dongfang-yanxu",
+      "inoue-akira",
+      "lan-xi",
+      "enterprise-scott"
     ],
     "related": [
       "exodus-thought",
@@ -3250,7 +3493,8 @@
       "cheng-xin",
       "yun-tianming",
       "ai-aa",
-      "guan-yifan"
+      "guan-yifan",
+      "dr-he"
     ],
     "related": [
       "lightspeed-ship",
@@ -3283,7 +3527,12 @@
       "wang-miao",
       "zhi-zi",
       "trisolar-head",
-      "science-consul"
+      "science-consul",
+      "radar-major",
+      "military-consul",
+      "agriculture-consul",
+      "industry-consul",
+      "culture-consul"
     ],
     "related": [
       "sophon",
@@ -3315,7 +3564,9 @@
     "characters": [
       "luo-ji",
       "chang-weisi",
-      "zhang-beihai"
+      "zhang-beihai",
+      "asian-fleet-commander",
+      "beihai-family"
     ],
     "related": [
       "hibernation",
@@ -3341,7 +3592,9 @@
     ],
     "characters": [
       "ye-wenjie",
-      "listener"
+      "listener",
+      "listening-consul",
+      "fleet-commander"
     ],
     "related": [
       "red-coast",
@@ -3380,7 +3633,10 @@
     "characters": [
       "luo-ji",
       "cheng-xin",
-      "zhi-zi"
+      "zhi-zi",
+      "antonov",
+      "hopkins",
+      "square-mother"
     ],
     "related": [
       "deterrence",
@@ -3410,7 +3666,11 @@
     "characters": [
       "wang-miao",
       "shi-qiang",
-      "ding-yi"
+      "ding-yi",
+      "li-yao",
+      "dou-dou",
+      "professor-zhang",
+      "neighbour-children"
     ],
     "related": [
       "sophon",
@@ -3438,7 +3698,9 @@
     "characters": [
       "shi-qiang",
       "evans",
-      "chang-weisi"
+      "chang-weisi",
+      "evans-father",
+      "raphael"
     ],
     "related": [
       "nanofiber",
@@ -3469,7 +3731,8 @@
     ],
     "characters": [
       "evans",
-      "pan-han"
+      "pan-han",
+      "raphael"
     ],
     "related": [
       "eto",
@@ -3497,7 +3760,8 @@
       "eto-judgment"
     ],
     "characters": [
-      "shen-yufei"
+      "shen-yufei",
+      "raphael"
     ],
     "related": [
       "eto",
@@ -3543,7 +3807,8 @@
       "four-worlds"
     ],
     "characters": [
-      "cheng-xin"
+      "cheng-xin",
+      "weiner"
     ],
     "related": [
       "trisolaran-fleet",
@@ -3566,7 +3831,12 @@
       "elevator",
       "deterrence-era-peace"
     ],
-    "characters": [],
+    "characters": [
+      "zhang-yuanchao",
+      "miao-fuquan",
+      "yang-jinwen",
+      "zhang-weiming"
+    ],
     "related": [
       "nanofiber",
       "human-fleet",
@@ -3616,7 +3886,8 @@
     ],
     "characters": [
       "zhang-beihai",
-      "chu-yan"
+      "chu-yan",
+      "levin"
     ],
     "related": [
       "blue-space",
@@ -3639,7 +3910,8 @@
     ],
     "characters": [
       "cheng-xin",
-      "guan-yifan"
+      "guan-yifan",
+      "zhuo-wen"
     ],
     "related": [
       "four-d-fragment",
@@ -3799,7 +4071,13 @@
       "ye-zhetai",
       "shao-lin",
       "ye-wenxue",
-      "cheng-lihua"
+      "cheng-lihua",
+      "li-yao",
+      "red-guards",
+      "director-zhang",
+      "ma-gang",
+      "tang-hongjing",
+      "ruan-wen"
     ],
     "related": [
       "scientific-boundary",
@@ -3842,7 +4120,9 @@
       "second-log"
     ],
     "characters": [
-      "ye-wenjie"
+      "ye-wenjie",
+      "listener",
+      "trisolar-head"
     ],
     "related": [
       "red-coast",
@@ -3864,7 +4144,8 @@
       "listener-judgment"
     ],
     "characters": [
-      "listener"
+      "listener",
+      "listening-consul"
     ],
     "related": [
       "trisolaran-civilization",
@@ -3885,7 +4166,9 @@
       "family-return"
     ],
     "characters": [
-      "ye-wenjie"
+      "ye-wenjie",
+      "qi-hunters",
+      "da-feng"
     ],
     "related": [
       "red-coast",
@@ -3905,7 +4188,8 @@
       "species-line"
     ],
     "characters": [
-      "evans"
+      "evans",
+      "evans-father"
     ],
     "related": [
       "arrival-faction",
@@ -3930,7 +4214,10 @@
       "sophon-workshop"
     ],
     "characters": [
-      "science-consul"
+      "science-consul",
+      "military-consul",
+      "agriculture-consul",
+      "industry-consul"
     ],
     "related": [
       "sophon-project",
@@ -3951,7 +4238,8 @@
       "sophon-eye"
     ],
     "characters": [
-      "science-consul"
+      "science-consul",
+      "military-consul"
     ],
     "related": [
       "dimensional-unfolding",
@@ -3971,7 +4259,10 @@
       "sophon-pairs",
       "cultural-mirror"
     ],
-    "characters": [],
+    "characters": [
+      "science-consul",
+      "military-consul"
+    ],
     "related": [
       "quantum-entanglement",
       "sophon",
@@ -3995,7 +4286,8 @@
     "characters": [
       "shi-qiang",
       "xu-bingbing",
-      "stanton"
+      "stanton",
+      "bomb-girl"
     ],
     "related": [
       "gu-zheng-operation",
@@ -4017,7 +4309,16 @@
     "events": [
       "mozi-model"
     ],
-    "characters": [],
+    "characters": [
+      "king-wen",
+      "king-zhou",
+      "mozi",
+      "aristotle",
+      "galileo",
+      "copernicus",
+      "game-confucius",
+      "han-emperor"
+    ],
     "related": [
       "three-body-game",
       "stars-and-planets",
@@ -4066,7 +4367,9 @@
     "characters": [
       "zhang-beihai",
       "wu-yue",
-      "father-zhang"
+      "father-zhang",
+      "wilson",
+      "space-pioneers"
     ],
     "related": [
       "reinforcement-future",
@@ -4088,7 +4391,10 @@
     ],
     "characters": [
       "zhang-beihai",
-      "wu-yue"
+      "wu-yue",
+      "subject-104",
+      "wilson",
+      "katherine"
     ],
     "related": [
       "thought-stamp",
@@ -4114,7 +4420,10 @@
       "shi-xiaoming",
       "zhang-yuanchao",
       "miao-fuquan",
-      "yang-jinwen"
+      "yang-jinwen",
+      "zhang-yan",
+      "xiao-hong",
+      "garnov"
     ],
     "related": [
       "exodus-thought",
@@ -4134,7 +4443,11 @@
       "novelist"
     ],
     "characters": [
-      "luo-ji"
+      "luo-ji",
+      "zhuang-yan",
+      "bai-rong",
+      "imagined-girl",
+      "luo-therapist"
     ],
     "related": [
       "face-wall-plan",
@@ -4158,7 +4471,12 @@
     "characters": [
       "luo-ji",
       "sai",
-      "kent"
+      "kent",
+      "garanin",
+      "radar-major",
+      "tracking-jones",
+      "garnov",
+      "lab-mike"
     ],
     "related": [
       "face-wall-plan",
@@ -4183,7 +4501,11 @@
       "wake"
     ],
     "characters": [
-      "lin-ge"
+      "lin-ge",
+      "fitzroy",
+      "dr-ken",
+      "robinson",
+      "harris"
     ],
     "related": [
       "cosmic-dust",
@@ -4208,7 +4530,10 @@
       "tyler-lake"
     ],
     "characters": [
-      "tyler"
+      "tyler",
+      "wallbreaker-one",
+      "inoue-hiroichi",
+      "lin-yun"
     ],
     "related": [
       "wall-breaker",
@@ -4233,7 +4558,8 @@
       "life-switch"
     ],
     "characters": [
-      "rey-diaz"
+      "rey-diaz",
+      "garanin"
     ],
     "related": [
       "deterrence",
@@ -4256,7 +4582,10 @@
       "killer",
       "surface"
     ],
-    "characters": [],
+    "characters": [
+      "xiong-wen",
+      "guo-zhengming"
+    ],
     "related": [
       "great-ravine",
       "rotating-city",
@@ -4354,7 +4683,8 @@
       "zero-path"
     ],
     "characters": [
-      "yang-dong"
+      "yang-dong",
+      "green-glasses"
     ],
     "related": [
       "cosmic-sociology",
@@ -4377,7 +4707,10 @@
     ],
     "characters": [
       "yun-tianming",
-      "yun-sister"
+      "yun-sister",
+      "doctor-zhang",
+      "lao-li",
+      "yun-father"
     ],
     "related": [
       "ladder-plan",
@@ -4405,7 +4738,10 @@
     "characters": [
       "cheng-xin",
       "yun-tianming",
-      "hu-wen"
+      "hu-wen",
+      "sai",
+      "yun-father",
+      "dr-he"
     ],
     "related": [
       "blue-planet",
@@ -4431,7 +4767,10 @@
     ],
     "characters": [
       "wade",
-      "vadim"
+      "vadim",
+      "yu-weimin",
+      "komalin",
+      "joanna"
     ],
     "related": [
       "pdc",
@@ -4457,7 +4796,8 @@
       "ladder-plan"
     ],
     "characters": [
-      "cheng-xin"
+      "cheng-xin",
+      "komalin"
     ],
     "related": [
       "ladder-plan",
@@ -4505,7 +4845,10 @@
     "characters": [
       "chu-yan",
       "scott",
-      "schneider"
+      "schneider",
+      "lovinsky",
+      "fleet-judges",
+      "carl-joyner"
     ],
     "related": [
       "bronze-age",
@@ -4527,7 +4870,9 @@
       "cultural-mirror",
       "sword-election"
     ],
-    "characters": [],
+    "characters": [
+      "zhi-zi"
+    ],
     "related": [
       "deterrence-game",
       "trisolaran-civilization",
@@ -4550,7 +4895,11 @@
       "four-d-fragment"
     ],
     "characters": [
-      "west"
+      "west",
+      "morovitch",
+      "devin",
+      "vera",
+      "akihara-reiko"
     ],
     "related": [
       "sophon-link",
@@ -4571,7 +4920,9 @@
       "hunter"
     ],
     "characters": [
-      "hunter"
+      "hunter",
+      "park-ui-jun",
+      "akihara-reiko"
     ],
     "related": [
       "sword-holder",
@@ -4619,7 +4970,9 @@
     ],
     "characters": [
       "cao-bin",
-      "bi-yunfeng"
+      "bi-yunfeng",
+      "antonov",
+      "hopkins"
     ],
     "related": [
       "australia-order",
@@ -4641,7 +4994,8 @@
     ],
     "characters": [
       "guan-yifan",
-      "chu-yan"
+      "chu-yan",
+      "morovitch"
     ],
     "related": [
       "anti-sword",
@@ -4663,7 +5017,8 @@
       "wake-ban"
     ],
     "characters": [
-      "zhi-zi"
+      "zhi-zi",
+      "ge-zhe"
     ],
     "related": [
       "black-domain-plan",
@@ -4687,7 +5042,10 @@
     "characters": [
       "cheng-xin",
       "yun-tianming",
-      "ai-aa"
+      "ai-aa",
+      "palermo",
+      "jason",
+      "palermo-partner"
     ],
     "related": [
       "fairy-tales",
@@ -4709,7 +5067,12 @@
       "painting"
     ],
     "characters": [
-      "needle"
+      "needle",
+      "ice-sand",
+      "kong-ling",
+      "aunt-wide",
+      "story-king",
+      "story-queen"
     ],
     "related": [
       "coded-tales",
@@ -4735,7 +5098,11 @@
     ],
     "characters": [
       "ai-aa",
-      "long-sail"
+      "long-sail",
+      "aunt-wide",
+      "palermo",
+      "jason",
+      "palermo-partner"
     ],
     "related": [
       "coded-tales",
@@ -4762,7 +5129,10 @@
     "characters": [
       "cao-bin",
       "bi-yunfeng",
-      "dew"
+      "dew",
+      "kong-ling",
+      "aunt-wide",
+      "palermo"
     ],
     "related": [
       "fixed-prince",
@@ -4807,7 +5177,11 @@
       "decode"
     ],
     "characters": [
-      "deep-water"
+      "deep-water",
+      "ice-sand",
+      "kong-ling",
+      "darkwood",
+      "guangtian"
     ],
     "related": [
       "spinning-umbrella",
@@ -4832,7 +5206,8 @@
     ],
     "characters": [
       "bai-ice",
-      "vasily"
+      "vasily",
+      "weiner"
     ],
     "related": [
       "light-particle",
@@ -5063,7 +5438,8 @@
     ],
     "characters": [
       "cheng-xin",
-      "guan-yifan"
+      "guan-yifan",
+      "zhi-zi"
     ],
     "related": [
       "mini-universe",

@@ -1,28 +1,46 @@
 ---
 import PersonCard from './PersonCard.astro';
 import Icon from './Icon.astro';
-import { pageUrl } from '../lib/data.mjs';
+import { pageUrl, books } from '../lib/data.mjs';
+import { characterAliases, characterKeywords } from '../lib/character-stories.mjs';
 import ConceptPicture from './ConceptPicture.astro';
 const { groups, people=false } = Astro.props;
 const total = groups.reduce((n,g)=>n+g.items.length,0);
 const type = people ? '人物' : '概念';
+const tabs = people ? books.map(book=>({key:book.id,title:book.title,
+  items:groups.filter(g=>g.book===book).flatMap(g=>g.items)})) : groups;
 ---
-<div class="catalog wrap">
+<div class:list={['catalog','wrap',{cast:people}]}>
   <div class:list={['catalog-tools','js-only',{illustrated:!people}]}>
-    <div class="filters" role="group" aria-label={type+'分类'}>
+    <div class="filters" role="group" aria-label={people?'按主要故事所在卷筛选人物':'概念分类'}>
       <button type="button" disabled data-filter="all" aria-pressed="true">全部 <small>{total}</small></button>
-      {groups.map(group=><button type="button" disabled data-filter={group.key} aria-pressed="false">{group.title} <small>{group.items.length}</small></button>)}
+      {tabs.map(group=><button type="button" disabled data-filter={group.key} aria-pressed="false">{group.title} <small>{group.items.length}</small></button>)}
     </div>
-    <label><Icon name="search" size={18}/><input id="lookup" aria-label={'筛选'+type} type="search" placeholder={people?'姓名或身份':'概念或关键词'}/></label>
+    {people && <label class="choose">
+      <span class="short-choice" aria-hidden="true">选故事线</span>
+      <select id="thread" disabled aria-label="按故事线筛选人物">
+        <option value="all">全部故事线</option>
+        {books.map(book=><optgroup label={'《'+book.title+'》'}>
+          {groups.filter(g=>g.book===book).map(g=><option value={g.key}>{g.title}</option>)}
+        </optgroup>)}
+      </select>
+      <Icon name="down" size={15}/>
+    </label>}
+    <label class="lookup"><Icon name="search" size={18}/><input id="lookup" aria-label={'筛选'+type} type="search" autocomplete="off" placeholder={people?'姓名、身份或事件':'概念或关键词'}/></label>
   </div>
   <p id="catalog-results" class="sr-only" role="status"></p>
   {groups.map(group=>(
-    <section class="catalog-group" id={group.key} data-group={group.key}>
-      <h2>{group.title}</h2>
+    <section class="catalog-group" id={group.key} data-group={group.key} data-volume={group.book?.id}>
+      <div class:list={{'story-head':people}}>
+        <h2>{people && <span class="volume">{group.book.title}</span>}{group.title}</h2>
+        {group.intro && <p>{group.intro}</p>}
+      </div>
       <div class={people?'persons':'dictionary'}>
         {group.items.map(c=>
-          <div class="record" data-record={c.name+' '+c.tagline+' '+(c.alias||'')}>
-            {people ? <PersonCard person={c}/> :
+          <div class="record" data-record={c.name+' '+c.tagline+' '+(c.alias||'')}
+            data-name={people ? c.name : undefined} data-alias={people ? characterAliases(c).join('|') : undefined}
+            data-keys={people ? characterKeywords(c) : undefined}>
+            {people ? <PersonCard person={c} directory/> :
               <a class="word" href={pageUrl('/concepts/'+c.id+'/')}>
                 <ConceptPicture id={c.id} decorative thumb/>
                 <div><h3>{c.name}</h3><Icon name="diagonal" size={16}/></div>
@@ -35,7 +53,7 @@ const type = people ? '人物' : '概念';
     </section>
   ))}
   <div class="empty" hidden id="no-records">
-    <p>当前分类里没有匹配的{type}。</p>
+    <p id="no-records-note">当前分类里没有匹配的{type}。</p>
     <button type="button" class="save" id="clear-lookup">查看全部{type}</button>
   </div>
 </div>
@@ -44,43 +62,102 @@ const type = people ? '人物' : '概念';
   import { normalize } from '../lib/search.mjs';
   const buttons = [...document.querySelectorAll('[data-filter]')];
   const groups = [...document.querySelectorAll('[data-group]')];
-  const records = groups.map(group=>[...group.querySelectorAll('[data-record]')]);
   const field = document.querySelector('#lookup');
+  const thread = document.querySelector('#thread');
+  const choice = document.querySelector('.short-choice');
+  const cast = document.querySelector('.cast');
+  const records = groups.map(group=>[...group.querySelectorAll('[data-record]')].map(node=>({
+    node, names:[node.dataset.name,...(node.dataset.alias||'').split('|')].filter(Boolean).map(normalize),
+    short:normalize([node.dataset.record,node.dataset.alias].filter(Boolean).join("|")), extra:normalize(node.dataset.keys||'')
+  })));
+  const clear = document.querySelector('#clear-lookup');
+  const status = document.querySelector('#catalog-results');
+  const empty = document.querySelector('#no-records');
   let key = 'all';
+  let book = 'all';
+  let expand = false;
+  const visible = group => key==='all'||group.dataset.group===key||group.dataset.volume===key;
   function filter() {
     const q = normalize(field.value);
-    let found = 0;
-    buttons.forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.filter === key)));
+    const exact = thread && q && records.some(list=>list.some(r=>r.names.includes(q)));
+    let found = 0, elsewhere = 0;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===book)));
     groups.forEach((group,i)=>{
-      const visible = group.dataset.group === key || key === 'all';
+      const inRange=visible(group);
+      const topic=thread && q && normalize(group.querySelector('h2').textContent).includes(q);
       let n = 0;
-      records[i].forEach(record=>{
-        const hit = !q || normalize(record.dataset.record).includes(q);
-        record.hidden = !hit;
-        if (hit) n++;
+      records[i].forEach(({node,names,short,extra})=>{
+        const hit = !q || (exact ? names.includes(q) : topic||short.includes(q)||extra.includes(q));
+        node.hidden = !hit;
+        if(hit) n++;
       });
-      group.hidden = !visible || !n;
-      if (visible) found += n;
+      group.hidden = !inRange||!n;
+      if(inRange) found += n;
+      else elsewhere += n;
     });
-    document.querySelector('#no-records').hidden = found > 0;
-    document.querySelector('#catalog-results').textContent = '找到' + found + '条';
+    cast?.classList.toggle('matches',Boolean(q) && found>0 && found<=8);
+    empty.hidden = found > 0;
+    status.textContent = '找到' + found + '条';
+    expand=thread && key!=='all' && elsewhere>0;
+    if(thread&&!found) {
+      document.querySelector('#no-records-note').textContent=expand
+        ? '当前范围没有匹配的人物，其他故事线有 '+elsewhere+' 条结果。'
+        : '没有找到这个人物。也可以试试别名、舰名或事件。';
+      clear.textContent=expand?'在全部故事线中查找':'查看全部人物';
+    }
   }
-  function select(value, remember = true) {
-    key = buttons.some(b=>b.dataset.filter===value) ? value : 'all';
-    if (remember) history.replaceState(null, '', location.pathname + location.search + (key === 'all' ? '' : '#' + key));
+  function remember() {
+    const url = new URL(location.href);
+    if(thread){
+      if(field.value.trim())url.searchParams.set('find',field.value);
+      else url.searchParams.delete('find');
+    }
+    url.hash = key==='all'?'':key;
+    history.replaceState(history.state,'',url);
+  }
+  function align(){
+    const panel = document.querySelector('.catalog');
+    if(panel.getBoundingClientRect().top<0)panel.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  function select(value, save=true) {
+    const group=groups.find(g=>g.dataset.group===value);
+    key=group||buttons.some(b=>b.dataset.filter===value)?value:'all';
+    book=group?.dataset.volume||key;
+    if(thread){
+      thread.value=group?key:'all';
+      choice.textContent=group?'换故事线':'选故事线';
+    }
     filter();
-    const top = document.querySelector('.catalog').getBoundingClientRect().top;
-    if (remember && top<0) document.querySelector('.catalog').scrollIntoView({block:'start',behavior:'instant'});
+    if(save){remember();align();}
+  }
+  function restore(event) {
+    if(thread){
+      const query=new URL(location.href).searchParams.get('find');
+      // Preserve typing while the catalog module is still loading.
+      if(query!==null||event?.type==='hashchange'||event?.persisted)field.value=query??'';
+    }
+    select(location.hash.slice(1),false);
   }
   buttons.forEach(b=>{
     b.addEventListener('click',()=>select(b.dataset.filter));
     b.disabled=false;
   });
-  field.addEventListener('input',filter);
-  document.querySelector('#clear-lookup').addEventListener('click',()=>{field.value='';select('all');field.focus();});
-  window.addEventListener('hashchange',()=>select(location.hash.slice(1),false));
-  window.addEventListener('pageshow',()=>select(location.hash.slice(1),false));
-  select(location.hash.slice(1),false);
+  if(thread) {
+    thread.addEventListener('change',()=>select(thread.value));
+    thread.disabled=false;
+  }
+  field.addEventListener('input',()=>{
+    filter();
+    if(thread){remember();align();}
+  });
+  clear.addEventListener('click',()=>{
+    if(!expand)field.value='';
+    select('all');
+    field.focus({preventScroll:true});
+  });
+  window.addEventListener('hashchange',restore);
+  window.addEventListener('pageshow',restore);
+  restore();
 </script>
 
 <style>
@@ -141,5 +218,59 @@ const type = people ? '人物' : '概念';
     .word h3 { font-size:16px; letter-spacing:.02em; }
     .word :global(.icon) { display:none; }
     .word p { margin-top:4px; font-size:13px; text-wrap:pretty; }
+  }
+  .cast .persons { row-gap:clamp(22px,2.4vw,39px); }
+  .short-choice { display:none; }
+  .cast .catalog-tools { display:grid; grid-template-columns:minmax(0,1fr) minmax(174px,17vw) minmax(240px,20vw); gap:clamp(12px,1.55vw,30px); }
+  .cast label { width:100%; min-width:0; height:43px; }
+  .cast .filters { overflow:visible; justify-content:flex-start; gap:clamp(12px,2vw,28px); }
+  .cast .filters button { gap:5px; letter-spacing:0; }
+  .cast .filters small { display:inline; }
+  .choose { position:relative; padding:0; }
+  .choose :global(.icon) { position:absolute; pointer-events:none; right:12px; }
+  .choose select { width:100%; height:100%; cursor:pointer; color:var(--copy); border:none; padding:0 34px 0 12px; font:inherit; background:none; appearance:none; text-overflow:ellipsis; }
+  .choose select option,.choose select optgroup { background:var(--surface); color:var(--copy); }
+  .choose select:focus-visible { outline-offset:2px; }
+  .story-head { margin-bottom:23px; }
+  .story-head h2 { margin-bottom:7px; display:flex; gap:clamp(12px,1.3vw,21px); align-items:baseline; line-height:1.4; text-wrap:balance; }
+  .volume { color:var(--gold); font:400 14px var(--sans); letter-spacing:.08em; white-space:nowrap; }
+  .story-head p { color:var(--copy); font:400 clamp(14px,1.05vw,17px)/1.8 var(--sans); text-wrap:pretty; max-width:68em; }
+  @media(max-width:1040px) {
+    .cast .catalog-tools { grid-template-columns:minmax(0,4fr) minmax(0,6fr); gap:6px 12px; padding:6px 0 11px; }
+    .cast .filters { grid-column:1 / -1; gap:clamp(14px,4vw,38px); }
+    .cast .filters button { min-height:40px; }
+    .cast label { grid-row:2; }
+    .cast .catalog-group { scroll-margin-top:112px; }
+  }
+  @media(max-width:560px) {
+    .cast .catalog-tools { gap:5px 7px; }
+    .cast .filters { justify-content:space-between; gap:3px; }
+    .cast .filters button { font-size:14px; min-height:37px; }
+    .cast .filters small { font-size:11px; }
+    .cast .filters button[aria-pressed=true] { box-shadow:inset 0 -1px var(--gold); }
+    .cast .short-choice { display:block; margin-left:11px; font-size:14px; color:var(--copy); }
+    .cast .choose select { position:absolute; inset:0; opacity:0; font-size:16px; z-index:1; }
+    .cast .lookup { font-size:14px; padding-inline:9px; gap:7px; }
+    .cast .lookup input::placeholder { font-size:13px; }
+    .cast .choose :global(.icon) { right:8px; }
+    .cast .catalog-group { margin-top:28px; }
+    .story-head { margin-bottom:17px; }
+    .story-head h2 { margin-bottom:7px; font-size:21px; }
+    .volume { font-size:12px; letter-spacing:.03em; }
+    .story-head p { font-size:13px; line-height:1.75; }
+  }
+  @media(max-width:370px) {
+    .cast .filters button { font-size:13px; gap:3px; }
+    .cast .filters small { font-size:10px; }
+    .cast .lookup :global(.icon) { display:none; }
+    .story-head h2 { font-size:19px; }
+  }
+  .matches .catalog-group { margin:clamp(23px,3vw,44px) 0; }
+  .matches .story-head { margin-bottom:14px; }
+  .matches .story-head p { display:none; }
+  .matches .story-head h2 { font-size:clamp(16px,1.34vw,21px); }
+  .matches .persons { grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:21px 32px; }
+  @media(max-height:460px) {
+    .cast .catalog-tools { position:relative; top:0; }
   }
 </style>
