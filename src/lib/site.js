@@ -50,13 +50,17 @@ function syncSaves() {
   });
 }
 syncSaves();
-saveButtons.forEach(button => button.addEventListener('click', () => {
-  const id = button.dataset.save;
-  saved = saved.includes(id) ? saved.filter(x => x !== id) : [id, ...saved];
-  syncSaves();
-  try { localStorage.setItem(key, JSON.stringify(saved)); }
-  catch { button.title = '浏览器禁止存储，收藏仅在当前页面有效'; }
-}));
+saveButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const id = button.dataset.save;
+    saved = saved.includes(id) ? saved.filter(x => x !== id) : [id, ...saved];
+    syncSaves();
+    try { localStorage.setItem(key, JSON.stringify(saved)); }
+    catch { button.title = '浏览器禁止存储，收藏仅在当前页面有效'; }
+  });
+  // A long article can paint before this module arrives.
+  button.disabled = false;
+});
 
 const suggestions = ['page:story','question:cleaner_home-front','concept:three-body-problem','character:ye-wenjie','concept:dark-forest','character:luo-ji','concept:droplet','concept:two-dimensional-foil','page:simulation'];
 let entries;

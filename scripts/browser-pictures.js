@@ -38,6 +38,7 @@ async page => {
     await click('.view-info');
     check(page.url()===base+foil,'首页场景进入二向箔');
     await click('#primary a[href$="/concepts/"]');
+    await find('[data-filter="all"]:enabled').waitFor();
     const total = await page.evaluate(async base => {
       const links = [...document.querySelectorAll('.dictionary .word')];
       const ids = new Set();
@@ -72,6 +73,7 @@ async page => {
     await find('#lookup').fill('小纸片');
     check(await find('.record:visible').count()===1,'按别名筛选二向箔');
     await click('.record:visible a');
+    await page.waitForLoadState('domcontentloaded');
     check(page.url()===base+foil && await find('.sequence img').count()===3,'展开过程有三幅独立插图');
     for (const width of [1360,390,320]) {
       await page.setViewportSize({width,height:800});

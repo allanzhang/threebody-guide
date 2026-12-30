@@ -103,6 +103,7 @@ async page => {
     await click('#essays a:first-of-type');
     check(page.url()===base+'readings/forest-conditions/','专题入口');
     const save='[data-save="reading:forest-conditions"]';
+    await show(save+':enabled');
     const savedBefore=await active(save);
     if(!savedBefore) await click(save);
     await page.reload();
@@ -202,6 +203,7 @@ async page => {
     check(await at('#voyage-progress').isHidden(),'重置航行');
     await click('.scale-route');
     await show('[data-world="galaxy"]');
+    await show('#length-from:enabled');
     check(await text('#converted strong')==='4.96 天文单位','等比例换算');
     await at('#length-from').selectOption({label:'两个世界'});
     check(await text('#converted strong')==='250 米','两星间距与银河系');

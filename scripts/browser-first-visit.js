@@ -68,6 +68,7 @@ async page=>{
    await show('#home-story');
    await click('#home-story');
    await show('#contact .lane');
+   await show('#contact .walk:enabled');
    check(await page.locator('.story-diagram header .lane img').count()===20,'十问配有 20 个可放大的对照画面');
    await look('#contact .lane.right',/四光年/);
    await look('#blockade .sequence button:nth-child(2)',/聚光镜/);

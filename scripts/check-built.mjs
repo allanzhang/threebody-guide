@@ -39,7 +39,10 @@ for(const file of all.filter(name=>name.endsWith('index.html'))) {
     for(const key of ['src','href','data-file','data-art','data-detail','data-url','data-zoom','data-story']) add(file,attrs[key]);
     if(attrs.srcset) for(const part of attrs.srcset.split(',')) add(file,part.trim().split(/\s+/)[0]);
     if(attrs.property==='og:image') add(file,attrs.content);
-    if(attrs['data-save']) saveIds.add(attrs['data-save']);
+    if(attrs['data-save']) {
+      saveIds.add(attrs['data-save']);
+      if(tag!=='button'||!Object.hasOwn(attrs,'disabled')) error(file,'收藏在脚本就绪前可点击 '+attrs['data-save']);
+    }
     if(attrs['data-destination']) states.add(attrs['data-destination']);
     if(attrs.id==='kg-data') {
       const graph=JSON.parse(node.childNodes[0].value);

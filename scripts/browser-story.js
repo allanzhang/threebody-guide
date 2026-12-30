@@ -22,6 +22,8 @@ async page => {
     if (await find('#home-story').evaluate(a=>!!a.hash)) await click('#overview .more');
     else await click('#home-story');
     await active('contact');
+    // The current step is already in the header while the story is still streaming.
+    await show('#contact .walk:enabled');
     const ids = await find('.chapter').evaluateAll(parts => parts.map(s => s.id));
     check(ids.length===10 && await find('#contact .transit').count()===3, '首页从红岸三程通信起步');
     await click('#contact .walk');
@@ -53,6 +55,7 @@ async page => {
     check(await find('#handover a[aria-expanded=true]').count()===2 && (await find('#handover .note:visible').innerText()).includes('624'), '同一段 624 秒就地对读');
     await click('#handover .full a[href$="#four-d-fragment"]');
     await show('#four-d-fragment[open]');
+    await page.waitForLoadState('domcontentloaded');
     const paths = await find('.event .story-link').evaluateAll(nodes=>Object.fromEntries(nodes.map(a=>['#'+a.closest('.event').id, a.hash.slice(1)])));
     check(Object.keys(paths).length===220 && Object.values(paths).every(id=>ids.includes(id)) && targets.every(([hash,id])=>paths[hash]===id),'所有时间图落点和 220 条事件可返回对应问题');
     await click('#four-d-fragment .story-link');
